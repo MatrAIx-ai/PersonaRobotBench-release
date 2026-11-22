@@ -21,7 +21,7 @@ The [task index](tasks.md) links to these packages.
 Persona labels A/B/C/D identify local cases, not a persistent user shared across tasks.
 
 This release contains only the 100 registered packages.
-Development backups, retired designs, historical reports, and experiment outputs are not included.
+Development backups, retired designs, top-level reports, and experiment outputs are not included; task-local validation records remain where a task's documentation references them.
 
 ## Before interpreting a result
 

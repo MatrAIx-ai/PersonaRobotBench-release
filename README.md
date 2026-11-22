@@ -10,7 +10,7 @@ Same initial scene. Same request. Different user preferences. Different correct 
 
 PersonaRobotBench evaluates whether a robot completes a task **according to the current user's preferences**. A shared request such as *“Get me something to drink”* leaves choices unresolved: the right object, placement, setting, or manner of execution depends on the user. Each task fixes the initial scene and the request, varies the user's persona, and scores both the outcome and the execution process with a task-specific evaluator.
 
-This branch is the **release snapshot** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. Development reports, experiment outputs, backups, retired designs, and historical result archives are excluded.
+This branch is the **release snapshot** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. Top-level development reports, experiment outputs, backups, retired designs, and result archives are excluded; task-local validation records remain where a task's documentation references them.
 
 ## Requirements
 
