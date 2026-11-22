@@ -176,7 +176,7 @@ that matter for a policy result are:
 | Field | Meaning |
 |---|---|
 | `success` | Native evaluator success for the selected persona (Rule A) |
-| `wrong_persona_success` | The same trace scored under the opposite persona |
+| `wrong_persona_success` | The same trace scored under the evaluator's alternate persona (A/B diagnostic) |
 | `checks` | Named Boolean checks used by the native evaluator |
 | `metrics.progress` | Task progress diagnostic; not personalized success |
 | `persona`, `policy`, `mode`, `physics_steps` | Run identity and budget |
