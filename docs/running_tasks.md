@@ -137,6 +137,6 @@ python3 scripts/run_persona_bridge_task.py --task 18 --validate-only \
   --cameras /World/Cameras/Overview
 ```
 
-See the [interface guide](persona_policy_interface.md) for GR00T camera/state mappings, action decoding and timing. Compilation and preflight coverage do not establish successful physical execution. For reproducible physical baselines, follow the task-local instructions and evidence for [Task 18](../tasks/beverage_selection/README.md) and [Task 87](../tasks/painter_speaker_volume/README.md), rather than substituting authored goal scenes.
+See the [interface guide](persona_policy_interface.md) for GR00T camera/state mappings, action decoding and timing. For a complete joint-target policy recipe, batch sweep, report fields, and the single-layout limitation, see [Evaluating a robot policy](policy_evaluation.md). Compilation and preflight coverage do not establish successful physical execution. For reproducible physical baselines, follow the task-local instructions and evidence for [Task 18](../tasks/beverage_selection/README.md) and [Task 87](../tasks/painter_speaker_volume/README.md), rather than substituting authored goal scenes.
 
 For rebuilding scenes, checking assets and rendering new previews, see [maintenance](maintenance.md).

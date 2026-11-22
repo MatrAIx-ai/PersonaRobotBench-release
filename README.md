@@ -94,7 +94,9 @@ bash run_task.sh --task 18 --persona A --mode simulate \
   --policy my_policy:make_policy --headless
 ```
 
-`--policy` takes a `module:factory` pair. The factory receives the task object and returns an object with a `step(observation, dt)` method. The observation contains the task instruction, the current user's preference fields, measured object and fixture state, robot joint positions, held objects, end-effector poses, and elapsed simulated time. See [`docs/persona_policy_interface.md`](docs/persona_policy_interface.md) for the full contract and the assisted skill list.
+`--policy` takes a `module:factory` pair. The factory receives the task object and returns an object with a `step(observation, dt)` method. The observation contains the task instruction, the current user's preference fields, measured object and fixture state, robot joint positions, held objects, end-effector poses, and elapsed simulated time. See [`docs/persona_policy_interface.md`](docs/persona_policy_interface.md) for the public contract.
+
+Without `--instruction-file`, the factory receives the native task object (the integration and debugging interface above). With `--instruction-file`, it receives a frozen `PublicPolicyContext` and sensor-only observations. See [Evaluating a robot policy](docs/policy_evaluation.md) for the complete single-task recipe, a batch sweep, the report fields, and the multi-seed limitation.
 
 ## Task package layout
 

@@ -29,6 +29,9 @@ evidence sections in the [task index](tasks.md).
 | [Public robot-policy interface](persona_policy_interface.md#run-through-the-public-policy-interface) | Compiled instruction, actual RGB observations and measured robot joints; a model adapter returns named joint targets | Supports sensor-based policy integration. Each model needs its own preprocessing, action decoder and robot mapping. |
 
 These interfaces expose different information and control responsibilities.
+For a joint-target robot policy, see [Evaluating a robot policy](policy_evaluation.md).
+The Isaac task runner evaluates the authored layout and has no seed argument;
+multi-seed scores come from the benchmark backend.
 Report the interface, conditioning, controller assists, source revision and
 simulator version with every result. The assisted comparison is not an RGB-only
 or end-to-end motor-policy score. The public policy API excludes hidden persona
