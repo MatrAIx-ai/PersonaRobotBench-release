@@ -1,0 +1,131 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^compact_area_height$",
+      "^compact_area_width$",
+      "^frequent_tools_on_dominant_side$",
+      "^hammer_below_pliers$",
+      "^hammer_below_screwdriver$",
+      "^hammer_below_tape_measure$",
+      "^hammer_below_wrench$",
+      "^independent_removal_clearance$",
+      "^pliers_below_screwdriver$",
+      "^pliers_below_tape_measure$",
+      "^pliers_sharp_end_away_from_user$",
+      "^pliers_sharp_end_inside_board$",
+      "^predefined_workflow_order$",
+      "^screwdriver_sharp_end_away_from_user$",
+      "^screwdriver_sharp_end_inside_board$",
+      "^tape_measure_below_screwdriver$",
+      "^workflow_order_covers_all_tools$",
+      "^wrench_below_pliers$",
+      "^wrench_below_screwdriver$",
+      "^wrench_below_tape_measure$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 330,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "hook_hammer": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hook_wrench": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hook_pliers": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hook_screwdriver": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hook_tape_measure": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hammer": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "wrench": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "pliers": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "screwdriver": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "tape_measure": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      },
+      "C": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "expert": {
+    "clear_placed_objects": true,
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ]
+  },
+  "stance": {
+    "max_y": -0.07,
+    "keep_out": [
+      {
+        "center_xy": [
+          0.0,
+          -20.46
+        ],
+        "radius_m": 20.0,
+        "from_deg": 80,
+        "to_deg": 100
+      }
+    ],
+    "note": "Keeps robot base in y in [-0.24, -0.07] so carried tools stay clear of staged workbench items (y <= -0.67) and the folded left arm stays >= 0.42 m in front of hung tools."
+  },
+  "carry": {
+    "max_step_rad": 0.08
+  },
+  "place": {
+    "max_step_rad": 0.08
+  }
+}

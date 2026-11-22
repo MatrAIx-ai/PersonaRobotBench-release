@@ -1,0 +1,27 @@
+{
+  "task_id": 2,
+  "title": "Personalized Household Glass Organization",
+  "task_type": "glass",
+  "scene_name": "glass_organization",
+  "instruction": "Put away the glass.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {"position": [0, -0.78, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.75, -2.25, 1.75], "target": [0, 0.18, 0.68], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "joint states, persona preference, object semantics, and exact object poses",
+  "objects": {
+    "glass": {
+      "prim_path": "/World/Objects/Glass",
+      "initial_position": [0, -0.34, 0.79],
+      "size": [0.08, 0.08, 0.14],
+      "mass": 0.22,
+      "movable": true,
+      "kind": "drinking_glass"
+    }
+  },
+  "regions": {
+    "cabinet": {"min_xy": [0.22, 0.17], "max_xy": [0.60, 0.52], "surface_z": 0.755},
+    "rack": {"min_xy": [-0.448, 0.132], "max_xy": [-0.352, 0.228], "surface_z": 0.86}
+  }
+}

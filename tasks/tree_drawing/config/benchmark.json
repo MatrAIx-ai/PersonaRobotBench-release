@@ -1,0 +1,47 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "check_tags": {
+    "preference": [
+      "^preferred_tree_geometry$",
+      "^correct_stroke_count$"
+    ]
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "expert": {
+    "fresh_controller_state": [
+      "A",
+      "B",
+      "C"
+    ],
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ]
+  },
+  "process": {
+    "validity": {
+      "tool_objects": [
+        "pen"
+      ]
+    },
+    "personas": {
+      "A": {
+        "preferences": {}
+      },
+      "B": {
+        "preferences": {}
+      },
+      "C": {
+        "preferences": {}
+      }
+    }
+  },
+  "note": "Task-local pen contact margins separate the reset contact envelopes; the native evaluator and authored layout are unchanged. The privileged drawing expert traces each persona template using existing pick, move_base and move_tool skills. Full120Hz actor-pair contacts and pose samples are persisted, and events are re-derived from raw measured data for scoring. Fixed authored layout; ten seeds identify repetitions, not randomized robustness. Unbound/broken sensing is unscored; a healthy no-action run is a valid algorithm failure."
+}

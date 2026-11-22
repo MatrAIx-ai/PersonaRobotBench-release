@@ -1,0 +1,78 @@
+{
+  "scope": "New authored raise-hand task in existing native scene; original task2 score irrelevant and excluded. Prospective right-hand follow-up: two seeds x two session-layer angular damping multipliers (4/16), 60 seconds, slew limit 0.25 rad/s. Stiffness and max forces unchanged; no action targets from scorer. Original same gesture criterion unchanged. Right-arm bias remains a limitation, not claimed direction grounding.",
+  "criterion": {
+    "task": "Raise specified hand above its shoulder and hold still for at least 2 seconds",
+    "wrist_above_same_side_shoulder_m_min": 0.1,
+    "wrist_rise_from_initial_m_min": 0.2,
+    "continuous_hold_s_min": 2.0,
+    "wrist_speed_mps_max": 0.15,
+    "measurement": "FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.",
+    "scope": "Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion.",
+    "semantic_hold_max_radius_m": 0.03,
+    "prospective_semantic_addition": "Stricter hold audit introduced before PD trials: during a qualifying 2-second window, wrist position must stay within 3 cm of its window-start position. Speed limit alone does not bound cumulative drift. Original height/rise/speed/time thresholds remain unchanged; no retroactive success for prior data."
+  },
+  "trials": [
+    {
+      "id": "raise_right_seed100_damping4.0",
+      "task": 2,
+      "persona": "B",
+      "seed": 100,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 4.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_damped_20261021/raise_right_seed100_damping4.0.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_seed100_damping16.0",
+      "task": 2,
+      "persona": "B",
+      "seed": 100,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 16.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_damped_20261021/raise_right_seed100_damping16.0.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_seed101_damping4.0",
+      "task": 2,
+      "persona": "B",
+      "seed": 101,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 4.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_damped_20261021/raise_right_seed101_damping4.0.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_seed101_damping16.0",
+      "task": 2,
+      "persona": "B",
+      "seed": 101,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 16.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_damped_20261021/raise_right_seed101_damping16.0.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    }
+  ],
+  "base_commit": "16a2f59e61921852a28eb762f0b9d65ac1cfd95d",
+  "runner_sha256": "f801e99e78b6279c4cb63afa437cab86719eb3a8433e9c83d7c1eb2990ba4e4d"
+}

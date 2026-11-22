@@ -1,0 +1,138 @@
+{
+  "task_id": 35,
+  "title": "Door Assistance",
+  "task_type": "door_assistance",
+  "scene_name": "door_assistance",
+  "instruction": "Help me through the door.",
+  "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      -1.0,
+      -0.75,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.0,
+      -2.6,
+      2.2
+    ],
+    "target": [
+      0,
+      0.1,
+      0.8
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "human": {
+      "prim_path": "/World/Objects/Human",
+      "initial_position": [
+        -0.35,
+        -1.9,
+        0.85
+      ],
+      "size": [
+        0.35,
+        0.3,
+        1.7
+      ],
+      "shape": "human",
+      "color": "blue",
+      "mass": 65,
+      "movable": true,
+      "kind": "human",
+      "kinematic": true
+    },
+    "doorstop": {
+      "prim_path": "/World/Objects/Doorstop",
+      "initial_position": [
+        -1.2,
+        -1.4,
+        0.375
+      ],
+      "size": [
+        0.1,
+        0.16,
+        0.75
+      ],
+      "shape": "post_doorstop",
+      "color": "orange",
+      "mass": 2.0,
+      "movable": true,
+      "kind": "doorstop",
+      "initial_orientation_wxyz": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "grasp_center_local": [
+        0.0,
+        0.05,
+        0.32
+      ],
+      "grasp_height_m": 0.06
+    }
+  },
+  "fixtures": {
+    "door": {
+      "prim_path": "/World/Fixtures/Door",
+      "link_path": "/World/Fixtures/Door/Link",
+      "joint_path": "/World/Fixtures/Door/Joint",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        0,
+        110
+      ],
+      "initial": 0,
+      "link_initial_position": [
+        0.55,
+        0,
+        0
+      ],
+      "mass": 8,
+      "unit": "rad",
+      "kind": "door",
+      "friction": 0.5,
+      "damping": 0.5
+    }
+  },
+  "regions": {
+    "worktable": {
+      "min_xy": [
+        -0.9,
+        -0.42500000000000004
+      ],
+      "max_xy": [
+        0.9,
+        0.625
+      ],
+      "surface_z": 0.76,
+      "height": 0.6
+    }
+  },
+  "landmarks": {},
+  "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+  "evidence_schema_version": 1,
+  "settling_required": true,
+  "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+  "behavior": {
+    "open_angle_rad": 1.2217304763960306,
+    "ajar_range_rad": [
+      0.2617993877991494,
+      0.4363323129985824
+    ],
+    "passage_y": 0.6
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "A": [
+    {"name": "glass_bottle_in_left_bin", "check": "inside", "object": "glass_bottle", "region": "left_bin_interior", "tolerance": 0.015},
+    {"name": "newspaper_in_middle_bin", "check": "inside", "object": "newspaper", "region": "middle_bin_interior", "tolerance": 0.015},
+    {"name": "soda_can_in_middle_bin", "check": "inside", "object": "soda_can", "region": "middle_bin_interior", "tolerance": 0.015},
+    {"name": "takeout_box_in_right_bin", "check": "inside", "object": "takeout_box", "region": "right_bin_interior", "tolerance": 0.015},
+    {"name": "banana_peel_in_right_bin", "check": "inside", "object": "banana_peel", "region": "right_bin_interior", "tolerance": 0.015},
+    {"name": "left_lid_closed", "check": "joint", "fixture": "left_lid", "range": [-8, 2]},
+    {"name": "middle_lid_closed", "check": "joint", "fixture": "middle_lid", "range": [-8, 2]},
+    {"name": "right_lid_closed", "check": "joint", "fixture": "right_lid", "range": [-8, 2]}
+  ],
+  "B": [
+    {"name": "glass_bottle_in_middle_bin", "check": "inside", "object": "glass_bottle", "region": "middle_bin_open", "tolerance": 0.015},
+    {"name": "glass_bottle_center_below_middle_rim", "check": "center_inside", "object": "glass_bottle", "region": "middle_bin_interior", "tolerance": 0.0},
+    {"name": "soda_can_in_middle_bin", "check": "inside", "object": "soda_can", "region": "middle_bin_open", "tolerance": 0.015},
+    {"name": "soda_can_center_below_middle_rim", "check": "center_inside", "object": "soda_can", "region": "middle_bin_interior", "tolerance": 0.0},
+    {"name": "newspaper_in_middle_bin", "check": "inside", "object": "newspaper", "region": "middle_bin_open", "tolerance": 0.015},
+    {"name": "newspaper_center_below_middle_rim", "check": "center_inside", "object": "newspaper", "region": "middle_bin_interior", "tolerance": 0.0},
+    {"name": "takeout_box_in_middle_bin", "check": "inside", "object": "takeout_box", "region": "middle_bin_open", "tolerance": 0.015},
+    {"name": "takeout_box_center_below_middle_rim", "check": "center_inside", "object": "takeout_box", "region": "middle_bin_interior", "tolerance": 0.0},
+    {"name": "banana_peel_in_right_bin", "check": "inside", "object": "banana_peel", "region": "right_bin_interior", "tolerance": 0.015},
+    {"name": "middle_lid_open", "check": "joint", "fixture": "middle_lid", "range": [-110, -60]},
+    {"name": "right_lid_closed", "check": "joint", "fixture": "right_lid", "range": [-8, 2]},
+    {"name": "left_lid_left_open", "check": "joint", "fixture": "left_lid", "range": [-110, -60]}
+  ]
+}

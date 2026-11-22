@@ -1,0 +1,22 @@
+{
+  "common": [
+    {"name": "all_hooks_installed", "check": "hook_inside_pegboard"},
+    {"name": "one_unique_hook_per_tool", "check": "semantic_hook_assignment"},
+    {"name": "all_tools_hung", "check": "tool_hook_alignment"},
+    {"name": "tools_inside_board_edges", "check": "oriented_bounds"},
+    {"name": "tools_do_not_overlap", "check": "planar_aabb_separation"}
+  ],
+  "A": [
+    {"name": "predefined_workflow_order", "check": "left_to_right_workflow_rank"},
+    {"name": "frequent_tools_on_dominant_side", "check": "dominant_side_region"}
+  ],
+  "B": [
+    {"name": "heavier_tools_lower", "check": "pairwise_mass_height_order"},
+    {"name": "sharp_ends_away_from_user", "check": "pointed_axis_direction"},
+    {"name": "sharp_ends_inside_board", "check": "pointed_tip_bounds"}
+  ],
+  "C": [
+    {"name": "compact_area", "check": "combined_tool_bounds", "maximum_width_m": 0.82, "maximum_height_m": 0.78},
+    {"name": "independent_removal_clearance", "check": "pairwise_planar_clearance", "minimum_m": 0.035}
+  ]
+}

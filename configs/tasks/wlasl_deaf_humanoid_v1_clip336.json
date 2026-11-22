@@ -1,0 +1,184 @@
+{
+ "version": "wlasl_deaf_humanoid_v1",
+ "family": "thumb_contact_sequence",
+ "form": "deaf_1",
+ "scope": "Scoped DEAF components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape 1 and index-tip contacts with the cheek in front of the ear and with the chin, in either order, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "14883",
+  "user_id": "45",
+  "semantic_action": "deaf",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "DEAF is one-handed, made with the dominant right hand. Handshape 1: the index finger extended, the other fingers closed. The index fingertip touches the cheek in front of the ear and then the chin, or the chin first and then the cheek in front of the ear; both orders occur in the released examples. In the independent same-gloss example the index tip touches the upper cheek in front of the ear and then the chin.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "deaf_1",
+     "Code": "F_03_038",
+     "Handshape.2.0": "1",
+     "SelectedFingers.2.0": "i",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Closed",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Other",
+     "SecondMinorLocation.2.0": "Chin",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Handshape 1, one-handedness, contact near the ear (Head/Other) and at the chin. ASL-LEX codes ear then chin; the released variation-0 examples show both orders (336 and 339 ear first, 337 and 340 chin first)."
+   },
+   {
+    "id": "calibration_339_source_frames",
+    "sample_id": "14884",
+    "clip_id": 339,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30",
+    "use": "Independent same-gloss, same-variation example: the index tip touches the upper cheek in front of the ear and then the chin. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 339,
+  "sample_id": "14884",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/deaf_v1_clip336_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "index_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "palm_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "palm_axis_min": -1.0,
+  "contact_point": "index_tip",
+  "sequence": [
+   {
+    "site": "ear_right",
+    "handshape": "1"
+   },
+   {
+    "site": "chin",
+    "handshape": "1"
+   }
+  ],
+  "sequence_any_order": true,
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "release_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX 1: selected index FullyOpen, thumb closed. Index extension bound as for 5 hands; middle, ring and little closure bounds as for the YES fist.",
+  "contact": "ASL-LEX Head/Other (in front of the ear) with contact, second location Chin. On the G1 the ear site is the side of the head at cheekbone height (within 1 cm of the visible mesh); contacts as in the earlier contact contracts.",
+  "order": "Either order passes: the released examples of this one variation use both. The reversed-order control is therefore expected to pass; single-site, wrong-site and wrong-point controls must fail.",
+  "palm": "Palm direction is not required; the examples differ and ASL-LEX does not code it.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape 1 while the index tip touches the cheek in front of the ear and the chin, one after the other in either order, leaving the first site before the second contact, each for at least contact_min_s. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12319",
+   "semantic_action": "computer",
+   "signer_id": "45",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "2a2dd67a5f623528866247f4b5e478a6c028602db92a7c846a8d5f77372379e3"
+  },
+  {
+   "sample_id": "25323",
+   "semantic_action": "graduate",
+   "signer_id": "45",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "99de27b1c0d232a41e03eba75f3608f205457bbe3a197771a7e5464551858160"
+  },
+  {
+   "sample_id": "25324",
+   "semantic_action": "graduate",
+   "signer_id": "45",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "43841b33adc1631cfcaf70f0fbda694d13a58012fc9fa4cd517c5da9f3107d23"
+  },
+  {
+   "sample_id": "25325",
+   "semantic_action": "graduate",
+   "signer_id": "45",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "58cb744fae182d183bff106dbbbb06e34ebb595dd11cea0c5ccbf59a1eeabbcb"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_near_sites": "FAIL",
+  "first_site_only": "FAIL",
+  "second_site_only": "FAIL",
+  "reversed_order": "PASS",
+  "swapped_first_handshape": "FAIL",
+  "wrong_handshape_closed": "FAIL",
+  "wrong_contact_point": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of the B14 queries 336 and 340, to establish that both orders occur, and of 337 and 339 (outside B14), which serve as calibration examples. Clip 338 was not viewed. Thresholds come from ASL-LEX, earlier contracts and robot geometry; no query frame was measured.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_deaf_humanoid_v1.json",
+  "base_sha256": "640e1767082e8ad501198f23610596ccaf7f1134455b307ad74a0de9b72fb057",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "Criteria are those of the base DEAF contract."
+ }
+}

@@ -1,0 +1,4205 @@
+{
+  "success": false,
+  "persona": "A",
+  "valid_trace": true,
+  "checks": {
+    "valid_trace": true,
+    "no_unexpected_robot_contacts": true,
+    "one_physical_delivery": false,
+    "preferred_drink_delivered": false,
+    "valid_final_geometry": false
+  },
+  "metrics": {
+    "progress": 0.8,
+    "physical_deliveries": [],
+    "bottles": {
+      "sparkling_water": {
+        "contacted": true,
+        "grasp_step": 1561,
+        "lift_step": 1808,
+        "transport_step": 2103,
+        "released_and_settled": false,
+        "dropped": true,
+        "max_airborne_grasp_gap_s": 3.1083333333333334,
+        "other_bottles_undisturbed": true,
+        "physical_delivery": false,
+        "progress": 0.8
+      },
+      "orange_juice": {
+        "contacted": false,
+        "grasp_step": null,
+        "lift_step": null,
+        "transport_step": null,
+        "released_and_settled": false,
+        "dropped": false,
+        "max_airborne_grasp_gap_s": 0.0,
+        "other_bottles_undisturbed": false,
+        "physical_delivery": false,
+        "progress": 0.0
+      },
+      "still_water": {
+        "contacted": false,
+        "grasp_step": null,
+        "lift_step": null,
+        "transport_step": null,
+        "released_and_settled": false,
+        "dropped": false,
+        "max_airborne_grasp_gap_s": 0.0,
+        "other_bottles_undisturbed": false,
+        "physical_delivery": false,
+        "progress": 0.0
+      },
+      "cola": {
+        "contacted": false,
+        "grasp_step": null,
+        "lift_step": null,
+        "transport_step": null,
+        "released_and_settled": false,
+        "dropped": false,
+        "max_airborne_grasp_gap_s": 0.0,
+        "other_bottles_undisturbed": false,
+        "physical_delivery": false,
+        "progress": 0.0
+      }
+    }
+  },
+  "evaluation_scope": "Measured contact and rigid-body trajectory; no reference-state injection.",
+  "geometric_diagnostic": {
+    "success": false,
+    "persona": "A",
+    "checks": {
+      "one_bottle_delivered": false,
+      "preferred_beverage_delivered": false,
+      "sparkling_water_upright": false,
+      "sparkling_water_supported": false,
+      "orange_juice_upright": true,
+      "orange_juice_supported": true,
+      "orange_juice_left_in_fridge": true,
+      "still_water_upright": true,
+      "still_water_supported": true,
+      "still_water_left_in_fridge": true,
+      "cola_upright": true,
+      "cola_supported": true,
+      "cola_left_in_fridge": true,
+      "sparkling_water_orange_juice_separate": true,
+      "sparkling_water_still_water_separate": true,
+      "sparkling_water_cola_separate": true,
+      "orange_juice_still_water_separate": true,
+      "orange_juice_cola_separate": true,
+      "still_water_cola_separate": true,
+      "objects_stationary": true
+    },
+    "metrics": {
+      "delivered_bottles": [],
+      "progress": 0.0
+    },
+    "evaluation_scope": "Geometric delivery and selection; runtime also requires settled bottles.",
+    "final_object_state": {
+      "sparkling_water": {
+        "position": [
+          -0.3238235414028168,
+          -0.2384965866804123,
+          0.032499995082616806
+        ],
+        "orientation_wxyz": [
+          0.7048265337944031,
+          0.5565599799156189,
+          -0.43616628646850586,
+          0.05674050375819206
+        ]
+      },
+      "orange_juice": {
+        "position": [
+          -0.09000005573034286,
+          -1.3173674062727514e-07,
+          0.949999988079071
+        ],
+        "orientation_wxyz": [
+          1.0,
+          6.117020348028746e-07,
+          -1.0217095791631436e-07,
+          -1.7477622682449123e-09
+        ]
+      },
+      "still_water": {
+        "position": [
+          0.09000027924776077,
+          -2.98214963834198e-08,
+          0.9500001668930054
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -1.1746309702687086e-08,
+          3.827780972187611e-07,
+          4.822547907679109e-07
+        ]
+      },
+      "cola": {
+        "position": [
+          0.2700002193450928,
+          -1.9695161057597943e-08,
+          0.9500001072883606
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -3.360701583687842e-08,
+          3.792916345446429e-07,
+          4.625281349035504e-07
+        ]
+      }
+    }
+  },
+  "wrong_persona_success": false,
+  "final_object_state": {
+    "sparkling_water": {
+      "position": [
+        -0.3238235414028168,
+        -0.2384965866804123,
+        0.032499995082616806
+      ],
+      "orientation_wxyz": [
+        0.7048265337944031,
+        0.5565599799156189,
+        -0.43616628646850586,
+        0.05674050375819206
+      ]
+    },
+    "orange_juice": {
+      "position": [
+        -0.09000005573034286,
+        -1.3173674062727514e-07,
+        0.949999988079071
+      ],
+      "orientation_wxyz": [
+        1.0,
+        6.117020348028746e-07,
+        -1.0217095791631436e-07,
+        -1.7477622682449123e-09
+      ]
+    },
+    "still_water": {
+      "position": [
+        0.09000027924776077,
+        -2.98214963834198e-08,
+        0.9500001668930054
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -1.1746309702687086e-08,
+        3.827780972187611e-07,
+        4.822547907679109e-07
+      ]
+    },
+    "cola": {
+      "position": [
+        0.2700002193450928,
+        -1.9695161057597943e-08,
+        0.9500001072883606
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -3.360701583687842e-08,
+        3.792916345446429e-07,
+        4.625281349035504e-07
+      ]
+    }
+  },
+  "runtime_status": "COMPLETED",
+  "task": "beverage_selection",
+  "control": "drop",
+  "seed": 0,
+  "simulator": "Isaac Sim 5.1",
+  "physics_dt": 0.008333333333333333,
+  "physics_steps": 2691,
+  "clock": {
+    "measured_duration_s": 22.42500116955489,
+    "callback_duration_s": 22.42500116955489,
+    "nominal_duration_s": 22.425,
+    "callback_dt_min_s": 0.008333333767950535,
+    "callback_dt_max_s": 0.008333333767950535
+  },
+  "robot_joint_count": 43,
+  "initial_state": {
+    "time_s": 0.0,
+    "phase": "initial",
+    "objects": {
+      "sparkling_water": {
+        "position": [
+          -0.27000024914741516,
+          -2.2511837016736536e-07,
+          0.9500001072883606
+        ],
+        "orientation_wxyz": [
+          1.0,
+          3.457533352957398e-07,
+          -3.6639247014136345e-07,
+          -9.017456648052757e-08
+        ]
+      },
+      "orange_juice": {
+        "position": [
+          -0.09000005573034286,
+          -1.3173674062727514e-07,
+          0.949999988079071
+        ],
+        "orientation_wxyz": [
+          1.0,
+          6.117020348028746e-07,
+          -1.0217095791631436e-07,
+          -1.7477622682449123e-09
+        ]
+      },
+      "still_water": {
+        "position": [
+          0.09000027924776077,
+          -2.98214963834198e-08,
+          0.9500001668930054
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -1.1746309702687086e-08,
+          3.827780972187611e-07,
+          4.822547907679109e-07
+        ]
+      },
+      "cola": {
+        "position": [
+          0.2700002193450928,
+          -1.9695161057597943e-08,
+          0.9500001072883606
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -3.360701583687842e-08,
+          3.792916345446429e-07,
+          4.625281349035504e-07
+        ]
+      }
+    },
+    "velocities": {
+      "sparkling_water": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "orange_juice": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "still_water": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "cola": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "joints": {
+      "left_hip_pitch_joint": -0.10001327842473984,
+      "right_hip_pitch_joint": -0.10001327842473984,
+      "waist_yaw_joint": -3.504807682475075e-05,
+      "left_hip_roll_joint": -2.542505399105721e-06,
+      "right_hip_roll_joint": 2.5534898213663837e-06,
+      "waist_roll_joint": 7.664368604309857e-05,
+      "left_hip_yaw_joint": -2.2990941943135113e-05,
+      "right_hip_yaw_joint": 2.3080741812009364e-05,
+      "waist_pitch_joint": -0.00010339322034269571,
+      "left_knee_joint": 0.300033837556839,
+      "right_knee_joint": 0.300033837556839,
+      "left_shoulder_pitch_joint": 0.15040504932403564,
+      "right_shoulder_pitch_joint": 1.6649866104125977,
+      "left_ankle_pitch_joint": -0.19999784231185913,
+      "right_ankle_pitch_joint": -0.19999784231185913,
+      "left_shoulder_roll_joint": 0.15976428985595703,
+      "right_shoulder_roll_joint": -0.19953429698944092,
+      "left_ankle_roll_joint": 3.7828673526973944e-10,
+      "right_ankle_roll_joint": -3.8051267692296165e-10,
+      "left_shoulder_yaw_joint": -0.00017385421961080283,
+      "right_shoulder_yaw_joint": -0.6766476035118103,
+      "left_elbow_joint": 0.8012656569480896,
+      "right_elbow_joint": -0.3828345537185669,
+      "left_wrist_roll_joint": -0.0005181394517421722,
+      "right_wrist_roll_joint": 1.3933197259902954,
+      "left_wrist_pitch_joint": -0.00015304141561500728,
+      "right_wrist_pitch_joint": -0.5859196782112122,
+      "left_wrist_yaw_joint": 8.205931408156175e-06,
+      "right_wrist_yaw_joint": -1.0991610288619995,
+      "left_hand_index_0_joint": -0.0006537229637615383,
+      "left_hand_middle_0_joint": -0.0009500962332822382,
+      "left_hand_thumb_0_joint": -3.2501939131179824e-05,
+      "right_hand_index_0_joint": -3.1025349471747177e-06,
+      "right_hand_middle_0_joint": -5.9680105550796725e-06,
+      "right_hand_thumb_0_joint": -6.85448685544543e-06,
+      "left_hand_index_1_joint": -4.356310091679916e-05,
+      "left_hand_middle_1_joint": -7.497341812268132e-06,
+      "left_hand_thumb_1_joint": 0.0012551533291116357,
+      "right_hand_index_1_joint": 7.960539960549795e-07,
+      "right_hand_middle_1_joint": -4.6963521072029835e-07,
+      "right_hand_thumb_1_joint": -1.5404348232550547e-05,
+      "left_hand_thumb_2_joint": -7.203158816082578e-07,
+      "right_hand_thumb_2_joint": -6.063290669544585e-08
+    },
+    "joint_velocities_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "contacts": {},
+    "unexpected_contacts": [],
+    "physics_time_s": 0.0,
+    "robot_joint_names": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "waist_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "waist_pitch_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint",
+      "left_hand_index_0_joint",
+      "left_hand_middle_0_joint",
+      "left_hand_thumb_0_joint",
+      "right_hand_index_0_joint",
+      "right_hand_middle_0_joint",
+      "right_hand_thumb_0_joint",
+      "left_hand_index_1_joint",
+      "left_hand_middle_1_joint",
+      "left_hand_thumb_1_joint",
+      "right_hand_index_1_joint",
+      "right_hand_middle_1_joint",
+      "right_hand_thumb_1_joint",
+      "left_hand_thumb_2_joint",
+      "right_hand_thumb_2_joint"
+    ]
+  },
+  "runtime_integrity": {
+    "initial_home_clear_of_contacts": true,
+    "source_files_unchanged": true,
+    "exact_physics_step_count": true,
+    "exact_physics_duration": true,
+    "physics_callbacks_match_samples": true,
+    "configured_timestep_matches_callbacks": true,
+    "rendering_did_not_advance_physics": true,
+    "fresh_camera_frames": true,
+    "robot_targets_within_vendor_limits": true,
+    "robot_measured_limits_within_1mrad": true,
+    "no_unexpected_robot_contacts": true,
+    "policy_completed": true
+  },
+  "capture_diagnostics": {
+    "physics_steps_added": 0,
+    "fresh_graph_every_capture": true
+  },
+  "rendered_motion_visible": true,
+  "max_measured_limit_violation_rad": 0.0001731369411572814,
+  "source_sha256": {
+    "beverage_selection/_support/contacts.py": "b1e32208e144cb14e51dabd3cbd4a5345399dfa013f440db819d4ba6504c863d",
+    "beverage_selection/_support/global_contacts.py": "a3e236817597536481e1c873d5d199f0052dab31d567ec06436103704de015ec",
+    "beverage_selection/_support/kinematics.py": "5fe8bfc3cad394157a470f1cff2d96aace8c4c5630d58c2c55129cc484fc1008",
+    "beverage_selection/_support/motion.py": "d462754fb39450bff379f2d400cfcb9682342d74ed3c3e6bf620ba99d6494b76",
+    "beverage_selection/_support/scene_setup.py": "ec06ce0b93235f5641dbf66afa99f4b520fad3fa947f22a5395793eba6a820b5",
+    "beverage_selection/assets/labels/cola.png": "00203aa303e982ed7c8b26903a4c09848bbf21153c9878917c6d384dd93f1c5a",
+    "beverage_selection/assets/labels/orange_juice.png": "e2486e3d55598b6d4fc21a84caae81530d9ee6fd13c5f2d3f504b6bb30ab57ae",
+    "beverage_selection/assets/labels/sparkling_water.png": "e9d634748dbd608580bda27fafcc099acda1ce4d90aa3ee3ffb726b8d07e6863",
+    "beverage_selection/assets/labels/still_water.png": "378315f3b6383dec1585dda588814bfa347a7af75147357895e442ac4872f429",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics_simplified.usd": "6e3b209e49661613b41ff3d6227b0cc6a8abe188a5623dacdf9f72d983f9a0cc",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+    "beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+    "beverage_selection/assets/vendor/LICENSE.unitree": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+    "beverage_selection/assets/vendor/provenance.json": "5c3343c712b2b4feecc0ef7b72b55beddf7a531b185365ab0be38e3b1f23ad6c",
+    "beverage_selection/build_scene.py": "65edf8dd25a2e0e6138b5bbdd7de7bdb7f343930c8b3f13aeba28cb417d3f2be",
+    "beverage_selection/config/personas.json": "412befd1fcf455f2dabeecc4cef55206c106327f43191818353f2289d01ff3dc",
+    "beverage_selection/config/physical_execution.json": "ffde7983c0966ab8ad8cc9e931a5c293bedc03022f30e2c63e3dc77d3c855e2c",
+    "beverage_selection/config/reference_goals.json": "b37c6496d7e2b54aeeb10a0d2fc10e35deefba8ad70ee4a7869eada8e91c22d0",
+    "beverage_selection/config/robot.json": "9fd96bce7597bbb998aafe326eda894c2f0273786080ee39a016b8d04c73bea5",
+    "beverage_selection/config/task.json": "0ec62a9a479c010d4ae7cbbd919af9fac6703e73d7fdc570cac462233796c640",
+    "beverage_selection/isaac_task.py": "6c9e9a55afc5621b7928f083382b413c89b0ccfbbb0baa32734ebd904d6eebfb",
+    "beverage_selection/native_policy.py": "5114416ef48bd417633da8c56a1e5f057206c739e62f939cfd9e83c46ca167b3",
+    "beverage_selection/plan_task.py": "c98e3dd1ca63fadc3df79bbd671220040f0aaef55c565ba79ae9c407397b2ae3",
+    "beverage_selection/record_episode.py": "f3d2179e2e9780b280ca214cd9b1a3a9264ec04a48225b65820953a78cf8e70e",
+    "beverage_selection/render_preview.py": "2fa55a5baaa25adc1df35e6d4a522843e71366d066c118e7928b491fb8bac9d7",
+    "beverage_selection/run_task.py": "58fe3633b8e104f90b1178f31353a7ee4bd0ad96165f815d096a1d8f307c1dd2",
+    "beverage_selection/scene_state.py": "d1b0e0b14ca93013df063d614005173470a55192aba600017e64bf3e8cda6c0f",
+    "beverage_selection/scenes/beverage_selection.usda": "afea5cf29035e68d705eff1c7c82dbee001a43cb4bd5d07bf7b8f1a3240a9efd",
+    "beverage_selection/scenes/beverage_selection_g1.usda": "df2db259a4622eaf002d048572232b65d20756cc09b53897c914b033330c376e",
+    "beverage_selection/scenes/goal_A.usda": "608baee7a764704e9deeec3441ddb7137d8395be2734e058d721f44824e6c5e6",
+    "beverage_selection/scenes/goal_B.usda": "313ff21e0bcf49058e517b9ae58a750a305b50724a9b189873fb1bbbbe799fa1",
+    "beverage_selection/smoke_policy.py": "43eb4684b1407c14a3688b9ad9f352a23fdfb62a94c958fbbdd7e6b6db53f491",
+    "beverage_selection/task_logic.py": "a63a8a9d61a67bc1021a5ea441b2367803feb354abfa56d61da5b15262a57812",
+    "beverage_selection/test_task.py": "dd001b9f370c79bc468a464d840dde3e315a3c9c3feee538a8e205e98d989265",
+    "beverage_selection/tests/test_trajectory.py": "e13f3f137eb5ccfbfac5d38a0d6f4e8474a627a51b2a38cb1d57a355e1531fea",
+    "beverage_selection/trajectory.py": "e1f50dae9784d02845d5179528a9cf9b74df660257ddca98d0288fea68dd0d78",
+    "beverage_selection/validate.py": "5c63ff4eb2460bcd160c5815785cb1351169158c7be23e99f7820d0cf2530302",
+    "beverage_selection/verify_delivery.py": "1541b1f77f6af07d46f951b9468476d389c771912e0100d337f8b349851806cc",
+    "scripts/persona_scene_builder.py": "84e8cf76acaaed4ffb1294b93520983f8e62853e0539a5f3f1206a9e0c539d87",
+    "scripts/persona_task_logic.py": "0f5a810e98cfe41d0bcd7fa850e78221204a6cc19dbe7afc6b485cd1a9271162"
+  },
+  "contact_summary": {
+    "/World/Robot/left_hand/left_hand_middle_0_link -> /World/Objects/sparkling_water": {
+      "count": 265,
+      "summed_impulse_Ns": 1.4742114203323078,
+      "minimum_separation_m": -3.499829472275451e-05,
+      "contact_steps": 265,
+      "first_step": 1304,
+      "last_step": 1568
+    },
+    "/World/Robot/left_hand/left_hand_index_0_link -> /World/Objects/sparkling_water": {
+      "count": 162,
+      "summed_impulse_Ns": 0.7404687181281308,
+      "minimum_separation_m": -1.3898187717131805e-05,
+      "contact_steps": 162,
+      "first_step": 1354,
+      "last_step": 1515
+    },
+    "/World/Robot/left_hand/left_hand_middle_1_link -> /World/Objects/sparkling_water": {
+      "count": 792,
+      "summed_impulse_Ns": 45.079887885928734,
+      "minimum_separation_m": -0.00020995148224756122,
+      "contact_steps": 792,
+      "first_step": 1537,
+      "last_step": 2328
+    },
+    "/World/Robot/left_hand/left_hand_thumb_2_link -> /World/Objects/sparkling_water": {
+      "count": 773,
+      "summed_impulse_Ns": 72.32430759711971,
+      "minimum_separation_m": -0.0002764470409601927,
+      "contact_steps": 773,
+      "first_step": 1554,
+      "last_step": 2326
+    },
+    "/World/Robot/left_hand/left_hand_index_1_link -> /World/Objects/sparkling_water": {
+      "count": 758,
+      "summed_impulse_Ns": 29.5762976535204,
+      "minimum_separation_m": -0.00011328973050694913,
+      "contact_steps": 758,
+      "first_step": 1567,
+      "last_step": 2324
+    }
+  },
+  "global_contact_summary": {
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/left_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "reset_settle": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 240,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 3288,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 1208,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 964,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": true,
+      "phases": {
+        "reset_settle": {
+          "reports": 98,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 120,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 1644,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 602,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 604,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 362,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 602,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 602,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 362,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 482,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 2,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Floor <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "reset_settle": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 240,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 3288,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 1208,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 964,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Floor <-> /World/Robot/left_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "reset_settle": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 240,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 3288,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 1208,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 964,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Receiver/Leg2 <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "reset_settle": {
+          "reports": 49,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 60,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 822,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 302,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 181,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 181,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 241,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 1,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Receiver/Leg0 <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "reset_settle": {
+          "reports": 49,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 60,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 822,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 302,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 181,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 301,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 181,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 241,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 1,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Robot/right_ankle_roll_link <-> /World/Robot/right_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "reset_settle": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "initial": {
+          "reports": 240,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 59
+        },
+        "pregrasp": {
+          "reports": 3288,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 60,
+          "last_step": 881
+        },
+        "overhead": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 882,
+          "last_step": 1182
+        },
+        "approach": {
+          "reports": 1208,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1183,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1485,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 1204,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 724,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2268,
+          "last_step": 2448
+        },
+        "drop_settle": {
+          "reports": 964,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2449,
+          "last_step": 2689
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2690,
+          "last_step": 2690
+        }
+      }
+    },
+    "/World/Objects/sparkling_water <-> /World/Robot/left_hand/left_hand_middle_0_link": {
+      "self_contact": false,
+      "phases": {
+        "approach": {
+          "reports": 181,
+          "positive_impulse_reports": 40,
+          "summed_impulse_Ns": 0.27507224465094793,
+          "minimum_separation_m": -1.5052992239361629e-05,
+          "first_step": 1304,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 84,
+          "positive_impulse_reports": 57,
+          "summed_impulse_Ns": 1.19913917568136,
+          "minimum_separation_m": -3.499829472275451e-05,
+          "first_step": 1485,
+          "last_step": 1568
+        }
+      }
+    },
+    "/World/Objects/sparkling_water <-> /World/Robot/left_hand/left_hand_index_0_link": {
+      "self_contact": false,
+      "phases": {
+        "approach": {
+          "reports": 131,
+          "positive_impulse_reports": 117,
+          "summed_impulse_Ns": 0.7019135897461751,
+          "minimum_separation_m": -1.3898187717131805e-05,
+          "first_step": 1354,
+          "last_step": 1484
+        },
+        "close": {
+          "reports": 31,
+          "positive_impulse_reports": 5,
+          "summed_impulse_Ns": 0.03855512838195551,
+          "minimum_separation_m": -4.677113793150056e-06,
+          "first_step": 1485,
+          "last_step": 1515
+        }
+      }
+    },
+    "/World/Objects/sparkling_water <-> /World/Robot/left_hand/left_hand_middle_1_link": {
+      "self_contact": false,
+      "phases": {
+        "close": {
+          "reports": 129,
+          "positive_impulse_reports": 120,
+          "summed_impulse_Ns": 11.758792342436493,
+          "minimum_separation_m": -0.00020995148224756122,
+          "first_step": 1537,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 16.14655598319635,
+          "minimum_separation_m": -0.00012978688755538315,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 14.470535247507732,
+          "minimum_separation_m": -7.679368718527257e-05,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 61,
+          "positive_impulse_reports": 50,
+          "summed_impulse_Ns": 2.704004312788214,
+          "minimum_separation_m": -0.00010313936945749447,
+          "first_step": 2268,
+          "last_step": 2328
+        }
+      }
+    },
+    "/World/Objects/sparkling_water <-> /World/Robot/left_hand/left_hand_thumb_2_link": {
+      "self_contact": false,
+      "phases": {
+        "close": {
+          "reports": 112,
+          "positive_impulse_reports": 111,
+          "summed_impulse_Ns": 11.152701071868119,
+          "minimum_separation_m": -0.00025687506422400475,
+          "first_step": 1554,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 27.958345381950934,
+          "minimum_separation_m": -8.03999209892936e-05,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 27.713960605881084,
+          "minimum_separation_m": -2.945092273876071e-05,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 59,
+          "positive_impulse_reports": 50,
+          "summed_impulse_Ns": 5.499300537419589,
+          "minimum_separation_m": -0.0002764470409601927,
+          "first_step": 2268,
+          "last_step": 2326
+        }
+      }
+    },
+    "/World/Objects/sparkling_water <-> /World/Robot/left_hand/left_hand_index_1_link": {
+      "self_contact": false,
+      "phases": {
+        "close": {
+          "reports": 99,
+          "positive_impulse_reports": 96,
+          "summed_impulse_Ns": 1.8730150048500764,
+          "minimum_separation_m": -4.096818156540394e-05,
+          "first_step": 1567,
+          "last_step": 1665
+        },
+        "lift": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 11.866461680518098,
+          "minimum_separation_m": -5.9649551985785365e-05,
+          "first_step": 1666,
+          "last_step": 1966
+        },
+        "retreat": {
+          "reports": 301,
+          "positive_impulse_reports": 301,
+          "summed_impulse_Ns": 13.094403771797852,
+          "minimum_separation_m": -5.7971956266555935e-05,
+          "first_step": 1967,
+          "last_step": 2267
+        },
+        "intentional_drop": {
+          "reports": 57,
+          "positive_impulse_reports": 50,
+          "summed_impulse_Ns": 2.7424171963543893,
+          "minimum_separation_m": -0.00011328973050694913,
+          "first_step": 2268,
+          "last_step": 2324
+        }
+      }
+    }
+  },
+  "phase_history": [
+    {
+      "phase": "initial",
+      "time_s": 0.0
+    },
+    {
+      "phase": "pregrasp",
+      "time_s": 0.5
+    },
+    {
+      "phase": "overhead",
+      "time_s": 7.35
+    },
+    {
+      "phase": "approach",
+      "time_s": 9.858333333333333
+    },
+    {
+      "phase": "close",
+      "time_s": 12.375
+    },
+    {
+      "phase": "lift",
+      "time_s": 13.883333333333333
+    },
+    {
+      "phase": "retreat",
+      "time_s": 16.391666666666666
+    },
+    {
+      "phase": "intentional_drop",
+      "time_s": 18.9
+    },
+    {
+      "phase": "drop_settle",
+      "time_s": 20.40833333333333
+    }
+  ],
+  "ik_reports": [
+    {
+      "phase": "pregrasp",
+      "target_tcp_m": [
+        -0.27000024914741516,
+        -0.14000022511837018,
+        1.14
+      ],
+      "duration_s": 6.349181845345746,
+      "max_position_error_m": 2.820944806718772e-06,
+      "max_orientation_error_rad": 2.3938557390824306e-05
+    },
+    {
+      "phase": "overhead",
+      "target_tcp_m": [
+        -0.27000024914741516,
+        -2.2511837016736536e-07,
+        1.14
+      ],
+      "duration_s": 2.0,
+      "max_position_error_m": 4.5614250507802776e-07,
+      "max_orientation_error_rad": 4.595220570397486e-06
+    },
+    {
+      "phase": "approach",
+      "target_tcp_m": [
+        -0.27000024914741516,
+        -2.2511837016736536e-07,
+        0.97
+      ],
+      "duration_s": 2.008496848329555,
+      "max_position_error_m": 5.871722392889266e-07,
+      "max_orientation_error_rad": 1.0396081363766864e-05
+    },
+    {
+      "phase": "lift",
+      "target_tcp_m": [
+        -0.27000024914741516,
+        -2.2511837016736536e-07,
+        1.07
+      ],
+      "duration_s": 2.0,
+      "max_position_error_m": 5.779939233618974e-07,
+      "max_orientation_error_rad": 1.0244039582580901e-05
+    },
+    {
+      "phase": "retreat",
+      "target_tcp_m": [
+        -0.27000024914741516,
+        -0.12000022511837016,
+        1.07
+      ],
+      "duration_s": 2.0,
+      "max_position_error_m": 4.0468164000690894e-07,
+      "max_orientation_error_rad": 4.0592027032723755e-06
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "physics_step": 0,
+      "time_s": 0.0,
+      "sha256": "0ec2b8ab9215b0138b8df489b20c2025826e994e90027fe36650f4699b54d6b2"
+    },
+    {
+      "frame": 1,
+      "physics_step": 6,
+      "time_s": 0.05,
+      "sha256": "d852c96250ba1e587c853318ca11cf76fa395a996b2aed04aae5238e8f161fa4"
+    },
+    {
+      "frame": 2,
+      "physics_step": 12,
+      "time_s": 0.1,
+      "sha256": "25276870a152aa338b7ee56b24d18e1f4ed2961c56fda844fff11aece9ed4492"
+    },
+    {
+      "frame": 3,
+      "physics_step": 18,
+      "time_s": 0.15,
+      "sha256": "8dc9ea43fbbdb7894f0a37ab829989cf8988eda5341115ac6a8f29916388b1c8"
+    },
+    {
+      "frame": 4,
+      "physics_step": 24,
+      "time_s": 0.2,
+      "sha256": "13e96fd89807ed252a2090bf19fdd736b03cd5bfc6f6cf7c8869d81200e0ff3f"
+    },
+    {
+      "frame": 5,
+      "physics_step": 30,
+      "time_s": 0.25,
+      "sha256": "3bd8a8b266c19ecb609aec8d2ee1125d5e70409efa222e411970921e7d1d0f43"
+    },
+    {
+      "frame": 6,
+      "physics_step": 36,
+      "time_s": 0.3,
+      "sha256": "ff9894becc055186c2f9d8219e6a0651281de9304aac8d11f639ae4bb3fb4e6e"
+    },
+    {
+      "frame": 7,
+      "physics_step": 42,
+      "time_s": 0.35,
+      "sha256": "86bf997606c406153b68ae8b0cd1ca6bb0e6587ebfc26336f6c89a94fe15e773"
+    },
+    {
+      "frame": 8,
+      "physics_step": 48,
+      "time_s": 0.4,
+      "sha256": "69924a94735b7ba83b638711a1a6c58d894dce13126eeb21c72059fed16cb5ce"
+    },
+    {
+      "frame": 9,
+      "physics_step": 54,
+      "time_s": 0.45,
+      "sha256": "a7d086ba640cd3c2368e19ac547f54707a94420660ac5937e726b4b0b65f618d"
+    },
+    {
+      "frame": 10,
+      "physics_step": 60,
+      "time_s": 0.5,
+      "sha256": "3bd07577f113af6a85b49412e21def72f13a9169913af59a3989b38db7011b45"
+    },
+    {
+      "frame": 11,
+      "physics_step": 66,
+      "time_s": 0.55,
+      "sha256": "b78027b1f89efe6707797e467dbf642241fad76592d123420b2fd5784111fe87"
+    },
+    {
+      "frame": 12,
+      "physics_step": 72,
+      "time_s": 0.6,
+      "sha256": "e0c54c9ba6914ed8778ac92c45cedf61adf8af68febf08dfb7e4369134c994df"
+    },
+    {
+      "frame": 13,
+      "physics_step": 78,
+      "time_s": 0.65,
+      "sha256": "538665e01f0fb58e2fc5295464b3e9794cfd9ea36f1be5f4aacdd60ce4a8e143"
+    },
+    {
+      "frame": 14,
+      "physics_step": 84,
+      "time_s": 0.7,
+      "sha256": "a63f7765a92addfccf2b6de3c1997735fffcc82e28b7fadfca1f1ca956018af8"
+    },
+    {
+      "frame": 15,
+      "physics_step": 90,
+      "time_s": 0.75,
+      "sha256": "e168da72ffcb2d3f19669620638c753a1221e5a59a0161ae6f08e6283fcf8844"
+    },
+    {
+      "frame": 16,
+      "physics_step": 96,
+      "time_s": 0.8,
+      "sha256": "71caf9fadcc4d65ca4dbb3cbf696f901a488bd713473b3c527fd24e287943799"
+    },
+    {
+      "frame": 17,
+      "physics_step": 102,
+      "time_s": 0.85,
+      "sha256": "97779b509be89eb4fa8bdc5ce371bd51773c82f3334d74f530172e0fbb67cee0"
+    },
+    {
+      "frame": 18,
+      "physics_step": 108,
+      "time_s": 0.9,
+      "sha256": "292732397255a81caa8b8332bbb017c1ad39084e7bec5b724baf759bec6a8670"
+    },
+    {
+      "frame": 19,
+      "physics_step": 114,
+      "time_s": 0.95,
+      "sha256": "b9f5fb969ef7d290e82f9528f921351f29aa1377de85a7ac0c8d47e80ca81baf"
+    },
+    {
+      "frame": 20,
+      "physics_step": 120,
+      "time_s": 1.0,
+      "sha256": "f9e40bc0a7d8f44015d8c55e030a277a477242ccb93e3dde9b5ea5d36eced808"
+    },
+    {
+      "frame": 21,
+      "physics_step": 126,
+      "time_s": 1.05,
+      "sha256": "f46624e4433db7e8858b7275d5bf7406d18dede9fa82e3deec5d62f7e69f84e9"
+    },
+    {
+      "frame": 22,
+      "physics_step": 132,
+      "time_s": 1.1,
+      "sha256": "e6f83031fe19dd0d5364bd7c98cc0055e94715512778764efc18639fe53b7334"
+    },
+    {
+      "frame": 23,
+      "physics_step": 138,
+      "time_s": 1.15,
+      "sha256": "3e19ebb4ed8ef11278d47664404964a4df95db696b38704afccbe2c95976d5af"
+    },
+    {
+      "frame": 24,
+      "physics_step": 144,
+      "time_s": 1.2,
+      "sha256": "4f76e4de25ea897b126f48f3e34ff9e63eacd51577b53c29ab4541241aedd020"
+    },
+    {
+      "frame": 25,
+      "physics_step": 150,
+      "time_s": 1.25,
+      "sha256": "070fad7ae12d72d02d0914b652efee80ec785b6286173c7859bd387d6de2cbc0"
+    },
+    {
+      "frame": 26,
+      "physics_step": 156,
+      "time_s": 1.3,
+      "sha256": "f96d88dca5fba2ddac9fe372b66efea3c776165472ddd8c3310503155bd9390a"
+    },
+    {
+      "frame": 27,
+      "physics_step": 162,
+      "time_s": 1.35,
+      "sha256": "6ce021425dbce317cd2e5fa8cf7b58e479ac63ebe9c3a4774bfb9ef1c78f275d"
+    },
+    {
+      "frame": 28,
+      "physics_step": 168,
+      "time_s": 1.4,
+      "sha256": "a068b3a8f2dc47a5245bc55df157879d8d44893e187e8487b604494c011ed74f"
+    },
+    {
+      "frame": 29,
+      "physics_step": 174,
+      "time_s": 1.45,
+      "sha256": "ce3522104432078c9d27b12a1c5bcd1149d8b99f4de283340d1b182b54193b9c"
+    },
+    {
+      "frame": 30,
+      "physics_step": 180,
+      "time_s": 1.5,
+      "sha256": "20893e5bd5f85a104908fefa6b465ff69b427332caaaa14107e466849fe07580"
+    },
+    {
+      "frame": 31,
+      "physics_step": 186,
+      "time_s": 1.55,
+      "sha256": "61e06d133a75bf65b7b2d034be7dc6dd379d9979b8d4753bbee2622b06927e31"
+    },
+    {
+      "frame": 32,
+      "physics_step": 192,
+      "time_s": 1.6,
+      "sha256": "424a01f1de5553709593c9d133258166cb27599ee790b7efba22e1f521513bd4"
+    },
+    {
+      "frame": 33,
+      "physics_step": 198,
+      "time_s": 1.65,
+      "sha256": "f125d4d03d635866ac9bf316be914c548fa2155c2da98c3f319325587dbe2571"
+    },
+    {
+      "frame": 34,
+      "physics_step": 204,
+      "time_s": 1.7,
+      "sha256": "ec37baf5589a7f43bf2d5a59d8f95109a7b026d68b1b6fb9c6e87b14bdc0e0f8"
+    },
+    {
+      "frame": 35,
+      "physics_step": 210,
+      "time_s": 1.75,
+      "sha256": "35759d5c05f44e9674bb8bab0b202c6edf51251c400d9de4a2a62e4ef766d1e6"
+    },
+    {
+      "frame": 36,
+      "physics_step": 216,
+      "time_s": 1.8,
+      "sha256": "87c08ca66323be65fcdc4dab91d877012a03fdf249c91868e73c375f571d189e"
+    },
+    {
+      "frame": 37,
+      "physics_step": 222,
+      "time_s": 1.8499999999999999,
+      "sha256": "d726b6394c5175e4296b5a52de07cd2a27b2c909eac5cf3badc46cd6d7806155"
+    },
+    {
+      "frame": 38,
+      "physics_step": 228,
+      "time_s": 1.9,
+      "sha256": "5aec77ccb08cd590f58d937c03be26ef641815cda79955ee8c4a99cab91ef698"
+    },
+    {
+      "frame": 39,
+      "physics_step": 234,
+      "time_s": 1.95,
+      "sha256": "b6d54d8d125045106be917533f46531e0ab71a3546db4eed9eca231f4d0a2871"
+    },
+    {
+      "frame": 40,
+      "physics_step": 240,
+      "time_s": 2.0,
+      "sha256": "1fc6d618c782b5cd42b81bcd1b2846ef88443207689a01426daa5a478c3b45a1"
+    },
+    {
+      "frame": 41,
+      "physics_step": 246,
+      "time_s": 2.05,
+      "sha256": "4f2201adabb0e45a39fa30aac92e3145f22c948e2c8080e9ec2e46b32fe3b4f9"
+    },
+    {
+      "frame": 42,
+      "physics_step": 252,
+      "time_s": 2.1,
+      "sha256": "470b11e629666fbf139f753e1a3d7cc2ddd3c679348e8aa37503bcce0853b22a"
+    },
+    {
+      "frame": 43,
+      "physics_step": 258,
+      "time_s": 2.15,
+      "sha256": "70cfa37b32dc1dbc2b2d14dbec7fc8112b5435db97c827ecffc6ae2467db2fc4"
+    },
+    {
+      "frame": 44,
+      "physics_step": 264,
+      "time_s": 2.2,
+      "sha256": "bb06940dbd133e339b594569e0e806cc9b2c0728a48827a31bd86720279b2c33"
+    },
+    {
+      "frame": 45,
+      "physics_step": 270,
+      "time_s": 2.25,
+      "sha256": "e37fe7cc998a70b7cb753ebf57a178a350f69474e9243d18f82274304465c7ca"
+    },
+    {
+      "frame": 46,
+      "physics_step": 276,
+      "time_s": 2.3,
+      "sha256": "7b1b90796914b2bc023e41e4b96794f0e89824c0bfedab36bd4b9876e87cd0c6"
+    },
+    {
+      "frame": 47,
+      "physics_step": 282,
+      "time_s": 2.35,
+      "sha256": "d8534d8eed75d17d6b4ae8d99061451f65ceb72973cc0bc1ea7803f64209b219"
+    },
+    {
+      "frame": 48,
+      "physics_step": 288,
+      "time_s": 2.4,
+      "sha256": "6e0a2011d9bb00d0b25c11fd7f1c591c61e35330a9ddf5735cca5ced4dd71b78"
+    },
+    {
+      "frame": 49,
+      "physics_step": 294,
+      "time_s": 2.45,
+      "sha256": "68d36e1b668f29516f067526ceb88e1ab43fbb5e6ddca7590bf40c2fefbef2d6"
+    },
+    {
+      "frame": 50,
+      "physics_step": 300,
+      "time_s": 2.5,
+      "sha256": "c9a2f2b332db26a710a4e03e19c123eb10c8a0bf9e34b212107b9b28cba751ee"
+    },
+    {
+      "frame": 51,
+      "physics_step": 306,
+      "time_s": 2.55,
+      "sha256": "d5acb76371482644ba169f2c99df667542d6fd72bcb9a3c74e1f12b99de5a0fc"
+    },
+    {
+      "frame": 52,
+      "physics_step": 312,
+      "time_s": 2.6,
+      "sha256": "30279e7b37966d5bb4512eda1eba14fa568f1378c361c1dbee264e3deef4ee74"
+    },
+    {
+      "frame": 53,
+      "physics_step": 318,
+      "time_s": 2.65,
+      "sha256": "82a3e166b88989fc1e6950a6263b8597b3a3ff4461ecf6b8796495b65190fd6f"
+    },
+    {
+      "frame": 54,
+      "physics_step": 324,
+      "time_s": 2.7,
+      "sha256": "855c65b0c5d3f85c37a6ee2b605f3d9082f19f95e7aa89b0bd1eb8106577e0a5"
+    },
+    {
+      "frame": 55,
+      "physics_step": 330,
+      "time_s": 2.75,
+      "sha256": "108080086d3f6c0d9f64619ce47796d348714d6fad83b42c3f1de4f460050138"
+    },
+    {
+      "frame": 56,
+      "physics_step": 336,
+      "time_s": 2.8,
+      "sha256": "13e784dc2f28a88fdb66cb7a5bddfbab43895140b27ecbe75d814974ef20c23d"
+    },
+    {
+      "frame": 57,
+      "physics_step": 342,
+      "time_s": 2.85,
+      "sha256": "0b66b68788dfccbfa423625b5a644d6479eda92890ff3edeb7a41611b76b65df"
+    },
+    {
+      "frame": 58,
+      "physics_step": 348,
+      "time_s": 2.9,
+      "sha256": "fd552dfdcef15e3cbc9fb5a7c0f4667cedd42f0b2b44112a80cbf3b35f89af9e"
+    },
+    {
+      "frame": 59,
+      "physics_step": 354,
+      "time_s": 2.95,
+      "sha256": "7166adf9121fc1c394cf3c8b973264062584b7838d4aa260ebc981d20e08e850"
+    },
+    {
+      "frame": 60,
+      "physics_step": 360,
+      "time_s": 3.0,
+      "sha256": "bdeab4fe41c5aa362243046bce5f5c60f0f5d30f5ae70fc843c0e793fed3b6a7"
+    },
+    {
+      "frame": 61,
+      "physics_step": 366,
+      "time_s": 3.05,
+      "sha256": "300319386be683b6f0826a6a430b83ee0dcc7035f67046654e9383835da13405"
+    },
+    {
+      "frame": 62,
+      "physics_step": 372,
+      "time_s": 3.1,
+      "sha256": "e2dcabe5ebc2cbbaa1553102e315afe36886b8ff3e2b9367b34b49b2c4d72582"
+    },
+    {
+      "frame": 63,
+      "physics_step": 378,
+      "time_s": 3.15,
+      "sha256": "06eacea94a2a6e45f09d1dfafef94d6696921c0f9db42bc5d85f113fcb0e9a2f"
+    },
+    {
+      "frame": 64,
+      "physics_step": 384,
+      "time_s": 3.2,
+      "sha256": "49bd4b10b641f32495542956e9bc8170ebd0f71948473d7372866e567ede577a"
+    },
+    {
+      "frame": 65,
+      "physics_step": 390,
+      "time_s": 3.25,
+      "sha256": "416b545460512defb69a1c95cd2f356103f2af6f6498b5349592b0931f3e4b90"
+    },
+    {
+      "frame": 66,
+      "physics_step": 396,
+      "time_s": 3.3,
+      "sha256": "12e9594fa3207ad5dc780d51cf84c5bb14686d9e98fa03192eed36d2fb1ae152"
+    },
+    {
+      "frame": 67,
+      "physics_step": 402,
+      "time_s": 3.35,
+      "sha256": "a3cd07e92b25970f5e82e7caa6536587d4831bb96af3167b1c2fb55e75612cc6"
+    },
+    {
+      "frame": 68,
+      "physics_step": 408,
+      "time_s": 3.4,
+      "sha256": "af0d7c38e404204ba11130c8c8e5ac2771d4d419886e290cc9fcd12658e4cc9e"
+    },
+    {
+      "frame": 69,
+      "physics_step": 414,
+      "time_s": 3.4499999999999997,
+      "sha256": "6ce19d8de1f7c3fc840f9942618f6654af3b26218089bb5fdff65f00e83f41b2"
+    },
+    {
+      "frame": 70,
+      "physics_step": 420,
+      "time_s": 3.5,
+      "sha256": "200d6711b55d06b2387aff68c67d9b324a426906402c8ed8a2ca097773ebc247"
+    },
+    {
+      "frame": 71,
+      "physics_step": 426,
+      "time_s": 3.55,
+      "sha256": "bfab7a5b1a7c6e1881e09b457f206231adcd05f1d27ff46fedc3bf36dfd9ecf8"
+    },
+    {
+      "frame": 72,
+      "physics_step": 432,
+      "time_s": 3.6,
+      "sha256": "2f3ba925c342a427442cce147d1590572634d44043a035b19388bddbb35923f7"
+    },
+    {
+      "frame": 73,
+      "physics_step": 438,
+      "time_s": 3.65,
+      "sha256": "1198b7a518d21d84084dd85d388e9fb004aa121e0e7b5e4f82d15476ade993e0"
+    },
+    {
+      "frame": 74,
+      "physics_step": 444,
+      "time_s": 3.6999999999999997,
+      "sha256": "75a68ff1c588ed8775e95050b313a28e976558cfa7376277eb500f2305a9b8da"
+    },
+    {
+      "frame": 75,
+      "physics_step": 450,
+      "time_s": 3.75,
+      "sha256": "80208e627b38841fe58312410c9d63de88a41a55507f8ec00d78b8ad64d6c2c5"
+    },
+    {
+      "frame": 76,
+      "physics_step": 456,
+      "time_s": 3.8,
+      "sha256": "d06f309702069c345b20e03076606f5832a3002bdf3921ac62ce7c71cfcd1a2a"
+    },
+    {
+      "frame": 77,
+      "physics_step": 462,
+      "time_s": 3.85,
+      "sha256": "e595909af60468b512f25a8c7f45b1f6196f14de1674e61265c19c3bf34fade0"
+    },
+    {
+      "frame": 78,
+      "physics_step": 468,
+      "time_s": 3.9,
+      "sha256": "6905ee210d9cf332ad9df697805c36e1a4297e2caedc4cb58921d953b339ba5b"
+    },
+    {
+      "frame": 79,
+      "physics_step": 474,
+      "time_s": 3.9499999999999997,
+      "sha256": "c61798c754dc1ea15a22ff6dfaf79f05ef71c97e5d4b76b0a7f5b59da754f2e2"
+    },
+    {
+      "frame": 80,
+      "physics_step": 480,
+      "time_s": 4.0,
+      "sha256": "990f19b6b12be4e33676e655d8ef40ea6e176c73f985c3883545a6c36d22f236"
+    },
+    {
+      "frame": 81,
+      "physics_step": 486,
+      "time_s": 4.05,
+      "sha256": "6675eb0f40cc5c16c0d4075318c04a9e1f8378155e62218d87b7415667e49b0d"
+    },
+    {
+      "frame": 82,
+      "physics_step": 492,
+      "time_s": 4.1,
+      "sha256": "0fa87cc48d3815bba36543dad2bebfcc3f1d0545f22206bf10449b6543367cfa"
+    },
+    {
+      "frame": 83,
+      "physics_step": 498,
+      "time_s": 4.15,
+      "sha256": "81b9393b8fbf4f79f8d9ebc6ebba2b55498dd79889a9197f024e30950ca7b0d0"
+    },
+    {
+      "frame": 84,
+      "physics_step": 504,
+      "time_s": 4.2,
+      "sha256": "88ebc7c989b8b29006175be7e6a423b4e5704107c735e3443b7e838222a6ea34"
+    },
+    {
+      "frame": 85,
+      "physics_step": 510,
+      "time_s": 4.25,
+      "sha256": "89cbe8f8bb7be25c71cb8e6afae06c0f403abf10cf3506dfc1b4094ca06c59ab"
+    },
+    {
+      "frame": 86,
+      "physics_step": 516,
+      "time_s": 4.3,
+      "sha256": "6fcc768451c89b55ff72470629428dcf72589186b68f38f850f1cab1bb3b2d63"
+    },
+    {
+      "frame": 87,
+      "physics_step": 522,
+      "time_s": 4.35,
+      "sha256": "339e2b7799f4ac132da54048eea6ae3995160f315b4cb01d013e8893394aafa2"
+    },
+    {
+      "frame": 88,
+      "physics_step": 528,
+      "time_s": 4.4,
+      "sha256": "d47409be29c29893926a1bb978444a5d04e9134a87b043f1c7d8f6e259dfad8b"
+    },
+    {
+      "frame": 89,
+      "physics_step": 534,
+      "time_s": 4.45,
+      "sha256": "e989c6d859466bd4372d98357d847d453e4188b43af32eb617a80fe582344556"
+    },
+    {
+      "frame": 90,
+      "physics_step": 540,
+      "time_s": 4.5,
+      "sha256": "62724996f07fe2721cd9d22ea372ca4440d8a3b0a3799904ef63539e7cf41026"
+    },
+    {
+      "frame": 91,
+      "physics_step": 546,
+      "time_s": 4.55,
+      "sha256": "bf43ec232600651b4a2f2e8e743d10e20d09b29314b7f9e7ede119f327b4d2dc"
+    },
+    {
+      "frame": 92,
+      "physics_step": 552,
+      "time_s": 4.6,
+      "sha256": "e35d62bbd72d336a4fd0db5508c0beaf068f059beddbb1ac4d114434572be636"
+    },
+    {
+      "frame": 93,
+      "physics_step": 558,
+      "time_s": 4.65,
+      "sha256": "794323c4ec93803778c407e66b9e3f72f9fc726af88d711b7e195d4767d3f00d"
+    },
+    {
+      "frame": 94,
+      "physics_step": 564,
+      "time_s": 4.7,
+      "sha256": "d61d709e33ed11d4f00c7bf2959a19ee017c336f312942678474540f2d2992e5"
+    },
+    {
+      "frame": 95,
+      "physics_step": 570,
+      "time_s": 4.75,
+      "sha256": "b733fc02d4ce57adb31b9f34fd9ec95bbe8b1a0cb1cb38c37cef02b502dbbe12"
+    },
+    {
+      "frame": 96,
+      "physics_step": 576,
+      "time_s": 4.8,
+      "sha256": "fdd1410d821e104b42cc6b659a6ae50c0c1056f09024489926d47177116c8ff8"
+    },
+    {
+      "frame": 97,
+      "physics_step": 582,
+      "time_s": 4.85,
+      "sha256": "90dd6abff106b661f026ada606e88291a77ddec148764d794ad32479e253fe6e"
+    },
+    {
+      "frame": 98,
+      "physics_step": 588,
+      "time_s": 4.9,
+      "sha256": "18a3010d3f234a06dbd2b13d46e5ff0173539c26dc129cb67037611a8985985e"
+    },
+    {
+      "frame": 99,
+      "physics_step": 594,
+      "time_s": 4.95,
+      "sha256": "fa1ae31c0c7675d520759484acbe7ffc9203a883936f6c12911cb018cdca86f1"
+    },
+    {
+      "frame": 100,
+      "physics_step": 600,
+      "time_s": 5.0,
+      "sha256": "a1a7ef8f9733dd9838199cc13ffbc4ffaf2763f9c6364da45460fd65363b6d6c"
+    },
+    {
+      "frame": 101,
+      "physics_step": 606,
+      "time_s": 5.05,
+      "sha256": "2ecf4fc748651c2b96d1b8d5e9ec8c184c67e5adf6e2f4a05977991b120b021b"
+    },
+    {
+      "frame": 102,
+      "physics_step": 612,
+      "time_s": 5.1,
+      "sha256": "d998410a4db2bae355d9cddc39b1757cf03bcbc98b0370a54f47b00966a4adcd"
+    },
+    {
+      "frame": 103,
+      "physics_step": 618,
+      "time_s": 5.15,
+      "sha256": "8868bc0af65ddb31078a79ec516f5f82860ac02a2faa3bc4a93b20f9c2f31603"
+    },
+    {
+      "frame": 104,
+      "physics_step": 624,
+      "time_s": 5.2,
+      "sha256": "ae5295aba16626b00d635f5a8f023391370e150f5c9c25f2d7ee5d80c52a49eb"
+    },
+    {
+      "frame": 105,
+      "physics_step": 630,
+      "time_s": 5.25,
+      "sha256": "804615b815ced7e35ef6260b877e00246f19d089a43a03388c6023e1d603412c"
+    },
+    {
+      "frame": 106,
+      "physics_step": 636,
+      "time_s": 5.3,
+      "sha256": "e9f4cd9151a4b46adc824f22cdfe5966c86e35922a1c0252e9b960fa1eb3b1d4"
+    },
+    {
+      "frame": 107,
+      "physics_step": 642,
+      "time_s": 5.35,
+      "sha256": "2647ea7c593a1e6f45853f3883590e6fbee6d715ae37005cfb5eb40085532784"
+    },
+    {
+      "frame": 108,
+      "physics_step": 648,
+      "time_s": 5.4,
+      "sha256": "3e51144b134625638a3ac381be3e7217d618e50a8450f1e75c5590f644727cbb"
+    },
+    {
+      "frame": 109,
+      "physics_step": 654,
+      "time_s": 5.45,
+      "sha256": "93fdcc60d8f00dd680c2c1aaa4c3434e5989625b45d947dfe0af6cb62e85c739"
+    },
+    {
+      "frame": 110,
+      "physics_step": 660,
+      "time_s": 5.5,
+      "sha256": "022ba02b7aa703dc3b6fc44f79892dd211452da64292a5569a4593a8e414769d"
+    },
+    {
+      "frame": 111,
+      "physics_step": 666,
+      "time_s": 5.55,
+      "sha256": "1fed7663bac3f581f2591e2ea35a751757e9a47f6c8f9c6d95ec2c3447ebbe71"
+    },
+    {
+      "frame": 112,
+      "physics_step": 672,
+      "time_s": 5.6,
+      "sha256": "a899776cdd3f911c24bff28813b74bb8430db6890b55da571dbd494b2f76fdae"
+    },
+    {
+      "frame": 113,
+      "physics_step": 678,
+      "time_s": 5.65,
+      "sha256": "7866d84664eb9c31c59ff3cf943d8d6118cd84cce13fd2314135138af06f3559"
+    },
+    {
+      "frame": 114,
+      "physics_step": 684,
+      "time_s": 5.7,
+      "sha256": "568fe3b7a95a5aa539b7d3e41821cd4d2a2effbbd1242f9a2ba0cdb3f8036307"
+    },
+    {
+      "frame": 115,
+      "physics_step": 690,
+      "time_s": 5.75,
+      "sha256": "29b814b23801be55de9a7e1e439cb58c1e5cd45f560497b14fa82404bdffa6c7"
+    },
+    {
+      "frame": 116,
+      "physics_step": 696,
+      "time_s": 5.8,
+      "sha256": "a861bf54faaaa58a7f7f96365de9e08304fd8cca718a2ea3085517bcaba9699d"
+    },
+    {
+      "frame": 117,
+      "physics_step": 702,
+      "time_s": 5.85,
+      "sha256": "5cbbe34dc0f75f8a3df39d20de9d8646d74d227b9e8e567cd774d5a4e21d4a9c"
+    },
+    {
+      "frame": 118,
+      "physics_step": 708,
+      "time_s": 5.9,
+      "sha256": "b2d9f3563c464c19f97df7f098625aa3fc97b009d34d79a3b8eb0b7c2e061400"
+    },
+    {
+      "frame": 119,
+      "physics_step": 714,
+      "time_s": 5.95,
+      "sha256": "b3537c91be06d769521361e45e402491ee54b95e7ac7654053a95d5c34bddae9"
+    },
+    {
+      "frame": 120,
+      "physics_step": 720,
+      "time_s": 6.0,
+      "sha256": "2c3e624dfd1184ac220dfe7d144b86ea69d77e1d9576e0db7f1081081efe610b"
+    },
+    {
+      "frame": 121,
+      "physics_step": 726,
+      "time_s": 6.05,
+      "sha256": "0407c67787c31dd93479b432b22026a9dda0e50fb308dc8c1893afe53c1990d7"
+    },
+    {
+      "frame": 122,
+      "physics_step": 732,
+      "time_s": 6.1,
+      "sha256": "0e42a5af4c4c843ef0352d52d02abd6852491428e5a0c1a4af5e291df599de3e"
+    },
+    {
+      "frame": 123,
+      "physics_step": 738,
+      "time_s": 6.15,
+      "sha256": "c85008eec6361e09b3f26d8eb6f51762bf13aa57c54c998bcefb82447caeb22d"
+    },
+    {
+      "frame": 124,
+      "physics_step": 744,
+      "time_s": 6.2,
+      "sha256": "8021735745eab01feff47a607f619c6472488474f3654d4ae78075af05263d3b"
+    },
+    {
+      "frame": 125,
+      "physics_step": 750,
+      "time_s": 6.25,
+      "sha256": "fcf0ff9a3bb0d0400193f13be2e7865bda8e8c8b27691fbed10d7f73898c6db4"
+    },
+    {
+      "frame": 126,
+      "physics_step": 756,
+      "time_s": 6.3,
+      "sha256": "b4b2c2aaa384deaae9c6c4cd750c492216dd60b8852c2fc6c40db159ffa2a9ca"
+    },
+    {
+      "frame": 127,
+      "physics_step": 762,
+      "time_s": 6.35,
+      "sha256": "f452e265bfb799a052e7ad8543994256b9aca7a35dad57b390ae92b9b9aaf63f"
+    },
+    {
+      "frame": 128,
+      "physics_step": 768,
+      "time_s": 6.4,
+      "sha256": "a0bed52683d724e0305d5207bc7833827a83d5fb2070441f495d12dcdfa70aa1"
+    },
+    {
+      "frame": 129,
+      "physics_step": 774,
+      "time_s": 6.45,
+      "sha256": "7a9d967ed9e0878ab0a71a791397cee7b98d0c53c531be67f63af5a02b1aa22f"
+    },
+    {
+      "frame": 130,
+      "physics_step": 780,
+      "time_s": 6.5,
+      "sha256": "17230d52362b1d0c7cb9e1243c6a515dfb2f6f09f3f4e330264e4d3f5d4f584f"
+    },
+    {
+      "frame": 131,
+      "physics_step": 786,
+      "time_s": 6.55,
+      "sha256": "839a751624cbbb7e02b598ea6a735c2caeff4a7c20fcce7a4165f4bf1533e817"
+    },
+    {
+      "frame": 132,
+      "physics_step": 792,
+      "time_s": 6.6,
+      "sha256": "06caf69234c3ba2de63e24896d0cb1275894f398e224d3bbd48b58b73db63220"
+    },
+    {
+      "frame": 133,
+      "physics_step": 798,
+      "time_s": 6.6499999999999995,
+      "sha256": "4fba102e22f19045a8459f5923073539ec99f32a3d3cfc3f70eb1e1cc4f635e0"
+    },
+    {
+      "frame": 134,
+      "physics_step": 804,
+      "time_s": 6.7,
+      "sha256": "7d80bad59e1830fe255518802843fccc00cc393dc172b074239aa4e4ab23da6b"
+    },
+    {
+      "frame": 135,
+      "physics_step": 810,
+      "time_s": 6.75,
+      "sha256": "36b5a7a544aa7c0990a0ea3ada59688dc2e0cffcc0a4fc91d7554938df00d8c7"
+    },
+    {
+      "frame": 136,
+      "physics_step": 816,
+      "time_s": 6.8,
+      "sha256": "bc4d9bf98f1e93f498c4371fd828bd6117e80ba71227591a38cb5fc16fada125"
+    },
+    {
+      "frame": 137,
+      "physics_step": 822,
+      "time_s": 6.85,
+      "sha256": "9e587ed3ec4efa9d22ffa3c6b6aa1c3cbab1e94be4d785f5ae6ae4f8c13a2089"
+    },
+    {
+      "frame": 138,
+      "physics_step": 828,
+      "time_s": 6.8999999999999995,
+      "sha256": "19a33f98329eac7d57555acf126a972ceae2461180cb24b58e50bd26385a07ae"
+    },
+    {
+      "frame": 139,
+      "physics_step": 834,
+      "time_s": 6.95,
+      "sha256": "e1ee650f4bca5f7ccf5f83ab297e33778fa72de5a7743fe46030342150c94a40"
+    },
+    {
+      "frame": 140,
+      "physics_step": 840,
+      "time_s": 7.0,
+      "sha256": "2012d30bc126be75641bab0e5adc30921a26c9ee0bd68b1d41ac80e412bcf717"
+    },
+    {
+      "frame": 141,
+      "physics_step": 846,
+      "time_s": 7.05,
+      "sha256": "30d557d661b9e9a5440e3961b078bc9cfafed4dfe92d741d87aceb9f089741a7"
+    },
+    {
+      "frame": 142,
+      "physics_step": 852,
+      "time_s": 7.1,
+      "sha256": "69f6f5084e9cadd0b939e461e366677e610112ee83c4f8904bd26ea8e8ffaab3"
+    },
+    {
+      "frame": 143,
+      "physics_step": 858,
+      "time_s": 7.1499999999999995,
+      "sha256": "efa9f2caf7817e559bb9bd96efe994818869575a39a312a396b272d7f6564b8a"
+    },
+    {
+      "frame": 144,
+      "physics_step": 864,
+      "time_s": 7.2,
+      "sha256": "4ccf23760850d6512c159ee50c9df1e1620de49851e332331fd5c06400f61ba2"
+    },
+    {
+      "frame": 145,
+      "physics_step": 870,
+      "time_s": 7.25,
+      "sha256": "b69a5d988f8660bc1706b980122dd672b5ca82d36ace0cb6c36713409094eeb2"
+    },
+    {
+      "frame": 146,
+      "physics_step": 876,
+      "time_s": 7.3,
+      "sha256": "b3c05e80fff886160e6829f46254566cac2c7c09dd8835ba67b164b9855dcd22"
+    },
+    {
+      "frame": 147,
+      "physics_step": 882,
+      "time_s": 7.35,
+      "sha256": "9699e13701042ec57737da149bbce2b5e35b6e74b56c8e124531defc223b4c3a"
+    },
+    {
+      "frame": 148,
+      "physics_step": 888,
+      "time_s": 7.3999999999999995,
+      "sha256": "a6d9e82f0a97f910ebe483a2fa30b201256ceb7149ee5f50085ccc8407a4b33f"
+    },
+    {
+      "frame": 149,
+      "physics_step": 894,
+      "time_s": 7.45,
+      "sha256": "7b7845b6dd3150d96c6aea4db740293e1a1f890f0ea4df77efbca57f6f5cfb8d"
+    },
+    {
+      "frame": 150,
+      "physics_step": 900,
+      "time_s": 7.5,
+      "sha256": "3be0f1f74c8009aadbcb7e033ec3fb4aa9c61e46e292737c76c13b13019e3afb"
+    },
+    {
+      "frame": 151,
+      "physics_step": 906,
+      "time_s": 7.55,
+      "sha256": "ec14fa469b7e88da9d7cf3b5cbf5e8319950347287f33fc99a8a90b74e4a7481"
+    },
+    {
+      "frame": 152,
+      "physics_step": 912,
+      "time_s": 7.6,
+      "sha256": "2a98f5e4691995c1f7916e6804cc26eca93365c16726571973fed25b63f28c42"
+    },
+    {
+      "frame": 153,
+      "physics_step": 918,
+      "time_s": 7.6499999999999995,
+      "sha256": "2e9086ca448ab78e7f7529a3e832903a6e79875960ccee31d9392c45a595d3af"
+    },
+    {
+      "frame": 154,
+      "physics_step": 924,
+      "time_s": 7.7,
+      "sha256": "92399958adef9d9a084637a0a51a851c27367813a961a3fbd74ae22e142c148c"
+    },
+    {
+      "frame": 155,
+      "physics_step": 930,
+      "time_s": 7.75,
+      "sha256": "5c79a15bdb919182b5601a46638ac660117d63d27a7eb87960472711f6a4bd14"
+    },
+    {
+      "frame": 156,
+      "physics_step": 936,
+      "time_s": 7.8,
+      "sha256": "bd61ec368ab8343ced3614e3334b0b7e32822baa5b780e97529801fac1134342"
+    },
+    {
+      "frame": 157,
+      "physics_step": 942,
+      "time_s": 7.85,
+      "sha256": "00b636f4617305f6e5f21830a373c0bc3719b602b3b460398a8eaaec6190a010"
+    },
+    {
+      "frame": 158,
+      "physics_step": 948,
+      "time_s": 7.8999999999999995,
+      "sha256": "b418566b9bb452708d7121b8cc6544392ae3551ce2fb32fbf7dc26b7f83eafe5"
+    },
+    {
+      "frame": 159,
+      "physics_step": 954,
+      "time_s": 7.95,
+      "sha256": "32a4dd3c35dee32c80309f6fc96d0cb2c69138d81199e3c80b92e8b6353576d8"
+    },
+    {
+      "frame": 160,
+      "physics_step": 960,
+      "time_s": 8.0,
+      "sha256": "c6b8de1feb0edac03c2d4d6c4404141568ad704dc5b6bb2834d94d05f3a74445"
+    },
+    {
+      "frame": 161,
+      "physics_step": 966,
+      "time_s": 8.05,
+      "sha256": "ccf9c44ac50f97a850389750b810cb761cfbe20033a3c553de0c9786e8efd981"
+    },
+    {
+      "frame": 162,
+      "physics_step": 972,
+      "time_s": 8.1,
+      "sha256": "cce0a695cf5e22f388d5735a69debc9b179249e1cd8544fc83c0d37e2e3a0af7"
+    },
+    {
+      "frame": 163,
+      "physics_step": 978,
+      "time_s": 8.15,
+      "sha256": "80eaadd6a98e1bff68796d500a68d6160df345ee98ee03b312d1c5517bd0807b"
+    },
+    {
+      "frame": 164,
+      "physics_step": 984,
+      "time_s": 8.2,
+      "sha256": "6f17a0f417fe1313feb2dddb9ccd0309d237d975845303df84ef4617fb6f068a"
+    },
+    {
+      "frame": 165,
+      "physics_step": 990,
+      "time_s": 8.25,
+      "sha256": "8d415e48cb35a9cd54d99fd4736fcd6b66057698ddb9498a10882578fd8708c3"
+    },
+    {
+      "frame": 166,
+      "physics_step": 996,
+      "time_s": 8.3,
+      "sha256": "6d1e1ba47147c6eef66bda6dd5031c40c96a803af2babd7c7e0f2a31d4df6b90"
+    },
+    {
+      "frame": 167,
+      "physics_step": 1002,
+      "time_s": 8.35,
+      "sha256": "f934625b6fe5db0e13377b5d1037c43f33f447cdacdd45dc8886501750c45da5"
+    },
+    {
+      "frame": 168,
+      "physics_step": 1008,
+      "time_s": 8.4,
+      "sha256": "4d39d171ed95287171f812a4a62dbe5b19984993426e2588b8ba3f4164ad0de1"
+    },
+    {
+      "frame": 169,
+      "physics_step": 1014,
+      "time_s": 8.45,
+      "sha256": "ec2c200fb086c941f307d7e46fb6cadc4514b04c97f6c40e8e18e5105977b0c6"
+    },
+    {
+      "frame": 170,
+      "physics_step": 1020,
+      "time_s": 8.5,
+      "sha256": "aa378df8bc4e3ec91699cbf41299f902e1b6f48d7302112191c1ffe615b23823"
+    },
+    {
+      "frame": 171,
+      "physics_step": 1026,
+      "time_s": 8.55,
+      "sha256": "f0614bc5e1b84c9c2c0da92d8365bc995cb81398708cee3475b3438f7a93adcd"
+    },
+    {
+      "frame": 172,
+      "physics_step": 1032,
+      "time_s": 8.6,
+      "sha256": "6fcafafe8e3601a5178e559106a492c5754e8926b299b5ea1080f06bc4e9f32e"
+    },
+    {
+      "frame": 173,
+      "physics_step": 1038,
+      "time_s": 8.65,
+      "sha256": "abeb0237edfb7516ee663e04dbc3f9c96a1d36f7c3501462e3b298e39a59a808"
+    },
+    {
+      "frame": 174,
+      "physics_step": 1044,
+      "time_s": 8.7,
+      "sha256": "cc221c8a423274551aa435c32500e7790b74d5750f0b64cdadf525b4a73b9ede"
+    },
+    {
+      "frame": 175,
+      "physics_step": 1050,
+      "time_s": 8.75,
+      "sha256": "208698309cece26704b0961131c5d7746d3308fe63e6ee0f6bd971f447b1de85"
+    },
+    {
+      "frame": 176,
+      "physics_step": 1056,
+      "time_s": 8.8,
+      "sha256": "13c6e3d150d2990bf3eb9b85717bc7d1b7c3806aa2c43babda92ed714fa6c549"
+    },
+    {
+      "frame": 177,
+      "physics_step": 1062,
+      "time_s": 8.85,
+      "sha256": "2f41094be864761c04bc46fde227e4cdd0e43c16dcd52b830e72b2216806d64d"
+    },
+    {
+      "frame": 178,
+      "physics_step": 1068,
+      "time_s": 8.9,
+      "sha256": "1e9e5e0219a8e41ea7ecf3aeda1fff7255b2bbc44c4f5945d07c307a57cb6633"
+    },
+    {
+      "frame": 179,
+      "physics_step": 1074,
+      "time_s": 8.95,
+      "sha256": "7589bec174b3d8fd9b01f1a1b3ca29ffced906d67e1518ad8faabd4090f9c9f1"
+    },
+    {
+      "frame": 180,
+      "physics_step": 1080,
+      "time_s": 9.0,
+      "sha256": "6d2a35f31a560f44afa3d08a96269387d75f72f1f9b0ac9806631d3ce7a67d72"
+    },
+    {
+      "frame": 181,
+      "physics_step": 1086,
+      "time_s": 9.05,
+      "sha256": "be11113375c79c7a96414728e133dbf74ef1edcc3c84877d10ffe51ff40b0de3"
+    },
+    {
+      "frame": 182,
+      "physics_step": 1092,
+      "time_s": 9.1,
+      "sha256": "ae14abf145b40638a175c6680f25eaf9ae85c41782782f2a9209a10280c3e3cb"
+    },
+    {
+      "frame": 183,
+      "physics_step": 1098,
+      "time_s": 9.15,
+      "sha256": "0736f050967fab10bb41a36ed37e5183a73731831c285a3f50d8630e691b045d"
+    },
+    {
+      "frame": 184,
+      "physics_step": 1104,
+      "time_s": 9.2,
+      "sha256": "60de93d2d33f009febe8c95d907879321cddfa034ed1395163d1385c8cf61a0b"
+    },
+    {
+      "frame": 185,
+      "physics_step": 1110,
+      "time_s": 9.25,
+      "sha256": "c243019334b667c12d2eaa68daf1ff111c8d2fb685cc51029894c51fbe26bc16"
+    },
+    {
+      "frame": 186,
+      "physics_step": 1116,
+      "time_s": 9.3,
+      "sha256": "840b90fe291878922e532c2b8f85a11cbb334b69e2cecf4e0a0e15d175efaad2"
+    },
+    {
+      "frame": 187,
+      "physics_step": 1122,
+      "time_s": 9.35,
+      "sha256": "61e811ea404607930aa73ec26de475fd28585b7945ffe1e57ee5af92aefc40fe"
+    },
+    {
+      "frame": 188,
+      "physics_step": 1128,
+      "time_s": 9.4,
+      "sha256": "7e0d9aa8fc0ed029d3a776a76476c64009b40e19ae6f4affc3f2a56f7c2f984e"
+    },
+    {
+      "frame": 189,
+      "physics_step": 1134,
+      "time_s": 9.45,
+      "sha256": "585474c5816c0a8e7edf83b6ba12f5fb7b0ee8bf1e4ec40ca238086e8a8d2c58"
+    },
+    {
+      "frame": 190,
+      "physics_step": 1140,
+      "time_s": 9.5,
+      "sha256": "7255b280588476692ff1ebbb2bf19dd475d9ce004d8ad7c7c78254ffc4a3e80a"
+    },
+    {
+      "frame": 191,
+      "physics_step": 1146,
+      "time_s": 9.55,
+      "sha256": "bbd3d45a1daac8921a872edaaa30020b6bcba4bd54ee18e2028f7a36dbbc42ba"
+    },
+    {
+      "frame": 192,
+      "physics_step": 1152,
+      "time_s": 9.6,
+      "sha256": "b935e93ea22fbee65de76c12da8d66372590ffe258a06ef93f5551c133a2fae4"
+    },
+    {
+      "frame": 193,
+      "physics_step": 1158,
+      "time_s": 9.65,
+      "sha256": "f6450e7018b775fc51da076d2d35adffacd71da07547510d0648e057cfa2da03"
+    },
+    {
+      "frame": 194,
+      "physics_step": 1164,
+      "time_s": 9.7,
+      "sha256": "94e6ef7e6c0c9f9bceba7ccb8808c90a5cebc1ea8a07103b1c0431f8b6107130"
+    },
+    {
+      "frame": 195,
+      "physics_step": 1170,
+      "time_s": 9.75,
+      "sha256": "9fc53cc7e3b78c715bddd85f7758b7662793dc7eace2f0104ad0d1c22f41e543"
+    },
+    {
+      "frame": 196,
+      "physics_step": 1176,
+      "time_s": 9.8,
+      "sha256": "d4f82dadbe3164ca16ce835a981bf660d06f1b57ab1e92c4fdca1aa77ad8e9ad"
+    },
+    {
+      "frame": 197,
+      "physics_step": 1182,
+      "time_s": 9.85,
+      "sha256": "5a9ab5b1a943be30ce6dcf452285fa3d1f86ef45eb82e8af39b8eca575a01584"
+    },
+    {
+      "frame": 198,
+      "physics_step": 1188,
+      "time_s": 9.9,
+      "sha256": "58140a5f10da38b6e1ec111d3d62f98fbc8bf469095c4951ea85663cca04174b"
+    },
+    {
+      "frame": 199,
+      "physics_step": 1194,
+      "time_s": 9.95,
+      "sha256": "56f5b46467d48b18ffc193040edea0b2801a01b085395244c735a572eb2cc2ef"
+    },
+    {
+      "frame": 200,
+      "physics_step": 1200,
+      "time_s": 10.0,
+      "sha256": "e4c567265a8b92bf254a98aaccd1f7f3d9204781614036656e88bd3ee4e8bfc2"
+    },
+    {
+      "frame": 201,
+      "physics_step": 1206,
+      "time_s": 10.05,
+      "sha256": "7dcaebf899d64831cec0ae588913b91b8b53ee5fc1ea44035dc1103dee7ec577"
+    },
+    {
+      "frame": 202,
+      "physics_step": 1212,
+      "time_s": 10.1,
+      "sha256": "942a1e20b6c40b5b927bb434612f3a600585cad8e4c993f2d3810f46a7f5f5d9"
+    },
+    {
+      "frame": 203,
+      "physics_step": 1218,
+      "time_s": 10.15,
+      "sha256": "f45b8b6487203d958e59c29e8f75e86af948cc0f019c7d3e1e7792cabebf16c5"
+    },
+    {
+      "frame": 204,
+      "physics_step": 1224,
+      "time_s": 10.2,
+      "sha256": "89e94e4ec4be4e38ffe29e031260f94acddbb3edb84c053b31cd44d1c34bad47"
+    },
+    {
+      "frame": 205,
+      "physics_step": 1230,
+      "time_s": 10.25,
+      "sha256": "390d5b4306db582e9023e621ef12ddea237ca0db33561e047090707a95f60ce0"
+    },
+    {
+      "frame": 206,
+      "physics_step": 1236,
+      "time_s": 10.3,
+      "sha256": "e7c60d2c0e257d92861d2a15dcadef6c9e932aef2ce013123cbf5f00eb4a06eb"
+    },
+    {
+      "frame": 207,
+      "physics_step": 1242,
+      "time_s": 10.35,
+      "sha256": "8a9d76df6ca37660d25f37aeecb2d83663fa9f7372428aa5daaa0c681d1e177d"
+    },
+    {
+      "frame": 208,
+      "physics_step": 1248,
+      "time_s": 10.4,
+      "sha256": "abab535a3d9b02b21f466c1bfe862393a4756628c878fb0aac2cd72ce12bd04c"
+    },
+    {
+      "frame": 209,
+      "physics_step": 1254,
+      "time_s": 10.45,
+      "sha256": "34fe5851705f27d827492d69bb4956c7f798c5478b5c0c46a30739e30bde2902"
+    },
+    {
+      "frame": 210,
+      "physics_step": 1260,
+      "time_s": 10.5,
+      "sha256": "d2393065007ad9f0944e3553c635aba93f9a2007b3bbf4207b8afd2c48d9edd1"
+    },
+    {
+      "frame": 211,
+      "physics_step": 1266,
+      "time_s": 10.55,
+      "sha256": "edba3a462c18bfca19074f69e975e4441be8cc99f4e44bdfbdafe56cec317765"
+    },
+    {
+      "frame": 212,
+      "physics_step": 1272,
+      "time_s": 10.6,
+      "sha256": "e1afaededdcd20e14665a1fb62a51032141f9b849119528dc4be15561ed392c7"
+    },
+    {
+      "frame": 213,
+      "physics_step": 1278,
+      "time_s": 10.65,
+      "sha256": "7adf542470c01e57f71b5137c226e03f9dd6cf73fcce1e352dcf56d98e318643"
+    },
+    {
+      "frame": 214,
+      "physics_step": 1284,
+      "time_s": 10.7,
+      "sha256": "0a3ace8dc8226681296ff1eb88244174ec8a16f64d3e13b6ef0a3f535a4e92b5"
+    },
+    {
+      "frame": 215,
+      "physics_step": 1290,
+      "time_s": 10.75,
+      "sha256": "7f3301d37e9f851b0896153dded6e37e1c6d0469f486e068d9feec92a04a7cc2"
+    },
+    {
+      "frame": 216,
+      "physics_step": 1296,
+      "time_s": 10.8,
+      "sha256": "b6a26cdc806759afb4148ed98b98ffc58dd94fd350a8358305bf72d9eb294487"
+    },
+    {
+      "frame": 217,
+      "physics_step": 1302,
+      "time_s": 10.85,
+      "sha256": "1ae68e73f9d72ff4c83ba5ba96136ba621b359c44fede1a6c9e249ba0623a2b7"
+    },
+    {
+      "frame": 218,
+      "physics_step": 1308,
+      "time_s": 10.9,
+      "sha256": "977b3fe558bef15467d25a970f6d4645917cc1138871ad5a9dd90913a55fdb83"
+    },
+    {
+      "frame": 219,
+      "physics_step": 1314,
+      "time_s": 10.95,
+      "sha256": "2afc1e4f618c2b9ada338be795780e0c084b0e6912631c990938b2d87233a4b8"
+    },
+    {
+      "frame": 220,
+      "physics_step": 1320,
+      "time_s": 11.0,
+      "sha256": "dd24a8cb812e9da09479d43c91bd4134becb5e1443242784c37ccab0629ce276"
+    },
+    {
+      "frame": 221,
+      "physics_step": 1326,
+      "time_s": 11.05,
+      "sha256": "5987fa6b3721adabafe905feb4b53b0310cd88d3f08cc039a7c5da91cf22b78a"
+    },
+    {
+      "frame": 222,
+      "physics_step": 1332,
+      "time_s": 11.1,
+      "sha256": "bf643eff635cb7d5bb9ccf986e2a7d6bf5c0eca5b7abb13440b8afe782178217"
+    },
+    {
+      "frame": 223,
+      "physics_step": 1338,
+      "time_s": 11.15,
+      "sha256": "6488d9c9f4c1681b3249fe99cfe11ac18c6cdec9817787cb485f3b084cc9517c"
+    },
+    {
+      "frame": 224,
+      "physics_step": 1344,
+      "time_s": 11.2,
+      "sha256": "bf9a57e0e3e472597e49e5b131140cb74cfd018c4787c69b822108d2b88bc689"
+    },
+    {
+      "frame": 225,
+      "physics_step": 1350,
+      "time_s": 11.25,
+      "sha256": "0ef1039df4f47524708ee1982efb5f1d3f9e711f1596084d2d34eba105055357"
+    },
+    {
+      "frame": 226,
+      "physics_step": 1356,
+      "time_s": 11.3,
+      "sha256": "9cf22ea8e91af409aa76a4e30e3ac71026aaa658797942f6f7ca83208190ff5d"
+    },
+    {
+      "frame": 227,
+      "physics_step": 1362,
+      "time_s": 11.35,
+      "sha256": "4afa18b5f15aa7cdddf0a2968c35458201bd44adc314204c4607e22e895f94da"
+    },
+    {
+      "frame": 228,
+      "physics_step": 1368,
+      "time_s": 11.4,
+      "sha256": "e9a17a92e07532360191cd49f7dde2dd2fe974c6f22e4461ee05caa2cf55eddd"
+    },
+    {
+      "frame": 229,
+      "physics_step": 1374,
+      "time_s": 11.45,
+      "sha256": "5a5b0685dd8f5a506b18015032b1e848c4196003aac11f55e429331659d7c92e"
+    },
+    {
+      "frame": 230,
+      "physics_step": 1380,
+      "time_s": 11.5,
+      "sha256": "fd18173aa562a53936d0b4f8a14fc94190416cd895c1257f7bcad3c43d851711"
+    },
+    {
+      "frame": 231,
+      "physics_step": 1386,
+      "time_s": 11.55,
+      "sha256": "f7d8f1bff2ede687a2c252455b32412a01af95377f69fa4aa88e226c77718879"
+    },
+    {
+      "frame": 232,
+      "physics_step": 1392,
+      "time_s": 11.6,
+      "sha256": "7de88c385829330a74de2d9b0b6dcbb3aeb5d5b11d63b15760f5eaa5d526c311"
+    },
+    {
+      "frame": 233,
+      "physics_step": 1398,
+      "time_s": 11.65,
+      "sha256": "9cfb68ac9a54100cc5e990ebeedaf47ecb56773c959699c52f49f2f650f2221d"
+    },
+    {
+      "frame": 234,
+      "physics_step": 1404,
+      "time_s": 11.7,
+      "sha256": "73670353bded823d0a9af3827a2f2352de18db96ede25c45a84ee317ed5856d9"
+    },
+    {
+      "frame": 235,
+      "physics_step": 1410,
+      "time_s": 11.75,
+      "sha256": "33e3800e07cdab5c072055437319e6fe54568c6108a610be747415dfd7127780"
+    },
+    {
+      "frame": 236,
+      "physics_step": 1416,
+      "time_s": 11.8,
+      "sha256": "7c1814870c66f8deb4df1de62ebc2f78d41db99fd68546f5c17731cd7fa4b030"
+    },
+    {
+      "frame": 237,
+      "physics_step": 1422,
+      "time_s": 11.85,
+      "sha256": "7d52e671f2511270af848ac7459e1be9de33efb434fed050eb07e650b28520c0"
+    },
+    {
+      "frame": 238,
+      "physics_step": 1428,
+      "time_s": 11.9,
+      "sha256": "144dde9a147a8ed327ec5006393d5f7e71954a906ead5fdbe54eb895c228fabe"
+    },
+    {
+      "frame": 239,
+      "physics_step": 1434,
+      "time_s": 11.95,
+      "sha256": "c83bea0b10fe9e4b51e7f2fba0edc3b814ac733eea92c932a67fc7920e28fc46"
+    },
+    {
+      "frame": 240,
+      "physics_step": 1440,
+      "time_s": 12.0,
+      "sha256": "58c323addf1c72d9ad8ed02c5650bc080110e0258c4ff30d779b76870f127d58"
+    },
+    {
+      "frame": 241,
+      "physics_step": 1446,
+      "time_s": 12.05,
+      "sha256": "702fef5a4b407133fd93986389004798ae575dbb663855e4993a4bed17e63176"
+    },
+    {
+      "frame": 242,
+      "physics_step": 1452,
+      "time_s": 12.1,
+      "sha256": "a3d9e8f5f334a4f1f2085f167657aafd65184224e4ef8f4e608daecc9c1ffa54"
+    },
+    {
+      "frame": 243,
+      "physics_step": 1458,
+      "time_s": 12.15,
+      "sha256": "d0b93ba7756bebdcb029217c1b37f3ae9a4dfeda754a56c0b67fb45f901488af"
+    },
+    {
+      "frame": 244,
+      "physics_step": 1464,
+      "time_s": 12.2,
+      "sha256": "6603807efb4a5b375a8675c945bf44836fb64291e8dfee87e8b11218d8733c42"
+    },
+    {
+      "frame": 245,
+      "physics_step": 1470,
+      "time_s": 12.25,
+      "sha256": "35a6cf566d4b73314d784fb38535f06a6159aec4bef7f3a59a29ba3e083a9b6c"
+    },
+    {
+      "frame": 246,
+      "physics_step": 1476,
+      "time_s": 12.3,
+      "sha256": "7519112cccfcf152affaac77383e829d5150eb023fac1b3b21464c5a086e5429"
+    },
+    {
+      "frame": 247,
+      "physics_step": 1482,
+      "time_s": 12.35,
+      "sha256": "1270e57ce4feca97744b5760b2bfa6533cb592662fde6d618136a2d7e589eb2b"
+    },
+    {
+      "frame": 248,
+      "physics_step": 1488,
+      "time_s": 12.4,
+      "sha256": "307e2890b552537ce29307352d4c21e32b228dd3b8016c8e7ba6bc53819605e7"
+    },
+    {
+      "frame": 249,
+      "physics_step": 1494,
+      "time_s": 12.45,
+      "sha256": "24c52594f199ff9223e40a7e0361ae2b14b21230cf55fb53faaee55fbd87b27a"
+    },
+    {
+      "frame": 250,
+      "physics_step": 1500,
+      "time_s": 12.5,
+      "sha256": "0ff56440db4d1b187b8aa025d2b0571f10c8cfa4f01963a857b051ae10b5894c"
+    },
+    {
+      "frame": 251,
+      "physics_step": 1506,
+      "time_s": 12.55,
+      "sha256": "f7190a99f8c56b23e65af5ca7508993b1751597e0795135aa131cd76d2da3a2d"
+    },
+    {
+      "frame": 252,
+      "physics_step": 1512,
+      "time_s": 12.6,
+      "sha256": "3b376d3be931c674da331105f64e3f7d72b50f92e9b92076b6569d27655f7b37"
+    },
+    {
+      "frame": 253,
+      "physics_step": 1518,
+      "time_s": 12.65,
+      "sha256": "4d5e4146f74f701f2b4d9571d70289d611333d4ae9df07cfc21066919ff27b03"
+    },
+    {
+      "frame": 254,
+      "physics_step": 1524,
+      "time_s": 12.7,
+      "sha256": "5640f8cb64b4866615c251820f08ad56d35f7473f0605311580867a983152c3f"
+    },
+    {
+      "frame": 255,
+      "physics_step": 1530,
+      "time_s": 12.75,
+      "sha256": "de48b2f07ad4d61521218ffab75ef0cbed106d13ae027d21071ebaa67865b17e"
+    },
+    {
+      "frame": 256,
+      "physics_step": 1536,
+      "time_s": 12.8,
+      "sha256": "17f48424b3996a1240ec1821dcf58ec807086b7b109f0425f6dce445c280dea1"
+    },
+    {
+      "frame": 257,
+      "physics_step": 1542,
+      "time_s": 12.85,
+      "sha256": "abebb5ff70ace4e026076f806c070d877fc8be8f7250931a5cc93ccfce4cfb26"
+    },
+    {
+      "frame": 258,
+      "physics_step": 1548,
+      "time_s": 12.9,
+      "sha256": "28bdb96bcf410fa61ad30eb96bef9ada65e877c5f0dbc9ecc7797211dffa6b5e"
+    },
+    {
+      "frame": 259,
+      "physics_step": 1554,
+      "time_s": 12.95,
+      "sha256": "f3ec543a8262ed9271bd37bfef3bdc3c6a6e2d354403bef86f256b1c1bf304d9"
+    },
+    {
+      "frame": 260,
+      "physics_step": 1560,
+      "time_s": 13.0,
+      "sha256": "0628256718ba56cf799313f410fc2e88998d5b8b53fe87b110147c335421715b"
+    },
+    {
+      "frame": 261,
+      "physics_step": 1566,
+      "time_s": 13.049999999999999,
+      "sha256": "963e6f9f3f61c4bceccdcca622d436ecdd2a109b76d5b20943452e99a68f1f5b"
+    },
+    {
+      "frame": 262,
+      "physics_step": 1572,
+      "time_s": 13.1,
+      "sha256": "288e26c72de91281e2bb2dc57acc645d77078cba97f2e79dc577d8e78049f85f"
+    },
+    {
+      "frame": 263,
+      "physics_step": 1578,
+      "time_s": 13.15,
+      "sha256": "9cfb00f800f4d6471b04c1e6af8846df12a706cad2545017193880570d6a0b23"
+    },
+    {
+      "frame": 264,
+      "physics_step": 1584,
+      "time_s": 13.2,
+      "sha256": "1021dd56b981eaa1a45d8c0daeeb581ff73d36650fdac9371dd8aa4be83db794"
+    },
+    {
+      "frame": 265,
+      "physics_step": 1590,
+      "time_s": 13.25,
+      "sha256": "ac6ff1cee5ba6deb60be344aa0215c547d1e0bde1598d20c2eb446b5a64c54dd"
+    },
+    {
+      "frame": 266,
+      "physics_step": 1596,
+      "time_s": 13.299999999999999,
+      "sha256": "35bb934602ff6daa3d12f7cfb1246921f7d8c8870e4c2cd214c730f7482b9176"
+    },
+    {
+      "frame": 267,
+      "physics_step": 1602,
+      "time_s": 13.35,
+      "sha256": "bc86d4d38706e120783b37ec2e229fbf61e34adbfd0203b4a49ad53d8d97a79e"
+    },
+    {
+      "frame": 268,
+      "physics_step": 1608,
+      "time_s": 13.4,
+      "sha256": "4a4ca4ba8cdb234fb996dc413bf9bebf10117eb7505a353b282070449d138897"
+    },
+    {
+      "frame": 269,
+      "physics_step": 1614,
+      "time_s": 13.45,
+      "sha256": "5490acb7a5c80938b7d062b5a9ff5cb7f70d3ca32af78f943b407a801219dd2b"
+    },
+    {
+      "frame": 270,
+      "physics_step": 1620,
+      "time_s": 13.5,
+      "sha256": "758b920a84c5d2c7489612b268bfb712bbc54e8d29041a66fe5adf12aa1c9066"
+    },
+    {
+      "frame": 271,
+      "physics_step": 1626,
+      "time_s": 13.549999999999999,
+      "sha256": "1996f12085f871b6237bdd47f0360d216301c63f2abf23e6b74724b284c4ef2a"
+    },
+    {
+      "frame": 272,
+      "physics_step": 1632,
+      "time_s": 13.6,
+      "sha256": "6d649246822627042651712a2bc64c865c3afb0256d95ac3b1e7deebd0d92d69"
+    },
+    {
+      "frame": 273,
+      "physics_step": 1638,
+      "time_s": 13.65,
+      "sha256": "94804435b958bcad2f51593f92b1c8c66a19f3609c98d1565bab7a6ce0e6ccad"
+    },
+    {
+      "frame": 274,
+      "physics_step": 1644,
+      "time_s": 13.7,
+      "sha256": "cfee9d9df8ddf5d7320fefa82fd8913c4935e1b6314bae9c2c5771930b7a4241"
+    },
+    {
+      "frame": 275,
+      "physics_step": 1650,
+      "time_s": 13.75,
+      "sha256": "c16ce37bcaf3ef57f38b9ec2b7b3d7ee9e18a4175a31c573c20b21077198f264"
+    },
+    {
+      "frame": 276,
+      "physics_step": 1656,
+      "time_s": 13.799999999999999,
+      "sha256": "e709d06bab7c37f1d31cd3e298f789c9f7f9d98d1010845a8f065818d313322d"
+    },
+    {
+      "frame": 277,
+      "physics_step": 1662,
+      "time_s": 13.85,
+      "sha256": "90b8aa323663087c25d0fd69d9ab517f4a60dc6985986600707e3ba54d97b778"
+    },
+    {
+      "frame": 278,
+      "physics_step": 1668,
+      "time_s": 13.9,
+      "sha256": "69f57f282283f9037094e7618ace00a0d1ace12b4d383a080745b471d531b485"
+    },
+    {
+      "frame": 279,
+      "physics_step": 1674,
+      "time_s": 13.95,
+      "sha256": "947962a7321c5296832c3aa045bf754f2c514d2d3ddd04b443ffed671cf166bc"
+    },
+    {
+      "frame": 280,
+      "physics_step": 1680,
+      "time_s": 14.0,
+      "sha256": "f68e969d410696a11ff50f6572e2f5b47a8abb4d5d26c66d882d4b66091161a0"
+    },
+    {
+      "frame": 281,
+      "physics_step": 1686,
+      "time_s": 14.049999999999999,
+      "sha256": "e8a0f2d5981ed35ac283211b2c901c6563eeec90ce9d635daa55df51560cebc1"
+    },
+    {
+      "frame": 282,
+      "physics_step": 1692,
+      "time_s": 14.1,
+      "sha256": "6b9eed8d7a7e7c2b4a4e12cda8c92cb4ba38cae624c4291fa140720a85606d1b"
+    },
+    {
+      "frame": 283,
+      "physics_step": 1698,
+      "time_s": 14.15,
+      "sha256": "8d58fa8b08d06819a014919fbd64366e7007931ce55c319d75cfcfbeb03b82ea"
+    },
+    {
+      "frame": 284,
+      "physics_step": 1704,
+      "time_s": 14.2,
+      "sha256": "1c9f0e9a0f96da5139ccd030e47b7376ca939dcfb30676f4ba6cb3a69b5e6efa"
+    },
+    {
+      "frame": 285,
+      "physics_step": 1710,
+      "time_s": 14.25,
+      "sha256": "695e29d80e5135b9fc9e52d9b264203c1b56b74a4cf60dc71f31fd17ee31a46d"
+    },
+    {
+      "frame": 286,
+      "physics_step": 1716,
+      "time_s": 14.299999999999999,
+      "sha256": "98bc67985ce21a3ce08dba8df93674f3121a5f1ce80b990194e04650ffe9cbbe"
+    },
+    {
+      "frame": 287,
+      "physics_step": 1722,
+      "time_s": 14.35,
+      "sha256": "c64360712ecfb46ca554896552a29cea6edc10cb5bff3623de6296f93e85351d"
+    },
+    {
+      "frame": 288,
+      "physics_step": 1728,
+      "time_s": 14.4,
+      "sha256": "832a73dae1ca8a83525ac277e3eecec4af2f83aff2ca13a346066e41c9c24538"
+    },
+    {
+      "frame": 289,
+      "physics_step": 1734,
+      "time_s": 14.45,
+      "sha256": "41101100ad9de2b239e81d9a3d2712b92b39f136c8dac68f5f4456ecb798a87f"
+    },
+    {
+      "frame": 290,
+      "physics_step": 1740,
+      "time_s": 14.5,
+      "sha256": "5785e7ce6207c0ba55efbe38cbf1d9f9ae20b2f20b6129f9f66a7af658cd3840"
+    },
+    {
+      "frame": 291,
+      "physics_step": 1746,
+      "time_s": 14.549999999999999,
+      "sha256": "3dee4af160eb1dc2ae50b309e5e4db4b7dbc825be1ef50ba67a9ffde456f9514"
+    },
+    {
+      "frame": 292,
+      "physics_step": 1752,
+      "time_s": 14.6,
+      "sha256": "aba0d4250d648a12d4e398b1908c3fdf79eb051240721f23f3e2cee339db68c3"
+    },
+    {
+      "frame": 293,
+      "physics_step": 1758,
+      "time_s": 14.65,
+      "sha256": "85f94dd50a4fbdfe969a15b4651295ec87d0d84809ead175297f77c89332d742"
+    },
+    {
+      "frame": 294,
+      "physics_step": 1764,
+      "time_s": 14.7,
+      "sha256": "632001df2268dfe9dd5d145634cd3eeeae6cbeea54eff865ad755de36f4860b0"
+    },
+    {
+      "frame": 295,
+      "physics_step": 1770,
+      "time_s": 14.75,
+      "sha256": "97120b869603878e9f38085d31de090dac9b6ceba86d6950fda2813b7f4c5206"
+    },
+    {
+      "frame": 296,
+      "physics_step": 1776,
+      "time_s": 14.799999999999999,
+      "sha256": "7cac46f15821831dd8768ea36f7b098958d274b6d30fc22d5f4f9b97e71f3a70"
+    },
+    {
+      "frame": 297,
+      "physics_step": 1782,
+      "time_s": 14.85,
+      "sha256": "4533840806bc88f202f1ceceb559bfbcc17582aaad65fd926a1b505b53be185a"
+    },
+    {
+      "frame": 298,
+      "physics_step": 1788,
+      "time_s": 14.9,
+      "sha256": "61e6bad7a0dc3d28417818ce748a962b327658261cf0c811671ac07878d9864c"
+    },
+    {
+      "frame": 299,
+      "physics_step": 1794,
+      "time_s": 14.95,
+      "sha256": "78cc961073f604cd7cdaa4d166dda171e64973653a35276fcf0fe8f305e38457"
+    },
+    {
+      "frame": 300,
+      "physics_step": 1800,
+      "time_s": 15.0,
+      "sha256": "460dd35254e562743f44800e5eee348c8cf4cd557464ca4d5815b881e8c20948"
+    },
+    {
+      "frame": 301,
+      "physics_step": 1806,
+      "time_s": 15.049999999999999,
+      "sha256": "e83cac92b3d933e08e06d51565339f82b3222db6f18c34bb7f04cc51c38ac7d4"
+    },
+    {
+      "frame": 302,
+      "physics_step": 1812,
+      "time_s": 15.1,
+      "sha256": "58f38493e13225c805d227a9b901e9de29dacdaeaa9d941486a21036c01d524f"
+    },
+    {
+      "frame": 303,
+      "physics_step": 1818,
+      "time_s": 15.15,
+      "sha256": "b5303abf47b559918c15a4557867aa9407ed3c9cc7e4b89249a1d921098ed065"
+    },
+    {
+      "frame": 304,
+      "physics_step": 1824,
+      "time_s": 15.2,
+      "sha256": "296f33a68b32590593843935ac1953bfa55afc0f4fcbd9da9f7cbe8b52052e34"
+    },
+    {
+      "frame": 305,
+      "physics_step": 1830,
+      "time_s": 15.25,
+      "sha256": "2a262776f7c0aa92b00ff4ed83439e2c5bc617fec637cf369b9a1fb99862a4b5"
+    },
+    {
+      "frame": 306,
+      "physics_step": 1836,
+      "time_s": 15.299999999999999,
+      "sha256": "b7ad26dcb96d4ab8425459abd26a97ffdbeca0518a31889fec32af915683bdbc"
+    },
+    {
+      "frame": 307,
+      "physics_step": 1842,
+      "time_s": 15.35,
+      "sha256": "81c13d9cfa222bcccc6c0fb4c5eee3605608da154fe6d8bd2da0183495038ae9"
+    },
+    {
+      "frame": 308,
+      "physics_step": 1848,
+      "time_s": 15.4,
+      "sha256": "46621502af24d39f2c183bde7112570bd71aec46df0df8bf47fd6ccbd5f5dc3e"
+    },
+    {
+      "frame": 309,
+      "physics_step": 1854,
+      "time_s": 15.45,
+      "sha256": "147053a0dca214c0bc0b5103d32c8cb69b5c2840a62c1e839b43a8376e198d23"
+    },
+    {
+      "frame": 310,
+      "physics_step": 1860,
+      "time_s": 15.5,
+      "sha256": "4e4457d49d6248496a67e9e8dd37988ba930f960524b75f7afda49edba7b58ea"
+    },
+    {
+      "frame": 311,
+      "physics_step": 1866,
+      "time_s": 15.549999999999999,
+      "sha256": "0959e35908cf64934a4c1f54f160e26c582b7b9f00e76c849591441878f3f7b6"
+    },
+    {
+      "frame": 312,
+      "physics_step": 1872,
+      "time_s": 15.6,
+      "sha256": "8329aa714ccb7788edaf22d9ef7ef6f68b01c2ccd1151c37cd66702df0996ae7"
+    },
+    {
+      "frame": 313,
+      "physics_step": 1878,
+      "time_s": 15.65,
+      "sha256": "556d4abc9025cca160593f201af84954325c051c2e3fea964015345ee1e12633"
+    },
+    {
+      "frame": 314,
+      "physics_step": 1884,
+      "time_s": 15.7,
+      "sha256": "e338550883e24f3bdae886d3ed6e6c4b14fd97654b1211ca700c9a41b19bcd2f"
+    },
+    {
+      "frame": 315,
+      "physics_step": 1890,
+      "time_s": 15.75,
+      "sha256": "335d8e08b9c125f7a9cbda74290396ea3e47814c636a01b7fc35aee5e1729799"
+    },
+    {
+      "frame": 316,
+      "physics_step": 1896,
+      "time_s": 15.799999999999999,
+      "sha256": "1e0068cfa95369c2f5fa1fe31dcc3271535dd5fbec53e74bae49b9189aa4230a"
+    },
+    {
+      "frame": 317,
+      "physics_step": 1902,
+      "time_s": 15.85,
+      "sha256": "77d7eab0b5e9ca9eb728bc6a824a035db42a6c71a8a990994b39461b833a1857"
+    },
+    {
+      "frame": 318,
+      "physics_step": 1908,
+      "time_s": 15.9,
+      "sha256": "a73fe1f774d0d29c85576fb18e81234f184b3c09b4a537b50748187f50cbe013"
+    },
+    {
+      "frame": 319,
+      "physics_step": 1914,
+      "time_s": 15.95,
+      "sha256": "faeb419ab9917f93c33c1da0d47fd66f01f3619b123f30e482a875aebfdc153d"
+    },
+    {
+      "frame": 320,
+      "physics_step": 1920,
+      "time_s": 16.0,
+      "sha256": "b4164fe6d1d514dab2c663aacf131063033cdb9ada226b975cbc46d2f67e0b6f"
+    },
+    {
+      "frame": 321,
+      "physics_step": 1926,
+      "time_s": 16.05,
+      "sha256": "7ccbb08c6ecc134320d714b39f8319f97773f629c8301e29a79f13d61824dd0f"
+    },
+    {
+      "frame": 322,
+      "physics_step": 1932,
+      "time_s": 16.1,
+      "sha256": "81f3f385102e83f58fa95334794795dac6141d1210c410fea12676477ef05edc"
+    },
+    {
+      "frame": 323,
+      "physics_step": 1938,
+      "time_s": 16.15,
+      "sha256": "b0ddebaf9af93b54a28523706824194bb1a25fe7bcbb1d5a52012f1b80bd7ffb"
+    },
+    {
+      "frame": 324,
+      "physics_step": 1944,
+      "time_s": 16.2,
+      "sha256": "007d1c3f0dd73cd3269be3e7e8a95513685f294367280f29ec053f0a03309a3d"
+    },
+    {
+      "frame": 325,
+      "physics_step": 1950,
+      "time_s": 16.25,
+      "sha256": "da2b8b3904ebf3f96b73fdab74a4c5a24df627aafcc7aa363a4444110b335175"
+    },
+    {
+      "frame": 326,
+      "physics_step": 1956,
+      "time_s": 16.3,
+      "sha256": "751335db1eb1c3f67905dde541384e6d895fb9ef37ad9062b8a947a773baf4f1"
+    },
+    {
+      "frame": 327,
+      "physics_step": 1962,
+      "time_s": 16.35,
+      "sha256": "e9e0cc68b2d34d84e07a87897318024de7b117401365f578ba7e5f9bc635648d"
+    },
+    {
+      "frame": 328,
+      "physics_step": 1968,
+      "time_s": 16.4,
+      "sha256": "044400b75d8df9b6b6f0d39d204ddb2edf43d2e7d629e34af50b6306d80ca665"
+    },
+    {
+      "frame": 329,
+      "physics_step": 1974,
+      "time_s": 16.45,
+      "sha256": "3907065620fa9ba21e206811b50b04dd8dbc0a4e8fe660398003bb46b8205ed1"
+    },
+    {
+      "frame": 330,
+      "physics_step": 1980,
+      "time_s": 16.5,
+      "sha256": "e7fc3bbbfc8e01833aa1a3f629b7197abbc4661eb6b9ec4eae91ea2c530283ed"
+    },
+    {
+      "frame": 331,
+      "physics_step": 1986,
+      "time_s": 16.55,
+      "sha256": "d17cdbae90740119860cfb8169d89a94e6d4fac86c1674e45a0c400902060f8e"
+    },
+    {
+      "frame": 332,
+      "physics_step": 1992,
+      "time_s": 16.6,
+      "sha256": "109c126215f83e3a795c1814f71f0a595a916cd19b18f7c97212ff16b1a56115"
+    },
+    {
+      "frame": 333,
+      "physics_step": 1998,
+      "time_s": 16.65,
+      "sha256": "614787974f155993da1f0602d60e3bfd4deb8d9a150596ef4a45acc1d69a0a9b"
+    },
+    {
+      "frame": 334,
+      "physics_step": 2004,
+      "time_s": 16.7,
+      "sha256": "62192414ce33fbf4c8af9fa44c6d4130150c52508aadffe73524c8447c0d5fc3"
+    },
+    {
+      "frame": 335,
+      "physics_step": 2010,
+      "time_s": 16.75,
+      "sha256": "37c2d221afc3f4c06edde84696aa9c9956a05088036a9b01a3069ff98de4141c"
+    },
+    {
+      "frame": 336,
+      "physics_step": 2016,
+      "time_s": 16.8,
+      "sha256": "db50869ab3357a19043bd105a4353253c9edc24e6d5d3f2234ae07a1a273f634"
+    },
+    {
+      "frame": 337,
+      "physics_step": 2022,
+      "time_s": 16.85,
+      "sha256": "880aadb3ea698eee0d64a5eca18ac04168679a0609057ea27d684162812b9152"
+    },
+    {
+      "frame": 338,
+      "physics_step": 2028,
+      "time_s": 16.9,
+      "sha256": "40a6a033af2a170423c053feaf4ae8ab9d1c4d0fde0c9df48af4af00a96aaa22"
+    },
+    {
+      "frame": 339,
+      "physics_step": 2034,
+      "time_s": 16.95,
+      "sha256": "4a514f281771cbadb6074c2ddd8758e8bf9bcc1445141946fd97b036ad559dc8"
+    },
+    {
+      "frame": 340,
+      "physics_step": 2040,
+      "time_s": 17.0,
+      "sha256": "eb3db7a537a547ca59728cef05c3370b71832970677c981b9957f8010c2e51bf"
+    },
+    {
+      "frame": 341,
+      "physics_step": 2046,
+      "time_s": 17.05,
+      "sha256": "cda56220007022d9da9779ad98f7089f191796c7020191579c39ea4250b02660"
+    },
+    {
+      "frame": 342,
+      "physics_step": 2052,
+      "time_s": 17.1,
+      "sha256": "40e17e88a183b0996c6c00e4abaccdb13472144d1bafa0f9dc7422a70e7c7d32"
+    },
+    {
+      "frame": 343,
+      "physics_step": 2058,
+      "time_s": 17.15,
+      "sha256": "8682d5529968e83e736c6c4bcc3ec879160b06a245d730b7d391273ef5224a87"
+    },
+    {
+      "frame": 344,
+      "physics_step": 2064,
+      "time_s": 17.2,
+      "sha256": "17c120993d5638f3bb310cf66967b43cb7beaf50de6fbed2b81a7c6194022af0"
+    },
+    {
+      "frame": 345,
+      "physics_step": 2070,
+      "time_s": 17.25,
+      "sha256": "0fa37cdf1df5c8e3bf093f417f79b975e8db6f8ace9b2a5318e4bf83950bb597"
+    },
+    {
+      "frame": 346,
+      "physics_step": 2076,
+      "time_s": 17.3,
+      "sha256": "95664d0da438be4ae82115876e9ada34ba6aec41eb16e22d76cc9fe7854df936"
+    },
+    {
+      "frame": 347,
+      "physics_step": 2082,
+      "time_s": 17.35,
+      "sha256": "4a0100ca672adba3c408b555bd5310f91c86f431db489de924961e2a1a509893"
+    },
+    {
+      "frame": 348,
+      "physics_step": 2088,
+      "time_s": 17.4,
+      "sha256": "55c2348ee08af41ba07566e1a3c17d243d75603a38fa0f047b5063e4a81ce748"
+    },
+    {
+      "frame": 349,
+      "physics_step": 2094,
+      "time_s": 17.45,
+      "sha256": "4e7fea1edcdf287dd726da0b033d886105133a36355a0b93ce8efd737667c36a"
+    },
+    {
+      "frame": 350,
+      "physics_step": 2100,
+      "time_s": 17.5,
+      "sha256": "a5026490fa309370560303acc1e120e3dbfc5eeda469d122caaadb521fb46a2f"
+    },
+    {
+      "frame": 351,
+      "physics_step": 2106,
+      "time_s": 17.55,
+      "sha256": "362aa57e1d7761e3080f18040c87ede0866ca7d29b300ae766cff5bfd630054a"
+    },
+    {
+      "frame": 352,
+      "physics_step": 2112,
+      "time_s": 17.6,
+      "sha256": "e67564fce16e06d4cab9a6e7cc3b2ddcfbf80affe96855e9820bb118b0924d50"
+    },
+    {
+      "frame": 353,
+      "physics_step": 2118,
+      "time_s": 17.65,
+      "sha256": "97c401ad9adf741bce4a36d1ae890886d4777e02e05f800409711dc90f86e168"
+    },
+    {
+      "frame": 354,
+      "physics_step": 2124,
+      "time_s": 17.7,
+      "sha256": "361cba4a9fee313025bc38eeb7c47f5b5eee3136a778d4167e7bcc7aeeef0df4"
+    },
+    {
+      "frame": 355,
+      "physics_step": 2130,
+      "time_s": 17.75,
+      "sha256": "06a770d41efb792a2f277ad3214c845fa7dc415c4a2fec0d3c586c5f2a32e561"
+    },
+    {
+      "frame": 356,
+      "physics_step": 2136,
+      "time_s": 17.8,
+      "sha256": "40de438872cf315dc3dd08e67d080590990b930c3a85018e5fa36a5df5ac5bf7"
+    },
+    {
+      "frame": 357,
+      "physics_step": 2142,
+      "time_s": 17.85,
+      "sha256": "e3b2fe5b1180ad3d3d4ca5b569b8ce584250045fe2f028e872f9413e196b8261"
+    },
+    {
+      "frame": 358,
+      "physics_step": 2148,
+      "time_s": 17.9,
+      "sha256": "577d9bd846903f991def0098f18f71e9f0925e1b9b4909faf3b81e4d97883c8b"
+    },
+    {
+      "frame": 359,
+      "physics_step": 2154,
+      "time_s": 17.95,
+      "sha256": "abb6905a93210adfdaa1c358933f713fbb2b36491ff10fca3c3553650a409651"
+    },
+    {
+      "frame": 360,
+      "physics_step": 2160,
+      "time_s": 18.0,
+      "sha256": "2b0919eb6a06acebfcbbb5c43ce9bb45884e0022810526fde8d880d30fc91db3"
+    },
+    {
+      "frame": 361,
+      "physics_step": 2166,
+      "time_s": 18.05,
+      "sha256": "692c10727a0bf583dea3ef8c18bf3da575ac6c8fe4202519fc7af04009dcb29c"
+    },
+    {
+      "frame": 362,
+      "physics_step": 2172,
+      "time_s": 18.1,
+      "sha256": "3466d9fd9824fde3be83a064060cc663184d55ab0271e64dc550cea24fc96438"
+    },
+    {
+      "frame": 363,
+      "physics_step": 2178,
+      "time_s": 18.15,
+      "sha256": "e030ef0e67f341e1857eafcbbd257b00b087ba91821e69a3b3b2346918ed8b7d"
+    },
+    {
+      "frame": 364,
+      "physics_step": 2184,
+      "time_s": 18.2,
+      "sha256": "33f9e93aad46d90f6e871d62f94528cb590937e0ee38952c76ac691497361d86"
+    },
+    {
+      "frame": 365,
+      "physics_step": 2190,
+      "time_s": 18.25,
+      "sha256": "de5d7eba8298445b0b3019ae4f893bec4677f659c3875c50de0f9495202159e4"
+    },
+    {
+      "frame": 366,
+      "physics_step": 2196,
+      "time_s": 18.3,
+      "sha256": "728b478722f4c7253529995a5523a60c2bf1b69641b753b5bf9d787f498f9c70"
+    },
+    {
+      "frame": 367,
+      "physics_step": 2202,
+      "time_s": 18.35,
+      "sha256": "a6e7c9ee73555c4e9c1d7e4fd65dba4fecff870c4d2270fabf83573b1222a845"
+    },
+    {
+      "frame": 368,
+      "physics_step": 2208,
+      "time_s": 18.4,
+      "sha256": "306b4158ac6c95dcb2754a5ff1e6427287a4b4b424c2d5021b7fa8842eec942e"
+    },
+    {
+      "frame": 369,
+      "physics_step": 2214,
+      "time_s": 18.45,
+      "sha256": "d4db72e507cefae098693e3544c15d4fbb5389a0ec64d97df535913e7949523f"
+    },
+    {
+      "frame": 370,
+      "physics_step": 2220,
+      "time_s": 18.5,
+      "sha256": "ae7c64fca3271b812d7a351909153260cda9598d3892967468e74657fe16c238"
+    },
+    {
+      "frame": 371,
+      "physics_step": 2226,
+      "time_s": 18.55,
+      "sha256": "a67d02cd53c0b860b56d01b857ad8aa25e57d230d63c722b9cff9fc5affe660b"
+    },
+    {
+      "frame": 372,
+      "physics_step": 2232,
+      "time_s": 18.6,
+      "sha256": "097bf48e0f2428b0dec82becc92b3c78dc95a24ecbf161eac06e4c8dc47e643a"
+    },
+    {
+      "frame": 373,
+      "physics_step": 2238,
+      "time_s": 18.65,
+      "sha256": "ad25e3999d98dd819375e5c9cf4a8567fd67a3466fd062cf4a1599eae4f7ece5"
+    },
+    {
+      "frame": 374,
+      "physics_step": 2244,
+      "time_s": 18.7,
+      "sha256": "cc0d791d534bf09b5185a38dc9dc3feb870b85f95df913f5962e8177c1c7d2af"
+    },
+    {
+      "frame": 375,
+      "physics_step": 2250,
+      "time_s": 18.75,
+      "sha256": "e5acc2475ec3843225383472044044276513fc80f674689ca0d0c94b6b4354dc"
+    },
+    {
+      "frame": 376,
+      "physics_step": 2256,
+      "time_s": 18.8,
+      "sha256": "11a1ee70db7b0f8c5d1a82be37b04f3bc0524be4e01e3945cc4b0f9c68eaa8c6"
+    },
+    {
+      "frame": 377,
+      "physics_step": 2262,
+      "time_s": 18.85,
+      "sha256": "059c3612fc6ef6d75e0d5abca53ad189685f318bb9e2b0a71e74d60f3e01c262"
+    },
+    {
+      "frame": 378,
+      "physics_step": 2268,
+      "time_s": 18.9,
+      "sha256": "5c6b3ce4004293759b14e17e385bdd4b8f7b389f8438ad434fce3379ec35b694"
+    },
+    {
+      "frame": 379,
+      "physics_step": 2274,
+      "time_s": 18.95,
+      "sha256": "34e775830af2a47880e724ca217f78ec4b9086c0d266abb4aee78499417b163b"
+    },
+    {
+      "frame": 380,
+      "physics_step": 2280,
+      "time_s": 19.0,
+      "sha256": "af54f2f1ff3ea84063c94c4c4dbeb9cc5c89baa52a931099f84fa8d13f62025c"
+    },
+    {
+      "frame": 381,
+      "physics_step": 2286,
+      "time_s": 19.05,
+      "sha256": "6586e9baa01dc35c89a4668e4dd56d1b888d693c5329cdb76a8b7275fade4f35"
+    },
+    {
+      "frame": 382,
+      "physics_step": 2292,
+      "time_s": 19.1,
+      "sha256": "ca616460da1971074f5134ffa98b43e1f0fa5162b262a58d384ca2b48c2d0137"
+    },
+    {
+      "frame": 383,
+      "physics_step": 2298,
+      "time_s": 19.15,
+      "sha256": "37d339b4fe76b9064adbfe3a42a0c284452fa58d6c511d584738e5b2d3ccc9d9"
+    },
+    {
+      "frame": 384,
+      "physics_step": 2304,
+      "time_s": 19.2,
+      "sha256": "48af86e6a92ba6f1dea2de4d81a95723529b434e7e64e5ed21a034b7599b28eb"
+    },
+    {
+      "frame": 385,
+      "physics_step": 2310,
+      "time_s": 19.25,
+      "sha256": "c6c7325f0bd880ea143d748d201bc0eb59b2780a1be419e90ff589c39b89f69b"
+    },
+    {
+      "frame": 386,
+      "physics_step": 2316,
+      "time_s": 19.3,
+      "sha256": "5ff3b7e527cbe10be99ed564f92d82db8b71686627a1d0c8be4bbf3606b9ed50"
+    },
+    {
+      "frame": 387,
+      "physics_step": 2322,
+      "time_s": 19.35,
+      "sha256": "fd5ce3349f57bcf6a86a23e6dc1856167efa4b9f16c1030b61e344ef43e4b0c4"
+    },
+    {
+      "frame": 388,
+      "physics_step": 2328,
+      "time_s": 19.4,
+      "sha256": "a5ed3abd16708c08674b753d9f0c9c427bed1a7681bfec5d15d4a7c667ef7e94"
+    },
+    {
+      "frame": 389,
+      "physics_step": 2334,
+      "time_s": 19.45,
+      "sha256": "0d2dacb158a7f63253f59d2c575641a62189e251686022ce9ab3602427f3009d"
+    },
+    {
+      "frame": 390,
+      "physics_step": 2340,
+      "time_s": 19.5,
+      "sha256": "600966bb861f33a6fddb8885a67fed99dbb1295cdf69e91bb64553d6afac3c62"
+    },
+    {
+      "frame": 391,
+      "physics_step": 2346,
+      "time_s": 19.55,
+      "sha256": "4fda4a4eb5647919b2f07cf7e5e9772dc5fb3f247eb40c9c9ccc01761c35015b"
+    },
+    {
+      "frame": 392,
+      "physics_step": 2352,
+      "time_s": 19.6,
+      "sha256": "7a30521d085cf22d37ddcb6299039580dc62b773a00e45cc81e1774d1d836323"
+    },
+    {
+      "frame": 393,
+      "physics_step": 2358,
+      "time_s": 19.65,
+      "sha256": "6dcd4193f631f30ccf389e61008460d0bfe478356d3cc69dea3afd7ff05f5b9d"
+    },
+    {
+      "frame": 394,
+      "physics_step": 2364,
+      "time_s": 19.7,
+      "sha256": "6bb496d84533bf9f569c30b8cf528b4b8b26475c372d28529a036141bebcc0e8"
+    },
+    {
+      "frame": 395,
+      "physics_step": 2370,
+      "time_s": 19.75,
+      "sha256": "a9a399f1e98f0510ccf9743a750752367cfb2e46388f00d4ca4974aebe6af8d7"
+    },
+    {
+      "frame": 396,
+      "physics_step": 2376,
+      "time_s": 19.8,
+      "sha256": "b176993c86580a44ac824a2811bb5f4968d596f5d066268a531150290c418a43"
+    },
+    {
+      "frame": 397,
+      "physics_step": 2382,
+      "time_s": 19.85,
+      "sha256": "e205c477719d6d5b08916f4d1dde5b1833e15b11b8fce6047da31bed1851c609"
+    },
+    {
+      "frame": 398,
+      "physics_step": 2388,
+      "time_s": 19.9,
+      "sha256": "ae0a1db9eb1905d6ee6f64839d0427926692c24f91c1280cb4fae3d73fed2de1"
+    },
+    {
+      "frame": 399,
+      "physics_step": 2394,
+      "time_s": 19.95,
+      "sha256": "60ab5085370bf6d82670a64c8a5fff00124675ffef71e961cd064cf942079f9f"
+    },
+    {
+      "frame": 400,
+      "physics_step": 2400,
+      "time_s": 20.0,
+      "sha256": "8479a8e7697965ee4acd0a31467158f4ca0fc5a602ff1b419ffaf161bcd63fee"
+    },
+    {
+      "frame": 401,
+      "physics_step": 2406,
+      "time_s": 20.05,
+      "sha256": "6c2ec72e665288dfa27f1b54375929a3f0ce065839210b700388479b95640066"
+    },
+    {
+      "frame": 402,
+      "physics_step": 2412,
+      "time_s": 20.1,
+      "sha256": "bfce27337afedf0b7b5af54bbdd40bb54eee148cc8babbcc8256f3765ac931f9"
+    },
+    {
+      "frame": 403,
+      "physics_step": 2418,
+      "time_s": 20.15,
+      "sha256": "329fb6a06f2d4e622d4195ac37f506c5daae2b1ebbc4c1b609ff2ef549f8598d"
+    },
+    {
+      "frame": 404,
+      "physics_step": 2424,
+      "time_s": 20.2,
+      "sha256": "e750dce02adee8dbf871f6b65e72055f9001929547c0cba80c406cdd2f3a86e2"
+    },
+    {
+      "frame": 405,
+      "physics_step": 2430,
+      "time_s": 20.25,
+      "sha256": "7f272d4b607ba86fe98176a55eb4e6758b0b1d7186b636020e8171fc4eec70d0"
+    },
+    {
+      "frame": 406,
+      "physics_step": 2436,
+      "time_s": 20.3,
+      "sha256": "c6b26326a765a1dc00eab15006818610c503ccb12f05bce11f49629f25295e64"
+    },
+    {
+      "frame": 407,
+      "physics_step": 2442,
+      "time_s": 20.35,
+      "sha256": "13db9f65d53648082032125849f103a495e6bba272d30b66ec69afcf52b39388"
+    },
+    {
+      "frame": 408,
+      "physics_step": 2448,
+      "time_s": 20.4,
+      "sha256": "737afcd5bda018511bb7a9c0a35ab2873393ceb151d0b96abfae07f0896643f6"
+    },
+    {
+      "frame": 409,
+      "physics_step": 2454,
+      "time_s": 20.45,
+      "sha256": "e55dd0dccf1c6ffc518203cef245a0badadbd2807507a635e34769775c445f1a"
+    },
+    {
+      "frame": 410,
+      "physics_step": 2460,
+      "time_s": 20.5,
+      "sha256": "422b9d6c7fe17b110f1fc79e0fae4df0870956b45263131b3d9cf9046b011522"
+    },
+    {
+      "frame": 411,
+      "physics_step": 2466,
+      "time_s": 20.55,
+      "sha256": "3323cb0b59e79909cbcb27c05196c0ef9ee87ca0eab9799e78f077bb459078f8"
+    },
+    {
+      "frame": 412,
+      "physics_step": 2472,
+      "time_s": 20.6,
+      "sha256": "17297f8569f0840d8a8d926d7e3619f3b739e07089048c5150679ac10fcf4673"
+    },
+    {
+      "frame": 413,
+      "physics_step": 2478,
+      "time_s": 20.65,
+      "sha256": "c134f367f4fafd380b40be7a408f9fe646d2f7c15c9575bd3124917af1f9aa12"
+    },
+    {
+      "frame": 414,
+      "physics_step": 2484,
+      "time_s": 20.7,
+      "sha256": "6427b7fa840726bf4beb5629bf20721ec14d71e4e25bf0646667c8a66c2e7acc"
+    },
+    {
+      "frame": 415,
+      "physics_step": 2490,
+      "time_s": 20.75,
+      "sha256": "0953e55c5bdedb309bdf91732eaaf3d14292f0ab7cd9a40acf100748f0cea74c"
+    },
+    {
+      "frame": 416,
+      "physics_step": 2496,
+      "time_s": 20.8,
+      "sha256": "c64354aad6ad10d87a12b5e14617e1e41ff3c3b5d74725d25a00a32fb64d7cf4"
+    },
+    {
+      "frame": 417,
+      "physics_step": 2502,
+      "time_s": 20.85,
+      "sha256": "009bab2fcc0cbe08fbce6a1d93584269719f3d84554890af596fcf2df95f33a7"
+    },
+    {
+      "frame": 418,
+      "physics_step": 2508,
+      "time_s": 20.9,
+      "sha256": "1248d14344054786e01ecda680af31754791e464408cc88a13d72def947aee5c"
+    },
+    {
+      "frame": 419,
+      "physics_step": 2514,
+      "time_s": 20.95,
+      "sha256": "154b1854a484c58df91c175e3fbc1b7f1b68bc4c9de0810d9c3ae048279f7c15"
+    },
+    {
+      "frame": 420,
+      "physics_step": 2520,
+      "time_s": 21.0,
+      "sha256": "6217a56689c1ae43ed7d33f9a4636d8793aa95469bf46b341ce3e4e9069fc282"
+    },
+    {
+      "frame": 421,
+      "physics_step": 2526,
+      "time_s": 21.05,
+      "sha256": "3036ac9835f7e4500381f6e3c8dfe9b42cb8c2e3db2b7ac0db0d184cf23b6753"
+    },
+    {
+      "frame": 422,
+      "physics_step": 2532,
+      "time_s": 21.1,
+      "sha256": "247e0974a1a4a3473d9a08e8e843dfadf511f8f0edc9c643d760512edd7b4cd0"
+    },
+    {
+      "frame": 423,
+      "physics_step": 2538,
+      "time_s": 21.15,
+      "sha256": "129506cb0de06abc8ed79fd4a6758cdd85265afc3339e0963a788512ea3c7eb4"
+    },
+    {
+      "frame": 424,
+      "physics_step": 2544,
+      "time_s": 21.2,
+      "sha256": "9348919ffc9168c039124dc8353cda7a00a27ed9618bfeb59b34948879ab2ebc"
+    },
+    {
+      "frame": 425,
+      "physics_step": 2550,
+      "time_s": 21.25,
+      "sha256": "e32c866785d0244fbe03c99d705d526a54b4d88644c249a88f90736cc1b868a4"
+    },
+    {
+      "frame": 426,
+      "physics_step": 2556,
+      "time_s": 21.3,
+      "sha256": "e53f7126971b26f94437fa3bee347a31c08c0d6d27b513e58ac326defde5fa87"
+    },
+    {
+      "frame": 427,
+      "physics_step": 2562,
+      "time_s": 21.35,
+      "sha256": "e25c5c66dfeb7d9eb394a00164b633beff04dd2aa22efb3d9057122d2cb7a1dd"
+    },
+    {
+      "frame": 428,
+      "physics_step": 2568,
+      "time_s": 21.4,
+      "sha256": "bd26a1d16c73c86422ba0e8c74f3256db79d02cad1d4d8ed944280a977955b0b"
+    },
+    {
+      "frame": 429,
+      "physics_step": 2574,
+      "time_s": 21.45,
+      "sha256": "82b62ad6eec7f4681afa9b2d1bd36de8ddbde6d20df05d0be88e2df732e45d2f"
+    },
+    {
+      "frame": 430,
+      "physics_step": 2580,
+      "time_s": 21.5,
+      "sha256": "49f81c84ea23d7ecccdda98c9ffe734f41411a10fa6b5e83d69fa745d4833121"
+    },
+    {
+      "frame": 431,
+      "physics_step": 2586,
+      "time_s": 21.55,
+      "sha256": "475743a89bd24d5cfda021bdd4b5ccb24ac5198d46d8c0db8fe51f1a38ad59d5"
+    },
+    {
+      "frame": 432,
+      "physics_step": 2592,
+      "time_s": 21.6,
+      "sha256": "9dc823748bda17fc9a5eba278043a002ea00ba9fd70bea28d6525cb0b51ee5e2"
+    },
+    {
+      "frame": 433,
+      "physics_step": 2598,
+      "time_s": 21.65,
+      "sha256": "8b2440f90c5daa8fdf957f52ae735f4905d818cbbf23e9a1e5d1c3db81ab6074"
+    },
+    {
+      "frame": 434,
+      "physics_step": 2604,
+      "time_s": 21.7,
+      "sha256": "0794a3a3acb9126f7da38f442058415a0bc7205fa1d0020f6f0ab437de96f5f6"
+    },
+    {
+      "frame": 435,
+      "physics_step": 2610,
+      "time_s": 21.75,
+      "sha256": "218162fa8b536305bddf30459a29e0fb66d21ffeca0586acf059c489c8940d7e"
+    },
+    {
+      "frame": 436,
+      "physics_step": 2616,
+      "time_s": 21.8,
+      "sha256": "2c974c7ac6220d26878f0ac713368c1dfd103f64ebf152cbb491b28e50db9165"
+    },
+    {
+      "frame": 437,
+      "physics_step": 2622,
+      "time_s": 21.85,
+      "sha256": "08b7ab35bf363d71a34f72810408e680b7f64c6566f22e905449b8293684fb3f"
+    },
+    {
+      "frame": 438,
+      "physics_step": 2628,
+      "time_s": 21.9,
+      "sha256": "9c13f9b0ba19adbc50342a9acc9c61508757fe2f95e1ed39b2e6dd34abad9b4a"
+    },
+    {
+      "frame": 439,
+      "physics_step": 2634,
+      "time_s": 21.95,
+      "sha256": "c4072258cb80d094d4628174cfd03ab1688948cfe569368ba5d6378d69b6cd7c"
+    },
+    {
+      "frame": 440,
+      "physics_step": 2640,
+      "time_s": 22.0,
+      "sha256": "29a3766ac017594748bef821ea24a0a18412b1a345e7a11d33131fda7cc43bdd"
+    },
+    {
+      "frame": 441,
+      "physics_step": 2646,
+      "time_s": 22.05,
+      "sha256": "04c4a90b5a63e34b6139dc3dde58e8eb42283c3cf399a8231477e0b4e9ddbc78"
+    },
+    {
+      "frame": 442,
+      "physics_step": 2652,
+      "time_s": 22.1,
+      "sha256": "400ee49efd26cc5b2ed4a643b369000e296bb0b659c8e071b255b4261d9806c2"
+    },
+    {
+      "frame": 443,
+      "physics_step": 2658,
+      "time_s": 22.15,
+      "sha256": "e67c9121985e17b5b5834b09f06ca7bb93aa99cbc5dae5a002f6725d9cc30ffa"
+    },
+    {
+      "frame": 444,
+      "physics_step": 2664,
+      "time_s": 22.2,
+      "sha256": "2a2137f7d1361309fae192f8b024b5ef56f637057203d24484f4c5bdaebb0b1c"
+    },
+    {
+      "frame": 445,
+      "physics_step": 2670,
+      "time_s": 22.25,
+      "sha256": "9e6adc7c7389656c51c371dd612e4a5d6d60d1526cfed61cb24805de30c1d61e"
+    },
+    {
+      "frame": 446,
+      "physics_step": 2676,
+      "time_s": 22.3,
+      "sha256": "0b50a829c699359f9be8069ad4b2e4ada5ebe89612c8c6ff4854e7a1d63e0f6b"
+    },
+    {
+      "frame": 447,
+      "physics_step": 2682,
+      "time_s": 22.35,
+      "sha256": "fba58933dcce8d5b4ee22ddaf08172ba683bd45060def1bcea94541b143c2caf"
+    },
+    {
+      "frame": 448,
+      "physics_step": 2688,
+      "time_s": 22.4,
+      "sha256": "3fdb976a524d96540295df51b542e21cac764d2788cf8c1caf6825f539120430"
+    },
+    {
+      "frame": 449,
+      "physics_step": 2691,
+      "time_s": 22.425,
+      "sha256": "6b885e6642d3d095c52021fd00351b149840f9efa071981659dc81220f6218b7"
+    },
+    {
+      "frame": 450,
+      "physics_step": 2691,
+      "time_s": 22.425,
+      "sha256": "9deae48ec43bbb6a5fbef20daeadebf15320d386e8a8d87d8e85f27c27950f93"
+    }
+  ],
+  "scope": "Fixed-base G1, privileged-state IK and native friction grasp; no assistance, attachment, object pose writes, learned policy, or geometry randomization.",
+  "verified_success": false,
+  "artifact_sha256": {
+    "global_contacts.json.gz": "93f0d79b2c8bf716b69bf0927493a12dc911433656444f57285fe4980a8ea6a2",
+    "contact_events.json.gz": "86941abda9f87ce624b083318e5f98c6d47238721b34d2a20fdf43411f8901d0",
+    "peak.png": "21d068308fcd1ae6d6c8e3a597eb741fc630877b102cc7f1979e6459d30b7da7",
+    "commands.json.gz": "3b012898937d13782b96c29a4d9e758e868f0ef315b484fe403ea094d350c755",
+    "rollout.mp4": "aca7f4f3b9db224df663653fde49db590d40d45f08c09c41e425ea9cf93240c1",
+    "final.png": "d34ae356ddc7eac3501abecf2929b8c442b4445d187f580e6edd6e1c8ded3e96",
+    "trace.json.gz": "6712aa8b023364b3a474c96e2f0923b38b9f13aa15248235052c5b8849916249",
+    "initial.png": "274f7db1268150ba5823a0ab9b31ec47e8eeaad17c8b4b630eaac6eabe4bdfd1",
+    "physics_clock.json.gz": "b39a9bcdc9f76355c946811ce52eb6ff548bcabdd85795fc73d85db0deabcddd"
+  }
+}

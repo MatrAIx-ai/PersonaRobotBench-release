@@ -1,0 +1,352 @@
+{
+  "version": "autsl_cry_humanoid_v1",
+  "family": "point_stroke_down",
+  "form": "aglamak",
+  "scope": "Scoped AGLAMAK (cry, Turkish Sign Language) components on the welded G1 torso and right arm with the mounted Sharpa hand: the index tip of an index-led hand laid on the eye site of the dominant side, then lowered by at least 3 cm in that handshape, with a stable end. Contact is geometric (the index tip against the head collider, in front of the face visor). Not complete TID recognition, the second eye and the middle finger of the dictionary entry, nonmanual production or source-motion fidelity.",
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer5_sample51",
+    "user_id": "signer5",
+    "semantic_action": "cry",
+    "variation_id": null
+  },
+  "scene": {
+    "face_visor": "face_visor_v1",
+    "extra_sites": [
+      "eye_right"
+    ]
+  },
+  "source_labels": {
+    "class_id": 7,
+    "turkish_gloss": "aglamak",
+    "language": "Turkish Sign Language (TID)"
+  },
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "paraphrase": true,
+    "same_text_for_every_persona_condition": true,
+    "text": "AGLAMAK (cry) is one-handed, made with the dominant right hand. Handshape: the index finger straight, the ring and little fingers closed; the middle finger may be straight beside the index, as in the dictionary entry, or closed, as in the independent examples. The index tip is laid at the eye on the dominant side; then it is drawn down the cheek, like a tear. The dictionary entry touches the fingertips of the index and middle finger to the eyes and lowers them. In the independent same-sign example the tip of the index rests at the outer corner of the eye, runs down the cheek and stops beside the mouth.",
+    "sources": [
+      {
+        "id": "tid_meb_dictionary_2015",
+        "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+        "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+        "entry": {
+          "headword": "AĞLAMAK",
+          "pdf_page": 28,
+          "printed_page": 13,
+          "text_tr": "Sağ el yüz hizasında, işaret parmağı ve orta parmak açık diğer parmaklar kapalıdır. Parmak uçları gözlere değdirildikten sonra aşağı indirilir.",
+          "text_en": "The right hand is at face level, the index and the middle finger open, the other fingers closed. After the fingertips have touched the eyes they are lowered."
+        },
+        "use": "One hand at face level, index and middle finger open, the fingertips touched to the eyes and then lowered. The four AUTSL examples viewed use the index finger alone, at the eye of the dominant side, and draw it down the cheek to the level of the mouth."
+      },
+      {
+        "id": "calibration_235_source_frames",
+        "sample_id": "signer2_sample80",
+        "clip_id": 235,
+        "signer_id": "signer2",
+        "variation_id": null,
+        "video_sha256": "28045f810d560c27e5d32aec01c50ba75fbac7d1089e890338685c152a17d25a",
+        "use": "Independent same-sign example by another signer. Not the held-out query."
+      }
+    ]
+  },
+  "calibration": {
+    "clip_id": 235,
+    "sample_id": "signer2_sample80",
+    "signer_id": "signer2",
+    "variation_id": null,
+    "report": "reports/v2d_sign_development_20261113/sign_development_clip295.json",
+    "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the handshape, the contact at the eye and the timing from the frames; the drop of the fingertip and its sideways change from the example's packaged retarget (which does not reproduce the contact); the contact band follows the G1 head."
+  },
+  "criteria": {
+    "handshape": "index_led",
+    "finger_extension_max_rad": 0.35,
+    "finger_mcp_flexion_min_rad": 1.05,
+    "finger_pip_flexion_min_rad": 1.05,
+    "contact_site": "eye_right",
+    "contact_point": "index_tip",
+    "contact_normal_band_m": [
+      -0.006,
+      0.012
+    ],
+    "contact_lateral_max_m": 0.025,
+    "contact_min_s": 0.05,
+    "stroke_max_s": 3.0,
+    "stroke_drop_min_m": 0.03,
+    "stroke_lateral_dominance_min": 1.0,
+    "penetration_max_m": 0.01,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1
+  },
+  "control_placement": {
+    "point": "index_tip",
+    "start": "eye_right",
+    "end": "cheek_right",
+    "side_site": "nose",
+    "wrong_start": "chin",
+    "wrong_end": "chest",
+    "location": "neutral_space_chin_height",
+    "orientation": "index_across_palm_down",
+    "low_location": "neutral_space_chest_height"
+  },
+  "threshold_provenance": {
+    "handshape": "Dictionary: index and middle finger open, the others closed. The four examples open the index alone. Scored as index-led, which both satisfy: the index straight (bent at most 0.35 rad at the knuckle and the middle joint), the ring and little fingers closed (at least 1.05 rad at both); the middle finger and the thumb are not scored.",
+    "place": "Dictionary: the fingertips are touched to the eyes; the examples lay the index tip at the outer corner of the eye on the dominant side. Scored at the eye_right site of the G1: the head collider point 3 cm to the dominant side of the nose line and 0.16 m above the shoulder line (the nose site lies at 0.14 m, the forehead site at 0.20 m), in the open face window of the released mesh, where the face visor is the visible surface 8 mm behind it. The index tip within the contact band of the one-site contact signs (6 mm inside to 12 mm outside the collider surface, at most 2.5 cm to the side) for at least 0.05 s (the example rests about 0.2 s). One eye is scored, as in the examples.",
+    "stroke": "Dictionary: then lowered; the examples draw the fingertip down the cheek to beside the mouth. The index tip at least 3 cm below its highest position during the contact (the example's retarget: 6 to 7 cm; on the G1 face the cheek site lies 4 cm below the eye site, the chin site 7 cm), its sideways change at most the drop itself (down more than across; the example runs from the outer corner of the eye in toward the mouth, up to 0.84 of its drop in the retarget), within 3 s of the contact (the example takes 0.5 s), the handshape kept. Whether the fingertip stays on the cheek is not scored: the entry only lowers it.",
+    "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+  },
+  "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the index tip of an index-led hand on the eye_right site, then, within stroke_max_s, the index tip at least stroke_drop_min_m below where it lay, with little sideways change, the handshape held until then, and a stable end. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "The exact-source frozen persona criteria are retained with their original hashes. Native geometry/ready-state transfer is unproven; persona remains pending and is not scored by this development task.",
+  "user_history": [
+    {
+      "sample_id": "signer5_sample383",
+      "semantic_action": "sister",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "d233e4504f2664f1c9211b3e70266ea9904014533bebe332609ec4e4333dfede"
+    },
+    {
+      "sample_id": "signer5_sample444",
+      "semantic_action": "sister",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "036319218a837042272fbfeb87972f087d0ed7c0df608de6fe463d5be4d46ce1"
+    },
+    {
+      "sample_id": "signer5_sample2",
+      "semantic_action": "hurry",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "eeba0b47f76994651e7bec3734d2abf2d0f9b7533f75438342aa22234515a6dd"
+    },
+    {
+      "sample_id": "signer5_sample149",
+      "semantic_action": "hurry",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "18876dd829617efcb490ebe1e00345e9cf0fbbc7510f7acd18a488704bfc68c8"
+    },
+    {
+      "sample_id": "signer5_sample109",
+      "semantic_action": "hungry",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "19c83e885f3f3a6df932078afc40cbbec3f1cdb814d28a07bd705e8ee363683a"
+    },
+    {
+      "sample_id": "signer5_sample213",
+      "semantic_action": "hungry",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "032dabec100f917c86f1788b378ca8b8fcc8894e3fc52a711b5f7aa11ed39cf4"
+    },
+    {
+      "sample_id": "signer5_sample189",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "ba5a68e5ae6ccb0db522b12c050cfe067eeb53d7b54f3d1d6377146c56a79384"
+    },
+    {
+      "sample_id": "signer5_sample232",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "70e05d2783c4f343901239afdefd5a5949c4addc17470a0fdd480d9d82a456d6"
+    },
+    {
+      "sample_id": "signer5_sample226",
+      "semantic_action": "brother",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "f5a0db9efbb2661ee1d92c5cc6c86ed0dbebaed926684890249f0c776a87a496"
+    },
+    {
+      "sample_id": "signer5_sample236",
+      "semantic_action": "brother",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "bffccf782674569dbb5db1d736029c403b86a9ec195bafe2e25c478dcbe20b74"
+    },
+    {
+      "sample_id": "signer5_sample20",
+      "semantic_action": "tree",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "dc0f2552411466ee4b6ce81b72bb9b52860401532d905db23774711498bfeebf"
+    },
+    {
+      "sample_id": "signer5_sample426",
+      "semantic_action": "tree",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "b1e1b7b6d65150c5d26eb660081e6cb542fabe111aacc122f185ffa89e802d23"
+    },
+    {
+      "sample_id": "signer5_sample111",
+      "semantic_action": "heavy",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "5ce582130673c807e51d3bd72700f967a0636bf5c6279f35e4c260c8f3e8bc5a"
+    },
+    {
+      "sample_id": "signer5_sample153",
+      "semantic_action": "heavy",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "a952cb931f2d2d2cae6389f5ce8e874f807d96558539697a104fb38b9464bbea"
+    },
+    {
+      "sample_id": "signer5_sample7",
+      "semantic_action": "family",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "b3c40e2267f472ee97272428953d1dd481dc721510a5823d489692ebb2dc566f"
+    },
+    {
+      "sample_id": "signer5_sample43",
+      "semantic_action": "family",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "be909fc34fdcff5c4216d6b4ce40777df7b04d22eeeb8f96e4f1797ad7a9fe08"
+    },
+    {
+      "sample_id": "signer5_sample38",
+      "semantic_action": "wise",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "452775408e428180cc93c18f738864658ff499e302e01081a7ae0016289d3c8f"
+    },
+    {
+      "sample_id": "signer5_sample169",
+      "semantic_action": "wise",
+      "signer_id": "signer5",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "e9961110feb950314f0125468e0fff4e75cf4294741c9a750b91ee3dbed1bc2b"
+    }
+  ],
+  "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+  "excluded_policy_inputs": [
+    "Query video",
+    "Query target trajectory",
+    "Calibration trajectory",
+    "Unreleased demographics",
+    "Recording conditions as persona",
+    "Inferred/completed fingers as ground truth",
+    "Calibration source video or frames"
+  ],
+  "source_persona_evaluation": "PENDING_SOURCE_PERSONA_ADAPTER",
+  "controls_required": {
+    "positive": "PASS",
+    "positive_two_fingers": "PASS",
+    "no_action": "FAIL",
+    "touch_only": "FAIL",
+    "stroke_without_contact": "FAIL",
+    "upward_stroke": "FAIL",
+    "sideways_stroke": "FAIL",
+    "wrong_start": "FAIL",
+    "wrong_handshape_5": "FAIL"
+  },
+  "design_exposure": "The coding agent viewed source frames of clips 235, 255, 275, 295 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (216) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+  "source_persona_applicability": {
+    "status": "FROZEN_PENDING_ADAPTER",
+    "evaluation_track": "TASK_AND_SOURCE_PERSONA",
+    "retained_for_evaluation": true,
+    "retained_source_persona_criteria": [
+      {
+        "kind": "source_persona",
+        "status": "IMPLEMENTED_CANDIDATE",
+        "paths": [
+          "reports/v2d_tasks/interface_snapshots/20261106/clip_295/criteria.json"
+        ],
+        "scorer": "scripts/v2d_persona_contract.py",
+        "scope": "Consistency with independent same-user support; not proof of identity-specific style."
+      }
+    ],
+    "evidence": [
+      {
+        "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_295/criteria.json",
+        "sha256": "6a068f33c205ee398d52df64d3d953c121caf658aa56dd957ae2007bd0b1e754",
+        "status": "FROZEN",
+        "binding": {
+          "query_id": "signer5_sample51",
+          "source_dataset": "autsl",
+          "source_record_sha256": "9dea788823f73d547671f8ee39b1ce8d90025dd94e2e4a67d2f9cdadc2962b75",
+          "source_subject_id": "signer5",
+          "user_id": "signer5"
+        },
+        "constraint_count": 1
+      }
+    ],
+    "current_native_sign_persona_scorer_available": false,
+    "frozen_criterion_dropped": false,
+    "scope": "Task binding only. Existing persona criteria retain their original scene/neutral trace and remain pending a compatible scorer."
+  },
+  "evaluation_scope": {
+    "scope": "DEVELOPMENT_ONLY",
+    "independent_holdout": false,
+    "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+    "query_in_declared_design_exposure": true,
+    "calibration_same_query": false,
+    "calibration_same_user": false,
+    "design_exposure_clip_ids": [
+      235,
+      255,
+      275,
+      295
+    ],
+    "new_query_media_inspected": false,
+    "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+  },
+  "source_binding_derivation": {
+    "generator": "scripts/bind_sign_development_contracts.py",
+    "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+    "template_contract": "configs/tasks/autsl_cry_humanoid_v1_clip216.json",
+    "template_contract_sha256": "f533f9892398e5f0d05a55db0e176f9d6bee9697800b05eedc63114566311a7a",
+    "historical_calibration_report": "reports/autsl_sign/cry_v1_clip216_calibration.json",
+    "historical_calibration_report_sha256": "eff943dd1e51035e0736b84064521270ce0cbe36b114da9d6eee4f0c14af2f71",
+    "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+  },
+  "native_adapter": {
+    "id": "cry_native_task_equivalence_v1",
+    "clip_id": 295,
+    "qualification": {
+      "path": "reports/v2d_sign_development_20261113/cry255_native_qualification.json",
+      "sha256": "3b29e793a7358194ee658ee66ba6dc74dc4dd504f05c1e6a19abf77a22dfba36"
+    },
+    "anchor_clip_id": 255,
+    "admission": "TASK_MECHANICS_EQUIVALENCE_ONLY",
+    "target_success_inherited": false,
+    "source_persona_score_inherited": false
+  }
+}

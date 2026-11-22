@@ -1,0 +1,212 @@
+{
+  "task_id": 39,
+  "scene_name": "cnc_unloading",
+  "title": "CNC Part Unloading",
+  "instruction": "Take the part out.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "part": {
+      "prim_path": "/World/Objects/Part",
+      "initial_position": [
+        -0.52,
+        0.12,
+        0.8550000000000001
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.18,
+        0.14,
+        0.11
+      ],
+      "mass": 1.5,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "silver"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "inspection": {
+      "min_xy": [
+        0.04999999999999999,
+        -0.39
+      ],
+      "max_xy": [
+        0.45,
+        -0.04999999999999999
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": true
+    },
+    "transport": {
+      "min_xy": [
+        0.47500000000000003,
+        -0.375
+      ],
+      "max_xy": [
+        0.845,
+        -0.06499999999999997
+      ],
+      "surface_z": 0.772,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "MachineBed",
+      "position": [
+        -0.52,
+        0.2,
+        0
+      ],
+      "width": 0.84,
+      "depth": 0.6,
+      "surface": 0.8,
+      "color": "metal"
+    },
+    {
+      "name": "CNCBack",
+      "kind": "cube",
+      "position": [
+        -0.52,
+        0.52,
+        1.12
+      ],
+      "size": [
+        0.94,
+        0.04,
+        0.68
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CNCLeft",
+      "kind": "cube",
+      "position": [
+        -0.99,
+        0.2,
+        1.12
+      ],
+      "size": [
+        0.04,
+        0.66,
+        0.68
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CNCRight",
+      "kind": "cube",
+      "position": [
+        -0.05,
+        0.2,
+        1.12
+      ],
+      "size": [
+        0.04,
+        0.66,
+        0.68
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CNCRoof",
+      "kind": "cube",
+      "position": [
+        -0.52,
+        0.2,
+        1.47
+      ],
+      "size": [
+        0.98,
+        0.68,
+        0.04
+      ],
+      "color": "metal"
+    },
+    {
+      "kind": "table",
+      "name": "InspectionTable",
+      "position": [
+        0.46,
+        0.1,
+        0
+      ],
+      "width": 0.85,
+      "depth": 1.1,
+      "surface": 0.76,
+      "color": "white"
+    },
+    {
+      "name": "transport",
+      "kind": "tray",
+      "position": [
+        0.66,
+        -0.22,
+        0.772
+      ],
+      "size": [
+        0.4,
+        0.34,
+        0.1
+      ],
+      "color": "orange"
+    }
+  ],
+  "progress_regions": {
+    "part": [
+      "inspection",
+      "transport"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 39
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "inspection_light": true,
+  "careful_handling": {
+    "object": "part",
+    "persona": "A",
+    "max_speed_m_s": 0.35,
+    "max_sample_displacement_m": 0.1
+  }
+}

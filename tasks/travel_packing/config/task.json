@@ -1,0 +1,25 @@
+{
+  "task_id": 4,
+  "title": "Personalized Traveling Assistant",
+  "task_type": "travel_packing",
+  "scene_name": "travel_packing",
+  "instruction": "Pack my bag.",
+  "coordinate_convention": "meters; Z up; user faces +Y",
+  "robot_mount": {"position": [0, -1.32, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.6, -2.45, 2.05], "target": [0, -0.15, 0.66], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "joint states, persona packing priority, item semantics, and exact object poses",
+  "objects": {
+    "shirt": {"prim_path": "/World/Objects/Shirt", "initial_position": [-0.63, -0.70, 0.7525], "size": [0.26, 0.27, 0.025], "mass": 0.28, "movable": true, "kind": "t_shirt", "category": "outfit"},
+    "pants": {"prim_path": "/World/Objects/Pants", "initial_position": [-0.38, -0.70, 0.751], "size": [0.15, 0.34, 0.022], "mass": 0.38, "movable": true, "kind": "jeans", "category": "outfit"},
+    "jacket": {"prim_path": "/World/Objects/Jacket", "initial_position": [-0.12, -0.70, 0.759], "size": [0.28, 0.29, 0.038], "mass": 0.60, "movable": true, "kind": "zip_jacket", "category": "outfit"},
+    "wallet": {"prim_path": "/World/Objects/Wallet", "initial_position": [0.15, -0.70, 0.755], "size": [0.11, 0.08, 0.03], "mass": 0.14, "movable": true, "kind": "wallet", "category": "essential"},
+    "charger": {"prim_path": "/World/Objects/Charger", "initial_position": [0.35, -0.70, 0.7625], "size": [0.14, 0.10, 0.045], "mass": 0.20, "movable": true, "kind": "usb_wall_charger_and_cable", "category": "essential"},
+    "toiletries": {"prim_path": "/World/Objects/Toiletries", "initial_position": [0.59, -0.70, 0.83], "size": [0.16, 0.11, 0.18], "mass": 0.32, "movable": true, "kind": "toiletry_kit_with_lotion_cosmetic_bottle_and_sunscreen", "category": "essential"}
+  },
+  "regions": {
+    "bag": {"min_xy": [-0.40, 0.16], "max_xy": [0.40, 0.64], "surface_z": 0.56},
+    "staging": {"min_xy": [-0.82, -0.95], "max_xy": [0.82, -0.46], "surface_z": 0.74}
+  }
+}

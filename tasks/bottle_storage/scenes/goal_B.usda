@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @bottle_storage_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Wine"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.45, 0.068, 0.9542)
+        }
+
+        over "OliveOil"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.02, 0.068, 0.8205)
+        }
+
+        over "Soda"
+        {
+            quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
+            double3 xformOp:translate = (-0.49, 0.052, 0.7197)
+        }
+    }
+}
+

@@ -1,0 +1,161 @@
+{
+ "version": "wlasl_before_humanoid_v1",
+ "family": "location_hold",
+ "form": "before",
+ "scope": "Scoped BEFORE (one-handed variation 0) components on the welded G1 torso and right arm with the mounted Sharpa hand: a 10 hand (fist, thumb extended) held still in front of the right shoulder, at the shoulder, palm toward the body and thumb up, then a stable end. Not complete ASL recognition, the two-handed citation form, body contact at the shoulder (seen in one example only), the backward direction of the thumb, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "05728",
+  "user_id": "32",
+  "semantic_action": "before",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "BEFORE, in the released variation-0 form, is made with the dominant right hand alone. Handshape 10: a fist with the thumb extended up, away from the fist rather than across the fingers. The hand comes up to the front of the right shoulder and is held there, at the shoulder, with the palm toward the body and the thumb pointing up and back over the shoulder. In the independent same-gloss example the open hand swings up from the right side, closes into the 10 hand and rests its curled fingers on the front of the right shoulder for about one second.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "before",
+     "Code": "G_02_053",
+     "SignType.2.0": "AsymmetricalSameHandshape",
+     "Handshape.2.0": "flat_b",
+     "NonDominantHandshape.2.0": "flat_b",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Hand",
+     "MinorLocation.2.0": "FingerFront",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "ASL-LEX codes two flat-B hands with contact; both released variation-0 examples sign a one-handed form at the shoulder instead, so the contract scores that form (handshape, place and hold from the examples). Kept as the gloss reference."
+   },
+   {
+    "id": "calibration_322_source_frames",
+    "sample_id": "05731",
+    "clip_id": 322,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5",
+    "use": "Independent same-gloss, same-variation example (a B04 query of its own). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 322,
+  "sample_id": "05731",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/before_v1_clip321_calibration.json",
+  "interpretation": "Handshape, one-handedness, the place at the shoulder, the palm and thumb directions and the hold from the source frames of the calibration example (no packaged retarget exists); the location box follows the G1 body."
+ },
+ "criteria": {
+  "handshape": "10",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_cross_max_m": 0.008,
+  "thumb_extension_min_m": 0.07,
+  "location_box_body_m": {
+   "x": [
+    0.02,
+    0.16
+   ],
+   "y": [
+    -0.2,
+    -0.06
+   ],
+   "z": [
+    -0.08,
+    0.06
+   ]
+  },
+  "near_body_max_m": 0.03,
+  "palm_back_min": 0.5,
+  "thumb_up_min_m": 0.03,
+  "hold_min_s": 0.5,
+  "hold_speed_max_m_s": 0.03,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "front_of_shoulder_right",
+  "orientation": "fingers_up_palm_back_left",
+  "wrong_location": "neutral_space_chest_height",
+  "wrong_orientation": "palm_forward"
+ },
+ "threshold_provenance": {
+  "handshape": "Both examples show a 10 hand: the four fingers curled into a fist (tight in 321, looser in 322) and the thumb extended away from it. The fingers closed as for the A and S hands (knuckle and middle joint at least 1.05 rad), the thumb beside the fist rather than across the fingers as for the WOMAN A hand (thumb.cross_m above 0.008 m), and extended as for the 5 hand (tip at least 0.07 m from the index knuckle).",
+  "location": "Both examples hold the fist in front of the right shoulder with the curled fingers at its outline (322 rests them on the shoulder; in 321 contact cannot be seen). On the G1 a box 0.02 to 0.16 m forward of the shoulder joints, 0.06 to 0.20 m to the dominant side and 0.08 m below to 0.06 m above the shoulder joint line, with the hand no more than 0.03 m from the torso and head outline (at the shoulder, not held in front of the chest), and no deeper than the 1 cm penetration bound. Contact itself is not required.",
+  "palm_and_thumb": "Both examples show the back of the hand to the camera (palm toward the body) and the thumb pointing up and back over the shoulder; the backward part cannot be measured from the frontal views. The palm normal must point backward (body x at most -0.5); straight back is outside the arm's reach in front of its own shoulder, the 45-degree upright fist is not. The thumb tip must lie at least 0.03 m above the palm centre.",
+  "hold": "321 holds 0.50 s and 322 holds 1.0 s, each without repetition: at least 0.5 s with the palm centre moving at most 0.03 m/s (the final-hold speed bound).",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape 10 held still for at least hold_min_s inside the box in front of the right shoulder, at the body there, with the palm toward the body and the thumb up, and a stable end. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "57936",
+   "semantic_action": "thin",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "c12ed11c94792abe04607afc35a0f1b0189e1772f9ff4ac37fadbc11dbcff835"
+  },
+  {
+   "sample_id": "21943",
+   "semantic_action": "finish",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "a3def57b01326c414095f00c37ac6d64f69fd2c1acf284777c7c8984483979e4"
+  },
+  {
+   "sample_id": "62968",
+   "semantic_action": "what",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "2fd2e20e2166d6aea81771f305e4c3d7a9639c31a4c4ce4e71855702576e92a4"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "brief_visit": "FAIL",
+  "wrong_handshape_b": "FAIL",
+  "wrong_handshape_thumb_in": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_orientation": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the four released BEFORE clips (321, 322, variation 0; 323, 324, variation 1) and wrote the readings; the coding agent that wrote this contract checked the frame sheets of 321, 322 and 324. 321 and 322 calibrate each other's contracts, since no other variation-0 example exists. Thresholds come from ASL-LEX, the two readings, earlier contracts and the G1 body; no query frame was measured for a threshold."
+}

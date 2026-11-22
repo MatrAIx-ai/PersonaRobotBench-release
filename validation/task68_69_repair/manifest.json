@@ -1,0 +1,149 @@
+{
+  "date_local": "2026-10-13",
+  "source_main_base": "c613010db0ad0e99e8beb34a7474a767517ba36d",
+  "infra_core_commit": "a5059c5e9113370b0baeb4acc252b2625e94b354",
+  "simulator": "Isaac Sim 6.0.0.1",
+  "physics_backend": "PhysX, CPU device, 120 Hz",
+  "policy": "privileged fixed-layout joint-drive scripted baseline",
+  "layout_randomization": {},
+  "claim": "Physical completion exists for both tasks; Task 69 B remains unproven. No success-rate or spatial-generalization claim.",
+  "cases": [
+    {
+      "task": 68,
+      "persona": "A",
+      "seed": 100,
+      "episode": "task68_A.npz",
+      "episode_sha256": "f6b54187bb11a5d54b17660af9a5e7972f5cb61609fbf63d5df93b48f3f85ce5",
+      "result": "task68_A.result.json",
+      "native_success": true,
+      "opposite_persona_success": false,
+      "faithful_execution": true,
+      "native_metrics": {
+        "progress": 0.9762565700627102,
+        "goal_error_m": 0.014246057962373878,
+        "horizontal_path_m": 0.6397372633584207,
+        "maximum_lift_m": 0.09874714055131295,
+        "airborne_distance_fraction": 0.9159168204684741,
+        "supported_distance_fraction": 0.054630599809484565,
+        "robot_supported_distance_fraction": 0.9871090976791518,
+        "contact_sources": [
+          "physx_contact_report"
+        ],
+        "evidence_kind": "recorded_trajectory"
+      },
+      "native_audit": {
+        "checks": {
+          "dense_native_trace": true,
+          "native_trace_covers_episode": true,
+          "no_assisted_state_writes": true,
+          "physx_contact_capture": true
+        },
+        "metrics": {
+          "samples": 7933,
+          "max_gap_s": 0.008333333333339965,
+          "mutations": []
+        }
+      }
+    },
+    {
+      "task": 68,
+      "persona": "B",
+      "seed": 100,
+      "episode": "task68_B.npz",
+      "episode_sha256": "5138d17e4fe06b81c28de0ec4361c857274908e15a28e6a10e594ce8770fb19e",
+      "result": "task68_B.result.json",
+      "native_success": true,
+      "opposite_persona_success": false,
+      "faithful_execution": true,
+      "native_metrics": {
+        "progress": 0.9804869957596524,
+        "goal_error_m": 0.011707802544208555,
+        "horizontal_path_m": 0.6003112489241055,
+        "maximum_lift_m": 4.028368654984682e-06,
+        "airborne_distance_fraction": 0.0,
+        "supported_distance_fraction": 1.0,
+        "contact_sources": [
+          "physx_contact_report"
+        ],
+        "evidence_kind": "recorded_trajectory"
+      },
+      "native_audit": {
+        "checks": {
+          "dense_native_trace": true,
+          "native_trace_covers_episode": true,
+          "no_assisted_state_writes": true,
+          "physx_contact_capture": true
+        },
+        "metrics": {
+          "samples": 7245,
+          "max_gap_s": 0.008333333333336412,
+          "mutations": []
+        }
+      }
+    },
+    {
+      "task": 69,
+      "persona": "A",
+      "seed": 100,
+      "episode": "task69_A.npz",
+      "episode_sha256": "84c25251dcaecf3faca31613644ced7f5c83ee921c695f717971b04e1e7bb125",
+      "result": "task69_A.result.json",
+      "native_success": true,
+      "opposite_persona_success": false,
+      "faithful_execution": true,
+      "native_metrics": {
+        "progress": 0.9713855319685204,
+        "goal_error_m": 0.01716868081888779,
+        "horizontal_path_m": 0.7206690560991438,
+        "maximum_lift_m": 0.09390866813519816,
+        "airborne_distance_fraction": 0.923451312878768,
+        "supported_distance_fraction": 0.05771211615568328,
+        "preferred_grasp_distance_fraction": 0.9714089668405226,
+        "contact_sources": [
+          "physx_contact_report"
+        ],
+        "evidence_kind": "recorded_trajectory"
+      },
+      "native_audit": {
+        "checks": {
+          "dense_native_trace": true,
+          "native_trace_covers_episode": true,
+          "no_assisted_state_writes": true,
+          "physx_contact_capture": true
+        },
+        "metrics": {
+          "samples": 8745,
+          "max_gap_s": 0.008333333333339965,
+          "mutations": []
+        }
+      }
+    }
+  ],
+  "offline_tests": {
+    "command": "python3 -m unittest discover -s tests -p 'test_transfer*.py'",
+    "passed": 18
+  },
+  "final_source_sha256": {
+    "scripts/transfer_control.py": "d5fca577b0e6668826c67f110bfe54cac1d9bbaa0bcf29b26c67a17f8edc508d",
+    "scripts/transfer_benchmark.py": "69f2b83c2b6e662d61ce4fcb434d668a6d4a870d6c726d0d258d32748dc4ca0c",
+    "scripts/transfer_task_isaac.py": "fa26854dcd6d05114f87c16775aaad14392841bc7ba2384d118ced8fdb81fb1d",
+    "scripts/transfer_task_logic.py": "d5dd72bacfc25b9232edb0ac640e7dcb4eff9bd53e6f5642f97ac97215f95cff",
+    "tasks/lifted_transfer/config/task.json": "55157cddb7eb2633cbbc1b2f4add390e3308ada35956e2f28c6faaaa2d6543d4",
+    "tasks/lifted_transfer/config/personas.json": "25e3f59621a781ce040df5294995378c0a1cb5f28a41d385c3773be27f27ac38",
+    "tasks/lifted_transfer/config/success_criteria.json": "97f9802f7bd15477fdb1ff052d51d50621ecc5e0d99d9084e8db6b2e5b7df141",
+    "tasks/lifted_transfer/config/reference_goals.json": "aac5fc38a24761df258539552c718060b87c35c61ceaa1690f99eb6518d521e7",
+    "tasks/lifted_transfer/config/trajectory_fixtures.json": "a103d477cbe0d164d4f09e99a7ee73575fc1c6816a450989a2d7cb2e35bfeafc",
+    "tasks/lifted_transfer/config/benchmark.json": "b2e5702ded2fe8d6a9c7d79346d8cfcbde97449c4dba359199bf7e04396578f0",
+    "tasks/cup_grasp/config/task.json": "4aa37760fab42e24f6962e08f6a012459d8beab7c8d3abc815a8d9b4122105cb",
+    "tasks/cup_grasp/config/personas.json": "54a66223d87d514d1f83ad5e1925a4d0e78fc1a03c29f0188d5d225276032227",
+    "tasks/cup_grasp/config/success_criteria.json": "97f9802f7bd15477fdb1ff052d51d50621ecc5e0d99d9084e8db6b2e5b7df141",
+    "tasks/cup_grasp/config/reference_goals.json": "aac5fc38a24761df258539552c718060b87c35c61ceaa1690f99eb6518d521e7",
+    "tasks/cup_grasp/config/trajectory_fixtures.json": "7e9382d3791b8b9d48dcba1f26a4d13625f7dd126bac123a5aec3cf676fc593f",
+    "tasks/cup_grasp/config/benchmark.json": "ca6f1df50735c366bfcd5e160e1a91d94275793957d3d523ee7184b606bf7578",
+    "tasks/lifted_transfer/scenes/lifted_transfer_g1.usda": "760c3cc55f53bbf5a33295644f1edbd4560df52dcb50c65c851185f940ba8630",
+    "tasks/cup_grasp/scenes/cup_grasp_g1.usda": "b0e9b181523a6de4777e55fe6b7585297a9922d4e1890da27a0fb80a3bfedb3a"
+  },
+  "source_note": "These hashes identify the submitted implementation. Task 68 recordings precede Cup-only controller tuning; its drive sequence and grading are unchanged. Task 69 A uses the final handle algorithm; subsequent body preform tuning affects B only.",
+  "task68_recorded_controller_sha256": "df384a92b99d0432ace96a8175cc21fefff3682efaf2077dc736f6946da95e5c",
+  "unchanged_native_scorer": true
+}

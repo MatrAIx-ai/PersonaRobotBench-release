@@ -1,0 +1,45 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^handle_direction$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 60,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "wrench": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.3,
+    "note": "CPU extraction from the frozen current main scene: base remains at least 0.30 m in front of rearmost static furniture; authored scene and native scorer unchanged."
+  }
+}

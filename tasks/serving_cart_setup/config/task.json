@@ -1,0 +1,319 @@
+{
+  "task_id": 99,
+  "scene_name": "serving_cart_setup",
+  "title": "Serving Cart Arrangement",
+  "instruction": "Prepare the serving cart.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "juice": {
+      "prim_path": "/World/Objects/Juice",
+      "initial_position": [
+        -1.08,
+        0.1,
+        0.88
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.075,
+        0.075,
+        0.24
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "bottle",
+      "color": "orange",
+      "role": "juice bottle"
+    },
+    "water": {
+      "prim_path": "/World/Objects/Water",
+      "initial_position": [
+        -0.85,
+        0.1,
+        0.88
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.075,
+        0.075,
+        0.24
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "bottle",
+      "color": "blue",
+      "role": "water bottle"
+    },
+    "snack": {
+      "prim_path": "/World/Objects/Snack",
+      "initial_position": [
+        -0.96,
+        -0.12,
+        0.795
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.16,
+        0.11,
+        0.07
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "yellow",
+      "label": "SNACK"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "lower": {
+      "min_xy": [
+        -0.10999999999999999,
+        -0.03999999999999998
+      ],
+      "max_xy": [
+        0.71,
+        0.44
+      ],
+      "surface_z": 0.38,
+      "height": 0.65,
+      "marker": false
+    },
+    "upper": {
+      "min_xy": [
+        -0.10999999999999999,
+        -0.03999999999999998
+      ],
+      "max_xy": [
+        0.71,
+        0.44
+      ],
+      "surface_z": 0.82,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "LoadingTable",
+      "position": [
+        -0.95,
+        0.1,
+        0
+      ],
+      "width": 0.62,
+      "depth": 0.7,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "LowerShelf",
+      "kind": "cube",
+      "position": [
+        0.3,
+        0.2,
+        0.36
+      ],
+      "size": [
+        0.88,
+        0.54,
+        0.04
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "UpperShelf",
+      "kind": "cube",
+      "position": [
+        0.3,
+        0.2,
+        0.7999999999999999
+      ],
+      "size": [
+        0.88,
+        0.54,
+        0.04
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "CartPost0",
+      "kind": "cube",
+      "position": [
+        -0.11,
+        -0.03,
+        0.46
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.84
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "Caster0",
+      "kind": "cylinder",
+      "position": [
+        -0.11,
+        -0.03,
+        0.055
+      ],
+      "radius": 0.055,
+      "height": 0.025,
+      "color": "black",
+      "axis": "X"
+    },
+    {
+      "name": "CartPost1",
+      "kind": "cube",
+      "position": [
+        0.71,
+        -0.03,
+        0.46
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.84
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "Caster1",
+      "kind": "cylinder",
+      "position": [
+        0.71,
+        -0.03,
+        0.055
+      ],
+      "radius": 0.055,
+      "height": 0.025,
+      "color": "black",
+      "axis": "X"
+    },
+    {
+      "name": "CartPost2",
+      "kind": "cube",
+      "position": [
+        -0.11,
+        0.43,
+        0.46
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.84
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "Caster2",
+      "kind": "cylinder",
+      "position": [
+        -0.11,
+        0.43,
+        0.055
+      ],
+      "radius": 0.055,
+      "height": 0.025,
+      "color": "black",
+      "axis": "X"
+    },
+    {
+      "name": "CartPost3",
+      "kind": "cube",
+      "position": [
+        0.71,
+        0.43,
+        0.46
+      ],
+      "size": [
+        0.025,
+        0.025,
+        0.84
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "Caster3",
+      "kind": "cylinder",
+      "position": [
+        0.71,
+        0.43,
+        0.055
+      ],
+      "radius": 0.055,
+      "height": 0.025,
+      "color": "black",
+      "axis": "X"
+    }
+  ],
+  "progress_regions": {
+    "juice": [
+      "upper",
+      "lower"
+    ],
+    "water": [
+      "upper",
+      "lower"
+    ],
+    "snack": [
+      "lower"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 99,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "home"
+}

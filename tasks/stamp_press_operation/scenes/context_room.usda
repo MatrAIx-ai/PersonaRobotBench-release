@@ -1,0 +1,1208 @@
+#usda 1.0
+(
+    customLayerData = {
+        string generated_by = "scripts/task_context_rooms.py"
+        string scope = "Pure visual task context; native physics, task geometry and cameras are inherited unchanged."
+        int task_id = 51
+        string theme = "print_workshop"
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def Xform "TaskContext" (
+        customData = {
+            string scope = "Visual room scenery only; no task actions, collisions or rigid bodies."
+            int task_id = 51
+            string theme = "print_workshop"
+        }
+    )
+    {
+        def "Looks"
+        {
+            def Material "Plaster"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Plaster/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.83, 0.82, 0.76)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.94
+                    token outputs:surface
+                }
+            }
+
+            def Material "Accent"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Accent/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.4, 0.34, 0.29)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.88
+                    token outputs:surface
+                }
+            }
+
+            def Material "Trim"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Trim/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.78, 0.65, 0.44)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Material "Ivory"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Ivory/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.86, 0.85, 0.79)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+
+            def Material "Dark"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Dark/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.075, 0.09, 0.1)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.55
+                    token outputs:surface
+                }
+            }
+
+            def Material "Steel"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Steel/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.35, 0.39, 0.41)
+                    float inputs:metallic = 0.7
+                    float inputs:roughness = 0.38
+                    token outputs:surface
+                }
+            }
+
+            def Material "Sage"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Sage/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.3, 0.43, 0.34)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.9
+                    token outputs:surface
+                }
+            }
+
+            def Material "Paper"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Paper/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.87, 0.84, 0.73)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.85
+                    token outputs:surface
+                }
+            }
+
+            def Material "Blue"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Blue/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.2, 0.34, 0.44)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.8
+                    token outputs:surface
+                }
+            }
+
+            def Material "Terracotta"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Terracotta/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.51, 0.27, 0.17)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.88
+                    token outputs:surface
+                }
+            }
+
+            def Material "Oak"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Oak/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.7, 0.59, 0.44)
+                    color3f inputs:diffuseColor.connect = </World/TaskContext/Looks/Oak/Texture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.7
+                    token outputs:surface
+                }
+
+                def Shader "UV"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "Texture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../../../home_backgrounds/textures/kitchen_wood.jpg@
+                    float4 inputs:scale = (0.7, 0.59, 0.44, 1)
+                    token inputs:sourceColorSpace = "sRGB"
+                    float2 inputs:st.connect = </World/TaskContext/Looks/Oak/UV.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float3 outputs:rgb
+                }
+            }
+
+            def Material "Floor"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/Floor/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.72, 0.69, 0.62)
+                    color3f inputs:diffuseColor.connect = </World/TaskContext/Looks/Floor/Texture.outputs:rgb>
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.88
+                    token outputs:surface
+                }
+
+                def Shader "UV"
+                {
+                    uniform token info:id = "UsdPrimvarReader_float2"
+                    token inputs:varname = "st"
+                    float2 outputs:result
+                }
+
+                def Shader "Texture"
+                {
+                    uniform token info:id = "UsdUVTexture"
+                    asset inputs:file = @../../../home_backgrounds/textures/wood_floor.jpg@
+                    float4 inputs:scale = (0.72, 0.69, 0.62, 1)
+                    token inputs:sourceColorSpace = "sRGB"
+                    float2 inputs:st.connect = </World/TaskContext/Looks/Floor/UV.outputs:result>
+                    token inputs:wrapS = "repeat"
+                    token inputs:wrapT = "repeat"
+                    float3 outputs:rgb
+                }
+            }
+
+            def Material "FrostedGlass"
+            {
+                token outputs:surface.connect = </World/TaskContext/Looks/FrostedGlass/Surface.outputs:surface>
+
+                def Shader "Surface"
+                {
+                    uniform token info:id = "UsdPreviewSurface"
+                    color3f inputs:diffuseColor = (0.66, 0.78, 0.81)
+                    float inputs:metallic = 0
+                    float inputs:roughness = 0.65
+                    token outputs:surface
+                }
+            }
+        }
+
+        def "Room"
+        {
+            def Mesh "FloorFinish" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4]
+                int[] faceVertexIndices = [0, 1, 2, 3]
+                rel material:binding = </World/TaskContext/Looks/Floor>
+                point3f[] points = [(-4, -5.5, 0.003), (4, -5.5, 0.003), (4, 1.75, 0.003), (-4, 1.75, 0.003)]
+                texCoord2f[] primvars:st = [(0, 0), (4, 0), (4, 4), (0, 4)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "RearWall" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Plaster>
+                point3f[] points = [(-4, 1.75, 0), (4, 1.75, 0), (4, 1.8, 0), (-4, 1.8, 0), (-4, 1.75, 3.3), (4, 1.75, 3.3), (4, 1.8, 3.3), (-4, 1.8, 3.3)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "LeftWall" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Plaster>
+                point3f[] points = [(-3.475, -5.5, 0), (-3.425, -5.5, 0), (-3.425, 1.75, 0), (-3.475, 1.75, 0), (-3.475, -5.5, 3.3), (-3.425, -5.5, 3.3), (-3.425, 1.75, 3.3), (-3.475, 1.75, 3.3)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "RightWall" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Plaster>
+                point3f[] points = [(3.675, -5.5, 0), (3.725, -5.5, 0), (3.725, 1.75, 0), (3.675, 1.75, 0), (3.675, -5.5, 3.3), (3.725, -5.5, 3.3), (3.725, 1.75, 3.3), (3.675, 1.75, 3.3)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "RearBaseboard" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Ivory>
+                point3f[] points = [(-3.45, 1.7255, 0), (3.45, 1.7255, 0), (3.45, 1.7505, 0), (-3.45, 1.7505, 0), (-3.45, 1.7255, 0.13), (3.45, 1.7255, 0.13), (3.45, 1.7505, 0.13), (-3.45, 1.7505, 0.13)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AccentBand" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Accent>
+                point3f[] points = [(-3.45, 1.707, 0.145), (3.45, 1.707, 0.145), (3.45, 1.725, 0.145), (-3.45, 1.725, 0.145), (-3.45, 1.707, 0.615), (3.45, 1.707, 0.615), (3.45, 1.725, 0.615), (-3.45, 1.725, 0.615)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "Cornice" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Ivory>
+                point3f[] points = [(-3.45, 1.7025, 3.035), (3.45, 1.7025, 3.035), (3.45, 1.7475, 3.035), (-3.45, 1.7475, 3.035), (-3.45, 1.7025, 3.125), (3.45, 1.7025, 3.125), (3.45, 1.7475, 3.125), (-3.45, 1.7475, 3.125)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.9175, 1.687, 0.76), (-2.8825, 1.687, 0.76), (-2.8825, 1.719, 0.76), (-2.9175, 1.719, 0.76), (-2.9175, 1.687, 2.58), (-2.8825, 1.687, 2.58), (-2.8825, 1.719, 2.58), (-2.9175, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.8225, 1.687, 0.76), (-2.7875, 1.687, 0.76), (-2.7875, 1.719, 0.76), (-2.8225, 1.719, 0.76), (-2.8225, 1.687, 2.58), (-2.7875, 1.687, 2.58), (-2.7875, 1.719, 2.58), (-2.8225, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.7275, 1.687, 0.76), (-2.6925, 1.687, 0.76), (-2.6925, 1.719, 0.76), (-2.7275, 1.719, 0.76), (-2.7275, 1.687, 2.58), (-2.6925, 1.687, 2.58), (-2.6925, 1.719, 2.58), (-2.7275, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat3" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.6325, 1.687, 0.76), (-2.5975, 1.687, 0.76), (-2.5975, 1.719, 0.76), (-2.6325, 1.719, 0.76), (-2.6325, 1.687, 2.58), (-2.5975, 1.687, 2.58), (-2.5975, 1.719, 2.58), (-2.6325, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat4" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.5375, 1.687, 0.76), (-2.5025, 1.687, 0.76), (-2.5025, 1.719, 0.76), (-2.5375, 1.719, 0.76), (-2.5375, 1.687, 2.58), (-2.5025, 1.687, 2.58), (-2.5025, 1.719, 2.58), (-2.5375, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat5" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.4425, 1.687, 0.76), (-2.4075, 1.687, 0.76), (-2.4075, 1.719, 0.76), (-2.4425, 1.719, 0.76), (-2.4425, 1.687, 2.58), (-2.4075, 1.687, 2.58), (-2.4075, 1.719, 2.58), (-2.4425, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat6" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.3475, 1.687, 0.76), (-2.3125, 1.687, 0.76), (-2.3125, 1.719, 0.76), (-2.3475, 1.719, 0.76), (-2.3475, 1.687, 2.58), (-2.3125, 1.687, 2.58), (-2.3125, 1.719, 2.58), (-2.3475, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat7" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.2525, 1.687, 0.76), (-2.2175, 1.687, 0.76), (-2.2175, 1.719, 0.76), (-2.2525, 1.719, 0.76), (-2.2525, 1.687, 2.58), (-2.2175, 1.687, 2.58), (-2.2175, 1.719, 2.58), (-2.2525, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "AcousticSlat8" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Oak>
+                point3f[] points = [(-2.1575, 1.687, 0.76), (-2.1225, 1.687, 0.76), (-2.1225, 1.719, 0.76), (-2.1575, 1.719, 0.76), (-2.1575, 1.687, 2.58), (-2.1225, 1.687, 2.58), (-2.1225, 1.719, 2.58), (-2.1575, 1.719, 2.58)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "FrostedWindowFrame" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Ivory>
+                point3f[] points = [(1.84, 1.655, 1.395), (2.96, 1.655, 1.395), (2.96, 1.725, 1.395), (1.84, 1.725, 1.395), (1.84, 1.655, 2.545), (2.96, 1.655, 2.545), (2.96, 1.725, 2.545), (1.84, 1.725, 2.545)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "FrostedWindow" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/FrostedGlass>
+                point3f[] points = [(1.905, 1.643, 1.46), (2.895, 1.643, 1.46), (2.895, 1.655, 1.46), (1.905, 1.655, 1.46), (1.905, 1.643, 2.48), (2.895, 1.643, 2.48), (2.895, 1.655, 2.48), (1.905, 1.655, 2.48)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "WindowMullion2_23" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Ivory>
+                point3f[] points = [(2.221, 1.629, 1.46), (2.239, 1.629, 1.46), (2.239, 1.645, 1.46), (2.221, 1.645, 1.46), (2.221, 1.629, 2.48), (2.239, 1.629, 2.48), (2.239, 1.645, 2.48), (2.221, 1.645, 2.48)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Mesh "WindowMullion2_57" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                rel material:binding = </World/TaskContext/Looks/Ivory>
+                point3f[] points = [(2.561, 1.629, 1.46), (2.579, 1.629, 1.46), (2.579, 1.645, 1.46), (2.561, 1.645, 1.46), (2.561, 1.629, 2.48), (2.579, 1.629, 2.48), (2.579, 1.645, 2.48), (2.561, 1.645, 2.48)]
+                texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token subdivisionScheme = "none"
+            }
+        }
+
+        def "Print"
+        {
+            def "PaperCabinet"
+            {
+                def Mesh "Carcass" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(-2.165, 1.21, 0.07), (-1.215, 1.21, 0.07), (-1.215, 1.67, 0.07), (-2.165, 1.67, 0.07), (-2.165, 1.21, 1.06), (-1.215, 1.21, 1.06), (-1.215, 1.67, 1.06), (-2.165, 1.67, 1.06)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Plinth" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Dark>
+                    point3f[] points = [(-2.13, 1.24, 0), (-1.25, 1.24, 0), (-1.25, 1.64, 0), (-2.13, 1.64, 0), (-2.13, 1.24, 0.11), (-1.25, 1.24, 0.11), (-1.25, 1.64, 0.11), (-2.13, 1.64, 0.11)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Top" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Ivory>
+                    point3f[] points = [(-2.1825, 1.195, 1.0675), (-1.1975, 1.195, 1.0675), (-1.1975, 1.685, 1.0675), (-2.1825, 1.685, 1.0675), (-2.1825, 1.195, 1.1125), (-1.1975, 1.195, 1.1125), (-1.1975, 1.685, 1.1125), (-2.1825, 1.685, 1.1125)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Front0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Accent>
+                    point3f[] points = [(-2.14, 1.1875, 0.128), (-1.24, 1.1875, 0.128), (-1.24, 1.2125, 0.128), (-2.14, 1.2125, 0.128), (-2.14, 1.1875, 0.3445), (-1.24, 1.1875, 0.3445), (-1.24, 1.2125, 0.3445), (-2.14, 1.2125, 0.3445)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Pull0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(-1.77, 1.164, 0.25925), (-1.61, 1.164, 0.25925), (-1.61, 1.188, 0.25925), (-1.77, 1.188, 0.25925), (-1.77, 1.164, 0.27325), (-1.61, 1.164, 0.27325), (-1.61, 1.188, 0.27325), (-1.77, 1.188, 0.27325)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Front1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Accent>
+                    point3f[] points = [(-2.14, 1.1875, 0.3605), (-1.24, 1.1875, 0.3605), (-1.24, 1.2125, 0.3605), (-2.14, 1.2125, 0.3605), (-2.14, 1.1875, 0.577), (-1.24, 1.1875, 0.577), (-1.24, 1.2125, 0.577), (-2.14, 1.2125, 0.577)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Pull1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(-1.77, 1.164, 0.49175), (-1.61, 1.164, 0.49175), (-1.61, 1.188, 0.49175), (-1.77, 1.188, 0.49175), (-1.77, 1.164, 0.50575), (-1.61, 1.164, 0.50575), (-1.61, 1.188, 0.50575), (-1.77, 1.188, 0.50575)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Front2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Accent>
+                    point3f[] points = [(-2.14, 1.1875, 0.593), (-1.24, 1.1875, 0.593), (-1.24, 1.2125, 0.593), (-2.14, 1.2125, 0.593), (-2.14, 1.1875, 0.8095), (-1.24, 1.1875, 0.8095), (-1.24, 1.2125, 0.8095), (-2.14, 1.2125, 0.8095)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Pull2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(-1.77, 1.164, 0.72425), (-1.61, 1.164, 0.72425), (-1.61, 1.188, 0.72425), (-1.77, 1.188, 0.72425), (-1.77, 1.164, 0.73825), (-1.61, 1.164, 0.73825), (-1.61, 1.188, 0.73825), (-1.77, 1.188, 0.73825)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Front3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Accent>
+                    point3f[] points = [(-2.14, 1.1875, 0.8255), (-1.24, 1.1875, 0.8255), (-1.24, 1.2125, 0.8255), (-2.14, 1.2125, 0.8255), (-2.14, 1.1875, 1.042), (-1.24, 1.1875, 1.042), (-1.24, 1.2125, 1.042), (-2.14, 1.2125, 1.042)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Pull3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(-1.77, 1.164, 0.95675), (-1.61, 1.164, 0.95675), (-1.61, 1.188, 0.95675), (-1.77, 1.188, 0.95675), (-1.77, 1.164, 0.97075), (-1.61, 1.164, 0.97075), (-1.61, 1.188, 0.97075), (-1.77, 1.188, 0.97075)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def "PaperStock"
+            {
+                def Mesh "Shelf0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(1.155, 1.41, 1.464), (1.945, 1.41, 1.464), (1.945, 1.71, 1.464), (1.155, 1.71, 1.464), (1.155, 1.41, 1.496), (1.945, 1.41, 1.496), (1.945, 1.71, 1.496), (1.155, 1.71, 1.496)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket0_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.28, 1.58, 1.35), (1.3, 1.58, 1.35), (1.3, 1.72, 1.35), (1.28, 1.72, 1.35), (1.28, 1.58, 1.48), (1.3, 1.58, 1.48), (1.3, 1.72, 1.48), (1.28, 1.72, 1.48)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket0_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.8, 1.58, 1.35), (1.82, 1.58, 1.35), (1.82, 1.72, 1.35), (1.8, 1.72, 1.35), (1.8, 1.58, 1.48), (1.82, 1.58, 1.48), (1.82, 1.72, 1.48), (1.8, 1.72, 1.48)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage0_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Paper>
+                    point3f[] points = [(1.22, 1.465, 1.499), (1.4, 1.465, 1.499), (1.4, 1.655, 1.499), (1.22, 1.655, 1.499), (1.22, 1.465, 1.574), (1.4, 1.465, 1.574), (1.4, 1.655, 1.574), (1.22, 1.655, 1.574)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage0_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Blue>
+                    point3f[] points = [(1.46, 1.465, 1.499), (1.64, 1.465, 1.499), (1.64, 1.655, 1.499), (1.46, 1.655, 1.499), (1.46, 1.465, 1.586), (1.64, 1.465, 1.586), (1.64, 1.655, 1.586), (1.46, 1.655, 1.586)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage0_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    point3f[] points = [(1.7, 1.465, 1.499), (1.88, 1.465, 1.499), (1.88, 1.655, 1.499), (1.7, 1.655, 1.499), (1.7, 1.465, 1.598), (1.88, 1.465, 1.598), (1.88, 1.655, 1.598), (1.7, 1.655, 1.598)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Shelf1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(1.155, 1.41, 1.904), (1.945, 1.41, 1.904), (1.945, 1.71, 1.904), (1.155, 1.71, 1.904), (1.155, 1.41, 1.936), (1.945, 1.41, 1.936), (1.945, 1.71, 1.936), (1.155, 1.71, 1.936)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket1_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.28, 1.58, 1.79), (1.3, 1.58, 1.79), (1.3, 1.72, 1.79), (1.28, 1.72, 1.79), (1.28, 1.58, 1.92), (1.3, 1.58, 1.92), (1.3, 1.72, 1.92), (1.28, 1.72, 1.92)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket1_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.8, 1.58, 1.79), (1.82, 1.58, 1.79), (1.82, 1.72, 1.79), (1.8, 1.72, 1.79), (1.8, 1.58, 1.92), (1.82, 1.58, 1.92), (1.82, 1.72, 1.92), (1.8, 1.72, 1.92)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage1_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Blue>
+                    point3f[] points = [(1.22, 1.465, 1.939), (1.4, 1.465, 1.939), (1.4, 1.655, 1.939), (1.22, 1.655, 1.939), (1.22, 1.465, 2.014), (1.4, 1.465, 2.014), (1.4, 1.655, 2.014), (1.22, 1.655, 2.014)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage1_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    point3f[] points = [(1.46, 1.465, 1.939), (1.64, 1.465, 1.939), (1.64, 1.655, 1.939), (1.46, 1.655, 1.939), (1.46, 1.465, 2.026), (1.64, 1.465, 2.026), (1.64, 1.655, 2.026), (1.46, 1.655, 2.026)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage1_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Paper>
+                    point3f[] points = [(1.7, 1.465, 1.939), (1.88, 1.465, 1.939), (1.88, 1.655, 1.939), (1.7, 1.655, 1.939), (1.7, 1.465, 2.038), (1.88, 1.465, 2.038), (1.88, 1.655, 2.038), (1.7, 1.655, 2.038)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Shelf2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(1.155, 1.41, 2.344), (1.945, 1.41, 2.344), (1.945, 1.71, 2.344), (1.155, 1.71, 2.344), (1.155, 1.41, 2.376), (1.945, 1.41, 2.376), (1.945, 1.71, 2.376), (1.155, 1.71, 2.376)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket2_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.28, 1.58, 2.23), (1.3, 1.58, 2.23), (1.3, 1.72, 2.23), (1.28, 1.72, 2.23), (1.28, 1.58, 2.36), (1.3, 1.58, 2.36), (1.3, 1.72, 2.36), (1.28, 1.72, 2.36)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Bracket2_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Steel>
+                    point3f[] points = [(1.8, 1.58, 2.23), (1.82, 1.58, 2.23), (1.82, 1.72, 2.23), (1.8, 1.72, 2.23), (1.8, 1.58, 2.36), (1.82, 1.58, 2.36), (1.82, 1.72, 2.36), (1.8, 1.72, 2.36)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage2_0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    point3f[] points = [(1.22, 1.465, 2.379), (1.4, 1.465, 2.379), (1.4, 1.655, 2.379), (1.22, 1.655, 2.379), (1.22, 1.465, 2.454), (1.4, 1.465, 2.454), (1.4, 1.655, 2.454), (1.22, 1.655, 2.454)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage2_1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Paper>
+                    point3f[] points = [(1.46, 1.465, 2.379), (1.64, 1.465, 2.379), (1.64, 1.655, 2.379), (1.46, 1.655, 2.379), (1.46, 1.465, 2.466), (1.64, 1.465, 2.466), (1.64, 1.655, 2.466), (1.46, 1.655, 2.466)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Storage2_2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Blue>
+                    point3f[] points = [(1.7, 1.465, 2.379), (1.88, 1.465, 2.379), (1.88, 1.655, 2.379), (1.7, 1.655, 2.379), (1.7, 1.465, 2.478), (1.88, 1.465, 2.478), (1.88, 1.655, 2.478), (1.7, 1.655, 2.478)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def "GeometricPrint"
+            {
+                def Mesh "Frame" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(-0.45, 1.6885, 1.685), (0.19, 1.6885, 1.685), (0.19, 1.7215, 1.685), (-0.45, 1.7215, 1.685), (-0.45, 1.6885, 2.455), (0.19, 1.6885, 2.455), (0.19, 1.7215, 2.455), (-0.45, 1.7215, 2.455)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Canvas" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Ivory>
+                    point3f[] points = [(-0.42, 1.677, 1.715), (0.16, 1.677, 1.715), (0.16, 1.689, 1.715), (-0.42, 1.689, 1.715), (-0.42, 1.677, 2.425), (0.16, 1.677, 2.425), (0.16, 1.689, 2.425), (-0.42, 1.689, 2.425)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "AbstractBar0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Terracotta>
+                    point3f[] points = [(-0.285, 1.666, 1.865), (-0.045, 1.666, 1.865), (-0.045, 1.678, 1.865), (-0.285, 1.678, 1.865), (-0.285, 1.666, 1.935), (-0.045, 1.666, 1.935), (-0.045, 1.678, 1.935), (-0.285, 1.678, 1.935)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "AbstractBar1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Terracotta>
+                    point3f[] points = [(-0.315, 1.666, 2.015), (0.055, 1.666, 2.015), (0.055, 1.678, 2.015), (-0.315, 1.678, 2.015), (-0.315, 1.666, 2.085), (0.055, 1.666, 2.085), (0.055, 1.678, 2.085), (-0.315, 1.678, 2.085)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "AbstractBar2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Terracotta>
+                    point3f[] points = [(-0.175, 1.666, 2.165), (-0.015, 1.666, 2.165), (-0.015, 1.678, 2.165), (-0.175, 1.678, 2.165), (-0.175, 1.666, 2.235), (-0.015, 1.666, 2.235), (-0.015, 1.678, 2.235), (-0.175, 1.678, 2.235)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+            }
+
+            def "Plant"
+            {
+                def Mesh "Planter" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Terracotta>
+                    point3f[] points = [(-2.79, 1.13, 0.02), (-2.51, 1.13, 0.02), (-2.51, 1.41, 0.02), (-2.79, 1.41, 0.02), (-2.79, 1.13, 0.5), (-2.51, 1.13, 0.5), (-2.51, 1.41, 0.5), (-2.79, 1.41, 0.5)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Mesh "Stem" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    uniform bool doubleSided = 1
+                    int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+                    int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+                    rel material:binding = </World/TaskContext/Looks/Oak>
+                    point3f[] points = [(-2.661, 1.259, 0.45), (-2.639, 1.259, 0.45), (-2.639, 1.281, 0.45), (-2.661, 1.281, 0.45), (-2.661, 1.259, 1.05), (-2.639, 1.259, 1.05), (-2.639, 1.281, 1.05), (-2.661, 1.281, 1.05)]
+                    texCoord2f[] primvars:st = [(0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1), (0, 0), (1, 0), (1, 1), (0, 1)] (
+                        interpolation = "faceVarying"
+                    )
+                    uniform token subdivisionScheme = "none"
+                }
+
+                def Sphere "Leaf0" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.54, 1.2, 0.63)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf1" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.76, 1.27, 0.6970000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf2" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.54, 1.34, 0.764)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf3" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.76, 1.2, 0.831)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf4" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.54, 1.27, 0.898)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf5" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.76, 1.34, 0.9650000000000001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Sphere "Leaf6" (
+                    prepend apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </World/TaskContext/Looks/Sage>
+                    double radius = 1
+                    float3 xformOp:scale = (0.17, 0.065, 0.045)
+                    double3 xformOp:translate = (-2.54, 1.2, 1.032)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+        }
+
+        def "Lights"
+        {
+            def RectLight "Softbox"
+            {
+                color3f inputs:color = (1, 0.96, 0.88)
+                float inputs:height = 1.2
+                float inputs:intensity = 220
+                float inputs:width = 1.7
+                matrix4d xformOp:transform = ( (0.48307734291133464, -0.875577684026794, 0, 0), (0.6849866384339017, 0.37792366258422166, 0.622869978748334, 0), (-0.545371053442285, -0.30089437431298477, 0.7823253732137606, 0), (-1.4500000000000002, -0.5999999999999999, 2.9800000000000004, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+
+            def RectLight "WindowFill"
+            {
+                color3f inputs:color = (1, 0.96, 0.88)
+                float inputs:height = 1.1
+                float inputs:intensity = 100
+                float inputs:width = 0.9
+                matrix4d xformOp:transform = ( (-0.28547658660016495, 0.9583856835862681, 2.7755575615628914e-17, 0), (-0.5350480765354835, -0.15937602279780358, 0.8296522398889992, 0), (0.7951268290648971, 0.23684628950869274, 0.5582805395562044, -0), (2.3499999999999996, 0.7, 2.65, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+}
+

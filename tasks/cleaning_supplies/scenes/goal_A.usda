@@ -1,0 +1,59 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @cleaning_supplies_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "SprayBottle"
+        {
+            quatf xformOp:orient = (0.99941, 0.00526, 0.03386, -0)
+            double3 xformOp:translate = (-0.0715, -0.0014, 0.9606)
+        }
+
+        over "Brush"
+        {
+            quatf xformOp:orient = (1, 0.00038, -0.00059, -0)
+            double3 xformOp:translate = (0.09, -0, 0.8599)
+        }
+
+        over "Sponge"
+        {
+            quatf xformOp:orient = (0.99789, 0.06456, 0.00684, -0.00202)
+            double3 xformOp:translate = (0.45, 0.0479, 0.6669)
+        }
+
+        over "Caddy"
+        {
+            quatf xformOp:orient = (1, -0.00273, -0.00039, 0)
+            double3 xformOp:translate = (0.4501, 0.0503, 0.6909)
+        }
+    }
+
+    over "SinkCabinet"
+    {
+        over "Door"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "DoorHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

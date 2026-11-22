@@ -1,0 +1,529 @@
+#usda 1.0
+(
+    customLayerData = {
+        string initial_state = "Identical for both personas; preferences supplied by the task adapter."
+        string instruction = "Arrange my plants."
+        int task_id = 57
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    timeCodesPerSecond = 120
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    double3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+    def Xform "Looks"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Material "wood"
+        {
+            token outputs:surface.connect = </World/Looks/wood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.43, 0.27)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "white"
+        {
+            token outputs:surface.connect = </World/Looks/white/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.9, 0.86)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "metal"
+        {
+            token outputs:surface.connect = </World/Looks/metal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.22, 0.25)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "black"
+        {
+            token outputs:surface.connect = </World/Looks/black/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.065, 0.075)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "teal"
+        {
+            token outputs:surface.connect = </World/Looks/teal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.58, 0.56)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "blue"
+        {
+            token outputs:surface.connect = </World/Looks/blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.14, 0.34, 0.72)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "orange"
+        {
+            token outputs:surface.connect = </World/Looks/orange/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.38, 0.12)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "brown"
+        {
+            token outputs:surface.connect = </World/Looks/brown/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.25, 0.11, 0.045)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "silver"
+        {
+            token outputs:surface.connect = </World/Looks/silver/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.65, 0.7, 0.73)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "floor"
+        {
+            token outputs:surface.connect = </World/Looks/floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.76, 0.79)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "glass"
+        {
+            token outputs:surface.connect = </World/Looks/glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.68, 0.81, 0.86)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "green"
+        {
+            token outputs:surface.connect = </World/Looks/green/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.22, 0.55, 0.25)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "darkgreen"
+        {
+            token outputs:surface.connect = </World/Looks/darkgreen/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.32, 0.14)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "red"
+        {
+            token outputs:surface.connect = </World/Looks/red/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.12, 0.1)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "yellow"
+        {
+            token outputs:surface.connect = </World/Looks/yellow/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.78, 0.18)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "cream"
+        {
+            token outputs:surface.connect = </World/Looks/cream/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.93, 0.88, 0.76)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "terracotta"
+        {
+            token outputs:surface.connect = </World/Looks/terracotta/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.36, 0.22)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "grey"
+        {
+            token outputs:surface.connect = </World/Looks/grey/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.45, 0.47, 0.5)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "darkwood"
+        {
+            token outputs:surface.connect = </World/Looks/darkwood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.36, 0.22, 0.12)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "purple"
+        {
+            token outputs:surface.connect = </World/Looks/purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.42, 0.22, 0.55)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "pink"
+        {
+            token outputs:surface.connect = </World/Looks/pink/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.55, 0.65)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "Contact" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.65
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+        }
+    }
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        custom bool physxScene:enableCCD = 1
+        custom bool physxScene:enableGPUDynamics = 0
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/floor>
+        rel material:binding:physics = </World/Looks/Contact>
+        custom float physxCollision:contactOffset = 0.002
+        custom float physxCollision:restOffset = 0
+        color3f[] primvars:displayColor = [(0.72, 0.76, 0.79)]
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.05)
+        double3 xformOp:translate = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Objects"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Cactus" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+        )
+        {
+            float physics:mass = 0.8
+            bool physics:rigidBodyEnabled = 1
+            custom float physxRigidBody:angularDamping = 0.5
+            custom bool physxRigidBody:enableCCD = 1
+            custom float physxRigidBody:linearDamping = 0.1
+            custom int physxRigidBody:solverPositionIterationCount = 16
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.28, -0.05, 0.885)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Xform "Model" (
+                prepend references = @../assets/meshy/cactus/cactus.usda@
+            )
+            {
+                double3 xformOp:translate = (0, 0, -0.105)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Fern" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+        )
+        {
+            float physics:mass = 1.1
+            bool physics:rigidBodyEnabled = 1
+            custom float physxRigidBody:angularDamping = 0.5
+            custom bool physxRigidBody:enableCCD = 1
+            custom float physxRigidBody:linearDamping = 0.1
+            custom int physxRigidBody:solverPositionIterationCount = 16
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.05, 0, 0.93)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Xform "Model" (
+                prepend references = @../assets/meshy/fern/fern.usda@
+            )
+            {
+                double3 xformOp:translate = (0, 0, -0.15)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "WateringCan" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+        )
+        {
+            float physics:mass = 0.6
+            bool physics:rigidBodyEnabled = 1
+            custom float physxRigidBody:angularDamping = 0.5
+            custom bool physxRigidBody:enableCCD = 1
+            custom float physxRigidBody:linearDamping = 0.1
+            custom int physxRigidBody:solverPositionIterationCount = 16
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.36, -0.08, 0.87)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Xform "Model" (
+                prepend references = @../assets/meshy/watering_can/watering_can.usda@
+            )
+            {
+                double3 xformOp:translate = (0.04, 0, -0.09)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    def Xform "Table"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Model" (
+            prepend references = @../assets/meshy/table/table.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0, -9.536743172944284e-9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "Window"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Cube "Wall" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/cream>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+            double size = 1
+            float3 xformOp:scale = (2.6, 0.06, 2.2)
+            double3 xformOp:translate = (0, 0.7, 1.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Xform "ModelSill" (
+            prepend references = @../assets/meshy/windowsill/windowsill.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0.55, 0.8199999992549419)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "ModelFrame" (
+            prepend references = @../assets/meshy/window_frame/window_frame.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0.66, 0.9600000262260437)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "PlantStand"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0.75, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Model" (
+            prepend references = @../assets/meshy/plant_stand/plant_stand.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0, 9.536743172944284e-9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Xform "LowStool"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0.75, 0.45, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Model" (
+            prepend references = @../assets/meshy/low_stool/low_stool.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0, 6.5565109175214076e-9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Ambient"
+        {
+            float inputs:intensity = 650
+        }
+
+        def RectLight "Key"
+        {
+            float inputs:height = 2
+            float inputs:intensity = 1800
+            float inputs:width = 2
+            double3 xformOp:translate = (0.3, -0.5, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "Overview"
+        {
+            float2 clippingRange = (0.01, 100)
+            float focalLength = 24
+            matrix4d xformOp:transform = ( (0.7792134503124137, 0.6267586448165067, 2.775557561562892e-17, 0), (-0.2188680981898912, 0.2721062842360809, 0.9370458503584409, -0), (0.5873015873015874, -0.7301587301587302, 0.3492063492063492, 0), (2.0000000000000004, -2.1000000000000005, 1.9000000000000004, 1.0000000000000002) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "TopDown"
+        {
+            float2 clippingRange = (0.01, 100)
+            float focalLength = 35
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -0, 3.2, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

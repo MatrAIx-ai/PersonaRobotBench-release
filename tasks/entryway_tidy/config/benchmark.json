@@ -1,0 +1,83 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^handbag_on_bench$",
+      "^handbag_on_upper_shelf$",
+      "^hat_in_cubby$",
+      "^hat_on_upper_shelf$",
+      "^umbrella_centre_in_stand_zone$",
+      "^umbrella_in_stand$",
+      "^umbrella_lying$",
+      "^umbrella_on_bench$",
+      "^umbrella_upright$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "umbrella": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "hat": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "handbag": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.02,
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  },
+  "expert": {
+    "carry_goal_orientation": {
+      "B": [
+        "umbrella"
+      ]
+    },
+    "pick_side": {
+      "B": {
+        "umbrella": "left"
+      }
+    },
+    "place_ik_seed": {
+      "B": {
+        "umbrella": "commanded",
+        "handbag": "commanded"
+      }
+    },
+    "fresh_controller_state": [
+      "B"
+    ],
+    "note": "Controller configuration for the privileged scripted expert (user B only): the 0.80 m umbrella is turned flat (to its bench orientation) right after the pick and carried that way, held in the left hand so it extends away from the body. Hanging below the hand, it reached the floor and the right knee on crouched walks to the bench. Set down at its right end next to the side wall, it needs the torso turned far; from letting go on, the arms fold carefully: the torso turns back only where that keeps the folded right arm out of the wall (else both arms fold while it turns back), and a hand that cannot fold (out of the cubby) backs off toward the chest before rising (place careful_folds). The final carries of the umbrella and the handbag onto their goals stream the arm IK from the joint targets and keep the arm's IK branch at the goal (place ik_seed): under physics a lagging arm otherwise ended the carry off the goal, and the re-solve swung the umbrella through the side wall (s105) and the handbag into the shelf board (s102). B's episodes start from no remembered stances or IK seeds: a physics job runs A's episodes first in the same environment, and B otherwise reused A's hat and handbag pick stances (found from where A stood) and A's IK seed postures."
+  }
+}

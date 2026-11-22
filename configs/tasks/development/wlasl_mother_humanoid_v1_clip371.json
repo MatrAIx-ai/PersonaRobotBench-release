@@ -1,0 +1,346 @@
+{
+ "version": "wlasl_mother_humanoid_v1",
+ "family": "thumb_contact",
+ "scope": "Scoped MOTHER components on the welded G1 torso and right arm with the mounted Sharpa hand: 5 handshape, palm direction and thumb-tip contact with the chin, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "36931",
+  "user_id": "4",
+  "semantic_action": "mother",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "MOTHER is one-handed, made with the dominant right hand. Handshape 5: all four fingers fully extended and spread apart, thumb extended. The tip of the thumb touches the chin; the contact may repeat as small taps. In the independent same-gloss example the fingers point up and the palm faces the non-dominant side while the thumb rests on the chin.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "mother",
+     "Code": "B_02_008",
+     "Handshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "Spread.2.0": "1",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Chin",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "Handshape, one-handedness, chin location with contact and repetition. Palm direction and the contacting hand point are not coded."
+   },
+   {
+    "id": "calibration_371_source_frames",
+    "sample_id": "36931",
+    "clip_id": 371,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "3c707aecb8c238943abea533f5ab88e143d35779001087dce3434fa9ea7d0918",
+    "use": "Independent same-gloss, same-variation example: the thumb tip rests on the chin, fingers up, palm toward the non-dominant side. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 371,
+  "sample_id": "36931",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip371.json",
+  "interpretation": "Contact site and contacting point, palm direction and the 5 handshape from the source frames; the robot-geometry thresholds separate the 5 hand from closed or flat hands."
+ },
+ "criteria": {
+  "finger_extension_max_rad": 0.35,
+  "thumb_extension_min_m": 0.07,
+  "palm_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "palm_axis_min": 0.5,
+  "contact_site": "chin",
+  "contact_point": "thumb_tip",
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "release_min_m": 0.02,
+  "min_contacts": 1,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1,
+  "finger_fan_min_rad": 0.2
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX 5: FullyOpen, spread, thumb open. Palmward bend at most 20 degrees per finger, an index-to-little fan of at least 0.2 rad and thumb opening are robot-geometry bounds that reject a fist and a flat closed hand; packaged human retargets do not resolve finger spread reliably.",
+  "contact": "ASL-LEX Head/Chin with contact. The thumb tip must reach the chin surface (fingertip origin within -6 to +12 mm along the outward normal, 25 mm laterally); FATHER, the forehead minimal pair, must fail.",
+  "repetition": "ASL-LEX codes repetition, but natural variants keep the thumb on the chin (the calibration example wiggles its fingers in contact), so one contact suffices.",
+  "palm": "The calibration example's palm faces the non-dominant side; within 60 degrees.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the 5 handshape (four fingers extended and spread, thumb open) and the palm facing the non-dominant side while the thumb tip touches the chin, for at least contact_min_s. Separate contacts must withdraw by release_min_m. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12314",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "1f22ed11f652aac926edfb87a884e8163ac476dd4d8b4bf2cb23b46ea3cfc7e5"
+  },
+  {
+   "sample_id": "12318",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367"
+  },
+  {
+   "sample_id": "12316",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 2,
+   "video_sha256": "47421232251b255ee6d91d3712861ecdccab0f015dff9ff2d8cdee64a4922728"
+  },
+  {
+   "sample_id": "12317",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 2,
+   "video_sha256": "0c81a808c7315c2e560b37c78d19f1bf242f0b202d77059ca67ea0ec3a4a9f0a"
+  },
+  {
+   "sample_id": "05731",
+   "semantic_action": "before",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5"
+  },
+  {
+   "sample_id": "08920",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a"
+  },
+  {
+   "sample_id": "08919",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "9476ad1b8e9275ec9dfea95cad28373a2e9b3f909b26a8adee4472b4f3b89649"
+  },
+  {
+   "sample_id": "14884",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30"
+  },
+  {
+   "sample_id": "14886",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "0b19d16536d0e35cabde6abb0ee6f1848e4e7286d5c03b10c79224167a5eaf7f"
+  },
+  {
+   "sample_id": "27207",
+   "semantic_action": "help",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "368957deeb991fbb1ef309c1712e941c61abb9fcf82022573ee34cb5e8ebc515"
+  },
+  {
+   "sample_id": "57937",
+   "semantic_action": "thin",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "c00a68fff38010b0f820740da4bdd402b0bf89aec508bc2b6b2a9c4a5a87c92a"
+  },
+  {
+   "sample_id": "64212",
+   "semantic_action": "year",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "bd56a3e9eca41eea46d69e3291fe419834849882be8079c85421f32650411520"
+  },
+  {
+   "sample_id": "64283",
+   "semantic_action": "yes",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0"
+  },
+  {
+   "sample_id": "06473",
+   "semantic_action": "black",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "7b67c48305e75c3160e54330228bc1dbb260346949ea5e04e6de1fdaab668979"
+  },
+  {
+   "sample_id": "56557",
+   "semantic_action": "table",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "d8a9a041813988f3912106d3a9b302a0951795e58234348a8482a09ec0498783"
+  },
+  {
+   "sample_id": "57632",
+   "semantic_action": "thanksgiving",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "0c7c6e3986b9d5fdf9a759ae61c04f16a5c01f706f964d881d39e8f765db83ab"
+  },
+  {
+   "sample_id": "62966",
+   "semantic_action": "what",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "b6ecaf97b0051f31c1b194a75c8277c1b841d79cb7e806e39b44dc6799e5b026"
+  },
+  {
+   "sample_id": "63667",
+   "semantic_action": "woman",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "b9f9912dc69f4f00c526f8878d2b75bc388b4106e64e8d63fd0f3776b86b1cea"
+  },
+  {
+   "sample_id": "05631",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "c52b97f78cfaac5f4b42e14aba83c963b54b57b130900299bc6866be595f6b2b"
+  },
+  {
+   "sample_id": "05632",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "9d91f6f754b936269b6f0a6496f1eca0f60001b680135e614a047ab3b2e27445"
+  },
+  {
+   "sample_id": "05633",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "a7f7b15c61a662bdedf04d1e12ab00d51079c4e1455e47c3ac03a1f8687ce2a4"
+  },
+  {
+   "sample_id": "07393",
+   "semantic_action": "bowling",
+   "signer_id": "4",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fa3ce5d300682f08923d5a2e8656e31b73c27a695e10cbc2b854e78d8ae56bf9"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_near_site": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_handshape_closed": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_contact_point": "FAIL",
+  "single_contact": "PASS",
+  "wrong_orientation": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of the held-out query (clip 370) and of the calibration example (371) while designing this adapter. Thresholds come from ASL-LEX and the independent example; the query frames were not measured or used for any threshold.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_sign_development_20261113/persona_absence_clip371.json",
+    "sha256": "bd5e6d688b25842c8fb745ed378f8d5e959fdae7a3b449b80b42e1e9eb2d8509",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "Authoritative criterion-retention record has TASK_ONLY and no source-persona criterion; no legacy snapshot is present."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No retained source-persona criterion; new authoritative-absence record, not historical calibration."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   370,
+   371
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_mother_humanoid_v1.json",
+  "template_contract_sha256": "090008d628506b0585f5c3158ae2e280656f9d526877506c9de719483dd93c6e",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/mother_v1_clip370_calibration.json",
+  "historical_calibration_report_sha256": "c5d17f0dbe11fbdc2760b78c33f60b187fbaeed5edbaaa50b55bf3f6a0c4023e",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

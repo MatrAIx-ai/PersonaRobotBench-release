@@ -1,0 +1,22 @@
+{
+  "version": "v2d_task_precision16_v1",
+  "status": "RELEASED_EVALUATION_POLICY",
+  "default_scope": "full_v2d",
+  "distance_multiplier": 0.0625,
+  "selection_provenance": "Selected after the disclosed historical tolerance scan to obtain approximately 40 percent on its 202 eligible development episodes. Not an independent validation set.",
+  "policy": "Retain original task success and require the fixed precision check where a declared adapter applies. Other task contracts retain their original criteria. Missing required precision evidence is not a pass or a failed model trial.",
+  "adapters": ["free_walk", "fixed_step", "drawer", "sign"],
+  "sign_keys": ["contact_lateral_max_m", "near_forearm_max_m", "contact_max_m"],
+  "unchanged": ["semantic targets", "minimum movements", "angles", "flow", "coverage", "force and safety limits", "persona criteria", "native execution termination", "original actions and scores"],
+  "native_termination_version": "original",
+  "precision_physical_controls_requalified": false,
+  "success_rate_guaranteed": false,
+  "per_sample_threshold_tuning": false,
+  "helper_path": "scripts/audit_saved_task_thresholds.py",
+  "helper_sha256": "848d96b896a0a8676ccaaba36b2a8dc35c4b419ac6122ca9779882e9afdeda90",
+  "calibration_manifest": "reports/v2d_criteria_prompt_completion_20261114/task_sensitivity/run02/summary.json",
+  "calibration_manifest_sha256": "ac1431409e330ea02d9df8127d7afc83bf0dc915e84ed86f109530ab45a0fa20",
+  "expected_historical_precision": {"passed": 83, "evaluated": 202},
+  "expected_historical_full": {"passed": 264, "evaluated": 403},
+  "reporting": "Report full_v2d and precision-only denominators separately, plus original task, standalone persona and original/official joint success. Never report the 202-case rate as the full benchmark rate."
+}

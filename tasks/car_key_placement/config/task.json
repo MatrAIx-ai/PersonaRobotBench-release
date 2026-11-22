@@ -1,0 +1,207 @@
+{
+  "task_id": 42,
+  "scene_name": "car_key_placement",
+  "title": "Personalized Car Key Placement",
+  "instruction": "Put away my keys.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "keys": {
+      "prim_path": "/World/Objects/Keys",
+      "initial_position": [
+        -0.64,
+        -0.18,
+        0.766
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.11,
+        0.065,
+        0.012
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "shape": "keys",
+      "kind": "keys",
+      "color": "blue"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "table_center": {
+      "min_xy": [
+        -0.455,
+        -0.12
+      ],
+      "max_xy": [
+        -0.20500000000000002,
+        0.12
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": true
+    },
+    "key_box": {
+      "min_xy": [
+        0.43999999999999995,
+        0.17500000000000004
+      ],
+      "max_xy": [
+        0.7,
+        0.385
+      ],
+      "surface_z": 0.584,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "EntryTable",
+      "position": [
+        -0.33,
+        0,
+        0
+      ],
+      "width": 0.95,
+      "depth": 0.7,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "ShoeCabinetShelf",
+      "kind": "cube",
+      "position": [
+        0.57,
+        0.28,
+        0.55
+      ],
+      "size": [
+        0.45,
+        0.44,
+        0.04
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "ShoeCabinetBack",
+      "kind": "cube",
+      "position": [
+        0.57,
+        0.52,
+        0.475
+      ],
+      "size": [
+        0.49,
+        0.035,
+        0.95
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "ShoeCabinetSide",
+      "kind": "cube",
+      "position": [
+        0.82,
+        0.28,
+        0.475
+      ],
+      "size": [
+        0.035,
+        0.5,
+        0.95
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "ShoeCabinetLeft",
+      "kind": "cube",
+      "position": [
+        0.32,
+        0.28,
+        0.475
+      ],
+      "size": [
+        0.035,
+        0.5,
+        0.95
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "ShoeCabinetBase",
+      "kind": "cube",
+      "position": [
+        0.57,
+        0.28,
+        0.02
+      ],
+      "size": [
+        0.49,
+        0.44,
+        0.04
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "key_box",
+      "kind": "tray",
+      "position": [
+        0.57,
+        0.28,
+        0.584
+      ],
+      "size": [
+        0.29,
+        0.24,
+        0.11
+      ],
+      "color": "brown"
+    }
+  ],
+  "progress_regions": {
+    "keys": [
+      "table_center",
+      "key_box"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 42
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y."
+}

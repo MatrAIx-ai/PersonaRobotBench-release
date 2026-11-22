@@ -1,0 +1,127 @@
+{
+  "task_id": 91,
+  "title": "Personalized Cabinet Closing",
+  "task_type": "cabinet_closing",
+  "scene_name": "cabinet_closing",
+  "instruction": "Put the cereal away.",
+  "same_final_state": true,
+  "coordinate_convention": "meters; Z up; the robot starts facing +Y; left=-X and right=+X; cabinet door 0 = closed, negative = open (hinge on the left edge, the door swings toward -Y)",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0.1,
+      -0.78,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.6,
+      -2.1,
+      2.0
+    ],
+    "target": [
+      -0.1,
+      0.0,
+      1.0
+    ],
+    "focal_length_mm": 24
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.0,
+      -0.1
+    ],
+    "height_m": 3.2
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and the door's hinge angle; the persona check also needs the trajectory recorded by the Isaac Sim harness",
+  "objects": {
+    "cereal_box": {
+      "prim_path": "/World/Objects/CerealBox",
+      "initial_position": [
+        0.3,
+        -0.05,
+        1.03
+      ],
+      "size": [
+        0.19,
+        0.07,
+        0.26
+      ],
+      "mass": 0.45,
+      "movable": true,
+      "grasp_center_local": [0, 0, 0.009],
+      "grasp_height_m": 0.26,
+      "grasp_approach_target_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "kind": "cereal_box",
+      "shape": "box"
+    }
+  },
+  "fixtures": {
+    "cabinet_door": {
+      "prim_path": "/World/Cabinet",
+      "link_path": "/World/Cabinet/Door",
+      "joint_path": "/World/Cabinet/DoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -100,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        -0.55,
+        -0.05,
+        1.225
+      ],
+      "mass": 1.0,
+      "friction": 0.6,
+      "damping": 1.0,
+      "note": "hinge on the left edge; the door swings toward -Y when opening, leaving the right side clear"
+    }
+  },
+  "regions": {
+    "cabinet_interior": {
+      "min_xyz": [
+        -0.538,
+        -0.04,
+        0.948
+      ],
+      "max_xyz": [
+        -0.062,
+        0.24,
+        1.5
+      ],
+      "authoring_floor_z": 0.95
+    },
+    "counter": {
+      "min_xy": [
+        -0.7,
+        -0.25
+      ],
+      "max_xy": [
+        0.7,
+        0.35
+      ],
+      "surface_z": 0.9,
+      "height": 0.6
+    }
+  },
+  "trajectory": {
+    "record_hz": 30.0,
+    "max_sample_gap_s": 0.25,
+    "note": "recorded by scripts/process_task_isaac.py; limits in scripts/process_task_logic.py"
+  }
+}

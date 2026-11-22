@@ -1,0 +1,210 @@
+{
+ "version": "wlasl_thin2_humanoid_v1",
+ "family": "two_hand_depart",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "thin",
+ "scope": "Scoped THIN (two-handed variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: two I hands, the right little finger touching the left little finger, then the right hand moving at least 10 cm straight down while the left hand stays, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, the palm directions, which parts of the little fingers touch, where the hands are, contact force, nonmanual production or source-motion fidelity. (The one-handed variation 1 is wlasl_thin_humanoid_v1.)",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "57939",
+  "user_id": "39",
+  "semantic_action": "thin",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "THIN, in the released variation 0, is made with two I hands (a fist with the little finger straight). The left hand is held still in front of the face, its little finger pointing toward the right; the right little fingertip touches the left little finger from below, then the right hand moves straight down, away from the left hand, which stays. In the independent same-gloss example the little fingertips meet in front of the mouth, then the right hand moves straight down about 20 cm to the chest while the left fist stays at the nose.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "thin",
+     "Code": "C_02_002",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "i",
+     "NonDominantHandshape.2.0": "i",
+     "SelectedFingers.2.0": "p",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Closed",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Two i hands (little finger straight, thumb closed), symmetrical, contact, a straight movement, not repeated; both released variation-0 examples sign this form, the left hand held at the nose (ASL-LEX codes neutral space)."
+   },
+   {
+    "id": "calibration_346_source_frames",
+    "sample_id": "57935",
+    "clip_id": 346,
+    "signer_id": "38",
+    "variation_id": 0,
+    "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e",
+    "use": "The only other released variation-0 example (a B14 query of its own, whose contract is calibrated on this query). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 346,
+  "sample_id": "57935",
+  "signer_id": "38",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/thin2_v1_clip345_calibration.json",
+  "interpretation": "Both hands of the calibration example measured on its packaged retarget where one exists and is usable, otherwise its source frames: the handshapes, the little-finger contact, the drop of the right hand and the still left hand."
+ },
+ "criteria": {
+  "handshape": "I",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_cross_max_m": 0.008,
+  "contact_region": "little_side",
+  "base_region": "little_side",
+  "contact_max_m": 0.012,
+  "contact_min_s": 0.1,
+  "depart_min_m": 0.1,
+  "depart_window_s": 6.0,
+  "base_still_max_m": 0.05,
+  "base_follow_ratio_max": 0.5,
+  "depart_direction_body": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "depart_direction_min": 0.8,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "handshape": "I",
+  "left_first": true,
+  "base": {
+   "location": "base_nose_height_across",
+   "orientation": "fingers_across_palm_down"
+  },
+  "start": {
+   "location": "under_base_nose_height",
+   "orientation": "fingers_up_palm_back_left"
+  },
+  "touch": [
+   "left_little_bottom",
+   "little_side"
+  ],
+  "depart": [
+   [
+    "down",
+    "large"
+   ]
+  ],
+  "wrong_handshapes": {
+   "left": [
+    "5"
+   ]
+  },
+  "wrong_thumb": true,
+  "wrong_depart": [
+   [
+    "away_from_midline",
+    "large"
+   ],
+   [
+    "away_from_midline",
+    "large"
+   ]
+  ]
+ },
+ "threshold_provenance": {
+  "handshapes": "I on both hands in both examples (ASL-LEX i): the little finger straight (knuckle and middle joint at most 0.35 rad, as for straight fingers elsewhere), the index, middle and ring fingers closed (at least 1.05 rad, as for the A, G and S hands), the thumb across them (thumb.cross_m at most 0.008 m, as for the S hand; hidden behind the fists in most frames, ASL-LEX codes it closed).",
+  "palms": "Not scored. Both examples hold both palms toward the body; the G1 reaches an I hand lying across in front of the face only palm down (emulator scan, 2026-11-07), and ASL-LEX codes no palm direction.",
+  "contact": "Both examples touch little fingertip to little fingertip for about 0.13 s: the right little-finger edge within 12 mm of the left one's collider hulls (the contact band of the other hand-contact contracts), never more than 10 mm into them, for at least 0.1 s. Which parts of the little fingers touch is not scored (the robot touches the underside of the left little finger).",
+  "departure": "345 drops about 35 cm to the waist, 346 about 20 cm to the chest, both straight down while the left hand stays at the nose (drift about 1 cm by the readings; 2.8 and 3.3 cm on the packaged retargets, which move the right palm centre 0.21 and 0.16 m). Within 6 s after the contact (the examples take about 0.2 s; an execution bound for the robot's 1 s steps) the right palm centre at least 0.10 m from where it was at the end of the contact, its displacement within about 37 degrees of straight down (cosine at least 0.8); the left hand within 0.05 m of its place and moving at most half as far as the right one. 0.10 m is half the shorter drop: the G1 arm is about three quarters of an adult's and holds an upright hand only down to about lower-chest height.",
+  "location": "Not scored: both examples hold the left hand at the nose, ASL-LEX codes neutral space. The controls hold it in front of the mouth.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires two I hands, the right little-finger edge touching the left one for at least contact_min_s, then the right hand moving at least depart_min_m straight down (along depart_direction_body) while the left hand stays within base_still_max_m, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "08917",
+   "semantic_action": "candy",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "89a37f1ab34091dab3c1553fae1194b8e42c95d1a5116a24b8761d7a797d1004"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "28111",
+   "semantic_action": "hot",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6"
+  },
+  {
+   "sample_id": "40117",
+   "semantic_action": "orange",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4a1684bec0cfcac32c7bba95150bb35b23acf491e68a6e7f297ee9d8558bd61d"
+  },
+  {
+   "sample_id": "63668",
+   "semantic_action": "woman",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "contact_only": "FAIL",
+  "depart_without_contact": "FAIL",
+  "short_departure": "FAIL",
+  "base_moves_too": "FAIL",
+  "wrong_thumb_right": "FAIL",
+  "wrong_handshape_left_5": "FAIL",
+  "wrong_direction": "FAIL"
+ },
+ "design_exposure": "The coding agent that wrote this contract read every source frame of both released variation-0 clips (345 and 346: both B14 queries, each the other's calibration example) and wrote their readings; the variation-1 clips 347-351 were read earlier for wlasl_thin_humanoid_v1. Thresholds come from ASL-LEX, the two readings, earlier contracts and the G1 body; no query frame was measured for a threshold. The base, start and departure of the controls were chosen on the kinematic emulator."
+}

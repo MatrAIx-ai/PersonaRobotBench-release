@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @plant_arrangement_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Cactus"
+        {
+            quatf xformOp:orient = (0.99996, 0.00811, -0.00274, 0.0002)
+            double3 xformOp:translate = (0.1495, 0.5489, 0.9553)
+        }
+
+        over "Fern"
+        {
+            quatf xformOp:orient = (0.99933, -0.03406, -0.0046, 0.01263)
+            double3 xformOp:translate = (0.7488, 0.011, 0.6925)
+        }
+
+        over "WateringCan"
+        {
+            quatf xformOp:orient = (0.99996, 0.00748, -0.00428, -0.00165)
+            double3 xformOp:translate = (-0.0906, 0.5487, 0.9415)
+        }
+    }
+}
+

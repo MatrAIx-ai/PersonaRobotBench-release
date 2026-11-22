@@ -1,0 +1,283 @@
+{
+  "A": [
+    {
+      "name": "teapot_on_tray",
+      "check": "on_region",
+      "object": "teapot",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "teapot_upright",
+      "check": "axis",
+      "object": "teapot",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "teapot_at_back_of_tray",
+      "check": "center_inside",
+      "object": "teapot",
+      "region": "tray_back",
+      "tolerance": 0.0
+    },
+    {
+      "name": "small_cup_1_on_tray",
+      "check": "on_region",
+      "object": "small_cup_1",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "small_cup_1_in_front_part_of_tray",
+      "check": "center_inside",
+      "object": "small_cup_1",
+      "region": "tray_front",
+      "tolerance": 0.0
+    },
+    {
+      "name": "small_cup_1_upright",
+      "check": "axis",
+      "object": "small_cup_1",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "small_cup_2_on_tray",
+      "check": "on_region",
+      "object": "small_cup_2",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "small_cup_2_in_front_part_of_tray",
+      "check": "center_inside",
+      "object": "small_cup_2",
+      "region": "tray_front",
+      "tolerance": 0.0
+    },
+    {
+      "name": "small_cup_2_upright",
+      "check": "axis",
+      "object": "small_cup_2",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "small_cups_in_one_row",
+      "check": "same_row",
+      "object": "small_cup_1",
+      "other": "small_cup_2",
+      "max_dy": 0.04
+    },
+    {
+      "name": "small_cups_next_to_each_other",
+      "check": "near",
+      "object": "small_cup_1",
+      "other": "small_cup_2",
+      "max_distance": 0.1
+    },
+    {
+      "name": "mug_on_back_shelf",
+      "check": "on_region",
+      "object": "mug",
+      "region": "back_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "mug_upright",
+      "check": "axis",
+      "object": "mug",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "milk_jug_on_back_shelf",
+      "check": "on_region",
+      "object": "milk_jug",
+      "region": "back_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "milk_jug_upright",
+      "check": "axis",
+      "object": "milk_jug",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "sugar_bowl_on_back_shelf",
+      "check": "on_region",
+      "object": "sugar_bowl",
+      "region": "back_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "sugar_bowl_upright",
+      "check": "axis",
+      "object": "sugar_bowl",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "small_cup_1_near_teapot",
+      "check": "near",
+      "object": "small_cup_1",
+      "other": "teapot",
+      "max_distance": 0.1
+    },
+    {
+      "name": "small_cup_2_near_teapot",
+      "check": "near",
+      "object": "small_cup_2",
+      "other": "teapot",
+      "max_distance": 0.1
+    }
+  ],
+  "B": [
+    {
+      "name": "teapot_on_tray",
+      "check": "on_region",
+      "object": "teapot",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "teapot_upright",
+      "check": "axis",
+      "object": "teapot",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "mug_on_tray",
+      "check": "on_region",
+      "object": "mug",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "mug_upright",
+      "check": "axis",
+      "object": "mug",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "milk_jug_on_tray",
+      "check": "on_region",
+      "object": "milk_jug",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "milk_jug_upright",
+      "check": "axis",
+      "object": "milk_jug",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "sugar_bowl_on_tray",
+      "check": "on_region",
+      "object": "sugar_bowl",
+      "region": "tray_zone",
+      "tolerance": 0.02
+    },
+    {
+      "name": "sugar_bowl_upright",
+      "check": "axis",
+      "object": "sugar_bowl",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "small_cup_1_on_back_shelf",
+      "check": "on_region",
+      "object": "small_cup_1",
+      "region": "back_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "small_cup_1_upright",
+      "check": "axis",
+      "object": "small_cup_1",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "small_cup_2_on_back_shelf",
+      "check": "on_region",
+      "object": "small_cup_2",
+      "region": "back_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "small_cup_2_upright",
+      "check": "axis",
+      "object": "small_cup_2",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    }
+  ]
+}

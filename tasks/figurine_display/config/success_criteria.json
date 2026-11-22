@@ -1,0 +1,23 @@
+{
+  "A": [
+    {"name": "dragon_on_display_shelf", "check": "on_region", "object": "dragon", "region": "display_shelf", "tolerance": 0.02},
+    {"name": "dragon_upright", "check": "axis", "object": "dragon", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "dragon_in_slot_1", "check": "on_region", "object": "dragon", "region": "slot_1", "tolerance": 0.02},
+    {"name": "knight_in_slot_2", "check": "on_region", "object": "knight", "region": "slot_2", "tolerance": 0.02},
+    {"name": "knight_upright", "check": "axis", "object": "knight", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "wizard_in_slot_3", "check": "on_region", "object": "wizard", "region": "slot_3", "tolerance": 0.02},
+    {"name": "wizard_upright", "check": "axis", "object": "wizard", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "castle_in_slot_4", "check": "on_region", "object": "castle", "region": "slot_4", "tolerance": 0.02},
+    {"name": "castle_upright", "check": "axis", "object": "castle", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "box_lid_closed", "check": "joint", "fixture": "box_lid", "range": [-8, 2]}
+  ],
+  "B": [
+    {"name": "dragon_on_display_shelf", "check": "on_region", "object": "dragon", "region": "display_shelf", "tolerance": 0.02},
+    {"name": "dragon_upright", "check": "axis", "object": "dragon", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "dragon_in_slot_center", "check": "on_region", "object": "dragon", "region": "slot_center", "tolerance": 0.02},
+    {"name": "knight_in_storage_box", "check": "inside", "object": "knight", "region": "storage_box_interior", "tolerance": 0.005},
+    {"name": "wizard_in_storage_box", "check": "inside", "object": "wizard", "region": "storage_box_interior", "tolerance": 0.005},
+    {"name": "castle_in_storage_box", "check": "inside", "object": "castle", "region": "storage_box_interior", "tolerance": 0.005},
+    {"name": "box_lid_closed", "check": "joint", "fixture": "box_lid", "range": [-8, 2]}
+  ]
+}

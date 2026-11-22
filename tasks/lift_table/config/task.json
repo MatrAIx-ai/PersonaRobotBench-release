@@ -1,0 +1,26 @@
+{
+  "task_id": 3,
+  "title": "Personalized Lift Table Setup",
+  "task_type": "lift_table",
+  "scene_name": "lift_table",
+  "instruction": "Set up the lift table.",
+  "coordinate_convention": "meters; Z up; table surface height is the top face of the tabletop",
+  "robot_mount": {"position": [0, -0.82, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.7, -2.35, 1.75], "target": [0, 0.2, 0.73], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "height_tolerance_m": 0.02,
+  "mechanical_height_limits_m": [0.68, 1.12],
+  "observations": "joint states, user height preference, and exact tabletop pose",
+  "objects": {
+    "tabletop": {
+      "prim_path": "/World/LiftTable/Tabletop",
+      "initial_position": [0, 0.25, 0.87],
+      "size": [1.10, 0.62, 0.06],
+      "mass": 18.0,
+      "movable": true,
+      "kind": "lift_table_top"
+    }
+  },
+  "regions": {}
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^drawer_closed$",
+      "^drawer_left_open$",
+      "^earbuds_left_of_pad$",
+      "^earbuds_on_pad$",
+      "^earbuds_resting_on_pad$",
+      "^phone_centred_on_pad$",
+      "^phone_face_down$",
+      "^phone_face_up$",
+      "^phone_in_drawer$",
+      "^phone_resting_on_pad$",
+      "^watch_on_dock$",
+      "^watch_resting_on_dock$",
+      "^watch_right_of_pad$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "phone": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "earbuds_case": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "watch": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "expert": {
+    "handover": {
+      "B": {
+        "phone": {
+          "receive": [
+            {
+              "heading_deg": 0,
+              "offset_m": [
+                0.03,
+                -0.021
+              ]
+            },
+            {
+              "heading_deg": 180,
+              "offset_m": [
+                -0.03,
+                -0.021
+              ]
+            }
+          ],
+          "receive_hover_m": 0.028,
+          "receive_closure": 0.0,
+          "retreat_back_m": 0.015,
+          "carry_max_step_rad": 0.08
+        }
+      }
+    },
+    "note": "Controller configuration for the privileged scripted expert. User B's phone is picked palm-down on its screen, so that hand cannot set it down screen-down; it hands the phone, turned over, to the other hand (control/handover.py), which holds it palm-down on its back as the drawer's open strip needs at the goal: fingers straight and along the strip (world heading 0 or 180 deg), grasp centre 3 cm toward the fingers and 2.1 cm toward the robot from the phone's centre, 2.8 cm above its back. The palm then clears the drawer's inner plate and front rail. Its carry to the drawer spreads any joint step over 0.08 rad per control period over several periods (no whip at the wrist limits), and after the release the hand backs 1.5 cm toward the robot before rising. The native checks score the recorded result. The drawer is closed right after the phone is in it, before the earbuds case and the watch: open, it sits where the arms hang while the robot works at the desk.",
+    "operate_after": {
+      "B": {
+        "phone": [
+          "desk_drawer"
+        ]
+      }
+    },
+    "pick_side": {
+      "B": {
+        "earbuds_case": "right"
+      }
+    }
+  },
+  "operate": {
+    "approach": "tracked",
+    "strokes": 10,
+    "note": "Drawer close (user B): each stroke's final approach to the handle waits for a lagging hand before it counts the hand as blocked; up to 10 strokes."
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.04,
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  }
+}

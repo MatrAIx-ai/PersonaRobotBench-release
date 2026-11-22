@@ -1,0 +1,91 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^phone_side$",
+      "^water_distance_from_bed$",
+      "^glasses_(beside_phone|inside_case)$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "phone": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 10
+      },
+      "water": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 30
+      },
+      "glasses": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 10
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {
+        "water": 30
+      }
+    },
+    "personas": {
+      "A": {
+        "text": "Glasses first, then the phone, then the water. Move slowly near me.",
+        "preferences": {
+          "pace": "careful",
+          "object_order": [
+            [
+              "glasses"
+            ],
+            [
+              "phone"
+            ],
+            [
+              "water"
+            ]
+          ]
+        }
+      },
+      "B": {
+        "text": "Water first, then the phone and the glasses. Quick is fine.",
+        "preferences": {
+          "pace": "brisk",
+          "object_order": [
+            [
+              "water"
+            ],
+            [
+              "phone",
+              "glasses"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "user": {
+    "description": "lying in bed, head on the pillow",
+    "points": {
+      "head": [
+        -1.03,
+        0.38,
+        0.62
+      ]
+    },
+    "min_clearance_m": 0.3
+  },
+  "stance": {
+    "max_y": 0.39,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  }
+}

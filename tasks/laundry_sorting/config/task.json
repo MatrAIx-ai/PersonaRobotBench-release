@@ -1,0 +1,286 @@
+{
+  "task_id": 72,
+  "title": "Personalized Laundry Sorting",
+  "task_type": "laundry_sorting",
+  "scene_name": "laundry_sorting",
+  "instruction": "Sort the laundry.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; hamper lid 0 = closed on the right basket rim (negative = opened backwards, standing up behind the basket)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      0.45,
+      -1.8,
+      3.3
+    ],
+    "target": [
+      -0.08,
+      -0.17,
+      0.7
+    ],
+    "focal_length_mm": 21
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "navy_hoodie": {
+      "prim_path": "/World/Objects/NavyHoodie",
+      "initial_position": [
+        1.13,
+        -0.095,
+        0.82
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.24,
+        0.18,
+        0.08
+      ],
+      "mass": 0.6,
+      "movable": true,
+      "kind": "folded_garment",
+      "item": "hoodie",
+      "color": "navy",
+      "color_group": "darks",
+      "owner": "alex",
+      "fabric": "regular",
+      "label": "navy fleece hoodie (color group: darks; owner: Alex; fabric: regular)"
+    },
+    "bath_towel": {
+      "prim_path": "/World/Objects/BathTowel",
+      "initial_position": [
+        -1.26,
+        -0.095,
+        0.815
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.26,
+        0.2,
+        0.07
+      ],
+      "mass": 0.5,
+      "movable": true,
+      "kind": "folded_towel",
+      "item": "bath_towel",
+      "color": "teal",
+      "color_group": "colors",
+      "owner": "shared",
+      "fabric": "regular",
+      "label": "teal bath towel (color group: colors; owner: shared household towel; fabric: regular)"
+    },
+    "white_tee": {
+      "prim_path": "/World/Objects/WhiteTee",
+      "initial_position": [
+        -0.67,
+        -0.095,
+        0.805
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.16,
+        0.05
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "folded_garment",
+      "item": "t_shirt",
+      "color": "white",
+      "color_group": "whites",
+      "owner": "alex",
+      "fabric": "regular",
+      "label": "white cotton T-shirt (color group: whites; owner: Alex; fabric: regular)",
+      "pick_lift_only": true
+    },
+    "dark_jeans": {
+      "prim_path": "/World/Objects/DarkJeans",
+      "initial_position": [
+        -0.955,
+        -0.095,
+        0.81
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.24,
+        0.18,
+        0.06
+      ],
+      "mass": 0.7,
+      "movable": true,
+      "kind": "folded_garment",
+      "item": "jeans",
+      "color": "black",
+      "color_group": "darks",
+      "owner": "sam",
+      "fabric": "regular",
+      "label": "black denim jeans (color group: darks; owner: Sam; fabric: regular)"
+    },
+    "silk_blouse": {
+      "prim_path": "/World/Objects/SilkBlouse",
+      "initial_position": [
+        0.845,
+        -0.095,
+        0.795
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.16,
+        0.03
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "kind": "folded_garment",
+      "item": "blouse",
+      "color": "cream",
+      "color_group": "whites",
+      "owner": "sam",
+      "fabric": "delicate",
+      "label": "cream silk blouse (color group: whites; owner: Sam; fabric: delicate)"
+    },
+    "red_sock_pair": {
+      "prim_path": "/World/Objects/RedSockPair",
+      "initial_position": [
+        0.62,
+        -0.095,
+        0.8
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.12,
+        0.08,
+        0.04
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "kind": "folded_garment",
+      "item": "socks",
+      "color": "red",
+      "color_group": "colors",
+      "owner": "alex",
+      "fabric": "regular",
+      "label": "red sock pair (color group: colors; owner: Alex; fabric: regular)",
+      "pick_lift_only": true
+    }
+  },
+  "fixtures": {
+    "hamper_lid": {
+      "prim_path": "/World/BasketRight",
+      "link_path": "/World/BasketRight/Lid",
+      "joint_path": "/World/BasketRight/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -105,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        0.36,
+        0.04,
+        0.988
+      ],
+      "mass": 0.35,
+      "friction": 0.8,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "left_basket_interior": {
+      "min_xyz": [
+        -0.512,
+        -0.212,
+        0.788
+      ],
+      "max_xyz": [
+        -0.208,
+        0.032,
+        0.988
+      ],
+      "basket": "left"
+    },
+    "middle_basket_interior": {
+      "min_xyz": [
+        -0.152,
+        -0.212,
+        0.788
+      ],
+      "max_xyz": [
+        0.152,
+        0.032,
+        0.988
+      ],
+      "basket": "middle"
+    },
+    "right_basket_interior": {
+      "min_xyz": [
+        0.208,
+        -0.212,
+        0.788
+      ],
+      "max_xyz": [
+        0.512,
+        0.032,
+        0.988
+      ],
+      "basket": "right"
+    },
+    "laundry_table": {
+      "min_xy": [
+        -1.46,
+        -0.27
+      ],
+      "max_xy": [
+        1.3,
+        0.37
+      ],
+      "surface_z": 0.78,
+      "height": 0.6
+    }
+  }
+}

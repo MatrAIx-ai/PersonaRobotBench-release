@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @cutting_station_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "CuttingBoard"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.05, 0.91)
+        }
+
+        over "ChefKnife"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.32, -0.02, 0.9075)
+        }
+
+        over "PrepBowl"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.345, -0.03, 0.935)
+        }
+
+        over "KitchenTowel"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0.195, 0.905)
+        }
+    }
+}
+

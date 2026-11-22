@@ -1,0 +1,249 @@
+{
+ "version": "wlasl_what2_humanoid_v1",
+ "family": "two_hand_palm_stroke",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "what_2",
+ "scope": "Scoped WHAT (variation 0, ASL-LEX what_2) components on the welded G1 torso and both arms with the mounted Sharpa hands: a right 1 hand and a left B hand held upright with the palm toward the right, the right fingers on the left palm, the right hand moving at least 3 cm straight down along it while the left hand stays, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, where on the palm the stroke starts, contact force, nonmanual production or source-motion fidelity. (Variation 1, two palm-up 5 hands, is wlasl_what_humanoid_v1.)",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "62967",
+  "user_id": "39",
+  "semantic_action": "what",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "WHAT, in the released variation 0, is made with a 1 hand (the index straight, the other fingers closed) on the right and a flat B hand on the left, held in front of the chest with its palm toward the right. The right index comes down onto the left palm and brushes straight down across it while the left hand stays. In the independent same-gloss example the right index comes down from upper-chest height and brushes down the left palm, from its fingers to its heel, in about 0.1 s, and goes on down while the left hand stays.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "what_2",
+     "Code": "D_02_094",
+     "SignType.2.0": "AsymmetricalDifferentHandshape",
+     "Handshape.2.0": "1",
+     "NonDominantHandshape.2.0": "B",
+     "SelectedFingers.2.0": "i",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Closed",
+     "MajorLocation.2.0": "Hand",
+     "MinorLocation.2.0": "Palm",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Dominant 1 hand, non-dominant B hand, location the non-dominant palm, contact, a straight movement, not repeated; the released variation-0 calibration example signs this form."
+   },
+   {
+    "id": "calibration_378_source_frames",
+    "sample_id": "62967",
+    "clip_id": 378,
+    "signer_id": "39",
+    "variation_id": 0,
+    "video_sha256": "1237a6afa3b52352fa0d748c0f75a8dd823c996567c89a3b30d1c743ec9e1530",
+    "use": "Independent same-gloss, same-variation example (outside B14). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 378,
+  "sample_id": "62967",
+  "signer_id": "39",
+  "variation_id": 0,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip378.json",
+  "interpretation": "The calibration example has no packaged retarget: its source frames give the handshapes, the left palm toward the right, the index on the palm and the stroke down while the left hand stays."
+ },
+ "criteria": {
+  "handshape": "1",
+  "index_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "handshape_base": "B",
+  "finger_extension_max_rad": 0.35,
+  "finger_together_max_rad": 0.15,
+  "base_palm_side_min": 0.5,
+  "contact_region": "fingers",
+  "base_regions": [
+   "palm",
+   "fingers"
+  ],
+  "contact_max_m": 0.012,
+  "contact_min_s": 0.1,
+  "stroke_min_m": 0.03,
+  "stroke_direction_body": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "stroke_direction_min": 0.8,
+  "base_still_max_m": 0.03,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "neutral_space_chest_height",
+   "orientation": "palm_contralateral"
+  },
+  "start": {
+   "location": "neutral_space_shoulder_height",
+   "orientation": "fingers_across_palm_down"
+  },
+  "touch": [
+   "left_palm",
+   "fingers"
+  ],
+  "stroke": [
+   [
+    "down",
+    "small"
+   ]
+  ],
+  "wrong_stroke": [
+   [
+    "up",
+    "small"
+   ]
+  ]
+ },
+ "threshold_provenance": {
+  "handshapes": "Right 1 hand in the example (index straight, the others closed): the index at most 0.35 rad at the knuckle and middle joint, the others at least 1.05 rad, as for DEAF and WHO. Left a flat B (fingers straight and together, as for BED and HELP: at most 0.35 rad, neighbouring spread at most 0.15 rad).",
+  "base_palm": "The example holds the left palm toward the right (toward the right hand), fingers toward the signer's right: the left palm normal at most -0.5 along the body y axis (within 60 degrees of straight toward the right). The fingers' direction is not scored; the controls hold the left hand upright. No physical control turns the left palm another way: on the robot a left palm facing forward or toward the body blocks the right hand's way to it (refused, 11.6 to 19 mm, kinematic emulator 2026-11-07), and a palm up or down leaves no downward stroke along it; the CPU tests check this criterion on synthetic measurements.",
+  "contact": "The right index lies on the left palm for about 0.1 s while it moves: the right fingers within 12 mm of the left palm's or fingers' collider hulls (the contact band of the other hand-contact contracts), never more than 10 mm into them, for at least 0.1 s.",
+  "stroke": "The example brushes down the length of the palm (about 10 cm) in about 0.1 s and goes on down. Within one contact the right palm centre at least 0.03 m from where it was when the contact began, its displacement within about 37 degrees of straight down (cosine at least 0.8), while the left palm centre stays within 0.03 m (the example's left hand drifts about 2 cm by the reading). 0.03 m is about the lower half of the G1 palm: on the robot the stroke starts at the middle of the palm, which stands out from the fingers.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires a right 1 hand and a left B hand with its palm toward the right, the right fingers on the left palm or fingers for at least contact_min_s, during which the right hand moves at least stroke_min_m straight down (along stroke_direction_body) while the left hand stays within base_still_max_m, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "08917",
+   "semantic_action": "candy",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "89a37f1ab34091dab3c1553fae1194b8e42c95d1a5116a24b8761d7a797d1004"
+  },
+  {
+   "sample_id": "57939",
+   "semantic_action": "thin",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "6fa852f59f1940c20a60808c8e6b530030755315c802f6648591f63cae250ef8"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "28111",
+   "semantic_action": "hot",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6"
+  },
+  {
+   "sample_id": "40117",
+   "semantic_action": "orange",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "4a1684bec0cfcac32c7bba95150bb35b23acf491e68a6e7f297ee9d8558bd61d"
+  },
+  {
+   "sample_id": "63668",
+   "semantic_action": "woman",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "touch_only": "FAIL",
+  "stroke_without_contact": "FAIL",
+  "stroke_up": "FAIL",
+  "base_slides_instead": "FAIL",
+  "wrong_handshape_right_S": "FAIL",
+  "wrong_handshape_left_S": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent that wrote this contract read every source frame of the calibration example 378 (outside B14) and wrote its reading; the query 379 was not viewed. Thresholds come from ASL-LEX, the reading, earlier contracts and the G1 body; no query frame was measured. The base, start, touch and stroke of the controls were chosen on the kinematic emulator.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_sign_development_20261113/persona_absence_clip378.json",
+    "sha256": "e076a4ae01f2fa0ed8ce98ded28b8b0995a425d908dea414c77e62c39e93c4d4",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "Authoritative criterion-retention record has TASK_ONLY and no source-persona criterion; no legacy snapshot is present."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No retained source-persona criterion; new authoritative-absence record, not historical calibration."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   378
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_what2_humanoid_v1.json",
+  "template_contract_sha256": "0cf0edd07a3ac619dcc53fa254e4310e5f7f534fd20b50318e14321f45ed46f9",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/what2_v1_clip379_calibration.json",
+  "historical_calibration_report_sha256": "a296a559304c638fe36b62b63614c61e5dce8139510129dc99257d1e621ddad7",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

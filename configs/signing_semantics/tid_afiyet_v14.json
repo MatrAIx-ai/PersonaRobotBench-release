@@ -1,0 +1,137 @@
+{
+  "version": "TID-AFIYET-CIRCLE-THEN-PALMUP-FORWARD-14.2",
+  "language": "TID",
+  "gloss": "enjoy_your_meal",
+  "native": "AFİYET OLSUN",
+  "variant": "MEB right open-hand abdomen circle then palm-up forward, either circular direction; one authored cycle",
+  "manual_terms": [
+    "Right hand open with thumb extended and fingers roughly parallel across body. Left hand remains inactive after ready.",
+    "First hold open right hand stationary near the released lower-torso surface, palm facing abdomen, for6 measured frames.",
+    "Draw exactly one complete closed near-circle in the body lateral/vertical plane over abdomen, either clockwise or counterclockwise.",
+    "Finish circle in a measured stationary6-frame window before turning; all prior loops/reversals are retained.",
+    "Turn palm upward within bounded3-second transition without an extra gesture; establish stationary6-frame palm-up readiness.",
+    "Make exactly one predominantly forward stroke with palm upward, then hold still."
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Selected primary isolated entry gives no mandatory facial/mouth cue. No full TID grammar claim.",
+  "segmentation": "First6-frame source-pose quiet window starts circle. Last6-frame source-pose quiet window before sustained inward-normal departure ends circle. First6-frame palm-up quiet window starts forward search. All observed circle data and later forward reversals remain checked; transition bounds prevent hidden extra gestures.",
+  "thresholds": {
+    "units": "Positions in measured shoulder widths, time seconds, angles radians unless named degrees.",
+    "open_five": {
+      "all_five_curvature_max_deg": 45,
+      "all_five_reach_ratio_min": 0.8,
+      "four_finger_distal_alignment_min": 0.25,
+      "adjacent_tip_gap_min_palmspan": 0.1,
+      "thumb_radial_min_palmspan": 0.5,
+      "thumb_abs_palmar_max_palmspan": 0.5
+    },
+    "parallel_four_min_dot": 0.9,
+    "four_finger_abs_normal_max_dot": 0.3,
+    "index_body_left_min_dot": 0.7,
+    "inward_palm_max_body_forward_dot": -0.85,
+    "upward_palm_min_body_up_dot": 0.85,
+    "abdomen_region": "Released lower-half torso mesh: anterior-.1width to anterior+.75width, absolute lateral <=.75width; dynamic torso transform.",
+    "circle_surface_gap_widths": [
+      -0.02,
+      0.2
+    ],
+    "circle_radius_widths": [
+      0.12,
+      0.4
+    ],
+    "circle_max_radial_error_fraction": 0.2,
+    "circle_abs_winding_rad": [
+      "1.75*pi",
+      "2.25*pi"
+    ],
+    "circle_closure_max_radius_fraction": 0.2,
+    "circle_max_angular_backtrack_rad": 0.15,
+    "circle_length_radius_ratio": [
+      5.4,
+      7.2
+    ],
+    "circle_duration_s": [
+      1.0,
+      6.0
+    ],
+    "circle_forward_back_range_max_widths": 0.1,
+    "ready_frames": 6,
+    "quiet_speed_plus_uncertainty_max_widths_s": 0.04,
+    "velocity_uncertainty_widths_s": 0.005,
+    "active_enter_min_widths_s": 0.08,
+    "pose_fraction_min": 0.95,
+    "left_postready_displacement_max_widths": 0.05,
+    "pre_turn_inward_adjustment_yz_travel_max_widths": 0.15,
+    "pre_turn_inward_adjustment_yz_excursion_max_widths": 0.1,
+    "turn_max_total_s": 3.0,
+    "turn_total_travel_max_widths": 0.5,
+    "turn_excursion_max_widths": 0.25,
+    "forward_extent_min_widths": 0.4,
+    "forward_other_axis_range_max_fraction_extent": 0.5,
+    "forward_duration_s": [
+      0.3,
+      3.0
+    ],
+    "forward_backtrack_max_widths": 0.05,
+    "final_quiet_intervals": 3
+  },
+  "numeric_basis": "Primary specifies open right hand, abdomen circle, then palm-up forward movement. Region, one complete cycle, finite stationarity windows, timing and numeric margins are explicit authored robot engineering choices, not human population statistics. Stationary phase boundaries distinguish rotation-induced palm displacement from the source circle and forward stroke; transition limits reject extra gestures. Criteria fixed before any class policy inference.",
+  "sufficiency": "Complete declared source-grounded TID AFIYET OLSUN robot manual-form criterion only; no full native recognition, AUTSL performance/style fidelity or persona.",
+  "sufficient_for_declared_robot_manual_criterion": true,
+  "sufficient_for_general_benchmark_semantics": false,
+  "checker_sha256": "14e9f64dbc46eb930d5c63bec802bdca3a6e63449e2f9e9b2f893cf6eaa95376",
+  "driver_sha256": "4c86f097a3c7393deba07da648b9872fb674f0cda0fcf0c3f2b4fc98e0643f20",
+  "phase_module_sha256": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+  "public_goal_builder_sha256": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+  "generic_interface_validation": {
+    "path": "outputs/claims/full_plan_20261022/cartesian_v15/validation.json",
+    "sha256": "045fa1bda3409f5cb646e728f446639c8249c122202af7bf33fe87b54d728cb3"
+  },
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/tid_meb_dictionary.pdf": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "outputs/claims/B12_B13_semantic_20261019/sources/autsl_classes.source": "43b4627505d1775be5c8cc95decc6ce8ed0f8fe39cfc42973d7af8f7d257403a",
+    "outputs/claims/full_plan_20261022/meal_v14/source_review.json": "a04d735606cc0e480472e1dfba5f6bd485bf6a4a6d040243d94bdf3bdf228d6d"
+  },
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45",
+    "outputs/claims/full_plan_20261022/tid_v5/independent_velocity_noise.json": "78ae707b30ad1a526f216ec9311340c7918a67cdd2afa69acfbf4a33afc39cd8",
+    "outputs/claims/full_plan_20261022/heavy_v7/anatomy_calibration.json": "60501f1de96e7c8f233229ed47a14e634e533de283ea6c4dd2c29a2a2dbd92df"
+  },
+  "implementation_dependencies": {
+    "scripts/signing_heavy_v7.py": "cf9f75d942400e7aedddbe425183b3fb05dde67a2d60180c332c36ddcebab217",
+    "scripts/signing_arm_pose_design_v6.py": "2d733cb3908089730192d806674d97146634535bf7aabb3c6b0615d9e3f4e9dd",
+    "scripts/signing_arm_kinematics_v6.py": "a662366b4bb0f7017edfa03fd7fb5a4c25cc55206c663bce061b019670a60cc4",
+    "scripts/signing_hand_geometry_v8.py": "e32a7143f0e145cbcb2d7a2532897634b47e0850b354f7ab3a960c28250168dd",
+    "scripts/signing_hand_geometry_v6.py": "19e48ac5846a680c5c7730fd606a71b9e52aa1ebaa314ed82cf955878bf627ac",
+    "scripts/signing_tid_v5.py": "a7ed4a2d94d8ff0a4566a7a8a0b965414022d9a818e9f0a57a7a6aa162957b54",
+    "scripts/signing_tid_abdomen_v3.py": "ff101e0313566f79749f1f442efec35dd0c9354e94777009f5cb538e14f9450b",
+    "scripts/signing_go_v3.py": "28d29200444fe40876db9b6db96fe1e14590da291f94f60d39b5d34442644cb9",
+    "scripts/signing_measured_v2.py": "d714445d7139446878db0d4e74ac160f9a7541192f5f729ce9b2d0e1f67919b9",
+    "scripts/signing_phases_v5.py": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+    "scripts/signing_actuator_v4.py": "ca59cb2aea04deb44944170a524f6b353f732e593bc670228bad5e50ab717a0a",
+    "scripts/signing_thumb_kinematics_v4.py": "e11cdaab84e94341e17cafa8fa6762b0440b817dcfaa72a6f05392a4b9be9ef9",
+    "scripts/signing_public_goal_v4.py": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+    "scripts/signing_meal_v14.py": "14e9f64dbc46eb930d5c63bec802bdca3a6e63449e2f9e9b2f893cf6eaa95376",
+    "scripts/meal_v14_run.py": "17f0bb77a85375b5d85b03650bcd136667b1d888ca21ffdcfe00ed4005cb9bd3",
+    "scripts/components_signing_generic_v15.py": "4c86f097a3c7393deba07da648b9872fb674f0cda0fcf0c3f2b4fc98e0643f20",
+    "scripts/signing_cartesian_v15.py": "e5f32dbaf263bb09142f450cc11b52ec62fb2320bb28b8586ddd17599802c06c",
+    "scripts/validate_signing_cartesian_v15.py": "693abde2752de9d5865fccbbb50d236f91a7f3fe052cc01e6b86c83a1d32e795"
+  },
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "sim_seconds": 20,
+    "body_rad_s": 0.8,
+    "wrist_finger_rad_s": 1.8,
+    "termination": "done is optional: episode ends after two decisions even without done. A done step counts against12 actions; all12 may be movement/hold steps."
+  },
+  "anatomical_scope": "Released lower half torso mesh is an explicitly validated engineering abdomen proxy. Fixed pelvis, gravity/self-collisions disabled; no natural balance/collision or source-persona certification."
+}

@@ -1,0 +1,95 @@
+{
+  "task_id": 55,
+  "title": "Personalized Magazine Placement",
+  "task_type": "magazine_placement",
+  "scene_name": "magazine_placement",
+  "instruction": "Put the magazine away.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.68,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.4,
+      -1.9,
+      1.6
+    ],
+    "target": [
+      0.05,
+      0.05,
+      0.72
+    ],
+    "focal_length_mm": 28
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "magazine": {
+      "prim_path": "/World/Objects/Magazine",
+      "initial_position": [
+        -0.02,
+        -0.14,
+        0.704
+      ],
+      "size": [
+        0.104679,
+        0.128718,
+        0.008
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "kind": "magazine",
+      "shape": "magazine"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "pile_top": {
+      "min_xy": [
+        -0.38,
+        -0.06
+      ],
+      "max_xy": [
+        -0.12,
+        0.26
+      ],
+      "surface_z": 0.7239,
+      "height": 0.1
+    },
+    "side_table": {
+      "min_xy": [
+        -0.45,
+        -0.25
+      ],
+      "max_xy": [
+        0.45,
+        0.25
+      ],
+      "surface_z": 0.6998,
+      "height": 0.5
+    },
+    "rack_interior": {
+      "min_xyz": [
+        0.08,
+        0.05,
+        0.6331
+      ],
+      "max_xyz": [
+        0.44,
+        0.15,
+        1.06
+      ]
+    }
+  }
+}

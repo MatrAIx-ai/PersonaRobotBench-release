@@ -1,0 +1,47 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "check_tags": {
+    "preference": [
+      "^persona_arrangement$"
+    ]
+  },
+  "episode": {
+    "time_limit_s": 240,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "side_effect_tolerance_m": 1.3
+    },
+    "personas": {
+      "A": {
+        "preferences": {},
+        "text": ""
+      },
+      "B": {
+        "preferences": {},
+        "text": ""
+      },
+      "C": {
+        "preferences": {},
+        "text": ""
+      },
+      "D": {
+        "preferences": {},
+        "text": ""
+      }
+    },
+    "note": "The eraser returns to its initial holder; its required board traversal is not an unintended side effect. Native contact/preservation checks remain authoritative."
+  },
+  "native_evidence": {
+    "array": "native/whiteboard_reset/trace_json",
+    "max_sample_gap_s": 0.05
+  },
+  "runtime_status": "Historical assisted Isaac physics evidence: 40/40 usable episodes (A-D, seeds 100-109), checked source 1f95a41; current registration and path migration checked offline, without a fresh physics run.",
+  "stance": {
+    "max_y": -0.5
+  }
+}

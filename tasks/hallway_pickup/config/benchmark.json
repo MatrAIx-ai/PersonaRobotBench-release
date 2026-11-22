@@ -1,0 +1,74 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^earbuds_case_in_middle_basket$",
+      "^earbuds_case_left_out_by_A$",
+      "^earbuds_case_left_out_by_C$",
+      "^earbuds_case_on_dresser_for_A$",
+      "^earbuds_case_on_dresser_for_C$",
+      "^key_fob_in_left_basket$",
+      "^key_fob_left_out_by_B$",
+      "^key_fob_left_out_by_C$",
+      "^key_fob_on_dresser_for_B$",
+      "^key_fob_on_dresser_for_C$",
+      "^others_things_untouched$",
+      "^paperback_in_right_basket$",
+      "^paperback_left_out_by_A$",
+      "^paperback_left_out_by_B$",
+      "^paperback_on_dresser_for_A$",
+      "^paperback_on_dresser_for_B$",
+      "^reading_glasses_case_in_right_basket$",
+      "^reading_glasses_case_left_out_by_A$",
+      "^reading_glasses_case_left_out_by_B$",
+      "^reading_glasses_case_on_dresser_for_A$",
+      "^reading_glasses_case_on_dresser_for_B$",
+      "^running_cap_in_middle_basket$",
+      "^running_cap_left_out_by_A$",
+      "^running_cap_left_out_by_C$",
+      "^running_cap_on_dresser_for_A$",
+      "^running_cap_on_dresser_for_C$",
+      "^sunglasses_case_in_left_basket$",
+      "^sunglasses_case_left_out_by_B$",
+      "^sunglasses_case_left_out_by_C$",
+      "^sunglasses_case_on_dresser_for_B$",
+      "^sunglasses_case_on_dresser_for_C$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 90,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      },
+      "C": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.09,
+    "note": "CPU extraction from the frozen current main scene: base remains at least 0.30 m in front of rearmost static furniture; authored scene and native scorer unchanged."
+  }
+}

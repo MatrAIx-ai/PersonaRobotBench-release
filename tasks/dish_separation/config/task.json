@@ -1,0 +1,270 @@
+{
+  "task_id": 76,
+  "title": "Personalized Dish Separation",
+  "task_type": "dish_separation",
+  "scene_name": "dish_separation",
+  "instruction": "Put away the plates.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; left_door 0 = closed (negative = open); right_door 0 = closed (positive = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.6,
+      -2.2,
+      1.9
+    ],
+    "target": [
+      0.0,
+      0.05,
+      1.0
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "red_plate_1": {
+      "prim_path": "/World/Objects/RedPlate1",
+      "initial_position": [
+        -0.145,
+        -0.11,
+        0.818
+      ],
+      "size": [
+        0.22,
+        0.22,
+        0.012
+      ],
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_height_m": 0.016,
+      "grasp_max_closure": 0.0,
+      "grasp_approach_target_only": true,
+      "pick_lift_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "mass": 0.45,
+      "movable": true,
+      "kind": "dinner_plate",
+      "shape": "plate",
+      "color": "red",
+      "label": "red-rimmed plate (meat set)",
+      "role": "meat_set_plate",
+      "usage": "22 cm dinner plate from the red-rimmed set, the household's meat dishes",
+      "dish_set": "meat",
+      "grasp_approach_speed_mps": 0.05,
+      "physical_grasp": true,
+      "grasp_contact_closure": 1.0
+    },
+    "blue_plate_1": {
+      "prim_path": "/World/Objects/BluePlate1",
+      "initial_position": [
+        0.145,
+        -0.11,
+        0.818
+      ],
+      "size": [
+        0.22,
+        0.22,
+        0.012
+      ],
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_height_m": 0.016,
+      "grasp_max_closure": 0.0,
+      "grasp_approach_target_only": true,
+      "pick_lift_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "mass": 0.45,
+      "movable": true,
+      "kind": "dinner_plate",
+      "shape": "plate",
+      "color": "blue",
+      "label": "blue-rimmed plate (dairy set)",
+      "role": "dairy_set_plate",
+      "usage": "22 cm dinner plate from the blue-rimmed set, the household's dairy dishes",
+      "dish_set": "dairy",
+      "grasp_approach_speed_mps": 0.05,
+      "physical_grasp": true,
+      "grasp_contact_closure": 1.0
+    },
+    "red_plate_2": {
+      "prim_path": "/World/Objects/RedPlate2",
+      "initial_position": [
+        -0.145,
+        -0.11,
+        0.806
+      ],
+      "size": [
+        0.22,
+        0.22,
+        0.012
+      ],
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_height_m": 0.016,
+      "grasp_max_closure": 0.0,
+      "grasp_approach_target_only": true,
+      "pick_lift_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "mass": 0.45,
+      "movable": true,
+      "kind": "dinner_plate",
+      "shape": "plate",
+      "color": "red",
+      "label": "red-rimmed plate (meat set)",
+      "role": "meat_set_plate",
+      "usage": "22 cm dinner plate from the red-rimmed set, the household's meat dishes",
+      "dish_set": "meat",
+      "grasp_approach_speed_mps": 0.05,
+      "physical_grasp": true,
+      "grasp_contact_closure": 1.0
+    },
+    "blue_plate_2": {
+      "prim_path": "/World/Objects/BluePlate2",
+      "initial_position": [
+        0.145,
+        -0.11,
+        0.806
+      ],
+      "size": [
+        0.22,
+        0.22,
+        0.012
+      ],
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grasp_height_m": 0.016,
+      "grasp_max_closure": 0.0,
+      "grasp_approach_target_only": true,
+      "pick_lift_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "mass": 0.45,
+      "movable": true,
+      "kind": "dinner_plate",
+      "shape": "plate",
+      "color": "blue",
+      "label": "blue-rimmed plate (dairy set)",
+      "role": "dairy_set_plate",
+      "usage": "22 cm dinner plate from the blue-rimmed set, the household's dairy dishes",
+      "dish_set": "dairy",
+      "grasp_approach_speed_mps": 0.05,
+      "physical_grasp": true,
+      "grasp_contact_closure": 1.0
+    }
+  },
+  "fixtures": {
+    "left_door": {
+      "prim_path": "/World/UpperCabinet",
+      "link_path": "/World/UpperCabinet/LeftDoor",
+      "joint_path": "/World/UpperCabinet/LeftDoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -100,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        -0.37,
+        0.07,
+        1.195
+      ],
+      "mass": 1.0,
+      "friction": 0.6,
+      "damping": 1.0
+    },
+    "right_door": {
+      "prim_path": "/World/UpperCabinet",
+      "link_path": "/World/UpperCabinet/RightDoor",
+      "joint_path": "/World/UpperCabinet/RightDoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        0,
+        100
+      ],
+      "initial": 90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        0.37,
+        0.07,
+        1.195
+      ],
+      "mass": 1.0,
+      "friction": 0.6,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "left_shelf": {
+      "min_xyz": [
+        -0.35,
+        0.07,
+        0.965
+      ],
+      "max_xyz": [
+        -0.01,
+        0.38,
+        1.25
+      ],
+      "label": "left compartment of the upper cabinet (behind left_door)"
+    },
+    "right_shelf": {
+      "min_xyz": [
+        0.01,
+        0.07,
+        0.965
+      ],
+      "max_xyz": [
+        0.35,
+        0.38,
+        1.25
+      ],
+      "label": "right compartment of the upper cabinet (behind right_door)"
+    },
+    "counter": {
+      "min_xy": [
+        -0.65,
+        -0.195
+      ],
+      "max_xy": [
+        0.65,
+        0.06
+      ],
+      "surface_z": 0.8,
+      "height": 0.08,
+      "label": "kitchen counter in front of the upper cabinet, where the plates start"
+    }
+  }
+}

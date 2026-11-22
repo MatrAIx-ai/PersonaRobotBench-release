@@ -1,0 +1,79 @@
+{
+  "scope": "zero-shot fixed-base arm/hand/waist joint policy",
+  "sample_rate_hz": 30,
+  "control_rate_hz": 30,
+  "execute_steps": 40,
+  "video_delta_indices": [
+    -20,
+    0
+  ],
+  "history_padding": false,
+  "wrist_source": "measured joints -> native USD kinematics -> wrist_yaw_link, pelvis frame",
+  "rotation_convention": "first two rotation rows, XYZ_ROT6D",
+  "joint_groups": {
+    "left_arm": [
+      "left_shoulder_pitch_joint",
+      "left_shoulder_roll_joint",
+      "left_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "left_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "left_wrist_yaw_joint"
+    ],
+    "right_arm": [
+      "right_shoulder_pitch_joint",
+      "right_shoulder_roll_joint",
+      "right_shoulder_yaw_joint",
+      "right_elbow_joint",
+      "right_wrist_roll_joint",
+      "right_wrist_pitch_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "left_hand": [
+      "left_hand_index_0_joint",
+      "left_hand_index_1_joint",
+      "left_hand_middle_0_joint",
+      "left_hand_middle_1_joint",
+      "left_hand_thumb_0_joint",
+      "left_hand_thumb_1_joint",
+      "left_hand_thumb_2_joint"
+    ],
+    "right_hand": [
+      "right_hand_index_0_joint",
+      "right_hand_index_1_joint",
+      "right_hand_middle_0_joint",
+      "right_hand_middle_1_joint",
+      "right_hand_thumb_0_joint",
+      "right_hand_thumb_1_joint",
+      "right_hand_thumb_2_joint"
+    ],
+    "waist": [
+      "waist_yaw_joint",
+      "waist_roll_joint",
+      "waist_pitch_joint"
+    ]
+  },
+  "position_target_slew_limit_rad_s": 0.16,
+  "decoded_absolute_joint_targets": true,
+  "action_mode": "eef_ik_pose",
+  "pose_joint_blend_weight": 0.7,
+  "inference_budget_chunks": 8,
+  "budget_scope": "0=unlimited; after complete model chunks, retain last applied targets while original physics continues",
+  "blend_scope": "Fixed convex combination of this model's decoded absolute joints and native-FK EEF IK targets for arms/waist. Hands unchanged. No authored goal trajectory or task/score feedback.",
+  "wrist_tool_y_deg": -27.0,
+  "tool_frame_status": "Unverified exploratory hypothesis; not a calibrated training-frame transform",
+  "auxiliary_outputs_archived_without_execution": [
+    "base_height_command",
+    "left_wrist_eef_9d",
+    "navigate_command",
+    "right_wrist_eef_9d"
+  ],
+  "root_anchor": "retained",
+  "legs": "held at native reset targets",
+  "calibration_limitations": [
+    "training wrist reference-frame equivalence unverified",
+    "head camera uses approximate extrinsics, not training calibration"
+  ],
+  "task_native_scorer": "unchanged",
+  "scripted_or_source_motion_fallback": false
+}

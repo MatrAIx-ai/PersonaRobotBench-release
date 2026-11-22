@@ -1,0 +1,36 @@
+{
+  "version": "v2d_wlasl_source_quantile_v1",
+  "status": "POST_HOC_DEVELOPMENT_CALIBRATION",
+  "scope": "wlasl",
+  "source_quantiles": [
+    0.125,
+    0.875
+  ],
+  "interpolation": "linear_n_minus_1",
+  "minimum_evidence_count": 2,
+  "base_policy": {
+    "path": "configs/evaluation/v2d_persona_distance_half_v1.json",
+    "sha256": "c49c2ab25734816ec38923946afe1395749971ab34d84f6560bc7f831385d360"
+  },
+  "sensitivity_report": {
+    "path": "reports/v2d_wlasl_quantile_20261114/sensitivity01/results.json",
+    "sha256": "3802804ab358e7714cc22a12aecdbb43f36a2535c25f0da0b72127712ce9e939"
+  },
+  "parameter_search": true,
+  "per_sample_tuning": false,
+  "held_out_validation": false,
+  "selected_on_saved_cohort": true,
+  "target_development_rate_percent": 30,
+  "selection_provenance": "Dataset-wide source-history central75% intervals selected from recorded candidate quantiles using the existing10 WLASL model outcomes; same rule applies to every sample/feature and future trials. Target matching is post-hoc calibration, not held-out performance.",
+  "semantics": "All available source-history ratio predicates must pass. Each original P10/P90 interval is replaced by interpolated P12.5/P87.5 from the same source evidence, retaining the original predicate as a gate. Task, physical checks, profiles, normalization, measured trajectories and all other datasets stay unchanged.",
+  "cross_domain_assumption": "Human ratios use same-action other-user neutral statistics; robot ratios use the frozen native neutral control. This calibration assumes that control stands in for a typical signer; it is not identity proof or complete sign recognition.",
+  "unchanged": [
+    "source identity and history",
+    "prompts",
+    "saved actions and timestamps",
+    "feature extraction and neutral controls",
+    "task criteria",
+    "physical criteria",
+    "other datasets"
+  ]
+}

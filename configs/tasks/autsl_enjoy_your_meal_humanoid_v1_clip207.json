@@ -1,0 +1,285 @@
+{
+ "version": "autsl_enjoy_your_meal_humanoid_v1",
+ "family": "site_offer",
+ "form": "afiyet_olsun",
+ "scope": "Scoped AFIYET OLSUN (enjoy your meal, Turkish Sign Language) components on the welded G1 torso and right arm with the mounted Sharpa hand: an open flat hand laid with its palm on the chest site, then carried forward with the palm turned up and held there, with a stable end. Contact is geometric (the palm point against the trunk collider). Not complete TID recognition, the circle over the stomach of the dictionary entry, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "autsl",
+  "sample_id": "signer0_sample83",
+  "user_id": "signer0",
+  "semantic_action": "enjoy_your_meal",
+  "variation_id": null
+ },
+ "source_labels": {
+  "class_id": 3,
+  "turkish_gloss": "afiyet_olsun",
+  "language": "Turkish Sign Language (TID)"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "AFIYET OLSUN (enjoy your meal) is one-handed, made with the dominant right hand. Handshape: an open flat hand, the four fingers straight, the thumb out to the side. The palm is laid on the chest; then the hand leaves the chest and is carried forward with the palm turned up, where it stays, as if offering. The dictionary entry has the open hand draw a circle over the stomach before it moves forward palm up; the independent examples lay the palm on the upper chest instead, and the chest is what is scored. In the independent same-sign example the palm lies on the upper chest for about half a second, then the hand turns palm up and is held in front of the chest.",
+  "sources": [
+   {
+    "id": "tid_meb_dictionary_2015",
+    "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+    "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "entry": {
+     "headword": "AFİYET OLSUN",
+     "pdf_page": 26,
+     "printed_page": 11,
+     "text_tr": "Sağ el açık mide üzerinde daire çizer. Ardından sağ el avuç içi yukarı bakacak şeklide ileri hareket ettirilir.",
+     "text_en": "The open right hand draws a circle over the stomach. Then the right hand is moved forward with the palm facing up."
+    },
+    "use": "One open hand at the front of the trunk, then moved forward with the palm up. The entry places a circle over the stomach first; the four AUTSL examples viewed lay the palm on the upper chest and draw no circle."
+   },
+   {
+    "id": "calibration_227_source_frames",
+    "sample_id": "signer2_sample550",
+    "clip_id": 227,
+    "signer_id": "signer2",
+    "variation_id": null,
+    "video_sha256": "46d2ff386719c269062d1d5174dd5a9d83fbd587a298a2b5760a9e2ad9da2700",
+    "use": "Independent same-sign example by another signer. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 227,
+  "sample_id": "signer2_sample550",
+  "signer_id": "signer2",
+  "variation_id": null,
+  "report": "reports/autsl_sign/enjoy_your_meal_v1_clip207_calibration.json",
+  "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the place, the contact, the palm directions and the timing from the frames; the forward travel from the example's packaged retarget (which does not reproduce the contact or the turn of the forearm); the contact band follows the G1 chest site."
+ },
+ "criteria": {
+  "handshape": "flat",
+  "finger_extension_max_rad": 0.35,
+  "contact_site": "chest",
+  "contact_point": "palm",
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "palm_axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "palm_axis_min": 0.7,
+  "contact_min_s": 0.1,
+  "palm_up_min": 0.7,
+  "offer_forward_min_m": 0.1,
+  "offer_lateral_max_m": 0.12,
+  "offer_max_s": 4.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "site": "chest",
+  "point": "palm",
+  "wrong_point": "index_tip",
+  "wrong_point_location": "neutral_space_chest_height",
+  "wrong_point_orientation": "index_across_palm_down",
+  "location": "touch_chest",
+  "orientation": "palm_toward_body",
+  "offer_location": "neutral_space_chest_height",
+  "offer_orientation": "palm_up",
+  "wrong_offer_orientation": "palm_contralateral",
+  "wrong_location": "touch_forehead"
+ },
+ "threshold_provenance": {
+  "handshape": "Dictionary: an open hand; the examples hold it flat with the thumb out. Scored as flat (each of the four fingers bent at most 0.35 rad at the knuckle and the middle joint); fingers together or apart and the thumb are not scored. On the robot the thumb must be out: beside the index it stands 15 mm in front of the palm.",
+  "place": "Dictionary: over the stomach. The four independent examples viewed (208, 227, 247, 268; signers 0, 2, 3 and 4) lay the palm on the upper chest. Scored at the chest site of the G1 (0.10 m below the shoulder line on the midline, a visible surface 2 mm behind the trunk collider): the palm point within the contact band of the one-site contact signs (6 mm inside to 12 mm outside the collider surface, at most 2.5 cm to the side), the palm toward the body within 45 degrees, for at least 0.1 s (the example rests about 0.5 s).",
+  "circle": "The circle over the stomach of the dictionary entry is not scored: none of the four examples draws one.",
+  "offer": "Dictionary: then moved forward with the palm up; the example turns the palm up as it leaves the chest and holds the hand in front. Palm normal z at least 0.7; the palm point at least 0.10 m out from the chest site along its outward normal (the example's retarget carries the palm centre 0.09 to 0.12 m forward of where it lay) and at most 0.12 m to its side, above or below it (forward, not up to the shoulder or down to the waist; the example: 4 to 6 cm); reached within 4 s of the contact (the example takes 0.3 s, the bounded robot skills take seconds), the handshape held until then. The episode must end offered: the example holds the hand there before it drops to rest.",
+  "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires an open flat hand whose palm point lies on the chest site with the palm toward the body, then, within offer_max_s, the palm up with the palm point at least offer_forward_min_m out from the chest site and at most offer_lateral_max_m to its side, the handshape held until then, and the episode to end offered like that, stable. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: AUTSL releases signer IDs only, and no support-motion extractor or same-signer calibration separates a signer's style from capture and reconstruction conditions.",
+ "user_history": [
+  {
+   "sample_id": "signer0_sample431",
+   "semantic_action": "sister",
+   "signer_id": "signer0",
+   "class_id": 0,
+   "split": "train",
+   "video_sha256": "6e9933952c4ea9145ebbd78fbfbd4405e54b2b9a8a4ddfa9b96edecff90e9008"
+  },
+  {
+   "sample_id": "signer0_sample515",
+   "semantic_action": "sister",
+   "signer_id": "signer0",
+   "class_id": 0,
+   "split": "train",
+   "video_sha256": "b50f54304f15cd4aa40f5bc170588e6472fb1f10bbf9c4d63e464ec666fa412a"
+  },
+  {
+   "sample_id": "signer0_sample25",
+   "semantic_action": "hurry",
+   "signer_id": "signer0",
+   "class_id": 1,
+   "split": "train",
+   "video_sha256": "3948bcad064f6f17951cbe6af6655605265f17a9bf06f95c1a2c8ba80f132dd3"
+  },
+  {
+   "sample_id": "signer0_sample109",
+   "semantic_action": "hurry",
+   "signer_id": "signer0",
+   "class_id": 1,
+   "split": "train",
+   "video_sha256": "3648961930cd427cfaf53e7b580109b372640f20d8d1d8e57bb6c82cd0708797"
+  },
+  {
+   "sample_id": "signer0_sample46",
+   "semantic_action": "hungry",
+   "signer_id": "signer0",
+   "class_id": 2,
+   "split": "train",
+   "video_sha256": "78edb80310703b216453d5d12f591324efe84694ee1a28f41bf5b01fde412c34"
+  },
+  {
+   "sample_id": "signer0_sample130",
+   "semantic_action": "hungry",
+   "signer_id": "signer0",
+   "class_id": 2,
+   "split": "train",
+   "video_sha256": "a0ef452f99d00dde9d2c336909268ffe627cf940641f0ccbb385d78ffaebea3c"
+  },
+  {
+   "sample_id": "signer0_sample465",
+   "semantic_action": "brother",
+   "signer_id": "signer0",
+   "class_id": 4,
+   "split": "train",
+   "video_sha256": "c8c782b6fec5a3eb040890932be9e343cd2eb86c61db4ccea408e31d66e075ca"
+  },
+  {
+   "sample_id": "signer0_sample699",
+   "semantic_action": "brother",
+   "signer_id": "signer0",
+   "class_id": 4,
+   "split": "train",
+   "video_sha256": "f0660affa598e572b387b8d2abbb78c884a2fcf566082d15d3d831d9bd04fd63"
+  },
+  {
+   "sample_id": "signer0_sample16",
+   "semantic_action": "tree",
+   "signer_id": "signer0",
+   "class_id": 5,
+   "split": "train",
+   "video_sha256": "5d2c970ebb22dd6df274bd518c1bd14909ada9f7332681f05436c2065f605bef"
+  },
+  {
+   "sample_id": "signer0_sample29",
+   "semantic_action": "tree",
+   "signer_id": "signer0",
+   "class_id": 5,
+   "split": "train",
+   "video_sha256": "460d4d78e71da6194d14ea95469800489e06c9424ce90bc6c4dd181e0e9b1a72"
+  },
+  {
+   "sample_id": "signer0_sample61",
+   "semantic_action": "heavy",
+   "signer_id": "signer0",
+   "class_id": 6,
+   "split": "train",
+   "video_sha256": "821add6da899676cde97807b7265208cf3234c8086b18ffce480f244c0fb9b41"
+  },
+  {
+   "sample_id": "signer0_sample434",
+   "semantic_action": "heavy",
+   "signer_id": "signer0",
+   "class_id": 6,
+   "split": "train",
+   "video_sha256": "9e9dd6a6152d71c2b37738b78292fa8bc920eac77c30aaea0f55eba38f84034b"
+  },
+  {
+   "sample_id": "signer0_sample341",
+   "semantic_action": "cry",
+   "signer_id": "signer0",
+   "class_id": 7,
+   "split": "train",
+   "video_sha256": "96270946627e4d38751157d0ca8fe345ba709037d8f413519431c85022868b5f"
+  },
+  {
+   "sample_id": "signer0_sample812",
+   "semantic_action": "cry",
+   "signer_id": "signer0",
+   "class_id": 7,
+   "split": "train",
+   "video_sha256": "c772d0903251dc5a5d98ec1846250c7f6dffcae8a0e9c2792a3968b0aa1bf65c"
+  },
+  {
+   "sample_id": "signer0_sample30",
+   "semantic_action": "family",
+   "signer_id": "signer0",
+   "class_id": 8,
+   "split": "train",
+   "video_sha256": "1189470dab4a1a894b9009115f50979682ca925037ebc97385ede5b256f53a4d"
+  },
+  {
+   "sample_id": "signer0_sample100",
+   "semantic_action": "family",
+   "signer_id": "signer0",
+   "class_id": 8,
+   "split": "train",
+   "video_sha256": "2bd93422b46af551694b0ccd69d3ddbac3e149fe1ae1b0b53c4024c570e566bf"
+  },
+  {
+   "sample_id": "signer0_sample193",
+   "semantic_action": "wise",
+   "signer_id": "signer0",
+   "class_id": 9,
+   "split": "train",
+   "video_sha256": "a7d18fe11f529f27ebe80f394767f224f4ea45198fc832ff3208343f52107857"
+  },
+  {
+   "sample_id": "signer0_sample472",
+   "semantic_action": "wise",
+   "signer_id": "signer0",
+   "class_id": 9,
+   "split": "train",
+   "video_sha256": "8d855e60ac6e5775bc8ef6af41c0b060221db1c9da1c441c27598121134cb5d6"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Recording conditions as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_on_site": "FAIL",
+  "offer_without_the_chest": "FAIL",
+  "near_without_touching": "FAIL",
+  "fingertip_on_site": "FAIL",
+  "forward_palm_not_up": "FAIL",
+  "returns_to_the_chest": "FAIL",
+  "reversed_order": "FAIL",
+  "closes_before_offering": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clips 227, 208, 247, 268 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (207, 267, 287, 288) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was."
+}

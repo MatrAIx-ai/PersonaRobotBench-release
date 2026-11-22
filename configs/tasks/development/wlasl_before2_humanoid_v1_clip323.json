@@ -1,0 +1,210 @@
+{
+ "version": "wlasl_before2_humanoid_v1",
+ "family": "two_hand_depart",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "before",
+ "scope": "Scoped BEFORE (two-handed variation 1) components on the welded G1 torso and both arms with the mounted Sharpa hands: two B hands with the palms toward the body, the right fingers touching the left fingers, then the right hand moving at least 8 cm away while the left hand stays, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, which finger surfaces touch, the direction and path of the departure, contact force, nonmanual production or source-motion fidelity. (The one-handed variation 0 is wlasl_before_humanoid_v1.)",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "05730",
+  "user_id": "32",
+  "semantic_action": "before",
+  "variation_id": 1
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "BEFORE, in the released two-handed variation 1, is made with two flat B hands (fingers straight and together) held in front of the chest with the palms toward the body and the fingers pointing toward the midline. The left hand stays as a base; the right fingers first touch the left fingers, then the right hand moves away from the left hand, toward the right side. In the independent same-gloss example the fingertips meet, then the right hand rises about 12 cm toward the right shoulder while the left hand stays.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "before",
+     "Code": "G_02_053",
+     "SignType.2.0": "AsymmetricalSameHandshape",
+     "Handshape.2.0": "flat_b",
+     "NonDominantHandshape.2.0": "flat_b",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Hand",
+     "MinorLocation.2.0": "FingerFront",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Two flat-B hands, asymmetrical, the dominant hand at the non-dominant fingers with contact, moving away, not repeated; both released variation-1 examples sign this form."
+   },
+   {
+    "id": "calibration_323_source_frames",
+    "sample_id": "05730",
+    "clip_id": 323,
+    "signer_id": "32",
+    "variation_id": 1,
+    "video_sha256": "5baa2b0ad77fa152d2132747da1b8123f31afd2156aa6ea0cce8e8b34de87ada",
+    "use": "Independent same-gloss, same-variation example. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 323,
+  "sample_id": "05730",
+  "signer_id": "32",
+  "variation_id": 1,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip323.json",
+  "interpretation": "Both hands of the calibration example measured on its packaged retarget (the left as its mirror image; hand contact from the collider hulls) where usable, otherwise its source frames: the handshapes, the palms, the finger contact and the departure from the still left hand."
+ },
+ "criteria": {
+  "handshape": "B",
+  "finger_extension_max_rad": 0.35,
+  "finger_together_max_rad": 0.15,
+  "palm_back_min": 0.3,
+  "contact_region": "fingers",
+  "base_region": "fingers",
+  "contact_max_m": 0.012,
+  "contact_min_s": 0.1,
+  "depart_min_m": 0.08,
+  "depart_window_s": 6.0,
+  "base_still_max_m": 0.08,
+  "base_follow_ratio_max": 0.8,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "base_chest_forward",
+   "orientation": "fingers_across_palm_toward_body"
+  },
+  "start": {
+   "location": "neutral_space_lower_chest_side",
+   "orientation": "fingers_across_palm_toward_body"
+  },
+  "depart": [
+   [
+    "away_from_midline",
+    "large"
+   ],
+   [
+    "up",
+    "large"
+   ]
+  ]
+ },
+ "threshold_provenance": {
+  "handshapes": "B on both hands in both examples (thumbs up, not scored): fingers straight (at most 0.35 rad) and together (neighbouring spread at most 0.15 rad) as for BED and HELP.",
+  "palms": "Both examples hold both palms toward the body (324 angled toward the midline and the signer's right): palm normal x at most -0.3 on both hands during the contact.",
+  "contact": "323 meets fingertip to fingertip for 0.13 s, 324 lays the back of the right fingers on the palm side of the left fingers for 0.3 s: the right fingers within 12 mm of the left fingers' collider hulls (the upper end of the contact band of the other contracts), never more than 10 mm into them, for at least 0.1 s.",
+  "departure": "323 rises about 12 cm toward the right shoulder (then returns to 3 cm beside the left hand), 324 moves 15 to 20 cm to the right and holds there: within 6 s after the contact (the examples take 0.2 to 0.3 s; an execution bound for the robot's 1 s steps) the right palm centre at least 0.08 m from where it was at the end of the contact. The left hand drifts about 5 cm in 323 by the reading (7.2 cm on its retarget) and 3 cm in 324: it must stay within 0.08 m meanwhile and move at most 0.8 times as far as the right hand (323's retarget: 0.75; 324: about 0.2), so a base that follows the right hand away fails. The direction is not scored (up in 323, sideways in 324).",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires two B hands with the palms toward the body, the right fingers touching the left fingers for at least contact_min_s, then the right hand moving at least depart_min_m away while the left hand stays within base_still_max_m, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "57936",
+   "semantic_action": "thin",
+   "signer_id": "32",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "c12ed11c94792abe04607afc35a0f1b0189e1772f9ff4ac37fadbc11dbcff835"
+  },
+  {
+   "sample_id": "21943",
+   "semantic_action": "finish",
+   "signer_id": "32",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "a3def57b01326c414095f00c37ac6d64f69fd2c1acf284777c7c8984483979e4"
+  },
+  {
+   "sample_id": "62968",
+   "semantic_action": "what",
+   "signer_id": "32",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "2fd2e20e2166d6aea81771f305e4c3d7a9639c31a4c4ce4e71855702576e92a4"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "contact_only": "FAIL",
+  "depart_without_contact": "FAIL",
+  "short_departure": "FAIL",
+  "base_moves_too": "FAIL",
+  "wrong_handshape_right_5": "FAIL",
+  "wrong_handshape_left_5": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the four released BEFORE clips (321, 322, 324: B04 queries; 323 outside B04) and wrote the readings; the coding agent that wrote this contract checked the frame sheets of 321, 322 and 324. Thresholds come from ASL-LEX, the two variation-1 readings, earlier contracts and the G1 body; no query frame was measured for a threshold. The base, start and departure of the controls were chosen on the kinematic emulator.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_323/criteria.json",
+    "sha256": "01e341acea53761787f36e33c4a7a265feec51e1a64f45e636d055e5262f8e99",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "No admissible criterion for this user and sign."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   321,
+   322,
+   323,
+   324
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_before2_humanoid_v1.json",
+  "template_contract_sha256": "b25ce66b8a119c9173b10ddad72107546d8fd87707c976aa2a15c0b142ef80b9",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/before2_v1_clip324_calibration.json",
+  "historical_calibration_report_sha256": "fbe45f0dd2bf010c6990a206b94714697296ea45f173b838b978ddec6356ea9b",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

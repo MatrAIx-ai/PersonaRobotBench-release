@@ -1,0 +1,225 @@
+{
+  "task_id": 92,
+  "title": "Personalized Shared-Hallway Pickup",
+  "task_type": "hallway_pickup",
+  "scene_name": "hallway_pickup",
+  "instruction": "Put my things away.",
+  "coordinate_convention": "meters; Z up; the robot starts facing +Y toward the hallway dresser; left=-X and right=+X; baskets: left = User A, middle = User B, right = User C",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0.0,
+      -0.62,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.2,
+      -2.0,
+      1.9
+    ],
+    "target": [
+      0.0,
+      0.1,
+      0.85
+    ],
+    "focal_length_mm": 24
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.0,
+      0.0
+    ],
+    "height_m": 3.0
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses; the persona check also needs the trajectory recorded by the Isaac Sim harness",
+  "objects": {
+    "key_fob": {
+      "prim_path": "/World/Objects/KeyFob",
+      "initial_position": [
+        -0.38,
+        0.0,
+        0.859
+      ],
+      "size": [
+        0.07,
+        0.035,
+        0.018
+      ],
+      "mass": 0.04,
+      "kind": "car_key_fob",
+      "shape": "fob",
+      "owner": "A",
+      "movable": true,
+      "owner_basket": "left_basket"
+    },
+    "sunglasses_case": {
+      "prim_path": "/World/Objects/SunglassesCase",
+      "initial_position": [
+        0.28,
+        0.0,
+        0.875
+      ],
+      "size": [
+        0.16,
+        0.065,
+        0.05
+      ],
+      "mass": 0.12,
+      "kind": "sunglasses_case",
+      "shape": "case_dark",
+      "owner": "A",
+      "movable": true,
+      "owner_basket": "left_basket"
+    },
+    "earbuds_case": {
+      "prim_path": "/World/Objects/EarbudsCase",
+      "initial_position": [
+        -0.55,
+        0.0,
+        0.865
+      ],
+      "size": [
+        0.065,
+        0.05,
+        0.03
+      ],
+      "mass": 0.06,
+      "kind": "earbuds_case",
+      "shape": "earbuds",
+      "owner": "B",
+      "movable": true,
+      "owner_basket": "middle_basket"
+    },
+    "running_cap": {
+      "prim_path": "/World/Objects/RunningCap",
+      "initial_position": [
+        0.05,
+        0.0,
+        0.89
+      ],
+      "size": [
+        0.19,
+        0.15,
+        0.08
+      ],
+      "bounds_offset": [
+        0.02,
+        0,
+        0
+      ],
+      "mass": 0.1,
+      "kind": "running_cap",
+      "shape": "cap",
+      "owner": "B",
+      "usage": "modelled as a rigid cap",
+      "movable": true,
+      "owner_basket": "middle_basket"
+    },
+    "paperback": {
+      "prim_path": "/World/Objects/Paperback",
+      "initial_position": [
+        -0.18,
+        0.0,
+        0.8625
+      ],
+      "size": [
+        0.18,
+        0.11,
+        0.025
+      ],
+      "mass": 0.25,
+      "kind": "paperback_book",
+      "shape": "book",
+      "owner": "C",
+      "movable": true,
+      "owner_basket": "right_basket"
+    },
+    "reading_glasses_case": {
+      "prim_path": "/World/Objects/ReadingGlassesCase",
+      "initial_position": [
+        0.5,
+        0.0,
+        0.8675
+      ],
+      "size": [
+        0.15,
+        0.055,
+        0.035
+      ],
+      "mass": 0.08,
+      "kind": "reading_glasses_case",
+      "shape": "case_light",
+      "owner": "C",
+      "movable": true,
+      "owner_basket": "right_basket"
+    }
+  },
+  "regions": {
+    "left_basket": {
+      "min_xyz": [
+        -0.582,
+        0.098,
+        0.856
+      ],
+      "max_xyz": [
+        -0.258,
+        0.302,
+        1.05
+      ],
+      "owner": "A"
+    },
+    "middle_basket": {
+      "min_xyz": [
+        -0.162,
+        0.098,
+        0.856
+      ],
+      "max_xyz": [
+        0.162,
+        0.302,
+        1.05
+      ],
+      "owner": "B"
+    },
+    "right_basket": {
+      "min_xyz": [
+        0.258,
+        0.098,
+        0.856
+      ],
+      "max_xyz": [
+        0.582,
+        0.302,
+        1.05
+      ],
+      "owner": "C"
+    },
+    "dresser_top": {
+      "min_xy": [
+        -0.65,
+        -0.125
+      ],
+      "max_xy": [
+        0.65,
+        0.325
+      ],
+      "surface_z": 0.85,
+      "height": 0.4
+    }
+  },
+  "trajectory": {
+    "record_hz": 30.0,
+    "max_sample_gap_s": 0.25,
+    "note": "recorded by scripts/process_task_isaac.py; limits in scripts/process_task_logic.py"
+  }
+}

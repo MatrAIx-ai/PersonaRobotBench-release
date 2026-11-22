@@ -1,0 +1,259 @@
+{
+  "task_id": 81,
+  "title": "Personalized Shelf Display",
+  "task_type": "figurine_display",
+  "scene_name": "figurine_display",
+  "instruction": "Arrange my figurines.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; box lid 0 = closed (negative = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.1,
+      -1.55,
+      2.6
+    ],
+    "target": [
+      0.0,
+      0.05,
+      0.88
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "dragon": {
+      "prim_path": "/World/Objects/Dragon",
+      "initial_position": [
+        0.06,
+        -0.03,
+        0.895
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.09
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "kind": "figurine",
+      "shape": "dragon",
+      "color": "green",
+      "label": "dragon figurine — the favourite (green cone, 9 cm tall); one of the four figurines of a fantasy story set: dragon, knight, wizard, castle"
+    },
+    "knight": {
+      "prim_path": "/World/Objects/Knight",
+      "initial_position": [
+        -0.4,
+        -0.04,
+        0.895
+      ],
+      "initial_orientation_wxyz": [
+        0.984807753012208,
+        0,
+        0,
+        0.17364817766693033
+      ],
+      "size": [
+        0.04,
+        0.04,
+        0.09
+      ],
+      "mass": 0.1,
+      "movable": true,
+      "kind": "figurine",
+      "shape": "knight",
+      "color": "grey",
+      "label": "knight figurine (grey, 9 cm tall); one of the four figurines of a fantasy story set: dragon, knight, wizard, castle"
+    },
+    "wizard": {
+      "prim_path": "/World/Objects/Wizard",
+      "initial_position": [
+        -0.1,
+        -0.09,
+        0.9
+      ],
+      "size": [
+        0.05,
+        0.05,
+        0.1
+      ],
+      "mass": 0.1,
+      "movable": true,
+      "kind": "figurine",
+      "shape": "wizard",
+      "color": "purple",
+      "label": "wizard figurine (purple, 10 cm tall); one of the four figurines of a fantasy story set: dragon, knight, wizard, castle"
+    },
+    "castle": {
+      "prim_path": "/World/Objects/Castle",
+      "initial_position": [
+        -0.24,
+        0.01,
+        0.89
+      ],
+      "initial_orientation_wxyz": [
+        0.9914448613738104,
+        0,
+        0,
+        -0.13052619222005157
+      ],
+      "size": [
+        0.06,
+        0.05,
+        0.08
+      ],
+      "mass": 0.15,
+      "movable": true,
+      "kind": "figurine",
+      "shape": "castle",
+      "color": "cream",
+      "label": "castle figurine (sand-coloured, 8 cm tall); one of the four figurines of a fantasy story set: dragon, knight, wizard, castle"
+    }
+  },
+  "fixtures": {
+    "box_lid": {
+      "prim_path": "/World/StorageBox",
+      "link_path": "/World/StorageBox/Lid",
+      "joint_path": "/World/StorageBox/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -110,
+        0
+      ],
+      "initial": -110,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        0.33,
+        0.032,
+        0.987
+      ],
+      "mass": 0.3,
+      "friction": 0.5,
+      "damping": 1.0,
+      "box": "storage_box",
+      "handle": "flat silver pull tab on the free edge of the lid"
+    }
+  },
+  "regions": {
+    "display_shelf": {
+      "min_xy": [
+        -0.4,
+        0.1
+      ],
+      "max_xy": [
+        0.4,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "display shelf along the back of the sideboard, divided into slot_1..slot_4 from left to right"
+    },
+    "slot_1": {
+      "min_xy": [
+        -0.4,
+        0.1
+      ],
+      "max_xy": [
+        -0.2,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "display shelf slot 1 (leftmost of four)"
+    },
+    "slot_2": {
+      "min_xy": [
+        -0.2,
+        0.1
+      ],
+      "max_xy": [
+        0.0,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "display shelf slot 2 (second from the left)"
+    },
+    "slot_3": {
+      "min_xy": [
+        0.0,
+        0.1
+      ],
+      "max_xy": [
+        0.2,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "display shelf slot 3 (third from the left)"
+    },
+    "slot_4": {
+      "min_xy": [
+        0.2,
+        0.1
+      ],
+      "max_xy": [
+        0.4,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "display shelf slot 4 (rightmost of four)"
+    },
+    "slot_center": {
+      "min_xy": [
+        -0.08,
+        0.1
+      ],
+      "max_xy": [
+        0.08,
+        0.25
+      ],
+      "surface_z": 0.87,
+      "height": 0.3,
+      "label": "centre of the display shelf, overlapping slots 2 and 3"
+    },
+    "storage_box_interior": {
+      "min_xyz": [
+        0.215,
+        -0.135,
+        0.86
+      ],
+      "max_xyz": [
+        0.445,
+        0.015,
+        0.982
+      ],
+      "label": "inside the storage box (lid: box_lid)"
+    },
+    "sideboard": {
+      "min_xy": [
+        -0.55,
+        -0.2
+      ],
+      "max_xy": [
+        0.55,
+        0.25
+      ],
+      "surface_z": 0.85,
+      "height": 0.6,
+      "label": "sideboard top; the four figurines start at the front"
+    }
+  }
+}

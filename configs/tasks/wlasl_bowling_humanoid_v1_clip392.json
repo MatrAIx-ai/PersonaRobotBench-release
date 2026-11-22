@@ -1,0 +1,186 @@
+{
+ "version": "wlasl_bowling_humanoid_v1",
+ "family": "neutral_swing",
+ "form": "bowling",
+ "scope": "Scoped BOWLING components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape curved 5 and one forward and upward swing from beside the body to the front, ending palm up, with a stable end. Not complete ASL recognition, the arc shape of the path, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "07392",
+  "user_id": "31",
+  "semantic_action": "bowling",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "BOWLING is one-handed, made with the dominant right hand. Handshape curved 5: the fingers spread and bent as around a ball, the thumb open. The hand swings forward and upward from beside the hip to the front of the body and ends with the palm up, as if releasing a bowling ball. In the independent same-gloss example the curved hand swings forward and up from beside the hip to chest height in front of the body, the palm turning up.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "bowling",
+     "Code": "A_02_003",
+     "Handshape.2.0": "curved_5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "Curved",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "SecondMinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Handshape curved 5, one-handedness, neutral space without contact, and a curved (forward and upward) movement. ASL-LEX codes the movement as repeated; both examples swing once, so one swing suffices."
+   },
+   {
+    "id": "calibration_393_source_frames",
+    "sample_id": "07389",
+    "clip_id": 393,
+    "signer_id": "38",
+    "variation_id": 0,
+    "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1",
+    "use": "Independent same-gloss, same-variation example: the curved hand swings forward and up from beside the hip to chest height in front of the body, the palm turning up. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 393,
+  "sample_id": "07389",
+  "signer_id": "38",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/bowling_v1_clip392_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "C5",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "swing_start_x_max_m": 0.1,
+  "swing_start_z_max_m": -0.2,
+  "swing_end_x_min_m": 0.2,
+  "swing_end_z_m": [
+   -0.3,
+   -0.05
+  ],
+  "swing_forward_min_m": 0.12,
+  "swing_up_min_m": 0.05,
+  "swing_max_s": 3.0,
+  "palm_up_min": 0.5,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "start": "beside_hip_right",
+  "start_orientation": "palm_down",
+  "end": "neutral_space_chest_height",
+  "end_orientation": "palm_up",
+  "flat_end": "neutral_space_waist_height",
+  "high_end": "neutral_space_shoulder_height"
+ },
+ "threshold_provenance": {
+  "handshape": "ASL-LEX curved_5: selected index, middle, ring and little Curved, thumb Open. Curved means each finger is bent by more than the extension bound (0.35 rad) and less than the closure bounds (1.05 rad) at the knuckle and the middle joint; fan and thumb bounds as for the 5 hand.",
+  "swing": "ASL-LEX Neutral space without contact, Movement Curved. Both examples swing once, forward and up from beside the hip to the front, palm up. The G1 arm reaches no lower than 0.30 m below the shoulder line (its hip joint is 0.39 m below), so the swing starts beside the body (palm centre at most 0.10 m forward, at least 0.20 m below the shoulders) and ends in front (at least 0.20 m forward, 0.30 to 0.05 m below the shoulders, waist to chest on the G1), gaining at least 0.12 m forward and 0.05 m up within 3 s. Only the end points are scored, not the arc.",
+  "palm": "Both examples end with the palm up: palm normal z at least 0.5 at the end of the swing.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape curved 5 throughout one swing that starts beside the body and ends in front of it, palm up, gaining the required distance forward and upward. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "07069",
+   "semantic_action": "book",
+   "signer_id": "31",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a24beb3e86e5451e89136b558d00dbe2b7956ad9b4b38152f04b46b5899daa8c"
+  },
+  {
+   "sample_id": "56842",
+   "semantic_action": "tall",
+   "signer_id": "31",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "47cc94721873ca9a4947d9c655ea503da6aac2e9dc1ee3ac420d6acf21599322"
+  },
+  {
+   "sample_id": "13697",
+   "semantic_action": "cow",
+   "signer_id": "31",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "561793959bacfa0a72170b02dd1f019e2f00ddc82a587a50b5dbc79bcad09108"
+  },
+  {
+   "sample_id": "50039",
+   "semantic_action": "secretary",
+   "signer_id": "31",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3809c82e6d0f51e1a5706ebc27321839d6f53fcb9f945e8a104263e8a0181fc3"
+  },
+  {
+   "sample_id": "09850",
+   "semantic_action": "chair",
+   "signer_id": "31",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4f568f5231094dfc4645dad21b5b4dd82b80a57edccfeb5e7529f7da933e8700"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_in_front": "FAIL",
+  "reversed_swing": "FAIL",
+  "palm_down_swing": "FAIL",
+  "wrong_handshape_5": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "flat_swing": "FAIL",
+  "high_swing": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of 393 and 394, both outside B14, which serve as calibration examples. The B14 queries 390-392 were not viewed. Thresholds come from ASL-LEX, the two examples and the reach of the G1 arm; no query frame was measured.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_bowling_humanoid_v1.json",
+  "base_sha256": "accc806a6989b836b430900f40a246b72bca46a1252f3e3844f36d8628f0abca",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "Criteria are those of the base BOWLING contract."
+ }
+}

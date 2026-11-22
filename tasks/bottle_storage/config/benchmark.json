@@ -1,0 +1,94 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^oil_on_lower_shelf$",
+      "^oil_on_upper_shelf$",
+      "^soda_in_rack$",
+      "^soda_lying$",
+      "^soda_on_lower_shelf$",
+      "^soda_upright$",
+      "^wine_in_rack$",
+      "^wine_lying$",
+      "^wine_on_upper_shelf$",
+      "^wine_upright$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "wine": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "olive_oil": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "soda": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.47,
+    "note": "No room walls in this scene: frontal stances stay at least 0.32 m in front of the sideboard front face (y=-0.15) so the idle arm clears the cabinet even under waist yaw."
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "carry": {
+    "max_step_rad": 0.03
+  },
+  "expert": {
+    "pick_side": {
+      "A": {
+        "wine": "left"
+      },
+      "B": {
+        "soda": "left"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "wine": "commanded",
+        "olive_oil": "commanded",
+        "soda": "commanded"
+      },
+      "B": {
+        "wine": "commanded",
+        "olive_oil": "commanded",
+        "soda": "commanded"
+      }
+    },
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ]
+  }
+}

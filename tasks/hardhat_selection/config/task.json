@@ -1,0 +1,151 @@
+{
+  "task_id": 84,
+  "scene_name": "hardhat_selection",
+  "title": "Personalized Construction Worker Hardhat Selection",
+  "instruction": "Bring me my hardhat.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "hardhat_s": {
+      "prim_path": "/World/Objects/HardhatS",
+      "initial_position": [
+        -0.55,
+        -0.28,
+        0.845
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.29,
+        0.24,
+        0.17
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "shape": "hardhat",
+      "kind": "hardhat",
+      "color": "yellow",
+      "label": "S",
+      "size_label": "S"
+    },
+    "hardhat_l": {
+      "prim_path": "/World/Objects/HardhatL",
+      "initial_position": [
+        0.55,
+        -0.28,
+        0.8525
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.32,
+        0.265,
+        0.185
+      ],
+      "mass": 0.34,
+      "movable": true,
+      "shape": "hardhat",
+      "kind": "hardhat",
+      "color": "yellow",
+      "label": "L",
+      "size_label": "L"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "pickup": {
+      "min_xy": [
+        -0.265,
+        -0.53
+      ],
+      "max_xy": [
+        0.265,
+        -0.13
+      ],
+      "surface_z": 0.772,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "Workbench",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.8,
+      "depth": 1.2,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "pickup",
+      "kind": "tray",
+      "position": [
+        0,
+        -0.33,
+        0.772
+      ],
+      "size": [
+        0.56,
+        0.43,
+        0.045
+      ],
+      "color": "teal"
+    }
+  ],
+  "progress_regions": {
+    "hardhat_s": [
+      "pickup"
+    ],
+    "hardhat_l": [
+      "pickup"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 84
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "progress_mode": "delivery_stages",
+  "initial_surface_z": 0.76
+}

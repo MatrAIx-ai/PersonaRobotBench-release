@@ -1,0 +1,34 @@
+{
+  "target_isaac_sim": "6.0",
+  "model": "Unitree G1",
+  "preferred_hand": "three-finger dexterous hand (thumb, index, middle)",
+  "asset_relative_path": "/Isaac/Robots/Unitree/G1/g1.usd",
+  "public_asset_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Robots/Unitree/G1/g1.usd",
+  "base_link_name": "pelvis",
+  "fix_base": true,
+  "base_note": "Pelvis is fixed for reaching the floor-standing speaker controls; no walking or balance controller is claimed.",
+  "external_dex3_asset_example": "unitree_sim_isaaclab/assets/robots/g1-29dof-dex3-base-fix-usd/g1_29dof_with_dex3_base_fix.usd",
+  "hand_joint_patterns": [
+    ".*_(index|middle|thumb)_.*",
+    ".*_hand_.*",
+    "(left|right)_(zero|one|two|three|four|five|six)_joint"
+  ],
+  "home_joint_positions_rad": {
+    ".*": 0.0
+  },
+  "drive_tuning": {
+    "body": {
+      "stiffness": 1200.0,
+      "damping": 35.0
+    },
+    "wrist": {
+      "stiffness": 400.0,
+      "damping": 12.0
+    },
+    "finger": {
+      "stiffness": 10.0,
+      "damping": 0.4
+    }
+  },
+  "drive_tuning_note": "Position gains calibrated for native fingertip pushing; original vendor effort limits retained. Zero home poses are set only during reset before trajectory evaluation."
+}

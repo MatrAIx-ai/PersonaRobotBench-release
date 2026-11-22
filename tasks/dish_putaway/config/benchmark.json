@@ -1,0 +1,195 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^bowl_in_cabinet$",
+      "^bowl_on_plate$",
+      "^cup_beside_plate$",
+      "^cup_in_drawer$",
+      "^cup_on_cup_rack$",
+      "^cup_upright$",
+      "^drawer_closed$",
+      "^drawer_left_open$",
+      "^plate_in_cabinet$",
+      "^plate_in_drawer$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 180,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "plate": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "bowl": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "cup": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "carry": {
+    "max_step_rad": 0.05
+  },
+  "expert": {
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "place_ik_seed": {
+      "A": {
+        "plate": "commanded",
+        "bowl": "commanded",
+        "cup": "commanded"
+      },
+      "B": {
+        "plate": "commanded",
+        "cup": "commanded",
+        "bowl": "commanded"
+      }
+    },
+    "loading_order": {
+      "A": [
+        "cup",
+        "plate",
+        "bowl"
+      ],
+      "B": [
+        "bowl",
+        "cup",
+        "plate"
+      ]
+    },
+    "pick_side": {
+      "A": {
+        "cup": "right",
+        "plate": "left",
+        "bowl": "left"
+      },
+      "B": {
+        "bowl": "left",
+        "cup": "right",
+        "plate": "left"
+      }
+    },
+    "pick_retry": true,
+    "operate_after": {
+      "B": {
+        "plate": [
+          "drawer"
+        ]
+      }
+    },
+    "note": "Clear rightward counter blockers before cross-counter carries without clear_placed_objects column blocks, pin left-cabinet dishes to left arm and rightward cup to right arm, and close the drawer immediately after stowing plate and cup."
+  },
+  "operate": {
+    "approach": "tracked",
+    "strokes": 6,
+    "wrist": "loose",
+    "note": "Wait for a lagging physics hand on handle approach and allow free wrist rotation across the 90 deg cabinet door swing."
+  },
+  "stance": {
+    "max_y": -0.585,
+    "keep_out": [
+      {
+        "center_xy": [
+          -0.72,
+          -0.1
+        ],
+        "radius_m": 0.6,
+        "from_deg": 266.0,
+        "to_deg": 277.0
+      },
+      {
+        "center_xy": [
+          0.02,
+          -0.395
+        ],
+        "radius_m": 0.085,
+        "from_deg": 180.0,
+        "to_deg": 359.0
+      },
+      {
+        "center_xy": [
+          0.25,
+          -0.385
+        ],
+        "radius_m": 0.06,
+        "from_deg": 180.0,
+        "to_deg": 359.0
+      },
+      {
+        "center_xy": [
+          0.44,
+          -0.385
+        ],
+        "radius_m": 0.06,
+        "from_deg": 180.0,
+        "to_deg": 359.0
+      }
+    ],
+    "note": "Keep stances in front of /World/Counter (y <= -0.58) and ahead of the open drawer handle (y = -0.470), and exclude the -90 deg open cabinet door panel plus south-of-tip sector so outer-handle approaches stay on the -X side while allowing straight-ahead (-0.38, -0.585) shelf insertion."
+  },
+  "fixture_handles": {
+    "cabinet_door": {
+      "position": [
+        -0.76,
+        -0.54,
+        1.17
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "half_thickness_m": 0.0125,
+      "one_sided": true,
+      "note": "Authored /World/UpperCabinet/Door/Collision_Handle bar at the -90 deg open pose (hinge [-0.72, -0.065, 1.23] + link-local [0.44, -0.04, -0.09], thickness 0.025 m), approached from its outer (-X) face across the closing swing."
+    },
+    "drawer": {
+      "position": [
+        0.25,
+        -0.397,
+        0.78
+      ],
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "half_thickness_m": 0.013,
+      "one_sided": true,
+      "note": "Authored /World/CounterDrawer/Drawer/Collision_Handle bar at the -0.26 m open pose (link [0.25, -0.23, 0.765] + model [0, -0.227, 0.015], thickness 0.026 m), approached from its outer (-Y) face."
+    }
+  }
+}

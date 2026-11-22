@@ -1,0 +1,265 @@
+{
+  "version": "TID-AGAC-FIVE-FAN-UP-DOWN-10.0",
+  "language": "TID",
+  "gloss": "tree",
+  "native": "AĞAÇ",
+  "variant": "MEB bilateral five-finger fans, palms forward/fingers up, one authored synchronous up/down cycle",
+  "manual_terms": [
+    "Both hands open including thumbs, with four fingers fanned in natural radial-to-ulnar order; fingers point up and palms face forward.",
+    "Hands separated on their own body sides, in front of torso, between shoulder and head-height bands.",
+    "First hold both palm centers stationary at released shoulder-link height for six measured frames.",
+    "Raise both hands together into the released head-center band, then lower both to shoulder height once.",
+    "Count every later reversal/repetition; same-direction pauses are coalesced but their full duration and reverse excursions remain checked.",
+    "Maintain the manual pose and hold stationary at shoulder height at the end."
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Selected isolated MEB entry gives no mandatory face/mouth cue; no full TID grammar claim.",
+  "segmentation": "First common6frame valid shoulder-ready window with both speed+0.005<=0.04width/s. Frozen phase detector on z, active |v|-0.005>0.08. Consecutive same-sign portions merge; reversals are never deleted. Exactly UP then DOWN perhand.",
+  "thresholds": {
+    "units": "Positions in shoulder widths, time seconds, bearings radians unless named degrees.",
+    "open_five": {
+      "all_five_curvature_max_deg": 45,
+      "all_five_reach_ratio_min": 0.8,
+      "four_finger_tip_distal_alignment_min": 0.25,
+      "adjacent_fingertip_gap_min_palmspan": 0.1,
+      "thumb_radial_min_palmspan": 0.5,
+      "thumb_abs_palmar_max_palmspan": 0.5
+    },
+    "four_finger_fan_min_deg": 20,
+    "natural_bearing_order_tolerance_rad": 0.05,
+    "all_four_finger_up_min_dot": 0.7,
+    "palm_forward_min_dot": 0.85,
+    "body_side_left_y_min": 0.4,
+    "body_side_right_y_max": -0.4,
+    "front_torso_x_band": "[torso_mesh_anterior-0.1*width, torso_mesh_anterior+1.5*width]",
+    "front_torso_abs_y_max_widths": 1.25,
+    "shoulder_height_fixture_widths": 1.45576,
+    "shoulder_level_tolerance_widths": 0.15,
+    "head_center_height_fixture_widths": 2.133,
+    "upper_head_band_tolerance_widths": 0.3,
+    "post_ready_vertical_band": "[measured shoulder_height-0.3, measured head_center_height+0.4]",
+    "upper_shared_pose_min_frames": 3,
+    "ready_frames": 6,
+    "ready_speed_max_widths_s": 0.04,
+    "velocity_uncertainty_widths_s": 0.005,
+    "active_enter_min_widths_s": 0.08,
+    "each_stroke_extent_min_widths": 0.4,
+    "horizontal_component_max_fraction_vertical": 0.5,
+    "opposite_backtrack_max_widths": 0.05,
+    "each_stroke_duration_s": [
+      0.3,
+      3.0
+    ],
+    "manual_pose_fraction_min": 0.95,
+    "bilateral_onset_max_s": 0.2,
+    "bilateral_completion_max_s": 0.25,
+    "bilateral_extent_max_ratio": 1.5,
+    "final_hold_intervals": 3,
+    "generic_actuator_coordinate_calibration": {
+      "hands": {
+        "left": {
+          "joint_order": [
+            "left_index_MCP_AA",
+            "left_middle_MCP_AA",
+            "left_ring_MCP_AA",
+            "left_pinky_MCP_AA"
+          ],
+          "reference_joint_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "feature_order": [
+            "index_bearing",
+            "middle_bearing",
+            "ring_bearing",
+            "pinky_bearing"
+          ],
+          "reference_bearings_rad": [
+            0.1454674581738484,
+            0.14546731093085502,
+            0.14546628496879369,
+            0.14547816527450042
+          ],
+          "jacobian_bearing_rad_per_joint_rad": [
+            [
+              -0.9994594541040679,
+              0.0,
+              0.0,
+              2.3779311852933913e-07
+            ],
+            [
+              0.0,
+              -0.9994594536433253,
+              0.0,
+              2.3779173075055835e-07
+            ],
+            [
+              0.0,
+              0.0,
+              -0.9994594510190357,
+              2.3779034297177756e-07
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              -0.9994589572945299
+            ]
+          ],
+          "joint_limits_rad": [
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ]
+          ],
+          "meaning": "Generic released MCP abduction coordinate convention. Bearings in palm radial/distal plane; positive bearing is toward thumb. This is not a desired pose, sign recipe or motor trajectory."
+        },
+        "right": {
+          "joint_order": [
+            "right_index_MCP_AA",
+            "right_middle_MCP_AA",
+            "right_ring_MCP_AA",
+            "right_pinky_MCP_AA"
+          ],
+          "reference_joint_rad": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "feature_order": [
+            "index_bearing",
+            "middle_bearing",
+            "ring_bearing",
+            "pinky_bearing"
+          ],
+          "reference_bearings_rad": [
+            0.1454715566330978,
+            0.1454705208848191,
+            0.14547148510382876,
+            0.1454679513984315
+          ],
+          "jacobian_bearing_rad_per_joint_rad": [
+            [
+              -0.9994591719894584,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.9994591755532743,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -0.9994591720074996,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              -0.9994596537915567
+            ]
+          ],
+          "joint_limits_rad": [
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ],
+            [
+              -0.34910000543984615,
+              0.34910000543984615
+            ]
+          ],
+          "meaning": "Generic released MCP abduction coordinate convention. Bearings in palm radial/distal plane; positive bearing is toward thumb. This is not a desired pose, sign recipe or motor trajectory."
+        }
+      },
+      "max_measured_error_rad": 2.6615351099379403e-05,
+      "limitations": "Asset-derived linearization; validated on an independent finite combined splay plus arm rotations with fingers extended. Not certified for arbitrary curled configurations or all joint-space combinations. Use actual measured state after movement."
+    }
+  },
+  "numeric_basis": "Primary text requires both hands open and arms moving up/down as shown. Illustration supplies forward palms, upward fingers and five-finger fans. Shoulder/head bands, one synchronous cycle and timing margins are declared authored robot choices, not all native variants.20deg fan distinguishes the parallel-finger substitution within released MCP ranges. Mesh/link coordinates avoid guessed human organs. Generic joint-bearing derivatives are actuator coordinate information without desired motor targets or trajectories. All margins fixed before model inference.",
+  "sufficiency": "Complete declared source-grounded TID AĞAÇ robot manual-form task only; not full native recognition, original AUTSL motion/style fidelity or persona.",
+  "sufficient_for_declared_robot_manual_criterion": true,
+  "sufficient_for_general_benchmark_semantics": false,
+  "checker_sha256": "7d3acf7bd27c6f1eabb2de5852643e458ef202fe369be1328968d4a7bef35d84",
+  "driver_sha256": "01e9ea10e486f7ee4a1702d5767e7c757504d3eee13fceb941a1209936641bea",
+  "phase_module_sha256": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+  "public_goal_builder_sha256": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+  "generic_interface_validation": {
+    "path": "outputs/claims/full_plan_20261022/cartesian_v9/validation.json",
+    "sha256": "a324bcd29edd612c2409c63c3ac11fab1d930d33313a6b2e9f0a659f6efd0964"
+  },
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/tid_meb_dictionary.pdf": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "outputs/claims/B12_B13_semantic_20261019/sources/autsl_classes.source": "43b4627505d1775be5c8cc95decc6ce8ed0f8fe39cfc42973d7af8f7d257403a",
+    "outputs/claims/full_plan_20261022/tree_v10/source_review.json": "ffdb951e44ce85ae385944fc647631f52ef29a70238f0ff3bc1cff3740143b7a"
+  },
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45",
+    "outputs/claims/full_plan_20261022/tid_v5/independent_velocity_noise.json": "78ae707b30ad1a526f216ec9311340c7918a67cdd2afa69acfbf4a33afc39cd8",
+    "outputs/claims/full_plan_20261022/heavy_v7/anatomy_calibration.json": "60501f1de96e7c8f233229ed47a14e634e533de283ea6c4dd2c29a2a2dbd92df",
+    "outputs/claims/full_plan_20261022/tree_v10/joint_coordinate_calibration.json": "1a059c4fd098f6f6076766c905262b25f65e1719ce8874ddd195941b0e5a90fe"
+  },
+  "implementation_dependencies": {
+    "scripts/signing_tree_v10.py": "7d3acf7bd27c6f1eabb2de5852643e458ef202fe369be1328968d4a7bef35d84",
+    "scripts/tree_v10_run.py": "770a3e601ca92094937ef8deb795634e54b4765fede7d55c77da5f3c295c00fe",
+    "scripts/signing_heavy_v7.py": "cf9f75d942400e7aedddbe425183b3fb05dde67a2d60180c332c36ddcebab217",
+    "scripts/components_signing_generic_v9.py": "01e9ea10e486f7ee4a1702d5767e7c757504d3eee13fceb941a1209936641bea",
+    "scripts/signing_cartesian_v9.py": "1257dafafc62f848c26a36e659bb715540a7d3ed8cb8114bada124954a24a0dc",
+    "scripts/signing_arm_pose_design_v6.py": "2d733cb3908089730192d806674d97146634535bf7aabb3c6b0615d9e3f4e9dd",
+    "scripts/signing_arm_kinematics_v6.py": "a662366b4bb0f7017edfa03fd7fb5a4c25cc55206c663bce061b019670a60cc4",
+    "scripts/signing_hand_geometry_v8.py": "e32a7143f0e145cbcb2d7a2532897634b47e0850b354f7ab3a960c28250168dd",
+    "scripts/signing_hand_geometry_v6.py": "19e48ac5846a680c5c7730fd606a71b9e52aa1ebaa314ed82cf955878bf627ac",
+    "scripts/signing_tid_v5.py": "a7ed4a2d94d8ff0a4566a7a8a0b965414022d9a818e9f0a57a7a6aa162957b54",
+    "scripts/signing_tid_abdomen_v3.py": "ff101e0313566f79749f1f442efec35dd0c9354e94777009f5cb538e14f9450b",
+    "scripts/signing_go_v3.py": "28d29200444fe40876db9b6db96fe1e14590da291f94f60d39b5d34442644cb9",
+    "scripts/signing_measured_v2.py": "d714445d7139446878db0d4e74ac160f9a7541192f5f729ce9b2d0e1f67919b9",
+    "scripts/signing_phases_v5.py": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+    "scripts/signing_actuator_v4.py": "ca59cb2aea04deb44944170a524f6b353f732e593bc670228bad5e50ab717a0a",
+    "scripts/signing_thumb_kinematics_v4.py": "e11cdaab84e94341e17cafa8fa6762b0440b817dcfaa72a6f05392a4b9be9ef9",
+    "scripts/signing_public_goal_v4.py": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e"
+  },
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "sim_seconds": 20,
+    "body_rad_s": 0.8,
+    "wrist_finger_rad_s": 1.8
+  },
+  "anatomical_scope": "Measured released shoulder links/head-mesh center are robot proxies. Fixed pelvis, gravity/self-collisions disabled, no natural balance/source-persona claim."
+}

@@ -1,0 +1,282 @@
+{
+ "version": "wlasl_yes_humanoid_v2",
+ "scope": "Scoped YES sign components on a welded G1 torso and right arm with a mounted Sharpa hand: S handshape with thumb across the fingers, palm orientation, body-relative location without contact, ordered wrist nod and stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "64281",
+  "user_id": "36",
+  "semantic_action": "yes",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "text": "YES is one-handed, made with the dominant right hand. Handshape S: index, middle, ring and little fingers fully closed into a fist; the thumb is closed across the front of the fingers and touches them. The hand stays in neutral signing space in front of the body without touching it; in the independent same-gloss example the fist is in front of the chin and mouth with the palm side facing forward. Movement: the fist bends down and back up at the wrist, like a head nodding yes; the movement may repeat. The forearm does not twist.",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "yes",
+     "Code": "G_03_074",
+     "Handshape.2.0": "s",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyClosed",
+     "ThumbPosition.2.0": "Closed",
+     "ThumbContact.2.0": "1",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "Handshape, thumb, one-handedness, neutral location without contact, repetition and no forearm rotation. Palm orientation is not coded."
+   },
+   {
+    "id": "lifeprint_yes",
+    "url": "https://www.lifeprint.com/asl101/pages-signs/y/yes.htm",
+    "use": "S hand; the fist is raised and lowered by bending at the wrist, representing a head nodding yes. Paraphrased, not quoted."
+   },
+   {
+    "id": "calibration_359_source_frames",
+    "sample_id": "64283",
+    "clip_id": 359,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0",
+    "use": "Independent same-gloss, same-variation example: fist in front of the chin and mouth, palm side forward, one wrist nod. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 359,
+  "sample_id": "64283",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/humanoid_v2_calibration.json",
+  "interpretation": "Location from the source frames (the packaged G1 retarget raises the fist above the head, a scale artifact). Palm orientation, thumb placement and the wrist nod from the packaged G1+Sharpa retarget, which uses this embodiment. Proximal-interphalangeal closure is not verifiable in the blurred source; FullyClosed comes from ASL-LEX."
+ },
+ "criteria": {
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_front_min_m": 0.008,
+  "thumb_cross_max_m": 0.008,
+  "thumb_contact_max_m": 0.03,
+  "location_box_body_m": {
+   "x": [
+    0.14,
+    0.42
+   ],
+   "y": [
+    -0.22,
+    0.05
+   ],
+   "z": [
+    -0.12,
+    0.16
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "palm_forward_min": 0.5,
+  "nod_flexion_min_rad": 0.25,
+  "nod_return_min_rad": 0.12,
+  "nod_twist_max_rad": 0.35,
+  "nod_deviation_max_rad": 0.35,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "threshold_provenance": {
+  "finger_flexion": "ASL-LEX FullyClosed; 60 degrees separates the closed fist from hooked or flat-bent fingers on this hand (robot forward kinematics).",
+  "thumb": "ASL-LEX ThumbPosition Closed with contact and the S definition: thumb tip in front of the index and middle fingers, not beside the index. Robot S and A thumbs sit 1.2 cm or more beyond each bound; the 359 retarget peak meets all three.",
+  "location": "ASL-LEX Neutral without contact. Bounds include shoulder-to-chin neutral space and the 359 source fist (chin-mouth level, between the face midline and the right shoulder), mapped to G1 head landmarks (chin +0.08 m, nose +0.14 m above the shoulder line).",
+  "palm_forward": "359 retarget palm direction at the nod start (forward component 0.90-0.96) and source frames; within 60 degrees of forward.",
+  "nod": "Lifeprint wrist bending; ASL-LEX repeated movement without ulnar rotation. One complete nod suffices because the independent example shows one: 0.66 rad flexion, then 0.14 rad return while the fist is still in front of the face (0.31 rad one frame later). Twist and side-bending limits (0.35 rad, relative to the forearm) admit its 0.20 and 0.13 rad and exclude the 0.55 rad twist and wave controls.",
+  "engineering": "Final hold, anchor, joint-limit and sampling tolerances are authored robot-engineering values, as in wlasl_yes_motor_v1."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the S handshape (four fingers closed, thumb across their front) and the palm centre inside the YES location box without body contact, with the palm facing forward, already in place where a wrist nod starts. The nod is a flexion toward the palm of at least nod_flexion_min_rad followed by a return of at least nod_return_min_rad while the handshape and location hold, with little forearm twist or side bending. The episode must end with a stable hand. The pelvis is welded, so balance is not evaluated. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "07068",
+   "semantic_action": "book",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "17f871f3c5e6a78c30c3864e77e2ba6620fe1ad23ec45e2a8dc38bad15e922e4"
+  },
+  {
+   "sample_id": "24941",
+   "semantic_action": "go",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe977e6230106557cd7eef03b63f8b8a0e9906987e54770bb9af063cbbbc0148"
+  },
+  {
+   "sample_id": "56838",
+   "semantic_action": "tall",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "deecd6aa24f48db21ee747e9d0673415ce19b44c371052b3a3e18dfb25bbf6bd"
+  },
+  {
+   "sample_id": "50038",
+   "semantic_action": "secretary",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5092bbae9e5fd2b45e801bf45f94076eb08d87a99f161e37c6ed8942a2e7953e"
+  },
+  {
+   "sample_id": "17710",
+   "semantic_action": "drink",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3e2c68beffdd0e66368ad6781274cd0fd07f85c5beffdcebd6e9dd58163290fc"
+  },
+  {
+   "sample_id": "08916",
+   "semantic_action": "candy",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "3cb8ee3e936881f1356c91f37d21a9bae975c1187ca0f006b8ca65222efac15d"
+  },
+  {
+   "sample_id": "14882",
+   "semantic_action": "deaf",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "68e1926771fc2e00d68702c167abf239c8e6301e77f2d5fc6561026b8b59f096"
+  },
+  {
+   "sample_id": "21871",
+   "semantic_action": "fine",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58"
+  },
+  {
+   "sample_id": "27206",
+   "semantic_action": "help",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a06fe3d48371a502afa5216074ef1e4f44b2c398f8015fd5dd62d75e55c6aea9"
+  },
+  {
+   "sample_id": "62159",
+   "semantic_action": "walk",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4aafbfb7f522badc092c20b23d2f688920ca3bb543c48281cd95f00853686e64"
+  },
+  {
+   "sample_id": "06472",
+   "semantic_action": "black",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb75499401733c8cfa3c6f10f8f2ff2458c93456fab28e3eed0b6063d8ce2032"
+  },
+  {
+   "sample_id": "28108",
+   "semantic_action": "hot",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "105b780d2fc8647242957cba90daf8a1dbbc3dff59d0f952d65cc19b97091b17"
+  },
+  {
+   "sample_id": "36930",
+   "semantic_action": "mother",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4b88b54948740256e8d72ed4da6a1be52720293e734cdea0a1f7db7a07735630"
+  },
+  {
+   "sample_id": "40116",
+   "semantic_action": "orange",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4"
+  },
+  {
+   "sample_id": "63665",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "42f6730433ed3a4f85f2fd507cf227e852dfc81e23e5c27e3608ffc755c5a459"
+  },
+  {
+   "sample_id": "63666",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "26e170ec89c0ce029f3b0b26335b6ad97914df707dd1568fe39c816d4167d65f"
+  },
+  {
+   "sample_id": "20980",
+   "semantic_action": "family",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a5577793cfde2f1b3cfb4519de974f0c507476d68b2a390c59cb5fd0a5849bb2"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_location": "FAIL",
+  "wrong_handshape_a": "FAIL",
+  "wrong_handshape_open": "FAIL",
+  "wrong_location_waist": "FAIL",
+  "wrong_location_nondominant": "FAIL",
+  "wrong_motion_twist": "FAIL",
+  "wrong_motion_wave": "FAIL",
+  "wrong_motion_arm": "FAIL",
+  "wrong_orientation_contralateral": "FAIL"
+ },
+ "revision_history": [
+  {
+   "revision": "draft-1",
+   "controls": "outputs/wlasl_team/358v2_control_*_01 (frozen copies of this draft inside each job/)",
+   "change_to_final": "nod_twist_max_rad and nod_deviation_max_rad 0.25 -> 0.35 after the clip 359 calibration measured 0.20 rad forearm-relative twist during its nod. No control outcome depended on the change; the final contract is frozen before any Astra request."
+  }
+ ]
+}

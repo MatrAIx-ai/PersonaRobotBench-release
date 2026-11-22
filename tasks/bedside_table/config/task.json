@@ -1,0 +1,89 @@
+{
+  "task_id": 10,
+  "title": "Bedside Table Setup",
+  "task_type": "bedside",
+  "scene_name": "bedside_table",
+  "instruction": "Set up my bedside table.",
+  "coordinate_convention": "meters; Z up; left=-X, right=+X from camera/user view",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.88,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.45,
+      -1.75,
+      1.75
+    ],
+    "target": [
+      0,
+      0,
+      0.7
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states and exact object poses; sensor streams not configured",
+  "objects": {
+    "phone": {
+      "prim_path": "/World/Objects/Phone",
+      "initial_position": [
+        0.12,
+        -0.19,
+        0.727
+      ],
+      "size": [
+        0.085,
+        0.145,
+        0.014
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "phone",
+      "shape": "phone"
+    },
+    "water": {
+      "prim_path": "/World/Objects/Water",
+      "initial_position": [
+        0.01,
+        -0.19,
+        0.78
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.12
+      ],
+      "mass": 0.4,
+      "movable": true,
+      "kind": "water",
+      "shape": "water"
+    },
+    "glasses": {
+      "prim_path": "/World/Objects/Glasses",
+      "initial_position": [
+        -0.19,
+        -0.19,
+        0.738
+      ],
+      "size": [
+        0.12,
+        0.055,
+        0.024
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "kind": "glasses",
+      "shape": "glasses"
+    }
+  }
+}

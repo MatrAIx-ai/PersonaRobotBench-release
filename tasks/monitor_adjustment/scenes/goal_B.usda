@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @monitor_adjustment_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Fixtures"
+    {
+        over "Monitor"
+        {
+            over "YawLink"
+            {
+                quatf xformOp:orient = (0.95371693, 0, 0, 0.3007058)
+            }
+
+            over "Joints"
+            {
+                over "yaw"
+                {
+                    float state:angular:physics:position = 35
+                    float state:angular:physics:velocity = 0
+                }
+
+                over "tilt"
+                {
+                    float state:angular:physics:position = -5
+                    float state:angular:physics:velocity = 0
+                }
+            }
+
+            over "TiltLink"
+            {
+                quatf xformOp:orient = (0.9528092, -0.041600548, -0.013116603, 0.3004196)
+                double3 xformOp:translate = (0.10324375854318829, 0.052552632027981494, 1.3)
+            }
+        }
+    }
+}
+

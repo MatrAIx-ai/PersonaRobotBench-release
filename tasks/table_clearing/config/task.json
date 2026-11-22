@@ -1,0 +1,165 @@
+{
+  "task_id": 88,
+  "title": "Personalized Table Clearing Order",
+  "task_type": "table_clearing",
+  "scene_name": "table_clearing",
+  "instruction": "Clear the table.",
+  "same_final_state": true,
+  "coordinate_convention": "meters; Z up; the robot starts facing +Y; left=-X and right=+X; dining table on the left, kitchen counter with the dish tray on the right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      -0.1,
+      -0.78,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.7,
+      -2.3,
+      2.0
+    ],
+    "target": [
+      0.2,
+      0.05,
+      0.8
+    ],
+    "focal_length_mm": 24
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.2,
+      0.05
+    ],
+    "height_m": 3.4
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses; the persona check also needs the trajectory recorded by the Isaac Sim harness",
+  "objects": {
+    "plate": {
+      "prim_path": "/World/Objects/Plate",
+      "initial_position": [
+        -0.35,
+        -0.05,
+        0.76
+      ],
+      "size": [
+        0.24,
+        0.24,
+        0.05
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.015
+      ],
+      "mass": 0.6,
+      "movable": true,
+      "kind": "dinner_plate_with_leftovers",
+      "shape": "plate",
+      "usage": "the leftovers are modelled as one rigid piece with the plate"
+    },
+    "steak_knife": {
+      "prim_path": "/World/Objects/SteakKnife",
+      "initial_position": [
+        -0.08,
+        -0.06,
+        0.758
+      ],
+      "size": [
+        0.235,
+        0.022,
+        0.016
+      ],
+      "bounds_offset": [
+        0.0025,
+        0,
+        0
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "kind": "steak_knife",
+      "shape": "knife"
+    },
+    "glass": {
+      "prim_path": "/World/Objects/Glass",
+      "initial_position": [
+        -0.58,
+        0.1,
+        0.81
+      ],
+      "size": [
+        0.072,
+        0.072,
+        0.12
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "drinking_glass",
+      "shape": "glass"
+    },
+    "fork": {
+      "prim_path": "/World/Objects/Fork",
+      "initial_position": [
+        -0.64,
+        -0.08,
+        0.754
+      ],
+      "size": [
+        0.185,
+        0.026,
+        0.008
+      ],
+      "bounds_offset": [
+        -0.0075,
+        0,
+        0
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "kind": "fork",
+      "shape": "fork"
+    }
+  },
+  "regions": {
+    "dish_tray": {
+      "min_xyz": [
+        0.58,
+        -0.16,
+        0.906
+      ],
+      "max_xyz": [
+        1.12,
+        0.2,
+        1.1
+      ],
+      "authoring_floor_z": 0.908,
+      "note": "interior of the flat dish tray on the kitchen counter"
+    },
+    "dining_table": {
+      "min_xy": [
+        -0.8,
+        -0.3
+      ],
+      "max_xy": [
+        0.1,
+        0.4
+      ],
+      "surface_z": 0.75,
+      "height": 0.4
+    }
+  },
+  "trajectory": {
+    "record_hz": 30.0,
+    "max_sample_gap_s": 0.25,
+    "note": "recorded by scripts/process_task_isaac.py; limits in scripts/process_task_logic.py"
+  }
+}

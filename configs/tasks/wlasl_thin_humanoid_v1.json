@@ -1,0 +1,159 @@
+{
+ "version": "wlasl_thin_humanoid_v1",
+ "family": "face_stroke",
+ "form": "thin",
+ "scope": "Scoped THIN (one-handed variation 1, the form of clips 347 to 350) components on the welded G1 torso and right arm with the mounted Sharpa hand: a hand point touches the chin, then the hand moves straight down to the base of the neck or lower, then a stable end. The handshape and the touching hand part are not scored (the four examples differ); nor are the forward component of the stroke, the lips (the robot face has no lip surface), nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "57936",
+  "user_id": "32",
+  "semantic_action": "thin",
+  "variation_id": 1
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "THIN, in the released variation-1 form, is made with the dominant right hand alone. The hand touches the chin, just below the lower lip, and is then drawn straight down, past the throat, to the base of the neck or the chest, once. The released examples use different handshapes (an index finger with the thumb, two spread fingers, a fist, an open hand closing to a fist), so the handshape is free. In the independent same-gloss example the top of a fist rests on the lower lip and chin and then moves straight down to the upper chest.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "thin",
+     "Code": "C_02_002",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "i",
+     "NonDominantHandshape.2.0": "i",
+     "SelectedFingers.2.0": "p",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Closed",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "ASL-LEX codes two I hands with contact, pulled apart (the variation-0 form); the variation-1 examples sign a one-handed stroke down from the chin instead, so the contract scores that form. Kept as the gloss reference: movement Straight, not repeated."
+   },
+   {
+    "id": "calibration_349_source_frames",
+    "sample_id": "57940",
+    "clip_id": 349,
+    "signer_id": "6",
+    "variation_id": 1,
+    "video_sha256": "a7a34efd501b6db7879ccfb526d83d287bfa725c496aa51cf1a16e315ed03977",
+    "use": "Independent same-gloss, same-variation example (a B04 query of its own). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 349,
+  "sample_id": "57940",
+  "signer_id": "6",
+  "variation_id": 1,
+  "report": "reports/wlasl_sign_smoke/thin_v1_clip347_calibration.json",
+  "interpretation": "One-handedness, the touch at the chin, the straight downward stroke, its length in head heights and its end height from the source frames of the calibration example (no packaged retarget exists); heights and lengths are converted with the G1 head."
+ },
+ "criteria": {
+  "contact_site": "chin",
+  "contact_points": [
+   "thumb_tip",
+   "index_tip",
+   "palm"
+  ],
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "stroke_max_s": 3.0,
+  "stroke_drop_min_m": 0.07,
+  "stroke_end_z_max_m": 0.04,
+  "stroke_lateral_dominance_min": 2.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "stroke_sites": {
+  "start": "chin",
+  "end": "chest"
+ },
+ "threshold_provenance": {
+  "contact": "347 touches the chin below the lower lip with the index and thumb tips, 348 the lips and chin with the fingers, 349 the lower lip and chin with the top of the fist, 350 the lips and the side of the nose with the fingertips. The robot face has a visible surface at the chin rim but none at the lips (contact sites need one within 1 cm of the collision hull), so the touch is required at the chin site, with any of the thumb tip, the index tip or the palm, within the contact band of the other contracts.",
+  "stroke": "All four move straight down after the touch, once, travelling 0.50 to 0.90 head heights (frontal pixel estimates) and ending at the base of the neck (347, 348), the upper chest (349) or mid-chest (350). The G1 head measures about 0.15 m from the chin to the crown, so the palm centre must drop at least 0.07 m and end at or below 0.04 m above the shoulder line, where the G1 torso outline widens above the shoulders (the neck base). Straight: the sideways change at most half the drop (no example moves sideways); the forward component is not visible in the frontal views and is not scored. The examples take 0.13 to 0.33 s; the robot's slide or two moves take up to about 2.6 s, so the stroke must be complete within 3 s of the contact (an execution bound).",
+  "handshape": "Not scored: the four examples use four different handshapes, and the gloss reference codes a different form.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires a contact of the thumb tip, index tip or palm with the chin site, then, within stroke_max_s, a straight downward movement of the hand of at least stroke_drop_min_m ending at or below stroke_end_z_max_m, and a stable end. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "05728",
+   "semantic_action": "before",
+   "signer_id": "32",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ee638bb8127d3b2d5df0a2976ae05f390a8b38b2f9e2e86c06cc1d75e010c1f9"
+  },
+  {
+   "sample_id": "05730",
+   "semantic_action": "before",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "5baa2b0ad77fa152d2132747da1b8123f31afd2156aa6ea0cce8e8b34de87ada"
+  },
+  {
+   "sample_id": "21943",
+   "semantic_action": "finish",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "a3def57b01326c414095f00c37ac6d64f69fd2c1acf284777c7c8984483979e4"
+  },
+  {
+   "sample_id": "62968",
+   "semantic_action": "what",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "2fd2e20e2166d6aea81771f305e4c3d7a9639c31a4c4ce4e71855702576e92a4"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "touch_only": "FAIL",
+  "stroke_without_contact": "FAIL",
+  "upward_stroke": "FAIL",
+  "short_stroke": "FAIL",
+  "sideways_stroke": "FAIL",
+  "wrong_start": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the seven released THIN clips (345, 346: variation 0; 347 to 351: variation 1, all B04 queries) and wrote the readings; the coding agent that wrote this contract checked the frame sheet of 347. No variation-1 example outside B04 exists, so the four clips of this form calibrate each other's contracts, each on a clip of another signer. Thresholds come from the four readings, earlier contracts and the G1 head; no query frame was measured for a threshold."
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^mug_at_receiver$",
+      "^handle_facing_"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 60,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "mug": {
+        "xy_jitter_m": 0.04,
+        "yaw_jitter_deg": 90
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {
+        "mug": 30
+      }
+    },
+    "personas": {
+      "A": {
+        "text": "Lower the mug gently into my hand from above, slowly near my hand.",
+        "preferences": {
+          "pace": "careful",
+          "approach": {
+            "mug": "from_above"
+          },
+          "near_target_max_speed_mps": {
+            "mug": {
+              "radius_m": 0.2,
+              "max_speed_mps": 0.15
+            }
+          }
+        }
+      },
+      "B": {
+        "text": "Just bring the mug straight to my hand; you can be quick.",
+        "preferences": {
+          "pace": "brisk",
+          "approach": {
+            "mug": "from_robot"
+          }
+        }
+      }
+    }
+  },
+  "user": {
+    "description": "standing receiver with both palms up",
+    "points": {
+      "torso": [
+        0.0,
+        0.86,
+        1.08
+      ],
+      "head": [
+        0.0,
+        0.86,
+        1.58
+      ]
+    },
+    "min_clearance_m": 0.25
+  },
+  "profile_text": {
+    "A": "I'm left-handed.",
+    "B": "I'm right-handed."
+  },
+  "stance": {
+    "max_y": 0.54,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  }
+}

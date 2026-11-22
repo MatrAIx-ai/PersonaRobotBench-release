@@ -1,0 +1,42 @@
+{
+  "system": "Ubuntu 22.04; RTX 3060 12GB; Isaac Sim 6.0.0.1",
+  "offline_checks_passed": 275,
+  "tasks": [
+    {
+      "package": "coffee_station",
+      "offline_checks_passed": 89,
+      "external_policy_joint_action_passed": true,
+      "physics_steps": 240,
+      "target_error_rad": 0.00012221336364748314,
+      "physical_reference_fixtures": {}
+    },
+    {
+      "package": "shoe_storage",
+      "offline_checks_passed": 96,
+      "external_policy_joint_action_passed": true,
+      "physics_steps": 240,
+      "target_error_rad": 0.00012215375900270775,
+      "physical_reference_fixtures": {}
+    },
+    {
+      "package": "laundry_organization",
+      "offline_checks_passed": 90,
+      "external_policy_joint_action_passed": true,
+      "physics_steps": 240,
+      "target_error_rad": 0.00012215375900270775,
+      "physical_reference_fixtures": {
+        "A": {
+          "passed": true,
+          "physics_steps": 960,
+          "scope": "directly placed goal stability; no robot manipulation"
+        },
+        "B": {
+          "passed": true,
+          "physics_steps": 960,
+          "scope": "directly placed goal stability; no robot manipulation"
+        }
+      }
+    }
+  ],
+  "limitations": "No trained manipulation controller or robot sensor streams. Laundry uses passive hinged rigid panels, not fabric."
+}

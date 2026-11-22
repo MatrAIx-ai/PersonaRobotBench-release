@@ -1,0 +1,178 @@
+{
+  "task_id": 78,
+  "title": "Personalized Pantry Loading",
+  "task_type": "pantry_loading",
+  "scene_name": "pantry_loading",
+  "instruction": "Put away the groceries.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the robot stands at -Y facing +Y",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.5,
+      -2.2,
+      1.65
+    ],
+    "target": [
+      -0.05,
+      0.05,
+      0.92
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "cereal_box": {
+      "prim_path": "/World/Objects/CerealBox",
+      "initial_position": [
+        -0.52,
+        0.12,
+        1.01
+      ],
+      "initial_orientation_wxyz": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "size": [
+        0.08,
+        0.2,
+        0.22
+      ],
+      "mass": 0.4,
+      "movable": true,
+      "kind": "cereal_box",
+      "shape": "cereal_box",
+      "color": "yellow",
+      "label": "cereal box, 400 g"
+    },
+    "cracker_box": {
+      "prim_path": "/World/Objects/CrackerBox",
+      "initial_position": [
+        -0.2,
+        0.12,
+        0.99
+      ],
+      "initial_orientation_wxyz": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "size": [
+        0.06,
+        0.15,
+        0.18
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "cracker_box",
+      "shape": "cracker_box",
+      "color": "red",
+      "label": "box of crackers, 200 g"
+    },
+    "water_pack": {
+      "prim_path": "/World/Objects/WaterPack",
+      "initial_position": [
+        -0.52,
+        -0.08,
+        0.96
+      ],
+      "size": [
+        0.25,
+        0.17,
+        0.12
+      ],
+      "mass": 9.0,
+      "movable": true,
+      "kind": "water_bottle_pack",
+      "shape": "water_pack",
+      "color": "blue",
+      "label": "six-pack of water bottles, 9 kg"
+    },
+    "rice_bag": {
+      "prim_path": "/World/Objects/RiceBag",
+      "initial_position": [
+        -0.2,
+        -0.08,
+        0.94
+      ],
+      "size": [
+        0.2,
+        0.12,
+        0.08
+      ],
+      "mass": 5.0,
+      "movable": true,
+      "kind": "rice_bag",
+      "shape": "rice_bag",
+      "color": "white",
+      "label": "5 kg bag of rice"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "shelf_low": {
+      "min_xy": [
+        0.02,
+        -0.15
+      ],
+      "max_xy": [
+        0.62,
+        0.2
+      ],
+      "surface_z": 0.74,
+      "height": 0.255
+    },
+    "shelf_high": {
+      "min_xy": [
+        0.02,
+        -0.15
+      ],
+      "max_xy": [
+        0.62,
+        0.2
+      ],
+      "surface_z": 1.02,
+      "height": 0.3
+    },
+    "shelf_high_front": {
+      "min_xyz": [
+        0.02,
+        -0.15,
+        1.02
+      ],
+      "max_xyz": [
+        0.62,
+        0.0,
+        1.32
+      ]
+    },
+    "counter": {
+      "min_xy": [
+        -0.72,
+        -0.2
+      ],
+      "max_xy": [
+        -0.02,
+        0.4
+      ],
+      "surface_z": 0.9,
+      "height": 0.6
+    }
+  }
+}

@@ -1,0 +1,1006 @@
+#usda 1.0
+(
+    customLayerData = {
+        string initial_state = "Identical for both personas; preferences supplied by the task adapter."
+        string instruction = "Put away the glass."
+        int task_id = 2
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    timeCodesPerSecond = 120
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    quatf xformOp:orient = (1, 0, 0, 0)
+    double3 xformOp:translate = (0, 0, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+    def Xform "Looks"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Material "wood"
+        {
+            token outputs:surface.connect = </World/Looks/wood/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.58, 0.38, 0.22)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "white"
+        {
+            token outputs:surface.connect = </World/Looks/white/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.9, 0.9, 0.86)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "metal"
+        {
+            token outputs:surface.connect = </World/Looks/metal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.22, 0.25)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "black"
+        {
+            token outputs:surface.connect = </World/Looks/black/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.055, 0.065, 0.075)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "teal"
+        {
+            token outputs:surface.connect = </World/Looks/teal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.58, 0.56)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "blue"
+        {
+            token outputs:surface.connect = </World/Looks/blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.14, 0.34, 0.72)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "orange"
+        {
+            token outputs:surface.connect = </World/Looks/orange/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.38, 0.12)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "brown"
+        {
+            token outputs:surface.connect = </World/Looks/brown/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.25, 0.11, 0.045)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "silver"
+        {
+            token outputs:surface.connect = </World/Looks/silver/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.65, 0.7, 0.73)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "floor"
+        {
+            token outputs:surface.connect = </World/Looks/floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.76, 0.79)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "glass"
+        {
+            token outputs:surface.connect = </World/Looks/glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.62, 0.82, 0.92)
+                float inputs:opacity = 0.45
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "red"
+        {
+            token outputs:surface.connect = </World/Looks/red/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.1, 0.12)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "green"
+        {
+            token outputs:surface.connect = </World/Looks/green/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.12, 0.55, 0.25)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "purple"
+        {
+            token outputs:surface.connect = </World/Looks/purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.42, 0.2, 0.65)
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+
+        def Material "Contact" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.65
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+        }
+    }
+
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI"]
+    )
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        custom bool physxScene:enableCCD = 1
+        custom bool physxScene:enableGPUDynamics = 0
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/floor>
+        rel material:binding:physics = </World/Looks/Contact>
+        custom float physxCollision:contactOffset = 0.002
+        custom float physxCollision:restOffset = 0
+        color3f[] primvars:displayColor = [(0.72, 0.76, 0.79)]
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.05)
+        double3 xformOp:translate = (0, 0, -0.025)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Objects"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Xform "Glass" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxRigidBodyAPI"]
+        )
+        {
+            float physics:mass = 0.22
+            bool physics:rigidBodyEnabled = 1
+            custom bool physxRigidBody:enableCCD = 1
+            custom int physxRigidBody:solverPositionIterationCount = 16
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.34, 0.79)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Cylinder "Bottom" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.006
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double radius = 0.04
+                double3 xformOp:translate = (0, 0, -0.067)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "Wall0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 0
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.037, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 18
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.03518909110292068, 0.011433628791873053, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 36
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.029933628791873054, 0.021748054334821507, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall3" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 54
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.021748054334821507, 0.029933628791873054, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall4" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 72
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.011433628791873054, 0.03518909110292068, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall5" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 90
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (2.2655965784226034e-18, 0.037, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall6" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 108
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.011433628791873051, 0.035189091102920685, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall7" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 126
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.0217480543348215, 0.029933628791873054, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall8" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 144
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.02993362879187305, 0.02174805433482151, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall9" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 162
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.03518909110292068, 0.011433628791873058, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall10" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 180
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.037, 4.531193156845207e-18, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall11" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 198
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.035189091102920685, -0.011433628791873035, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall12" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 216
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.029933628791873057, -0.0217480543348215, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall13" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 234
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.02174805433482151, -0.02993362879187305, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall14" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 252
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-0.01143362879187306, -0.03518909110292068, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall15" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 270
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (-6.79678973526781e-18, -0.037, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall16" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 288
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.011433628791873048, -0.035189091102920685, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall17" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 306
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.021748054334821496, -0.029933628791873057, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall18" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 324
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.02993362879187305, -0.021748054334821514, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Wall19" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/glass>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.62, 0.82, 0.92)]
+                double size = 1
+                float xformOp:rotateZ = 342
+                float3 xformOp:scale = (0.006, 0.013, 0.134)
+                double3 xformOp:translate = (0.03518909110292068, -0.011433628791873061, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Xform "GraspHint"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (0, 0, 0.025)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+
+    def Xform "Staging"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Cube "Top" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/wood>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.58, 0.38, 0.22)]
+            double size = 1
+            float3 xformOp:scale = (1.45, 1.16, 0.05)
+            double3 xformOp:translate = (0, 0, 0.695)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/metal>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.67)
+            double3 xformOp:translate = (-0.655, -0.51, 0.33499999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/metal>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.67)
+            double3 xformOp:translate = (0.655, -0.51, 0.33499999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg2" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/metal>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.67)
+            double3 xformOp:translate = (-0.655, 0.51, 0.33499999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg3" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/metal>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+            double size = 1
+            float3 xformOp:scale = (0.055, 0.055, 0.67)
+            double3 xformOp:translate = (0.655, 0.51, 0.33499999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Storage"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Mesh "CabinetShelf" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(0.19, 0.145, 0.72), (0.63, 0.545, 0.755)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 44, 44]
+            int[] faceVertexIndices = [0, 1, 45, 44, 1, 2, 46, 45, 2, 3, 47, 46, 3, 4, 48, 47, 4, 5, 49, 48, 5, 6, 50, 49, 6, 7, 51, 50, 7, 8, 52, 51, 8, 9, 53, 52, 9, 10, 54, 53, 10, 11, 55, 54, 11, 12, 56, 55, 12, 13, 57, 56, 13, 14, 58, 57, 14, 15, 59, 58, 15, 16, 60, 59, 16, 17, 61, 60, 17, 18, 62, 61, 18, 19, 63, 62, 19, 20, 64, 63, 20, 21, 65, 64, 21, 22, 66, 65, 22, 23, 67, 66, 23, 24, 68, 67, 24, 25, 69, 68, 25, 26, 70, 69, 26, 27, 71, 70, 27, 28, 72, 71, 28, 29, 73, 72, 29, 30, 74, 73, 30, 31, 75, 74, 31, 32, 76, 75, 32, 33, 77, 76, 33, 34, 78, 77, 34, 35, 79, 78, 35, 36, 80, 79, 36, 37, 81, 80, 37, 38, 82, 81, 38, 39, 83, 82, 39, 40, 84, 83, 40, 41, 85, 84, 41, 42, 86, 85, 42, 43, 87, 86, 43, 0, 44, 87, 44, 45, 89, 88, 45, 46, 90, 89, 46, 47, 91, 90, 47, 48, 92, 91, 48, 49, 93, 92, 49, 50, 94, 93, 50, 51, 95, 94, 51, 52, 96, 95, 52, 53, 97, 96, 53, 54, 98, 97, 54, 55, 99, 98, 55, 56, 100, 99, 56, 57, 101, 100, 57, 58, 102, 101, 58, 59, 103, 102, 59, 60, 104, 103, 60, 61, 105, 104, 61, 62, 106, 105, 62, 63, 107, 106, 63, 64, 108, 107, 64, 65, 109, 108, 65, 66, 110, 109, 66, 67, 111, 110, 67, 68, 112, 111, 68, 69, 113, 112, 69, 70, 114, 113, 70, 71, 115, 114, 71, 72, 116, 115, 72, 73, 117, 116, 73, 74, 118, 117, 74, 75, 119, 118, 75, 76, 120, 119, 76, 77, 121, 120, 77, 78, 122, 121, 78, 79, 123, 122, 79, 80, 124, 123, 80, 81, 125, 124, 81, 82, 126, 125, 82, 83, 127, 126, 83, 84, 128, 127, 84, 85, 129, 128, 85, 86, 130, 129, 86, 87, 131, 130, 87, 44, 88, 131, 88, 89, 133, 132, 89, 90, 134, 133, 90, 91, 135, 134, 91, 92, 136, 135, 92, 93, 137, 136, 93, 94, 138, 137, 94, 95, 139, 138, 95, 96, 140, 139, 96, 97, 141, 140, 97, 98, 142, 141, 98, 99, 143, 142, 99, 100, 144, 143, 100, 101, 145, 144, 101, 102, 146, 145, 102, 103, 147, 146, 103, 104, 148, 147, 104, 105, 149, 148, 105, 106, 150, 149, 106, 107, 151, 150, 107, 108, 152, 151, 108, 109, 153, 152, 109, 110, 154, 153, 110, 111, 155, 154, 111, 112, 156, 155, 112, 113, 157, 156, 113, 114, 158, 157, 114, 115, 159, 158, 115, 116, 160, 159, 116, 117, 161, 160, 117, 118, 162, 161, 118, 119, 163, 162, 119, 120, 164, 163, 120, 121, 165, 164, 121, 122, 166, 165, 122, 123, 167, 166, 123, 124, 168, 167, 124, 125, 169, 168, 125, 126, 170, 169, 126, 127, 171, 170, 127, 128, 172, 171, 128, 129, 173, 172, 129, 130, 174, 173, 130, 131, 175, 174, 131, 88, 132, 175, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]
+            rel material:binding = </World/Looks/wood>
+            rel material:binding:physics = </World/Looks/Contact>
+            uniform token physics:approximation = "convexHull"
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            point3f[] points = [(0.627, 0.533, 0.72), (0.62688917, 0.5344079, 0.72), (0.6265595, 0.53578115, 0.72), (0.62601906, 0.5370859, 0.72), (0.62528116, 0.5382901, 0.72), (0.62436396, 0.539364, 0.72), (0.62329006, 0.5402812, 0.72), (0.6220859, 0.5410191, 0.72), (0.6207811, 0.5415595, 0.72), (0.6194079, 0.5418892, 0.72), (0.618, 0.542, 0.72), (0.202, 0.542, 0.72), (0.20059209, 0.5418892, 0.72), (0.19921885, 0.5415595, 0.72), (0.19791408, 0.5410191, 0.72), (0.19670993, 0.5402812, 0.72), (0.19563603, 0.539364, 0.72), (0.19471885, 0.5382901, 0.72), (0.19398095, 0.5370859, 0.72), (0.1934405, 0.53578115, 0.72), (0.19311081, 0.5344079, 0.72), (0.193, 0.533, 0.72), (0.193, 0.157, 0.72), (0.19311081, 0.15559208, 0.72), (0.1934405, 0.15421885, 0.72), (0.19398095, 0.15291409, 0.72), (0.19471885, 0.15170993, 0.72), (0.19563603, 0.15063603, 0.72), (0.19670993, 0.14971885, 0.72), (0.19791408, 0.14898095, 0.72), (0.19921885, 0.1484405, 0.72), (0.20059209, 0.1481108, 0.72), (0.202, 0.148, 0.72), (0.618, 0.148, 0.72), (0.6194079, 0.1481108, 0.72), (0.6207811, 0.1484405, 0.72), (0.6220859, 0.14898095, 0.72), (0.62329006, 0.14971885, 0.72), (0.62436396, 0.15063603, 0.72), (0.62528116, 0.15170993, 0.72), (0.62601906, 0.15291409, 0.72), (0.6265595, 0.15421885, 0.72), (0.62688917, 0.15559208, 0.72), (0.627, 0.157, 0.72), (0.63, 0.533, 0.723), (0.62985224, 0.53487724, 0.723), (0.62941265, 0.5367082, 0.723), (0.6286921, 0.53844786, 0.723), (0.6277082, 0.5400534, 0.723), (0.6264853, 0.5414853, 0.723), (0.6250534, 0.5427082, 0.723), (0.6234479, 0.54369205, 0.723), (0.6217082, 0.5444127, 0.723), (0.6198772, 0.54485226, 0.723), (0.618, 0.545, 0.723), (0.202, 0.545, 0.723), (0.20012279, 0.54485226, 0.723), (0.1982918, 0.5444127, 0.723), (0.19655211, 0.54369205, 0.723), (0.19494657, 0.5427082, 0.723), (0.19351472, 0.5414853, 0.723), (0.1922918, 0.5400534, 0.723), (0.19130792, 0.53844786, 0.723), (0.19058733, 0.5367082, 0.723), (0.19014774, 0.53487724, 0.723), (0.19, 0.533, 0.723), (0.19, 0.157, 0.723), (0.19014774, 0.15512279, 0.723), (0.19058733, 0.15329179, 0.723), (0.19130792, 0.15155211, 0.723), (0.1922918, 0.14994657, 0.723), (0.19351472, 0.14851472, 0.723), (0.19494657, 0.1472918, 0.723), (0.19655211, 0.14630792, 0.723), (0.1982918, 0.14558733, 0.723), (0.20012279, 0.14514774, 0.723), (0.202, 0.145, 0.723), (0.618, 0.145, 0.723), (0.6198772, 0.14514774, 0.723), (0.6217082, 0.14558733, 0.723), (0.6234479, 0.14630792, 0.723), (0.6250534, 0.1472918, 0.723), (0.6264853, 0.14851472, 0.723), (0.6277082, 0.14994657, 0.723), (0.6286921, 0.15155211, 0.723), (0.62941265, 0.15329179, 0.723), (0.62985224, 0.15512279, 0.723), (0.63, 0.157, 0.723), (0.63, 0.533, 0.752), (0.62985224, 0.53487724, 0.752), (0.62941265, 0.5367082, 0.752), (0.6286921, 0.53844786, 0.752), (0.6277082, 0.5400534, 0.752), (0.6264853, 0.5414853, 0.752), (0.6250534, 0.5427082, 0.752), (0.6234479, 0.54369205, 0.752), (0.6217082, 0.5444127, 0.752), (0.6198772, 0.54485226, 0.752), (0.618, 0.545, 0.752), (0.202, 0.545, 0.752), (0.20012279, 0.54485226, 0.752), (0.1982918, 0.5444127, 0.752), (0.19655211, 0.54369205, 0.752), (0.19494657, 0.5427082, 0.752), (0.19351472, 0.5414853, 0.752), (0.1922918, 0.5400534, 0.752), (0.19130792, 0.53844786, 0.752), (0.19058733, 0.5367082, 0.752), (0.19014774, 0.53487724, 0.752), (0.19, 0.533, 0.752), (0.19, 0.157, 0.752), (0.19014774, 0.15512279, 0.752), (0.19058733, 0.15329179, 0.752), (0.19130792, 0.15155211, 0.752), (0.1922918, 0.14994657, 0.752), (0.19351472, 0.14851472, 0.752), (0.19494657, 0.1472918, 0.752), (0.19655211, 0.14630792, 0.752), (0.1982918, 0.14558733, 0.752), (0.20012279, 0.14514774, 0.752), (0.202, 0.145, 0.752), (0.618, 0.145, 0.752), (0.6198772, 0.14514774, 0.752), (0.6217082, 0.14558733, 0.752), (0.6234479, 0.14630792, 0.752), (0.6250534, 0.1472918, 0.752), (0.6264853, 0.14851472, 0.752), (0.6277082, 0.14994657, 0.752), (0.6286921, 0.15155211, 0.752), (0.62941265, 0.15329179, 0.752), (0.62985224, 0.15512279, 0.752), (0.63, 0.157, 0.752), (0.627, 0.533, 0.755), (0.62688917, 0.5344079, 0.755), (0.6265595, 0.53578115, 0.755), (0.62601906, 0.5370859, 0.755), (0.62528116, 0.5382901, 0.755), (0.62436396, 0.539364, 0.755), (0.62329006, 0.5402812, 0.755), (0.6220859, 0.5410191, 0.755), (0.6207811, 0.5415595, 0.755), (0.6194079, 0.5418892, 0.755), (0.618, 0.542, 0.755), (0.202, 0.542, 0.755), (0.20059209, 0.5418892, 0.755), (0.19921885, 0.5415595, 0.755), (0.19791408, 0.5410191, 0.755), (0.19670993, 0.5402812, 0.755), (0.19563603, 0.539364, 0.755), (0.19471885, 0.5382901, 0.755), (0.19398095, 0.5370859, 0.755), (0.1934405, 0.53578115, 0.755), (0.19311081, 0.5344079, 0.755), (0.193, 0.533, 0.755), (0.193, 0.157, 0.755), (0.19311081, 0.15559208, 0.755), (0.1934405, 0.15421885, 0.755), (0.19398095, 0.15291409, 0.755), (0.19471885, 0.15170993, 0.755), (0.19563603, 0.15063603, 0.755), (0.19670993, 0.14971885, 0.755), (0.19791408, 0.14898095, 0.755), (0.19921885, 0.1484405, 0.755), (0.20059209, 0.1481108, 0.755), (0.202, 0.148, 0.755), (0.618, 0.148, 0.755), (0.6194079, 0.1481108, 0.755), (0.6207811, 0.1484405, 0.755), (0.6220859, 0.14898095, 0.755), (0.62329006, 0.14971885, 0.755), (0.62436396, 0.15063603, 0.755), (0.62528116, 0.15170993, 0.755), (0.62601906, 0.15291409, 0.755), (0.6265595, 0.15421885, 0.755), (0.62688917, 0.15559208, 0.755), (0.627, 0.157, 0.755)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Cube "CabinetBack" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/white>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+            double size = 1
+            float3 xformOp:scale = (0.44, 0.025, 0.48)
+            double3 xformOp:translate = (0.41, 0.555, 0.96)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CabinetSide0" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/white>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+            double size = 1
+            float3 xformOp:scale = (0.025, 0.4, 0.48)
+            double3 xformOp:translate = (0.18, 0.345, 0.96)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "CabinetSide1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/white>
+            rel material:binding:physics = </World/Looks/Contact>
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+            double size = 1
+            float3 xformOp:scale = (0.025, 0.4, 0.48)
+            double3 xformOp:translate = (0.64, 0.345, 0.96)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "CabinetTop" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            float3[] extent = [(0.17, 0.125, 1.1825), (0.65, 0.565, 1.2175)]
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 44, 44]
+            int[] faceVertexIndices = [0, 1, 45, 44, 1, 2, 46, 45, 2, 3, 47, 46, 3, 4, 48, 47, 4, 5, 49, 48, 5, 6, 50, 49, 6, 7, 51, 50, 7, 8, 52, 51, 8, 9, 53, 52, 9, 10, 54, 53, 10, 11, 55, 54, 11, 12, 56, 55, 12, 13, 57, 56, 13, 14, 58, 57, 14, 15, 59, 58, 15, 16, 60, 59, 16, 17, 61, 60, 17, 18, 62, 61, 18, 19, 63, 62, 19, 20, 64, 63, 20, 21, 65, 64, 21, 22, 66, 65, 22, 23, 67, 66, 23, 24, 68, 67, 24, 25, 69, 68, 25, 26, 70, 69, 26, 27, 71, 70, 27, 28, 72, 71, 28, 29, 73, 72, 29, 30, 74, 73, 30, 31, 75, 74, 31, 32, 76, 75, 32, 33, 77, 76, 33, 34, 78, 77, 34, 35, 79, 78, 35, 36, 80, 79, 36, 37, 81, 80, 37, 38, 82, 81, 38, 39, 83, 82, 39, 40, 84, 83, 40, 41, 85, 84, 41, 42, 86, 85, 42, 43, 87, 86, 43, 0, 44, 87, 44, 45, 89, 88, 45, 46, 90, 89, 46, 47, 91, 90, 47, 48, 92, 91, 48, 49, 93, 92, 49, 50, 94, 93, 50, 51, 95, 94, 51, 52, 96, 95, 52, 53, 97, 96, 53, 54, 98, 97, 54, 55, 99, 98, 55, 56, 100, 99, 56, 57, 101, 100, 57, 58, 102, 101, 58, 59, 103, 102, 59, 60, 104, 103, 60, 61, 105, 104, 61, 62, 106, 105, 62, 63, 107, 106, 63, 64, 108, 107, 64, 65, 109, 108, 65, 66, 110, 109, 66, 67, 111, 110, 67, 68, 112, 111, 68, 69, 113, 112, 69, 70, 114, 113, 70, 71, 115, 114, 71, 72, 116, 115, 72, 73, 117, 116, 73, 74, 118, 117, 74, 75, 119, 118, 75, 76, 120, 119, 76, 77, 121, 120, 77, 78, 122, 121, 78, 79, 123, 122, 79, 80, 124, 123, 80, 81, 125, 124, 81, 82, 126, 125, 82, 83, 127, 126, 83, 84, 128, 127, 84, 85, 129, 128, 85, 86, 130, 129, 86, 87, 131, 130, 87, 44, 88, 131, 88, 89, 133, 132, 89, 90, 134, 133, 90, 91, 135, 134, 91, 92, 136, 135, 92, 93, 137, 136, 93, 94, 138, 137, 94, 95, 139, 138, 95, 96, 140, 139, 96, 97, 141, 140, 97, 98, 142, 141, 98, 99, 143, 142, 99, 100, 144, 143, 100, 101, 145, 144, 101, 102, 146, 145, 102, 103, 147, 146, 103, 104, 148, 147, 104, 105, 149, 148, 105, 106, 150, 149, 106, 107, 151, 150, 107, 108, 152, 151, 108, 109, 153, 152, 109, 110, 154, 153, 110, 111, 155, 154, 111, 112, 156, 155, 112, 113, 157, 156, 113, 114, 158, 157, 114, 115, 159, 158, 115, 116, 160, 159, 116, 117, 161, 160, 117, 118, 162, 161, 118, 119, 163, 162, 119, 120, 164, 163, 120, 121, 165, 164, 121, 122, 166, 165, 122, 123, 167, 166, 123, 124, 168, 167, 124, 125, 169, 168, 125, 126, 170, 169, 126, 127, 171, 170, 127, 128, 172, 171, 128, 129, 173, 172, 129, 130, 174, 173, 130, 131, 175, 174, 131, 88, 132, 175, 43, 42, 41, 40, 39, 38, 37, 36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175]
+            rel material:binding = </World/Looks/wood>
+            rel material:binding:physics = </World/Looks/Contact>
+            uniform token physics:approximation = "convexHull"
+            custom float physxCollision:contactOffset = 0.002
+            custom float physxCollision:restOffset = 0
+            point3f[] points = [(0.647, 0.553, 1.1825), (0.6468892, 0.5544079, 1.1825), (0.64655954, 0.5557811, 1.1825), (0.64601904, 0.55708593, 1.1825), (0.64528114, 0.55829006, 1.1825), (0.64436394, 0.55936396, 1.1825), (0.64329004, 0.56028116, 1.1825), (0.6420859, 0.56101906, 1.1825), (0.64078116, 0.5615595, 1.1825), (0.63940793, 0.5618892, 1.1825), (0.638, 0.562, 1.1825), (0.182, 0.562, 1.1825), (0.18059209, 0.5618892, 1.1825), (0.17921884, 0.5615595, 1.1825), (0.17791408, 0.56101906, 1.1825), (0.17670994, 0.56028116, 1.1825), (0.17563604, 0.55936396, 1.1825), (0.17471884, 0.55829006, 1.1825), (0.17398094, 0.55708593, 1.1825), (0.17344049, 0.5557811, 1.1825), (0.1731108, 0.5544079, 1.1825), (0.173, 0.553, 1.1825), (0.173, 0.137, 1.1825), (0.1731108, 0.13559209, 1.1825), (0.17344049, 0.13421884, 1.1825), (0.17398094, 0.13291408, 1.1825), (0.17471884, 0.13170993, 1.1825), (0.17563604, 0.13063604, 1.1825), (0.17670994, 0.12971884, 1.1825), (0.17791408, 0.12898093, 1.1825), (0.17921884, 0.12844048, 1.1825), (0.18059209, 0.12811081, 1.1825), (0.182, 0.128, 1.1825), (0.638, 0.128, 1.1825), (0.63940793, 0.12811081, 1.1825), (0.64078116, 0.12844048, 1.1825), (0.6420859, 0.12898093, 1.1825), (0.64329004, 0.12971884, 1.1825), (0.64436394, 0.13063604, 1.1825), (0.64528114, 0.13170993, 1.1825), (0.64601904, 0.13291408, 1.1825), (0.64655954, 0.13421884, 1.1825), (0.6468892, 0.13559209, 1.1825), (0.647, 0.137, 1.1825), (0.65, 0.553, 1.1855), (0.6498523, 0.5548772, 1.1855), (0.6494127, 0.5567082, 1.1855), (0.6486921, 0.5584479, 1.1855), (0.6477082, 0.5600534, 1.1855), (0.64648527, 0.5614853, 1.1855), (0.64505345, 0.5627082, 1.1855), (0.6434479, 0.5636921, 1.1855), (0.6417082, 0.56441265, 1.1855), (0.6398772, 0.56485224, 1.1855), (0.638, 0.565, 1.1855), (0.182, 0.565, 1.1855), (0.1801228, 0.56485224, 1.1855), (0.1782918, 0.56441265, 1.1855), (0.17655212, 0.5636921, 1.1855), (0.17494658, 0.5627082, 1.1855), (0.17351472, 0.5614853, 1.1855), (0.1722918, 0.5600534, 1.1855), (0.17130792, 0.5584479, 1.1855), (0.17058732, 0.5567082, 1.1855), (0.17014775, 0.5548772, 1.1855), (0.17, 0.553, 1.1855), (0.17, 0.137, 1.1855), (0.17014775, 0.13512279, 1.1855), (0.17058732, 0.1332918, 1.1855), (0.17130792, 0.13155212, 1.1855), (0.1722918, 0.12994657, 1.1855), (0.17351472, 0.12851472, 1.1855), (0.17494658, 0.1272918, 1.1855), (0.17655212, 0.12630792, 1.1855), (0.1782918, 0.12558731, 1.1855), (0.1801228, 0.12514775, 1.1855), (0.182, 0.125, 1.1855), (0.638, 0.125, 1.1855), (0.6398772, 0.12514775, 1.1855), (0.6417082, 0.12558731, 1.1855), (0.6434479, 0.12630792, 1.1855), (0.64505345, 0.1272918, 1.1855), (0.64648527, 0.12851472, 1.1855), (0.6477082, 0.12994657, 1.1855), (0.6486921, 0.13155212, 1.1855), (0.6494127, 0.1332918, 1.1855), (0.6498523, 0.13512279, 1.1855), (0.65, 0.137, 1.1855), (0.65, 0.553, 1.2145), (0.6498523, 0.5548772, 1.2145), (0.6494127, 0.5567082, 1.2145), (0.6486921, 0.5584479, 1.2145), (0.6477082, 0.5600534, 1.2145), (0.64648527, 0.5614853, 1.2145), (0.64505345, 0.5627082, 1.2145), (0.6434479, 0.5636921, 1.2145), (0.6417082, 0.56441265, 1.2145), (0.6398772, 0.56485224, 1.2145), (0.638, 0.565, 1.2145), (0.182, 0.565, 1.2145), (0.1801228, 0.56485224, 1.2145), (0.1782918, 0.56441265, 1.2145), (0.17655212, 0.5636921, 1.2145), (0.17494658, 0.5627082, 1.2145), (0.17351472, 0.5614853, 1.2145), (0.1722918, 0.5600534, 1.2145), (0.17130792, 0.5584479, 1.2145), (0.17058732, 0.5567082, 1.2145), (0.17014775, 0.5548772, 1.2145), (0.17, 0.553, 1.2145), (0.17, 0.137, 1.2145), (0.17014775, 0.13512279, 1.2145), (0.17058732, 0.1332918, 1.2145), (0.17130792, 0.13155212, 1.2145), (0.1722918, 0.12994657, 1.2145), (0.17351472, 0.12851472, 1.2145), (0.17494658, 0.1272918, 1.2145), (0.17655212, 0.12630792, 1.2145), (0.1782918, 0.12558731, 1.2145), (0.1801228, 0.12514775, 1.2145), (0.182, 0.125, 1.2145), (0.638, 0.125, 1.2145), (0.6398772, 0.12514775, 1.2145), (0.6417082, 0.12558731, 1.2145), (0.6434479, 0.12630792, 1.2145), (0.64505345, 0.1272918, 1.2145), (0.64648527, 0.12851472, 1.2145), (0.6477082, 0.12994657, 1.2145), (0.6486921, 0.13155212, 1.2145), (0.6494127, 0.1332918, 1.2145), (0.6498523, 0.13512279, 1.2145), (0.65, 0.137, 1.2145), (0.647, 0.553, 1.2175), (0.6468892, 0.5544079, 1.2175), (0.64655954, 0.5557811, 1.2175), (0.64601904, 0.55708593, 1.2175), (0.64528114, 0.55829006, 1.2175), (0.64436394, 0.55936396, 1.2175), (0.64329004, 0.56028116, 1.2175), (0.6420859, 0.56101906, 1.2175), (0.64078116, 0.5615595, 1.2175), (0.63940793, 0.5618892, 1.2175), (0.638, 0.562, 1.2175), (0.182, 0.562, 1.2175), (0.18059209, 0.5618892, 1.2175), (0.17921884, 0.5615595, 1.2175), (0.17791408, 0.56101906, 1.2175), (0.17670994, 0.56028116, 1.2175), (0.17563604, 0.55936396, 1.2175), (0.17471884, 0.55829006, 1.2175), (0.17398094, 0.55708593, 1.2175), (0.17344049, 0.5557811, 1.2175), (0.1731108, 0.5544079, 1.2175), (0.173, 0.553, 1.2175), (0.173, 0.137, 1.2175), (0.1731108, 0.13559209, 1.2175), (0.17344049, 0.13421884, 1.2175), (0.17398094, 0.13291408, 1.2175), (0.17471884, 0.13170993, 1.2175), (0.17563604, 0.13063604, 1.2175), (0.17670994, 0.12971884, 1.2175), (0.17791408, 0.12898093, 1.2175), (0.17921884, 0.12844048, 1.2175), (0.18059209, 0.12811081, 1.2175), (0.182, 0.128, 1.2175), (0.638, 0.128, 1.2175), (0.63940793, 0.12811081, 1.2175), (0.64078116, 0.12844048, 1.2175), (0.6420859, 0.12898093, 1.2175), (0.64329004, 0.12971884, 1.2175), (0.64436394, 0.13063604, 1.2175), (0.64528114, 0.13170993, 1.2175), (0.64601904, 0.13291408, 1.2175), (0.64655954, 0.13421884, 1.2175), (0.6468892, 0.13559209, 1.2175), (0.647, 0.137, 1.2175)]
+            uniform token subdivisionScheme = "none"
+        }
+
+        def Xform "Rack"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Cylinder "WeightedBase" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.022
+                rel material:binding = </World/Looks/wood>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.58, 0.38, 0.22)]
+                double radius = 0.16
+                double3 xformOp:translate = (-0.4, 0.34, 0.731)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "BaseTrim" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.5204932, 0.21950682, 0.736), (-0.27950683, 0.46049318, 0.742)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 33, 32, 25, 26, 34, 33, 26, 27, 35, 34, 27, 28, 36, 35, 28, 29, 37, 36, 29, 30, 38, 37, 30, 31, 39, 38, 31, 24, 32, 39, 32, 33, 41, 40, 33, 34, 42, 41, 34, 35, 43, 42, 35, 36, 44, 43, 36, 37, 45, 44, 37, 38, 46, 45, 38, 39, 47, 46, 39, 32, 40, 47, 40, 41, 49, 48, 41, 42, 50, 49, 42, 43, 51, 50, 43, 44, 52, 51, 44, 45, 53, 52, 45, 46, 54, 53, 46, 47, 55, 54, 47, 40, 48, 55, 48, 49, 57, 56, 49, 50, 58, 57, 50, 51, 59, 58, 51, 52, 60, 59, 52, 53, 61, 60, 53, 54, 62, 61, 54, 55, 63, 62, 55, 48, 56, 63, 56, 57, 65, 64, 57, 58, 66, 65, 58, 59, 67, 66, 59, 60, 68, 67, 60, 61, 69, 68, 61, 62, 70, 69, 62, 63, 71, 70, 63, 56, 64, 71, 64, 65, 73, 72, 65, 66, 74, 73, 66, 67, 75, 74, 67, 68, 76, 75, 68, 69, 77, 76, 69, 70, 78, 77, 70, 71, 79, 78, 71, 64, 72, 79, 72, 73, 81, 80, 73, 74, 82, 81, 74, 75, 83, 82, 75, 76, 84, 83, 76, 77, 85, 84, 77, 78, 86, 85, 78, 79, 87, 86, 79, 72, 80, 87, 80, 81, 89, 88, 81, 82, 90, 89, 82, 83, 91, 90, 83, 84, 92, 91, 84, 85, 93, 92, 85, 86, 94, 93, 86, 87, 95, 94, 87, 80, 88, 95, 88, 89, 97, 96, 89, 90, 98, 97, 90, 91, 99, 98, 91, 92, 100, 99, 92, 93, 101, 100, 93, 94, 102, 101, 94, 95, 103, 102, 95, 88, 96, 103, 96, 97, 105, 104, 97, 98, 106, 105, 98, 99, 107, 106, 99, 100, 108, 107, 100, 101, 109, 108, 101, 102, 110, 109, 102, 103, 111, 110, 103, 96, 104, 111, 104, 105, 113, 112, 105, 106, 114, 113, 106, 107, 115, 114, 107, 108, 116, 115, 108, 109, 117, 116, 109, 110, 118, 117, 110, 111, 119, 118, 111, 104, 112, 119, 112, 113, 121, 120, 113, 114, 122, 121, 114, 115, 123, 122, 115, 116, 124, 123, 116, 117, 125, 124, 117, 118, 126, 125, 118, 119, 127, 126, 119, 112, 120, 127, 120, 121, 129, 128, 121, 122, 130, 129, 122, 123, 131, 130, 123, 124, 132, 131, 124, 125, 133, 132, 125, 126, 134, 133, 126, 127, 135, 134, 127, 120, 128, 135, 128, 129, 137, 136, 129, 130, 138, 137, 130, 131, 139, 138, 131, 132, 140, 139, 132, 133, 141, 140, 133, 134, 142, 141, 134, 135, 143, 142, 135, 128, 136, 143, 136, 137, 145, 144, 137, 138, 146, 145, 138, 139, 147, 146, 139, 140, 148, 147, 140, 141, 149, 148, 141, 142, 150, 149, 142, 143, 151, 150, 143, 136, 144, 151, 144, 145, 153, 152, 145, 146, 154, 153, 146, 147, 155, 154, 147, 148, 156, 155, 148, 149, 157, 156, 149, 150, 158, 157, 150, 151, 159, 158, 151, 144, 152, 159, 152, 153, 161, 160, 153, 154, 162, 161, 154, 155, 163, 162, 155, 156, 164, 163, 156, 157, 165, 164, 157, 158, 166, 165, 158, 159, 167, 166, 159, 152, 160, 167, 160, 161, 169, 168, 161, 162, 170, 169, 162, 163, 171, 170, 163, 164, 172, 171, 164, 165, 173, 172, 165, 166, 174, 173, 166, 167, 175, 174, 167, 160, 168, 175, 168, 169, 177, 176, 169, 170, 178, 177, 170, 171, 179, 178, 171, 172, 180, 179, 172, 173, 181, 180, 173, 174, 182, 181, 174, 175, 183, 182, 175, 168, 176, 183, 176, 177, 185, 184, 177, 178, 186, 185, 178, 179, 187, 186, 179, 180, 188, 187, 180, 181, 189, 188, 181, 182, 190, 189, 182, 183, 191, 190, 183, 176, 184, 191, 184, 185, 193, 192, 185, 186, 194, 193, 186, 187, 195, 194, 187, 188, 196, 195, 188, 189, 197, 196, 189, 190, 198, 197, 190, 191, 199, 198, 191, 184, 192, 199, 192, 193, 201, 200, 193, 194, 202, 201, 194, 195, 203, 202, 195, 196, 204, 203, 196, 197, 205, 204, 197, 198, 206, 205, 198, 199, 207, 206, 199, 192, 200, 207, 200, 201, 209, 208, 201, 202, 210, 209, 202, 203, 211, 210, 203, 204, 212, 211, 204, 205, 213, 212, 205, 206, 214, 213, 206, 207, 215, 214, 207, 200, 208, 215, 208, 209, 217, 216, 209, 210, 218, 217, 210, 211, 219, 218, 211, 212, 220, 219, 212, 213, 221, 220, 213, 214, 222, 221, 214, 215, 223, 222, 215, 208, 216, 223, 216, 217, 225, 224, 217, 218, 226, 225, 218, 219, 227, 226, 219, 220, 228, 227, 220, 221, 229, 228, 221, 222, 230, 229, 222, 223, 231, 230, 223, 216, 224, 231, 224, 225, 233, 232, 225, 226, 234, 233, 226, 227, 235, 234, 227, 228, 236, 235, 228, 229, 237, 236, 229, 230, 238, 237, 230, 231, 239, 238, 231, 224, 232, 239, 232, 233, 241, 240, 233, 234, 242, 241, 234, 235, 243, 242, 235, 236, 244, 243, 236, 237, 245, 244, 237, 238, 246, 245, 238, 239, 247, 246, 239, 232, 240, 247, 240, 241, 249, 248, 241, 242, 250, 249, 242, 243, 251, 250, 243, 244, 252, 251, 244, 245, 253, 252, 245, 246, 254, 253, 246, 247, 255, 254, 247, 240, 248, 255, 248, 249, 257, 256, 249, 250, 258, 257, 250, 251, 259, 258, 251, 252, 260, 259, 252, 253, 261, 260, 253, 254, 262, 261, 254, 255, 263, 262, 255, 248, 256, 263, 256, 257, 265, 264, 257, 258, 266, 265, 258, 259, 267, 266, 259, 260, 268, 267, 260, 261, 269, 268, 261, 262, 270, 269, 262, 263, 271, 270, 263, 256, 264, 271, 264, 265, 273, 272, 265, 266, 274, 273, 266, 267, 275, 274, 267, 268, 276, 275, 268, 269, 277, 276, 269, 270, 278, 277, 270, 271, 279, 278, 271, 264, 272, 279, 272, 273, 281, 280, 273, 274, 282, 281, 274, 275, 283, 282, 275, 276, 284, 283, 276, 277, 285, 284, 277, 278, 286, 285, 278, 279, 287, 286, 279, 272, 280, 287, 280, 281, 289, 288, 281, 282, 290, 289, 282, 283, 291, 290, 283, 284, 292, 291, 284, 285, 293, 292, 285, 286, 294, 293, 286, 287, 295, 294, 287, 280, 288, 295, 288, 289, 297, 296, 289, 290, 298, 297, 290, 291, 299, 298, 291, 292, 300, 299, 292, 293, 301, 300, 293, 294, 302, 301, 294, 295, 303, 302, 295, 288, 296, 303, 296, 297, 305, 304, 297, 298, 306, 305, 298, 299, 307, 306, 299, 300, 308, 307, 300, 301, 309, 308, 301, 302, 310, 309, 302, 303, 311, 310, 303, 296, 304, 311, 304, 305, 313, 312, 305, 306, 314, 313, 306, 307, 315, 314, 307, 308, 316, 315, 308, 309, 317, 316, 309, 310, 318, 317, 310, 311, 319, 318, 311, 304, 312, 319, 312, 313, 321, 320, 313, 314, 322, 321, 314, 315, 323, 322, 315, 316, 324, 323, 316, 317, 325, 324, 317, 318, 326, 325, 318, 319, 327, 326, 319, 312, 320, 327, 320, 321, 329, 328, 321, 322, 330, 329, 322, 323, 331, 330, 323, 324, 332, 331, 324, 325, 333, 332, 325, 326, 334, 333, 326, 327, 335, 334, 327, 320, 328, 335, 328, 329, 337, 336, 329, 330, 338, 337, 330, 331, 339, 338, 331, 332, 340, 339, 332, 333, 341, 340, 333, 334, 342, 341, 334, 335, 343, 342, 335, 328, 336, 343, 336, 337, 345, 344, 337, 338, 346, 345, 338, 339, 347, 346, 339, 340, 348, 347, 340, 341, 349, 348, 341, 342, 350, 349, 342, 343, 351, 350, 343, 336, 344, 351, 344, 345, 353, 352, 345, 346, 354, 353, 346, 347, 355, 354, 347, 348, 356, 355, 348, 349, 357, 356, 349, 350, 358, 357, 350, 351, 359, 358, 351, 344, 352, 359]
+                rel material:binding = </World/Looks/metal>
+                point3f[] points = [(-0.27950683, 0.34170216, 0.739), (-0.2803835, 0.34164295, 0.7368787), (-0.2825, 0.3415, 0.736), (-0.2846165, 0.34135705, 0.7368787), (-0.2854932, 0.34129786, 0.739), (-0.2846165, 0.34135705, 0.7411213), (-0.2825, 0.3415, 0.742), (-0.2803835, 0.34164295, 0.7411213), (-0.2809651, 0.3601157, 0.739), (-0.28183296, 0.35997826, 0.7368787), (-0.28392816, 0.3596464, 0.736), (-0.28602335, 0.35931456, 0.7368787), (-0.28689122, 0.35917708, 0.739), (-0.28602335, 0.35931456, 0.7411213), (-0.28392816, 0.3596464, 0.742), (-0.28183296, 0.35997826, 0.7411213), (-0.28532428, 0.378273, 0.739), (-0.28615996, 0.37800148, 0.7368787), (-0.28817743, 0.37734598, 0.736), (-0.29019493, 0.37669045, 0.7368787), (-0.29103062, 0.37641892, 0.739), (-0.29019493, 0.37669045, 0.7411213), (-0.28817743, 0.37734598, 0.742), (-0.28615996, 0.37800148, 0.7411213), (-0.29247022, 0.39552486, 0.739), (-0.29325312, 0.39512596, 0.7368787), (-0.29514325, 0.3941629, 0.736), (-0.29703334, 0.39319983, 0.7368787), (-0.29781628, 0.39280093, 0.739), (-0.29703334, 0.39319983, 0.7411213), (-0.29514325, 0.3941629, 0.742), (-0.29325312, 0.39512596, 0.7411213), (-0.302227, 0.41144645, 0.739), (-0.30293784, 0.41092998, 0.7368787), (-0.30465403, 0.40968308, 0.736), (-0.3063702, 0.4084362, 0.7368787), (-0.30708107, 0.40791973, 0.739), (-0.3063702, 0.4084362, 0.7411213), (-0.30465403, 0.40968308, 0.742), (-0.30293784, 0.41092998, 0.7411213), (-0.3143543, 0.4256457, 0.739), (-0.31497562, 0.4250244, 0.7368787), (-0.3164756, 0.42352438, 0.736), (-0.3179756, 0.4220244, 0.7368787), (-0.31859693, 0.42140308, 0.739), (-0.3179756, 0.4220244, 0.7411213), (-0.3164756, 0.42352438, 0.742), (-0.31497562, 0.4250244, 0.7411213), (-0.32855356, 0.43777302, 0.739), (-0.32907003, 0.43706214, 0.7368787), (-0.3303169, 0.43534598, 0.736), (-0.3315638, 0.43362978, 0.7368787), (-0.33208027, 0.4329189, 0.739), (-0.3315638, 0.43362978, 0.7411213), (-0.3303169, 0.43534598, 0.742), (-0.32907003, 0.43706214, 0.7411213), (-0.34447512, 0.44752976, 0.739), (-0.34487405, 0.44674686, 0.7368787), (-0.34583712, 0.44485676, 0.736), (-0.34680015, 0.44296664, 0.7368787), (-0.34719908, 0.44218373, 0.739), (-0.34680015, 0.44296664, 0.7411213), (-0.34583712, 0.44485676, 0.742), (-0.34487405, 0.44674686, 0.7411213), (-0.36172697, 0.45467573, 0.739), (-0.3619985, 0.45384005, 0.7368787), (-0.36265403, 0.45182255, 0.736), (-0.36330956, 0.44980505, 0.7368787), (-0.3635811, 0.4489694, 0.739), (-0.36330956, 0.44980505, 0.7411213), (-0.36265403, 0.45182255, 0.742), (-0.3619985, 0.45384005, 0.7411213), (-0.3798843, 0.45903492, 0.739), (-0.38002175, 0.45816705, 0.7368787), (-0.3803536, 0.45607185, 0.736), (-0.38068545, 0.45397663, 0.7368787), (-0.3808229, 0.4531088, 0.739), (-0.38068545, 0.45397663, 0.7411213), (-0.3803536, 0.45607185, 0.742), (-0.38002175, 0.45816705, 0.7411213), (-0.39829785, 0.46049318, 0.739), (-0.39835706, 0.4596165, 0.7368787), (-0.3985, 0.4575, 0.736), (-0.39864293, 0.4553835, 0.7368787), (-0.39870214, 0.4545068, 0.739), (-0.39864293, 0.4553835, 0.7411213), (-0.3985, 0.4575, 0.742), (-0.39835706, 0.4596165, 0.7411213), (-0.40170214, 0.46049318, 0.739), (-0.40164295, 0.4596165, 0.7368787), (-0.4015, 0.4575, 0.736), (-0.40135705, 0.4553835, 0.7368787), (-0.40129784, 0.4545068, 0.739), (-0.40135705, 0.4553835, 0.7411213), (-0.4015, 0.4575, 0.742), (-0.40164295, 0.4596165, 0.7411213), (-0.4201157, 0.45903492, 0.739), (-0.41997823, 0.45816705, 0.7368787), (-0.4196464, 0.45607185, 0.736), (-0.41931456, 0.45397663, 0.7368787), (-0.4191771, 0.4531088, 0.739), (-0.41931456, 0.45397663, 0.7411213), (-0.4196464, 0.45607185, 0.742), (-0.41997823, 0.45816705, 0.7411213), (-0.438273, 0.45467573, 0.739), (-0.43800148, 0.45384005, 0.7368787), (-0.43734598, 0.45182255, 0.736), (-0.43669045, 0.44980505, 0.7368787), (-0.43641892, 0.4489694, 0.739), (-0.43669045, 0.44980505, 0.7411213), (-0.43734598, 0.45182255, 0.742), (-0.43800148, 0.45384005, 0.7411213), (-0.45552486, 0.44752976, 0.739), (-0.45512596, 0.44674686, 0.7368787), (-0.4541629, 0.44485676, 0.736), (-0.45319983, 0.44296664, 0.7368787), (-0.45280093, 0.44218373, 0.739), (-0.45319983, 0.44296664, 0.7411213), (-0.4541629, 0.44485676, 0.742), (-0.45512596, 0.44674686, 0.7411213), (-0.47144645, 0.43777302, 0.739), (-0.47092998, 0.43706214, 0.7368787), (-0.46968308, 0.43534598, 0.736), (-0.4684362, 0.43362978, 0.7368787), (-0.46791974, 0.4329189, 0.739), (-0.4684362, 0.43362978, 0.7411213), (-0.46968308, 0.43534598, 0.742), (-0.47092998, 0.43706214, 0.7411213), (-0.4856457, 0.4256457, 0.739), (-0.4850244, 0.4250244, 0.7368787), (-0.48352438, 0.42352438, 0.736), (-0.4820244, 0.4220244, 0.7368787), (-0.48140305, 0.42140308, 0.739), (-0.4820244, 0.4220244, 0.7411213), (-0.48352438, 0.42352438, 0.742), (-0.4850244, 0.4250244, 0.7411213), (-0.49777302, 0.41144645, 0.739), (-0.49706215, 0.41092998, 0.7368787), (-0.49534598, 0.40968308, 0.736), (-0.49362978, 0.4084362, 0.7368787), (-0.4929189, 0.40791973, 0.739), (-0.49362978, 0.4084362, 0.7411213), (-0.49534598, 0.40968308, 0.742), (-0.49706215, 0.41092998, 0.7411213), (-0.5075298, 0.39552486, 0.739), (-0.5067469, 0.39512596, 0.7368787), (-0.50485677, 0.3941629, 0.736), (-0.50296664, 0.39319983, 0.7368787), (-0.50218374, 0.39280093, 0.739), (-0.50296664, 0.39319983, 0.7411213), (-0.50485677, 0.3941629, 0.742), (-0.5067469, 0.39512596, 0.7411213), (-0.51467574, 0.378273, 0.739), (-0.5138401, 0.37800148, 0.7368787), (-0.5118226, 0.37734598, 0.736), (-0.5098051, 0.37669045, 0.7368787), (-0.50896937, 0.37641892, 0.739), (-0.5098051, 0.37669045, 0.7411213), (-0.5118226, 0.37734598, 0.742), (-0.5138401, 0.37800148, 0.7411213), (-0.5190349, 0.3601157, 0.739), (-0.5181671, 0.35997826, 0.7368787), (-0.51607186, 0.3596464, 0.736), (-0.51397663, 0.35931456, 0.7368787), (-0.5131088, 0.35917708, 0.739), (-0.51397663, 0.35931456, 0.7411213), (-0.51607186, 0.3596464, 0.742), (-0.5181671, 0.35997826, 0.7411213), (-0.5204932, 0.34170216, 0.739), (-0.5196165, 0.34164295, 0.7368787), (-0.5175, 0.3415, 0.736), (-0.5153835, 0.34135705, 0.7368787), (-0.5145068, 0.34129786, 0.739), (-0.5153835, 0.34135705, 0.7411213), (-0.5175, 0.3415, 0.742), (-0.5196165, 0.34164295, 0.7411213), (-0.5204932, 0.33829784, 0.739), (-0.5196165, 0.33835706, 0.7368787), (-0.5175, 0.3385, 0.736), (-0.5153835, 0.33864295, 0.7368787), (-0.5145068, 0.33870214, 0.739), (-0.5153835, 0.33864295, 0.7411213), (-0.5175, 0.3385, 0.742), (-0.5196165, 0.33835706, 0.7411213), (-0.5190349, 0.3198843, 0.739), (-0.5181671, 0.32002175, 0.7368787), (-0.51607186, 0.3203536, 0.736), (-0.51397663, 0.32068545, 0.7368787), (-0.5131088, 0.3208229, 0.739), (-0.51397663, 0.32068545, 0.7411213), (-0.51607186, 0.3203536, 0.742), (-0.5181671, 0.32002175, 0.7411213), (-0.51467574, 0.30172697, 0.739), (-0.5138401, 0.3019985, 0.7368787), (-0.5118226, 0.30265403, 0.736), (-0.5098051, 0.30330956, 0.7368787), (-0.50896937, 0.3035811, 0.739), (-0.5098051, 0.30330956, 0.7411213), (-0.5118226, 0.30265403, 0.742), (-0.5138401, 0.3019985, 0.7411213), (-0.5075298, 0.28447512, 0.739), (-0.5067469, 0.28487405, 0.7368787), (-0.50485677, 0.2858371, 0.736), (-0.50296664, 0.28680018, 0.7368787), (-0.50218374, 0.28719908, 0.739), (-0.50296664, 0.28680018, 0.7411213), (-0.50485677, 0.2858371, 0.742), (-0.5067469, 0.28487405, 0.7411213), (-0.49777302, 0.26855356, 0.739), (-0.49706215, 0.26907003, 0.7368787), (-0.49534598, 0.2703169, 0.736), (-0.49362978, 0.2715638, 0.7368787), (-0.4929189, 0.27208027, 0.739), (-0.49362978, 0.2715638, 0.7411213), (-0.49534598, 0.2703169, 0.742), (-0.49706215, 0.26907003, 0.7411213), (-0.4856457, 0.2543543, 0.739), (-0.4850244, 0.25497562, 0.7368787), (-0.48352438, 0.25647563, 0.736), (-0.4820244, 0.2579756, 0.7368787), (-0.48140305, 0.25859693, 0.739), (-0.4820244, 0.2579756, 0.7411213), (-0.48352438, 0.25647563, 0.742), (-0.4850244, 0.25497562, 0.7411213), (-0.47144645, 0.24222697, 0.739), (-0.47092998, 0.24293785, 0.7368787), (-0.46968308, 0.24465403, 0.736), (-0.4684362, 0.24637021, 0.7368787), (-0.46791974, 0.24708109, 0.739), (-0.4684362, 0.24637021, 0.7411213), (-0.46968308, 0.24465403, 0.742), (-0.47092998, 0.24293785, 0.7411213), (-0.45552486, 0.23247023, 0.739), (-0.45512596, 0.23325314, 0.7368787), (-0.4541629, 0.23514324, 0.736), (-0.45319983, 0.23703335, 0.7368787), (-0.45280093, 0.23781626, 0.739), (-0.45319983, 0.23703335, 0.7411213), (-0.4541629, 0.23514324, 0.742), (-0.45512596, 0.23325314, 0.7411213), (-0.438273, 0.22532427, 0.739), (-0.43800148, 0.22615995, 0.7368787), (-0.43734598, 0.22817744, 0.736), (-0.43669045, 0.23019494, 0.7368787), (-0.43641892, 0.23103061, 0.739), (-0.43669045, 0.23019494, 0.7411213), (-0.43734598, 0.22817744, 0.742), (-0.43800148, 0.22615995, 0.7411213), (-0.4201157, 0.22096509, 0.739), (-0.41997823, 0.22183295, 0.7368787), (-0.4196464, 0.22392815, 0.736), (-0.41931456, 0.22602336, 0.7368787), (-0.4191771, 0.22689122, 0.739), (-0.41931456, 0.22602336, 0.7411213), (-0.4196464, 0.22392815, 0.742), (-0.41997823, 0.22183295, 0.7411213), (-0.40170214, 0.21950682, 0.739), (-0.40164295, 0.2203835, 0.7368787), (-0.4015, 0.2225, 0.736), (-0.40135705, 0.2246165, 0.7368787), (-0.40129784, 0.22549318, 0.739), (-0.40135705, 0.2246165, 0.7411213), (-0.4015, 0.2225, 0.742), (-0.40164295, 0.2203835, 0.7411213), (-0.39829785, 0.21950682, 0.739), (-0.39835706, 0.2203835, 0.7368787), (-0.3985, 0.2225, 0.736), (-0.39864293, 0.2246165, 0.7368787), (-0.39870214, 0.22549318, 0.739), (-0.39864293, 0.2246165, 0.7411213), (-0.3985, 0.2225, 0.742), (-0.39835706, 0.2203835, 0.7411213), (-0.3798843, 0.22096509, 0.739), (-0.38002175, 0.22183295, 0.7368787), (-0.3803536, 0.22392815, 0.736), (-0.38068545, 0.22602336, 0.7368787), (-0.3808229, 0.22689122, 0.739), (-0.38068545, 0.22602336, 0.7411213), (-0.3803536, 0.22392815, 0.742), (-0.38002175, 0.22183295, 0.7411213), (-0.36172697, 0.22532427, 0.739), (-0.3619985, 0.22615995, 0.7368787), (-0.36265403, 0.22817744, 0.736), (-0.36330956, 0.23019494, 0.7368787), (-0.3635811, 0.23103061, 0.739), (-0.36330956, 0.23019494, 0.7411213), (-0.36265403, 0.22817744, 0.742), (-0.3619985, 0.22615995, 0.7411213), (-0.34447512, 0.23247023, 0.739), (-0.34487405, 0.23325314, 0.7368787), (-0.34583712, 0.23514324, 0.736), (-0.34680015, 0.23703335, 0.7368787), (-0.34719908, 0.23781626, 0.739), (-0.34680015, 0.23703335, 0.7411213), (-0.34583712, 0.23514324, 0.742), (-0.34487405, 0.23325314, 0.7411213), (-0.32855356, 0.24222697, 0.739), (-0.32907003, 0.24293785, 0.7368787), (-0.3303169, 0.24465403, 0.736), (-0.3315638, 0.24637021, 0.7368787), (-0.33208027, 0.24708109, 0.739), (-0.3315638, 0.24637021, 0.7411213), (-0.3303169, 0.24465403, 0.742), (-0.32907003, 0.24293785, 0.7411213), (-0.3143543, 0.2543543, 0.739), (-0.31497562, 0.25497562, 0.7368787), (-0.3164756, 0.25647563, 0.736), (-0.3179756, 0.2579756, 0.7368787), (-0.31859693, 0.25859693, 0.739), (-0.3179756, 0.2579756, 0.7411213), (-0.3164756, 0.25647563, 0.742), (-0.31497562, 0.25497562, 0.7411213), (-0.302227, 0.26855356, 0.739), (-0.30293784, 0.26907003, 0.7368787), (-0.30465403, 0.2703169, 0.736), (-0.3063702, 0.2715638, 0.7368787), (-0.30708107, 0.27208027, 0.739), (-0.3063702, 0.2715638, 0.7411213), (-0.30465403, 0.2703169, 0.742), (-0.30293784, 0.26907003, 0.7411213), (-0.29247022, 0.28447512, 0.739), (-0.29325312, 0.28487405, 0.7368787), (-0.29514325, 0.2858371, 0.736), (-0.29703334, 0.28680018, 0.7368787), (-0.29781628, 0.28719908, 0.739), (-0.29703334, 0.28680018, 0.7411213), (-0.29514325, 0.2858371, 0.742), (-0.29325312, 0.28487405, 0.7411213), (-0.28532428, 0.30172697, 0.739), (-0.28615996, 0.3019985, 0.7368787), (-0.28817743, 0.30265403, 0.736), (-0.29019493, 0.30330956, 0.7368787), (-0.29103062, 0.3035811, 0.739), (-0.29019493, 0.30330956, 0.7411213), (-0.28817743, 0.30265403, 0.742), (-0.28615996, 0.3019985, 0.7411213), (-0.2809651, 0.3198843, 0.739), (-0.28183296, 0.32002175, 0.7368787), (-0.28392816, 0.3203536, 0.736), (-0.28602335, 0.32068545, 0.7368787), (-0.28689122, 0.3208229, 0.739), (-0.28602335, 0.32068545, 0.7411213), (-0.28392816, 0.3203536, 0.742), (-0.28183296, 0.32002175, 0.7411213), (-0.27950683, 0.33829784, 0.739), (-0.2803835, 0.33835706, 0.7368787), (-0.2825, 0.3385, 0.736), (-0.2846165, 0.33864295, 0.7368787), (-0.2854932, 0.33870214, 0.739), (-0.2846165, 0.33864295, 0.7411213), (-0.2825, 0.3385, 0.742), (-0.2803835, 0.33835706, 0.7411213), (-0.27950683, 0.34170216, 0.739), (-0.2803835, 0.34164295, 0.7368787), (-0.2825, 0.3415, 0.736), (-0.2846165, 0.34135705, 0.7368787), (-0.2854932, 0.34129786, 0.739), (-0.2846165, 0.34135705, 0.7411213), (-0.2825, 0.3415, 0.742), (-0.2803835, 0.34164295, 0.7411213)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Cylinder "Trunk" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.45799999999999996
+                rel material:binding = </World/Looks/metal>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                double radius = 0.013
+                quatf xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:translate = (-0.4, 0.36, 0.971)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Sphere "Finial" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/wood>
+                double radius = 0.02
+                double3 xformOp:translate = (-0.4, 0.36, 1.2)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Branch0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.1821647605877712
+                rel material:binding = </World/Looks/metal>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                double radius = 0.009
+                quatf xformOp:orient = (0.7595087, 0.65049714, 0, -0)
+                double3 xformOp:translate = (-0.4, 0.27, 0.834)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "CupPad0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.01
+                rel material:binding = </World/Looks/wood>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.58, 0.38, 0.22)]
+                double radius = 0.07
+                double3 xformOp:translate = (-0.4, 0.18, 0.855)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "CupRim0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.4715, 0.1085, 0.8605), (-0.3285, 0.2515, 0.8655)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 33, 32, 25, 26, 34, 33, 26, 27, 35, 34, 27, 28, 36, 35, 28, 29, 37, 36, 29, 30, 38, 37, 30, 31, 39, 38, 31, 24, 32, 39, 32, 33, 41, 40, 33, 34, 42, 41, 34, 35, 43, 42, 35, 36, 44, 43, 36, 37, 45, 44, 37, 38, 46, 45, 38, 39, 47, 46, 39, 32, 40, 47, 40, 41, 49, 48, 41, 42, 50, 49, 42, 43, 51, 50, 43, 44, 52, 51, 44, 45, 53, 52, 45, 46, 54, 53, 46, 47, 55, 54, 47, 40, 48, 55, 48, 49, 57, 56, 49, 50, 58, 57, 50, 51, 59, 58, 51, 52, 60, 59, 52, 53, 61, 60, 53, 54, 62, 61, 54, 55, 63, 62, 55, 48, 56, 63, 56, 57, 65, 64, 57, 58, 66, 65, 58, 59, 67, 66, 59, 60, 68, 67, 60, 61, 69, 68, 61, 62, 70, 69, 62, 63, 71, 70, 63, 56, 64, 71, 64, 65, 73, 72, 65, 66, 74, 73, 66, 67, 75, 74, 67, 68, 76, 75, 68, 69, 77, 76, 69, 70, 78, 77, 70, 71, 79, 78, 71, 64, 72, 79, 72, 73, 81, 80, 73, 74, 82, 81, 74, 75, 83, 82, 75, 76, 84, 83, 76, 77, 85, 84, 77, 78, 86, 85, 78, 79, 87, 86, 79, 72, 80, 87, 80, 81, 89, 88, 81, 82, 90, 89, 82, 83, 91, 90, 83, 84, 92, 91, 84, 85, 93, 92, 85, 86, 94, 93, 86, 87, 95, 94, 87, 80, 88, 95, 88, 89, 97, 96, 89, 90, 98, 97, 90, 91, 99, 98, 91, 92, 100, 99, 92, 93, 101, 100, 93, 94, 102, 101, 94, 95, 103, 102, 95, 88, 96, 103, 96, 97, 105, 104, 97, 98, 106, 105, 98, 99, 107, 106, 99, 100, 108, 107, 100, 101, 109, 108, 101, 102, 110, 109, 102, 103, 111, 110, 103, 96, 104, 111, 104, 105, 113, 112, 105, 106, 114, 113, 106, 107, 115, 114, 107, 108, 116, 115, 108, 109, 117, 116, 109, 110, 118, 117, 110, 111, 119, 118, 111, 104, 112, 119, 112, 113, 121, 120, 113, 114, 122, 121, 114, 115, 123, 122, 115, 116, 124, 123, 116, 117, 125, 124, 117, 118, 126, 125, 118, 119, 127, 126, 119, 112, 120, 127, 120, 121, 129, 128, 121, 122, 130, 129, 122, 123, 131, 130, 123, 124, 132, 131, 124, 125, 133, 132, 125, 126, 134, 133, 126, 127, 135, 134, 127, 120, 128, 135, 128, 129, 137, 136, 129, 130, 138, 137, 130, 131, 139, 138, 131, 132, 140, 139, 132, 133, 141, 140, 133, 134, 142, 141, 134, 135, 143, 142, 135, 128, 136, 143, 136, 137, 145, 144, 137, 138, 146, 145, 138, 139, 147, 146, 139, 140, 148, 147, 140, 141, 149, 148, 141, 142, 150, 149, 142, 143, 151, 150, 143, 136, 144, 151, 144, 145, 153, 152, 145, 146, 154, 153, 146, 147, 155, 154, 147, 148, 156, 155, 148, 149, 157, 156, 149, 150, 158, 157, 150, 151, 159, 158, 151, 144, 152, 159, 152, 153, 161, 160, 153, 154, 162, 161, 154, 155, 163, 162, 155, 156, 164, 163, 156, 157, 165, 164, 157, 158, 166, 165, 158, 159, 167, 166, 159, 152, 160, 167, 160, 161, 169, 168, 161, 162, 170, 169, 162, 163, 171, 170, 163, 164, 172, 171, 164, 165, 173, 172, 165, 166, 174, 173, 166, 167, 175, 174, 167, 160, 168, 175, 168, 169, 177, 176, 169, 170, 178, 177, 170, 171, 179, 178, 171, 172, 180, 179, 172, 173, 181, 180, 173, 174, 182, 181, 174, 175, 183, 182, 175, 168, 176, 183, 176, 177, 185, 184, 177, 178, 186, 185, 178, 179, 187, 186, 179, 180, 188, 187, 180, 181, 189, 188, 181, 182, 190, 189, 182, 183, 191, 190, 183, 176, 184, 191, 184, 185, 193, 192, 185, 186, 194, 193, 186, 187, 195, 194, 187, 188, 196, 195, 188, 189, 197, 196, 189, 190, 198, 197, 190, 191, 199, 198, 191, 184, 192, 199, 192, 193, 201, 200, 193, 194, 202, 201, 194, 195, 203, 202, 195, 196, 204, 203, 196, 197, 205, 204, 197, 198, 206, 205, 198, 199, 207, 206, 199, 192, 200, 207, 200, 201, 209, 208, 201, 202, 210, 209, 202, 203, 211, 210, 203, 204, 212, 211, 204, 205, 213, 212, 205, 206, 214, 213, 206, 207, 215, 214, 207, 200, 208, 215, 208, 209, 217, 216, 209, 210, 218, 217, 210, 211, 219, 218, 211, 212, 220, 219, 212, 213, 221, 220, 213, 214, 222, 221, 214, 215, 223, 222, 215, 208, 216, 223, 216, 217, 225, 224, 217, 218, 226, 225, 218, 219, 227, 226, 219, 220, 228, 227, 220, 221, 229, 228, 221, 222, 230, 229, 222, 223, 231, 230, 223, 216, 224, 231, 224, 225, 233, 232, 225, 226, 234, 233, 226, 227, 235, 234, 227, 228, 236, 235, 228, 229, 237, 236, 229, 230, 238, 237, 230, 231, 239, 238, 231, 224, 232, 239, 232, 233, 241, 240, 233, 234, 242, 241, 234, 235, 243, 242, 235, 236, 244, 243, 236, 237, 245, 244, 237, 238, 246, 245, 238, 239, 247, 246, 239, 232, 240, 247, 240, 241, 249, 248, 241, 242, 250, 249, 242, 243, 251, 250, 243, 244, 252, 251, 244, 245, 253, 252, 245, 246, 254, 253, 246, 247, 255, 254, 247, 240, 248, 255, 248, 249, 257, 256, 249, 250, 258, 257, 250, 251, 259, 258, 251, 252, 260, 259, 252, 253, 261, 260, 253, 254, 262, 261, 254, 255, 263, 262, 255, 248, 256, 263, 256, 257, 265, 264, 257, 258, 266, 265, 258, 259, 267, 266, 259, 260, 268, 267, 260, 261, 269, 268, 261, 262, 270, 269, 262, 263, 271, 270, 263, 256, 264, 271, 264, 265, 273, 272, 265, 266, 274, 273, 266, 267, 275, 274, 267, 268, 276, 275, 268, 269, 277, 276, 269, 270, 278, 277, 270, 271, 279, 278, 271, 264, 272, 279, 272, 273, 281, 280, 273, 274, 282, 281, 274, 275, 283, 282, 275, 276, 284, 283, 276, 277, 285, 284, 277, 278, 286, 285, 278, 279, 287, 286, 279, 272, 280, 287, 280, 281, 289, 288, 281, 282, 290, 289, 282, 283, 291, 290, 283, 284, 292, 291, 284, 285, 293, 292, 285, 286, 294, 293, 286, 287, 295, 294, 287, 280, 288, 295, 288, 289, 297, 296, 289, 290, 298, 297, 290, 291, 299, 298, 291, 292, 300, 299, 292, 293, 301, 300, 293, 294, 302, 301, 294, 295, 303, 302, 295, 288, 296, 303, 296, 297, 305, 304, 297, 298, 306, 305, 298, 299, 307, 306, 299, 300, 308, 307, 300, 301, 309, 308, 301, 302, 310, 309, 302, 303, 311, 310, 303, 296, 304, 311, 304, 305, 313, 312, 305, 306, 314, 313, 306, 307, 315, 314, 307, 308, 316, 315, 308, 309, 317, 316, 309, 310, 318, 317, 310, 311, 319, 318, 311, 304, 312, 319, 312, 313, 321, 320, 313, 314, 322, 321, 314, 315, 323, 322, 315, 316, 324, 323, 316, 317, 325, 324, 317, 318, 326, 325, 318, 319, 327, 326, 319, 312, 320, 327, 320, 321, 329, 328, 321, 322, 330, 329, 322, 323, 331, 330, 323, 324, 332, 331, 324, 325, 333, 332, 325, 326, 334, 333, 326, 327, 335, 334, 327, 320, 328, 335, 328, 329, 337, 336, 329, 330, 338, 337, 330, 331, 339, 338, 331, 332, 340, 339, 332, 333, 341, 340, 333, 334, 342, 341, 334, 335, 343, 342, 335, 328, 336, 343, 336, 337, 345, 344, 337, 338, 346, 345, 338, 339, 347, 346, 339, 340, 348, 347, 340, 341, 349, 348, 341, 342, 350, 349, 342, 343, 351, 350, 343, 336, 344, 351, 344, 345, 353, 352, 345, 346, 354, 353, 346, 347, 355, 354, 347, 348, 356, 355, 348, 349, 357, 356, 349, 350, 358, 357, 350, 351, 359, 358, 351, 344, 352, 359, 352, 353, 361, 360, 353, 354, 362, 361, 354, 355, 363, 362, 355, 356, 364, 363, 356, 357, 365, 364, 357, 358, 366, 365, 358, 359, 367, 366, 359, 352, 360, 367, 360, 361, 369, 368, 361, 362, 370, 369, 362, 363, 371, 370, 363, 364, 372, 371, 364, 365, 373, 372, 365, 366, 374, 373, 366, 367, 375, 374, 367, 360, 368, 375, 368, 369, 377, 376, 369, 370, 378, 377, 370, 371, 379, 378, 371, 372, 380, 379, 372, 373, 381, 380, 373, 374, 382, 381, 374, 375, 383, 382, 375, 368, 376, 383, 376, 377, 385, 384, 377, 378, 386, 385, 378, 379, 387, 386, 379, 380, 388, 387, 380, 381, 389, 388, 381, 382, 390, 389, 382, 383, 391, 390, 383, 376, 384, 391]
+                rel material:binding = </World/Looks/metal>
+                point3f[] points = [(-0.3285, 0.18, 0.863), (-0.32923225, 0.18, 0.8612322), (-0.331, 0.18, 0.8605), (-0.33276775, 0.18, 0.8612322), (-0.3335, 0.18, 0.863), (-0.33276775, 0.18, 0.8647678), (-0.331, 0.18, 0.8655), (-0.32923225, 0.18, 0.8647678), (-0.3291117, 0.18933262, 0.863), (-0.32983765, 0.18923704, 0.8612322), (-0.3315903, 0.18900631, 0.8605), (-0.33334294, 0.18877557, 0.8612322), (-0.33406892, 0.18868, 0.863), (-0.33334294, 0.18877557, 0.8647678), (-0.3315903, 0.18900631, 0.8655), (-0.32983765, 0.18923704, 0.8647678), (-0.3309363, 0.19850557, 0.863), (-0.33164358, 0.19831605, 0.8612322), (-0.3333511, 0.19785851, 0.8605), (-0.33505866, 0.19740099, 0.8612322), (-0.33576593, 0.19721146, 0.863), (-0.33505866, 0.19740099, 0.8647678), (-0.3333511, 0.19785851, 0.8655), (-0.33164358, 0.19831605, 0.8647678), (-0.33394262, 0.20736186, 0.863), (-0.3346191, 0.20708165, 0.8612322), (-0.3362523, 0.20640516, 0.8605), (-0.33788553, 0.20572866, 0.8612322), (-0.338562, 0.20544845, 0.863), (-0.33788553, 0.20572866, 0.8647678), (-0.3362523, 0.20640516, 0.8655), (-0.3346191, 0.20708165, 0.8647678), (-0.33807918, 0.21575, 0.863), (-0.33871332, 0.21538389, 0.8612322), (-0.34024423, 0.2145, 0.8605), (-0.34177518, 0.21361612, 0.8612322), (-0.3424093, 0.21325, 0.863), (-0.34177518, 0.21361612, 0.8647678), (-0.34024423, 0.2145, 0.8655), (-0.33871332, 0.21538389, 0.8647678), (-0.34327525, 0.22352645, 0.863), (-0.34385616, 0.22308068, 0.8612322), (-0.34525862, 0.22200453, 0.8605), (-0.3466611, 0.22092839, 0.8612322), (-0.347242, 0.22048263, 0.863), (-0.3466611, 0.22092839, 0.8647678), (-0.34525862, 0.22200453, 0.8655), (-0.34385616, 0.22308068, 0.8647678), (-0.34944186, 0.23055814, 0.863), (-0.34995964, 0.23004037, 0.8612322), (-0.35120964, 0.22879037, 0.8605), (-0.35245964, 0.22754037, 0.8612322), (-0.3529774, 0.2270226, 0.863), (-0.35245964, 0.22754037, 0.8647678), (-0.35120964, 0.22879037, 0.8655), (-0.34995964, 0.23004037, 0.8647678), (-0.35647357, 0.23672476, 0.863), (-0.35691932, 0.23614384, 0.8612322), (-0.35799545, 0.23474137, 0.8605), (-0.3590716, 0.23333892, 0.8612322), (-0.35951737, 0.232758, 0.863), (-0.3590716, 0.23333892, 0.8647678), (-0.35799545, 0.23474137, 0.8655), (-0.35691932, 0.23614384, 0.8647678), (-0.36425, 0.24192081, 0.863), (-0.36461613, 0.24128668, 0.8612322), (-0.3655, 0.23975575, 0.8605), (-0.36638388, 0.23822482, 0.8612322), (-0.36675, 0.23759069, 0.863), (-0.36638388, 0.23822482, 0.8647678), (-0.3655, 0.23975575, 0.8655), (-0.36461613, 0.24128668, 0.8647678), (-0.37263814, 0.24605739, 0.863), (-0.37291834, 0.2453809, 0.8612322), (-0.37359485, 0.24374768, 0.8605), (-0.37427133, 0.24211448, 0.8612322), (-0.37455156, 0.24143799, 0.863), (-0.37427133, 0.24211448, 0.8647678), (-0.37359485, 0.24374768, 0.8655), (-0.37291834, 0.2453809, 0.8647678), (-0.38149443, 0.2490637, 0.863), (-0.38168395, 0.24835642, 0.8612322), (-0.3821415, 0.24664888, 0.8605), (-0.38259903, 0.24494135, 0.8612322), (-0.38278854, 0.24423407, 0.863), (-0.38259903, 0.24494135, 0.8647678), (-0.3821415, 0.24664888, 0.8655), (-0.38168395, 0.24835642, 0.8647678), (-0.39066738, 0.25088832, 0.863), (-0.39076295, 0.25016233, 0.8612322), (-0.39099368, 0.24840969, 0.8605), (-0.39122444, 0.24665706, 0.8612322), (-0.39132002, 0.24593109, 0.863), (-0.39122444, 0.24665706, 0.8647678), (-0.39099368, 0.24840969, 0.8655), (-0.39076295, 0.25016233, 0.8647678), (-0.4, 0.2515, 0.863), (-0.4, 0.25076777, 0.8612322), (-0.4, 0.249, 0.8605), (-0.4, 0.24723223, 0.8612322), (-0.4, 0.2465, 0.863), (-0.4, 0.24723223, 0.8647678), (-0.4, 0.249, 0.8655), (-0.4, 0.25076777, 0.8647678), (-0.40933263, 0.25088832, 0.863), (-0.40923706, 0.25016233, 0.8612322), (-0.4090063, 0.24840969, 0.8605), (-0.40877557, 0.24665706, 0.8612322), (-0.40868, 0.24593109, 0.863), (-0.40877557, 0.24665706, 0.8647678), (-0.4090063, 0.24840969, 0.8655), (-0.40923706, 0.25016233, 0.8647678), (-0.41850555, 0.2490637, 0.863), (-0.41831604, 0.24835642, 0.8612322), (-0.4178585, 0.24664888, 0.8605), (-0.417401, 0.24494135, 0.8612322), (-0.41721147, 0.24423407, 0.863), (-0.417401, 0.24494135, 0.8647678), (-0.4178585, 0.24664888, 0.8655), (-0.41831604, 0.24835642, 0.8647678), (-0.42736188, 0.24605739, 0.863), (-0.42708164, 0.2453809, 0.8612322), (-0.42640516, 0.24374768, 0.8605), (-0.42572865, 0.24211448, 0.8612322), (-0.42544845, 0.24143799, 0.863), (-0.42572865, 0.24211448, 0.8647678), (-0.42640516, 0.24374768, 0.8655), (-0.42708164, 0.2453809, 0.8647678), (-0.43575, 0.24192081, 0.863), (-0.4353839, 0.24128668, 0.8612322), (-0.4345, 0.23975575, 0.8605), (-0.4336161, 0.23822482, 0.8612322), (-0.43325, 0.23759069, 0.863), (-0.4336161, 0.23822482, 0.8647678), (-0.4345, 0.23975575, 0.8655), (-0.4353839, 0.24128668, 0.8647678), (-0.44352645, 0.23672476, 0.863), (-0.4430807, 0.23614384, 0.8612322), (-0.44200453, 0.23474137, 0.8605), (-0.4409284, 0.23333892, 0.8612322), (-0.44048265, 0.232758, 0.863), (-0.4409284, 0.23333892, 0.8647678), (-0.44200453, 0.23474137, 0.8655), (-0.4430807, 0.23614384, 0.8647678), (-0.45055813, 0.23055814, 0.863), (-0.45004037, 0.23004037, 0.8612322), (-0.44879037, 0.22879037, 0.8605), (-0.44754037, 0.22754037, 0.8612322), (-0.4470226, 0.2270226, 0.863), (-0.44754037, 0.22754037, 0.8647678), (-0.44879037, 0.22879037, 0.8655), (-0.45004037, 0.23004037, 0.8647678), (-0.45672476, 0.22352645, 0.863), (-0.45614386, 0.22308068, 0.8612322), (-0.4547414, 0.22200453, 0.8605), (-0.45333892, 0.22092839, 0.8612322), (-0.45275798, 0.22048263, 0.863), (-0.45333892, 0.22092839, 0.8647678), (-0.4547414, 0.22200453, 0.8655), (-0.45614386, 0.22308068, 0.8647678), (-0.46192083, 0.21575, 0.863), (-0.4612867, 0.21538389, 0.8612322), (-0.45975575, 0.2145, 0.8605), (-0.45822483, 0.21361612, 0.8612322), (-0.4575907, 0.21325, 0.863), (-0.45822483, 0.21361612, 0.8647678), (-0.45975575, 0.2145, 0.8655), (-0.4612867, 0.21538389, 0.8647678), (-0.4660574, 0.20736186, 0.863), (-0.46538088, 0.20708165, 0.8612322), (-0.46374768, 0.20640516, 0.8605), (-0.46211448, 0.20572866, 0.8612322), (-0.461438, 0.20544845, 0.863), (-0.46211448, 0.20572866, 0.8647678), (-0.46374768, 0.20640516, 0.8655), (-0.46538088, 0.20708165, 0.8647678), (-0.4690637, 0.19850557, 0.863), (-0.4683564, 0.19831605, 0.8612322), (-0.46664888, 0.19785851, 0.8605), (-0.46494135, 0.19740099, 0.8612322), (-0.46423405, 0.19721146, 0.863), (-0.46494135, 0.19740099, 0.8647678), (-0.46664888, 0.19785851, 0.8655), (-0.4683564, 0.19831605, 0.8647678), (-0.47088832, 0.18933262, 0.863), (-0.47016233, 0.18923704, 0.8612322), (-0.4684097, 0.18900631, 0.8605), (-0.46665704, 0.18877557, 0.8612322), (-0.4659311, 0.18868, 0.863), (-0.46665704, 0.18877557, 0.8647678), (-0.4684097, 0.18900631, 0.8655), (-0.47016233, 0.18923704, 0.8647678), (-0.4715, 0.18, 0.863), (-0.47076777, 0.18, 0.8612322), (-0.469, 0.18, 0.8605), (-0.46723223, 0.18, 0.8612322), (-0.4665, 0.18, 0.863), (-0.46723223, 0.18, 0.8647678), (-0.469, 0.18, 0.8655), (-0.47076777, 0.18, 0.8647678), (-0.47088832, 0.17066738, 0.863), (-0.47016233, 0.17076296, 0.8612322), (-0.4684097, 0.17099369, 0.8605), (-0.46665704, 0.17122443, 0.8612322), (-0.4659311, 0.17132, 0.863), (-0.46665704, 0.17122443, 0.8647678), (-0.4684097, 0.17099369, 0.8655), (-0.47016233, 0.17076296, 0.8647678), (-0.4690637, 0.16149443, 0.863), (-0.4683564, 0.16168395, 0.8612322), (-0.46664888, 0.16214149, 0.8605), (-0.46494135, 0.16259901, 0.8612322), (-0.46423405, 0.16278854, 0.863), (-0.46494135, 0.16259901, 0.8647678), (-0.46664888, 0.16214149, 0.8655), (-0.4683564, 0.16168395, 0.8647678), (-0.4660574, 0.15263814, 0.863), (-0.46538088, 0.15291835, 0.8612322), (-0.46374768, 0.15359484, 0.8605), (-0.46211448, 0.15427133, 0.8612322), (-0.461438, 0.15455155, 0.863), (-0.46211448, 0.15427133, 0.8647678), (-0.46374768, 0.15359484, 0.8655), (-0.46538088, 0.15291835, 0.8647678), (-0.46192083, 0.14425, 0.863), (-0.4612867, 0.14461611, 0.8612322), (-0.45975575, 0.1455, 0.8605), (-0.45822483, 0.14638388, 0.8612322), (-0.4575907, 0.14675, 0.863), (-0.45822483, 0.14638388, 0.8647678), (-0.45975575, 0.1455, 0.8655), (-0.4612867, 0.14461611, 0.8647678), (-0.45672476, 0.13647355, 0.863), (-0.45614386, 0.13691932, 0.8612322), (-0.4547414, 0.13799547, 0.8605), (-0.45333892, 0.13907161, 0.8612322), (-0.45275798, 0.13951737, 0.863), (-0.45333892, 0.13907161, 0.8647678), (-0.4547414, 0.13799547, 0.8655), (-0.45614386, 0.13691932, 0.8647678), (-0.45055813, 0.12944187, 0.863), (-0.45004037, 0.12995963, 0.8612322), (-0.44879037, 0.13120963, 0.8605), (-0.44754037, 0.13245963, 0.8612322), (-0.4470226, 0.1329774, 0.863), (-0.44754037, 0.13245963, 0.8647678), (-0.44879037, 0.13120963, 0.8655), (-0.45004037, 0.12995963, 0.8647678), (-0.44352645, 0.123275235, 0.863), (-0.4430807, 0.12385616, 0.8612322), (-0.44200453, 0.12525862, 0.8605), (-0.4409284, 0.12666108, 0.8612322), (-0.44048265, 0.127242, 0.863), (-0.4409284, 0.12666108, 0.8647678), (-0.44200453, 0.12525862, 0.8655), (-0.4430807, 0.12385616, 0.8647678), (-0.43575, 0.118079185, 0.863), (-0.4353839, 0.11871332, 0.8612322), (-0.4345, 0.12024425, 0.8605), (-0.4336161, 0.12177518, 0.8612322), (-0.43325, 0.122409314, 0.863), (-0.4336161, 0.12177518, 0.8647678), (-0.4345, 0.12024425, 0.8655), (-0.4353839, 0.11871332, 0.8647678), (-0.42736188, 0.113942616, 0.863), (-0.42708164, 0.114619106, 0.8612322), (-0.42640516, 0.11625231, 0.8605), (-0.42572865, 0.117885515, 0.8612322), (-0.42544845, 0.11856201, 0.863), (-0.42572865, 0.117885515, 0.8647678), (-0.42640516, 0.11625231, 0.8655), (-0.42708164, 0.114619106, 0.8647678), (-0.41850555, 0.11093631, 0.863), (-0.41831604, 0.11164358, 0.8612322), (-0.4178585, 0.11335112, 0.8605), (-0.417401, 0.11505865, 0.8612322), (-0.41721147, 0.11576593, 0.863), (-0.417401, 0.11505865, 0.8647678), (-0.4178585, 0.11335112, 0.8655), (-0.41831604, 0.11164358, 0.8647678), (-0.40933263, 0.10911169, 0.863), (-0.40923706, 0.10983766, 0.8612322), (-0.4090063, 0.1115903, 0.8605), (-0.40877557, 0.11334295, 0.8612322), (-0.40868, 0.11406892, 0.863), (-0.40877557, 0.11334295, 0.8647678), (-0.4090063, 0.1115903, 0.8655), (-0.40923706, 0.10983766, 0.8647678), (-0.4, 0.1085, 0.863), (-0.4, 0.10923223, 0.8612322), (-0.4, 0.111, 0.8605), (-0.4, 0.11276776, 0.8612322), (-0.4, 0.1135, 0.863), (-0.4, 0.11276776, 0.8647678), (-0.4, 0.111, 0.8655), (-0.4, 0.10923223, 0.8647678), (-0.39066738, 0.10911169, 0.863), (-0.39076295, 0.10983766, 0.8612322), (-0.39099368, 0.1115903, 0.8605), (-0.39122444, 0.11334295, 0.8612322), (-0.39132002, 0.11406892, 0.863), (-0.39122444, 0.11334295, 0.8647678), (-0.39099368, 0.1115903, 0.8655), (-0.39076295, 0.10983766, 0.8647678), (-0.38149443, 0.11093631, 0.863), (-0.38168395, 0.11164358, 0.8612322), (-0.3821415, 0.11335112, 0.8605), (-0.38259903, 0.11505865, 0.8612322), (-0.38278854, 0.11576593, 0.863), (-0.38259903, 0.11505865, 0.8647678), (-0.3821415, 0.11335112, 0.8655), (-0.38168395, 0.11164358, 0.8647678), (-0.37263814, 0.113942616, 0.863), (-0.37291834, 0.114619106, 0.8612322), (-0.37359485, 0.11625231, 0.8605), (-0.37427133, 0.117885515, 0.8612322), (-0.37455156, 0.11856201, 0.863), (-0.37427133, 0.117885515, 0.8647678), (-0.37359485, 0.11625231, 0.8655), (-0.37291834, 0.114619106, 0.8647678), (-0.36425, 0.118079185, 0.863), (-0.36461613, 0.11871332, 0.8612322), (-0.3655, 0.12024425, 0.8605), (-0.36638388, 0.12177518, 0.8612322), (-0.36675, 0.122409314, 0.863), (-0.36638388, 0.12177518, 0.8647678), (-0.3655, 0.12024425, 0.8655), (-0.36461613, 0.11871332, 0.8647678), (-0.35647357, 0.123275235, 0.863), (-0.35691932, 0.12385616, 0.8612322), (-0.35799545, 0.12525862, 0.8605), (-0.3590716, 0.12666108, 0.8612322), (-0.35951737, 0.127242, 0.863), (-0.3590716, 0.12666108, 0.8647678), (-0.35799545, 0.12525862, 0.8655), (-0.35691932, 0.12385616, 0.8647678), (-0.34944186, 0.12944187, 0.863), (-0.34995964, 0.12995963, 0.8612322), (-0.35120964, 0.13120963, 0.8605), (-0.35245964, 0.13245963, 0.8612322), (-0.3529774, 0.1329774, 0.863), (-0.35245964, 0.13245963, 0.8647678), (-0.35120964, 0.13120963, 0.8655), (-0.34995964, 0.12995963, 0.8647678), (-0.34327525, 0.13647355, 0.863), (-0.34385616, 0.13691932, 0.8612322), (-0.34525862, 0.13799547, 0.8605), (-0.3466611, 0.13907161, 0.8612322), (-0.347242, 0.13951737, 0.863), (-0.3466611, 0.13907161, 0.8647678), (-0.34525862, 0.13799547, 0.8655), (-0.34385616, 0.13691932, 0.8647678), (-0.33807918, 0.14425, 0.863), (-0.33871332, 0.14461611, 0.8612322), (-0.34024423, 0.1455, 0.8605), (-0.34177518, 0.14638388, 0.8612322), (-0.3424093, 0.14675, 0.863), (-0.34177518, 0.14638388, 0.8647678), (-0.34024423, 0.1455, 0.8655), (-0.33871332, 0.14461611, 0.8647678), (-0.33394262, 0.15263814, 0.863), (-0.3346191, 0.15291835, 0.8612322), (-0.3362523, 0.15359484, 0.8605), (-0.33788553, 0.15427133, 0.8612322), (-0.338562, 0.15455155, 0.863), (-0.33788553, 0.15427133, 0.8647678), (-0.3362523, 0.15359484, 0.8655), (-0.3346191, 0.15291835, 0.8647678), (-0.3309363, 0.16149443, 0.863), (-0.33164358, 0.16168395, 0.8612322), (-0.3333511, 0.16214149, 0.8605), (-0.33505866, 0.16259901, 0.8612322), (-0.33576593, 0.16278854, 0.863), (-0.33505866, 0.16259901, 0.8647678), (-0.3333511, 0.16214149, 0.8655), (-0.33164358, 0.16168395, 0.8647678), (-0.3291117, 0.17066738, 0.863), (-0.32983765, 0.17076296, 0.8612322), (-0.3315903, 0.17099369, 0.8605), (-0.33334294, 0.17122443, 0.8612322), (-0.33406892, 0.17132, 0.863), (-0.33334294, 0.17122443, 0.8647678), (-0.3315903, 0.17099369, 0.8655), (-0.32983765, 0.17076296, 0.8647678), (-0.3285, 0.18, 0.863), (-0.32923225, 0.18, 0.8612322), (-0.331, 0.18, 0.8605), (-0.33276775, 0.18, 0.8612322), (-0.3335, 0.18, 0.863), (-0.33276775, 0.18, 0.8647678), (-0.331, 0.18, 0.8655), (-0.32923225, 0.18, 0.8647678)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Cylinder "Branch1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.17048167056900868
+                rel material:binding = </World/Looks/metal>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                double radius = 0.009
+                quatf xformOp:orient = (0.8186002, -0.035827827, -0.5732452, 0)
+                double3 xformOp:translate = (-0.48000000000000004, 0.365, 0.9590000000000001)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "CupPad1" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.01
+                rel material:binding = </World/Looks/wood>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.58, 0.38, 0.22)]
+                double radius = 0.07
+                double3 xformOp:translate = (-0.56, 0.37, 0.995)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "CupRim1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.6315, 0.2985, 1.0005), (-0.4885, 0.4415, 1.0055)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 33, 32, 25, 26, 34, 33, 26, 27, 35, 34, 27, 28, 36, 35, 28, 29, 37, 36, 29, 30, 38, 37, 30, 31, 39, 38, 31, 24, 32, 39, 32, 33, 41, 40, 33, 34, 42, 41, 34, 35, 43, 42, 35, 36, 44, 43, 36, 37, 45, 44, 37, 38, 46, 45, 38, 39, 47, 46, 39, 32, 40, 47, 40, 41, 49, 48, 41, 42, 50, 49, 42, 43, 51, 50, 43, 44, 52, 51, 44, 45, 53, 52, 45, 46, 54, 53, 46, 47, 55, 54, 47, 40, 48, 55, 48, 49, 57, 56, 49, 50, 58, 57, 50, 51, 59, 58, 51, 52, 60, 59, 52, 53, 61, 60, 53, 54, 62, 61, 54, 55, 63, 62, 55, 48, 56, 63, 56, 57, 65, 64, 57, 58, 66, 65, 58, 59, 67, 66, 59, 60, 68, 67, 60, 61, 69, 68, 61, 62, 70, 69, 62, 63, 71, 70, 63, 56, 64, 71, 64, 65, 73, 72, 65, 66, 74, 73, 66, 67, 75, 74, 67, 68, 76, 75, 68, 69, 77, 76, 69, 70, 78, 77, 70, 71, 79, 78, 71, 64, 72, 79, 72, 73, 81, 80, 73, 74, 82, 81, 74, 75, 83, 82, 75, 76, 84, 83, 76, 77, 85, 84, 77, 78, 86, 85, 78, 79, 87, 86, 79, 72, 80, 87, 80, 81, 89, 88, 81, 82, 90, 89, 82, 83, 91, 90, 83, 84, 92, 91, 84, 85, 93, 92, 85, 86, 94, 93, 86, 87, 95, 94, 87, 80, 88, 95, 88, 89, 97, 96, 89, 90, 98, 97, 90, 91, 99, 98, 91, 92, 100, 99, 92, 93, 101, 100, 93, 94, 102, 101, 94, 95, 103, 102, 95, 88, 96, 103, 96, 97, 105, 104, 97, 98, 106, 105, 98, 99, 107, 106, 99, 100, 108, 107, 100, 101, 109, 108, 101, 102, 110, 109, 102, 103, 111, 110, 103, 96, 104, 111, 104, 105, 113, 112, 105, 106, 114, 113, 106, 107, 115, 114, 107, 108, 116, 115, 108, 109, 117, 116, 109, 110, 118, 117, 110, 111, 119, 118, 111, 104, 112, 119, 112, 113, 121, 120, 113, 114, 122, 121, 114, 115, 123, 122, 115, 116, 124, 123, 116, 117, 125, 124, 117, 118, 126, 125, 118, 119, 127, 126, 119, 112, 120, 127, 120, 121, 129, 128, 121, 122, 130, 129, 122, 123, 131, 130, 123, 124, 132, 131, 124, 125, 133, 132, 125, 126, 134, 133, 126, 127, 135, 134, 127, 120, 128, 135, 128, 129, 137, 136, 129, 130, 138, 137, 130, 131, 139, 138, 131, 132, 140, 139, 132, 133, 141, 140, 133, 134, 142, 141, 134, 135, 143, 142, 135, 128, 136, 143, 136, 137, 145, 144, 137, 138, 146, 145, 138, 139, 147, 146, 139, 140, 148, 147, 140, 141, 149, 148, 141, 142, 150, 149, 142, 143, 151, 150, 143, 136, 144, 151, 144, 145, 153, 152, 145, 146, 154, 153, 146, 147, 155, 154, 147, 148, 156, 155, 148, 149, 157, 156, 149, 150, 158, 157, 150, 151, 159, 158, 151, 144, 152, 159, 152, 153, 161, 160, 153, 154, 162, 161, 154, 155, 163, 162, 155, 156, 164, 163, 156, 157, 165, 164, 157, 158, 166, 165, 158, 159, 167, 166, 159, 152, 160, 167, 160, 161, 169, 168, 161, 162, 170, 169, 162, 163, 171, 170, 163, 164, 172, 171, 164, 165, 173, 172, 165, 166, 174, 173, 166, 167, 175, 174, 167, 160, 168, 175, 168, 169, 177, 176, 169, 170, 178, 177, 170, 171, 179, 178, 171, 172, 180, 179, 172, 173, 181, 180, 173, 174, 182, 181, 174, 175, 183, 182, 175, 168, 176, 183, 176, 177, 185, 184, 177, 178, 186, 185, 178, 179, 187, 186, 179, 180, 188, 187, 180, 181, 189, 188, 181, 182, 190, 189, 182, 183, 191, 190, 183, 176, 184, 191, 184, 185, 193, 192, 185, 186, 194, 193, 186, 187, 195, 194, 187, 188, 196, 195, 188, 189, 197, 196, 189, 190, 198, 197, 190, 191, 199, 198, 191, 184, 192, 199, 192, 193, 201, 200, 193, 194, 202, 201, 194, 195, 203, 202, 195, 196, 204, 203, 196, 197, 205, 204, 197, 198, 206, 205, 198, 199, 207, 206, 199, 192, 200, 207, 200, 201, 209, 208, 201, 202, 210, 209, 202, 203, 211, 210, 203, 204, 212, 211, 204, 205, 213, 212, 205, 206, 214, 213, 206, 207, 215, 214, 207, 200, 208, 215, 208, 209, 217, 216, 209, 210, 218, 217, 210, 211, 219, 218, 211, 212, 220, 219, 212, 213, 221, 220, 213, 214, 222, 221, 214, 215, 223, 222, 215, 208, 216, 223, 216, 217, 225, 224, 217, 218, 226, 225, 218, 219, 227, 226, 219, 220, 228, 227, 220, 221, 229, 228, 221, 222, 230, 229, 222, 223, 231, 230, 223, 216, 224, 231, 224, 225, 233, 232, 225, 226, 234, 233, 226, 227, 235, 234, 227, 228, 236, 235, 228, 229, 237, 236, 229, 230, 238, 237, 230, 231, 239, 238, 231, 224, 232, 239, 232, 233, 241, 240, 233, 234, 242, 241, 234, 235, 243, 242, 235, 236, 244, 243, 236, 237, 245, 244, 237, 238, 246, 245, 238, 239, 247, 246, 239, 232, 240, 247, 240, 241, 249, 248, 241, 242, 250, 249, 242, 243, 251, 250, 243, 244, 252, 251, 244, 245, 253, 252, 245, 246, 254, 253, 246, 247, 255, 254, 247, 240, 248, 255, 248, 249, 257, 256, 249, 250, 258, 257, 250, 251, 259, 258, 251, 252, 260, 259, 252, 253, 261, 260, 253, 254, 262, 261, 254, 255, 263, 262, 255, 248, 256, 263, 256, 257, 265, 264, 257, 258, 266, 265, 258, 259, 267, 266, 259, 260, 268, 267, 260, 261, 269, 268, 261, 262, 270, 269, 262, 263, 271, 270, 263, 256, 264, 271, 264, 265, 273, 272, 265, 266, 274, 273, 266, 267, 275, 274, 267, 268, 276, 275, 268, 269, 277, 276, 269, 270, 278, 277, 270, 271, 279, 278, 271, 264, 272, 279, 272, 273, 281, 280, 273, 274, 282, 281, 274, 275, 283, 282, 275, 276, 284, 283, 276, 277, 285, 284, 277, 278, 286, 285, 278, 279, 287, 286, 279, 272, 280, 287, 280, 281, 289, 288, 281, 282, 290, 289, 282, 283, 291, 290, 283, 284, 292, 291, 284, 285, 293, 292, 285, 286, 294, 293, 286, 287, 295, 294, 287, 280, 288, 295, 288, 289, 297, 296, 289, 290, 298, 297, 290, 291, 299, 298, 291, 292, 300, 299, 292, 293, 301, 300, 293, 294, 302, 301, 294, 295, 303, 302, 295, 288, 296, 303, 296, 297, 305, 304, 297, 298, 306, 305, 298, 299, 307, 306, 299, 300, 308, 307, 300, 301, 309, 308, 301, 302, 310, 309, 302, 303, 311, 310, 303, 296, 304, 311, 304, 305, 313, 312, 305, 306, 314, 313, 306, 307, 315, 314, 307, 308, 316, 315, 308, 309, 317, 316, 309, 310, 318, 317, 310, 311, 319, 318, 311, 304, 312, 319, 312, 313, 321, 320, 313, 314, 322, 321, 314, 315, 323, 322, 315, 316, 324, 323, 316, 317, 325, 324, 317, 318, 326, 325, 318, 319, 327, 326, 319, 312, 320, 327, 320, 321, 329, 328, 321, 322, 330, 329, 322, 323, 331, 330, 323, 324, 332, 331, 324, 325, 333, 332, 325, 326, 334, 333, 326, 327, 335, 334, 327, 320, 328, 335, 328, 329, 337, 336, 329, 330, 338, 337, 330, 331, 339, 338, 331, 332, 340, 339, 332, 333, 341, 340, 333, 334, 342, 341, 334, 335, 343, 342, 335, 328, 336, 343, 336, 337, 345, 344, 337, 338, 346, 345, 338, 339, 347, 346, 339, 340, 348, 347, 340, 341, 349, 348, 341, 342, 350, 349, 342, 343, 351, 350, 343, 336, 344, 351, 344, 345, 353, 352, 345, 346, 354, 353, 346, 347, 355, 354, 347, 348, 356, 355, 348, 349, 357, 356, 349, 350, 358, 357, 350, 351, 359, 358, 351, 344, 352, 359, 352, 353, 361, 360, 353, 354, 362, 361, 354, 355, 363, 362, 355, 356, 364, 363, 356, 357, 365, 364, 357, 358, 366, 365, 358, 359, 367, 366, 359, 352, 360, 367, 360, 361, 369, 368, 361, 362, 370, 369, 362, 363, 371, 370, 363, 364, 372, 371, 364, 365, 373, 372, 365, 366, 374, 373, 366, 367, 375, 374, 367, 360, 368, 375, 368, 369, 377, 376, 369, 370, 378, 377, 370, 371, 379, 378, 371, 372, 380, 379, 372, 373, 381, 380, 373, 374, 382, 381, 374, 375, 383, 382, 375, 368, 376, 383, 376, 377, 385, 384, 377, 378, 386, 385, 378, 379, 387, 386, 379, 380, 388, 387, 380, 381, 389, 388, 381, 382, 390, 389, 382, 383, 391, 390, 383, 376, 384, 391]
+                rel material:binding = </World/Looks/metal>
+                point3f[] points = [(-0.4885, 0.37, 1.003), (-0.48923224, 0.37, 1.0012323), (-0.491, 0.37, 1.0005), (-0.49276778, 0.37, 1.0012323), (-0.4935, 0.37, 1.003), (-0.49276778, 0.37, 1.0047678), (-0.491, 0.37, 1.0055), (-0.48923224, 0.37, 1.0047678), (-0.4891117, 0.37933263, 1.003), (-0.48983765, 0.37923706, 1.0012323), (-0.4915903, 0.3790063, 1.0005), (-0.49334294, 0.37877557, 1.0012323), (-0.49406892, 0.37868, 1.003), (-0.49334294, 0.37877557, 1.0047678), (-0.4915903, 0.3790063, 1.0055), (-0.48983765, 0.37923706, 1.0047678), (-0.4909363, 0.38850555, 1.003), (-0.49164358, 0.38831604, 1.0012323), (-0.49335113, 0.3878585, 1.0005), (-0.49505866, 0.38740098, 1.0012323), (-0.49576592, 0.38721147, 1.003), (-0.49505866, 0.38740098, 1.0047678), (-0.49335113, 0.3878585, 1.0055), (-0.49164358, 0.38831604, 1.0047678), (-0.49394262, 0.39736187, 1.003), (-0.4946191, 0.39708164, 1.0012323), (-0.4962523, 0.39640516, 1.0005), (-0.49788553, 0.39572865, 1.0012323), (-0.498562, 0.39544845, 1.003), (-0.49788553, 0.39572865, 1.0047678), (-0.4962523, 0.39640516, 1.0055), (-0.4946191, 0.39708164, 1.0047678), (-0.49807918, 0.40575, 1.003), (-0.4987133, 0.40538388, 1.0012323), (-0.50024426, 0.4045, 1.0005), (-0.5017752, 0.40361613, 1.0012323), (-0.50240934, 0.40325, 1.003), (-0.5017752, 0.40361613, 1.0047678), (-0.50024426, 0.4045, 1.0055), (-0.4987133, 0.40538388, 1.0047678), (-0.5032752, 0.41352645, 1.003), (-0.5038562, 0.4130807, 1.0012323), (-0.5052586, 0.41200453, 1.0005), (-0.50666106, 0.4109284, 1.0012323), (-0.507242, 0.41048265, 1.003), (-0.50666106, 0.4109284, 1.0047678), (-0.5052586, 0.41200453, 1.0055), (-0.5038562, 0.4130807, 1.0047678), (-0.50944185, 0.42055812, 1.003), (-0.50995964, 0.42004037, 1.0012323), (-0.5112096, 0.41879037, 1.0005), (-0.51245964, 0.41754037, 1.0012323), (-0.5129774, 0.41702262, 1.003), (-0.51245964, 0.41754037, 1.0047678), (-0.5112096, 0.41879037, 1.0055), (-0.50995964, 0.42004037, 1.0047678), (-0.51647353, 0.42672476, 1.003), (-0.5169193, 0.42614385, 1.0012323), (-0.5179955, 0.4247414, 1.0005), (-0.51907164, 0.42333892, 1.0012323), (-0.51951736, 0.42275798, 1.003), (-0.51907164, 0.42333892, 1.0047678), (-0.5179955, 0.4247414, 1.0055), (-0.5169193, 0.42614385, 1.0047678), (-0.52425, 0.43192083, 1.003), (-0.5246161, 0.4312867, 1.0012323), (-0.5255, 0.42975575, 1.0005), (-0.5263839, 0.42822483, 1.0012323), (-0.52675, 0.4275907, 1.003), (-0.5263839, 0.42822483, 1.0047678), (-0.5255, 0.42975575, 1.0055), (-0.5246161, 0.4312867, 1.0047678), (-0.53263813, 0.4360574, 1.003), (-0.53291833, 0.4353809, 1.0012323), (-0.53359485, 0.43374768, 1.0005), (-0.53427136, 0.43211448, 1.0012323), (-0.53455156, 0.431438, 1.003), (-0.53427136, 0.43211448, 1.0047678), (-0.53359485, 0.43374768, 1.0055), (-0.53291833, 0.4353809, 1.0047678), (-0.5414944, 0.4390637, 1.003), (-0.541684, 0.4383564, 1.0012323), (-0.5421415, 0.43664888, 1.0005), (-0.542599, 0.43494135, 1.0012323), (-0.5427885, 0.43423405, 1.003), (-0.542599, 0.43494135, 1.0047678), (-0.5421415, 0.43664888, 1.0055), (-0.541684, 0.4383564, 1.0047678), (-0.5506674, 0.44088832, 1.003), (-0.55076295, 0.44016233, 1.0012323), (-0.5509937, 0.4384097, 1.0005), (-0.5512244, 0.43665704, 1.0012323), (-0.55132, 0.4359311, 1.003), (-0.5512244, 0.43665704, 1.0047678), (-0.5509937, 0.4384097, 1.0055), (-0.55076295, 0.44016233, 1.0047678), (-0.56, 0.4415, 1.003), (-0.56, 0.44076777, 1.0012323), (-0.56, 0.439, 1.0005), (-0.56, 0.43723223, 1.0012323), (-0.56, 0.4365, 1.003), (-0.56, 0.43723223, 1.0047678), (-0.56, 0.439, 1.0055), (-0.56, 0.44076777, 1.0047678), (-0.5693326, 0.44088832, 1.003), (-0.56923705, 0.44016233, 1.0012323), (-0.5690063, 0.4384097, 1.0005), (-0.5687756, 0.43665704, 1.0012323), (-0.56868, 0.4359311, 1.003), (-0.5687756, 0.43665704, 1.0047678), (-0.5690063, 0.4384097, 1.0055), (-0.56923705, 0.44016233, 1.0047678), (-0.5785056, 0.4390637, 1.003), (-0.57831603, 0.4383564, 1.0012323), (-0.5778585, 0.43664888, 1.0005), (-0.577401, 0.43494135, 1.0012323), (-0.57721144, 0.43423405, 1.003), (-0.577401, 0.43494135, 1.0047678), (-0.5778585, 0.43664888, 1.0055), (-0.57831603, 0.4383564, 1.0047678), (-0.5873619, 0.4360574, 1.003), (-0.5870817, 0.4353809, 1.0012323), (-0.58640516, 0.43374768, 1.0005), (-0.58572865, 0.43211448, 1.0012323), (-0.58544844, 0.431438, 1.003), (-0.58572865, 0.43211448, 1.0047678), (-0.58640516, 0.43374768, 1.0055), (-0.5870817, 0.4353809, 1.0047678), (-0.59575, 0.43192083, 1.003), (-0.5953839, 0.4312867, 1.0012323), (-0.5945, 0.42975575, 1.0005), (-0.5936161, 0.42822483, 1.0012323), (-0.59325, 0.4275907, 1.003), (-0.5936161, 0.42822483, 1.0047678), (-0.5945, 0.42975575, 1.0055), (-0.5953839, 0.4312867, 1.0047678), (-0.6035264, 0.42672476, 1.003), (-0.6030807, 0.42614385, 1.0012323), (-0.6020045, 0.4247414, 1.0005), (-0.60092837, 0.42333892, 1.0012323), (-0.60048264, 0.42275798, 1.003), (-0.60092837, 0.42333892, 1.0047678), (-0.6020045, 0.4247414, 1.0055), (-0.6030807, 0.42614385, 1.0047678), (-0.61055815, 0.42055812, 1.003), (-0.61004037, 0.42004037, 1.0012323), (-0.6087904, 0.41879037, 1.0005), (-0.60754037, 0.41754037, 1.0012323), (-0.6070226, 0.41702262, 1.003), (-0.60754037, 0.41754037, 1.0047678), (-0.6087904, 0.41879037, 1.0055), (-0.61004037, 0.42004037, 1.0047678), (-0.6167248, 0.41352645, 1.003), (-0.6161438, 0.4130807, 1.0012323), (-0.6147414, 0.41200453, 1.0005), (-0.6133389, 0.4109284, 1.0012323), (-0.612758, 0.41048265, 1.003), (-0.6133389, 0.4109284, 1.0047678), (-0.6147414, 0.41200453, 1.0055), (-0.6161438, 0.4130807, 1.0047678), (-0.6219208, 0.40575, 1.003), (-0.6212867, 0.40538388, 1.0012323), (-0.61975574, 0.4045, 1.0005), (-0.6182248, 0.40361613, 1.0012323), (-0.61759067, 0.40325, 1.003), (-0.6182248, 0.40361613, 1.0047678), (-0.61975574, 0.4045, 1.0055), (-0.6212867, 0.40538388, 1.0047678), (-0.6260574, 0.39736187, 1.003), (-0.6253809, 0.39708164, 1.0012323), (-0.6237477, 0.39640516, 1.0005), (-0.6221145, 0.39572865, 1.0012323), (-0.62143797, 0.39544845, 1.003), (-0.6221145, 0.39572865, 1.0047678), (-0.6237477, 0.39640516, 1.0055), (-0.6253809, 0.39708164, 1.0047678), (-0.6290637, 0.38850555, 1.003), (-0.6283564, 0.38831604, 1.0012323), (-0.6266489, 0.3878585, 1.0005), (-0.62494135, 0.38740098, 1.0012323), (-0.6242341, 0.38721147, 1.003), (-0.62494135, 0.38740098, 1.0047678), (-0.6266489, 0.3878585, 1.0055), (-0.6283564, 0.38831604, 1.0047678), (-0.6308883, 0.37933263, 1.003), (-0.63016236, 0.37923706, 1.0012323), (-0.6284097, 0.3790063, 1.0005), (-0.62665707, 0.37877557, 1.0012323), (-0.6259311, 0.37868, 1.003), (-0.62665707, 0.37877557, 1.0047678), (-0.6284097, 0.3790063, 1.0055), (-0.63016236, 0.37923706, 1.0047678), (-0.6315, 0.37, 1.003), (-0.63076776, 0.37, 1.0012323), (-0.629, 0.37, 1.0005), (-0.62723225, 0.37, 1.0012323), (-0.6265, 0.37, 1.003), (-0.62723225, 0.37, 1.0047678), (-0.629, 0.37, 1.0055), (-0.63076776, 0.37, 1.0047678), (-0.6308883, 0.36066738, 1.003), (-0.63016236, 0.36076295, 1.0012323), (-0.6284097, 0.36099368, 1.0005), (-0.62665707, 0.36122444, 1.0012323), (-0.6259311, 0.36132002, 1.003), (-0.62665707, 0.36122444, 1.0047678), (-0.6284097, 0.36099368, 1.0055), (-0.63016236, 0.36076295, 1.0047678), (-0.6290637, 0.35149443, 1.003), (-0.6283564, 0.35168394, 1.0012323), (-0.6266489, 0.3521415, 1.0005), (-0.62494135, 0.35259902, 1.0012323), (-0.6242341, 0.35278854, 1.003), (-0.62494135, 0.35259902, 1.0047678), (-0.6266489, 0.3521415, 1.0055), (-0.6283564, 0.35168394, 1.0047678), (-0.6260574, 0.34263813, 1.003), (-0.6253809, 0.34291834, 1.0012323), (-0.6237477, 0.34359485, 1.0005), (-0.6221145, 0.34427133, 1.0012323), (-0.62143797, 0.34455156, 1.003), (-0.6221145, 0.34427133, 1.0047678), (-0.6237477, 0.34359485, 1.0055), (-0.6253809, 0.34291834, 1.0047678), (-0.6219208, 0.33425, 1.003), (-0.6212867, 0.33461612, 1.0012323), (-0.61975574, 0.3355, 1.0005), (-0.6182248, 0.33638388, 1.0012323), (-0.61759067, 0.33675, 1.003), (-0.6182248, 0.33638388, 1.0047678), (-0.61975574, 0.3355, 1.0055), (-0.6212867, 0.33461612, 1.0047678), (-0.6167248, 0.32647356, 1.003), (-0.6161438, 0.32691932, 1.0012323), (-0.6147414, 0.32799545, 1.0005), (-0.6133389, 0.3290716, 1.0012323), (-0.612758, 0.32951736, 1.003), (-0.6133389, 0.3290716, 1.0047678), (-0.6147414, 0.32799545, 1.0055), (-0.6161438, 0.32691932, 1.0047678), (-0.61055815, 0.31944185, 1.003), (-0.61004037, 0.31995964, 1.0012323), (-0.6087904, 0.32120964, 1.0005), (-0.60754037, 0.32245964, 1.0012323), (-0.6070226, 0.3229774, 1.003), (-0.60754037, 0.32245964, 1.0047678), (-0.6087904, 0.32120964, 1.0055), (-0.61004037, 0.31995964, 1.0047678), (-0.6035264, 0.31327525, 1.003), (-0.6030807, 0.31385615, 1.0012323), (-0.6020045, 0.31525862, 1.0005), (-0.60092837, 0.3166611, 1.0012323), (-0.60048264, 0.317242, 1.003), (-0.60092837, 0.3166611, 1.0047678), (-0.6020045, 0.31525862, 1.0055), (-0.6030807, 0.31385615, 1.0047678), (-0.59575, 0.30807918, 1.003), (-0.5953839, 0.30871332, 1.0012323), (-0.5945, 0.31024423, 1.0005), (-0.5936161, 0.31177518, 1.0012323), (-0.59325, 0.3124093, 1.003), (-0.5936161, 0.31177518, 1.0047678), (-0.5945, 0.31024423, 1.0055), (-0.5953839, 0.30871332, 1.0047678), (-0.5873619, 0.30394262, 1.003), (-0.5870817, 0.3046191, 1.0012323), (-0.58640516, 0.3062523, 1.0005), (-0.58572865, 0.30788553, 1.0012323), (-0.58544844, 0.308562, 1.003), (-0.58572865, 0.30788553, 1.0047678), (-0.58640516, 0.3062523, 1.0055), (-0.5870817, 0.3046191, 1.0047678), (-0.5785056, 0.3009363, 1.003), (-0.57831603, 0.30164358, 1.0012323), (-0.5778585, 0.3033511, 1.0005), (-0.577401, 0.30505866, 1.0012323), (-0.57721144, 0.30576593, 1.003), (-0.577401, 0.30505866, 1.0047678), (-0.5778585, 0.3033511, 1.0055), (-0.57831603, 0.30164358, 1.0047678), (-0.5693326, 0.2991117, 1.003), (-0.56923705, 0.29983765, 1.0012323), (-0.5690063, 0.3015903, 1.0005), (-0.5687756, 0.30334294, 1.0012323), (-0.56868, 0.30406892, 1.003), (-0.5687756, 0.30334294, 1.0047678), (-0.5690063, 0.3015903, 1.0055), (-0.56923705, 0.29983765, 1.0047678), (-0.56, 0.2985, 1.003), (-0.56, 0.29923224, 1.0012323), (-0.56, 0.301, 1.0005), (-0.56, 0.30276775, 1.0012323), (-0.56, 0.3035, 1.003), (-0.56, 0.30276775, 1.0047678), (-0.56, 0.301, 1.0055), (-0.56, 0.29923224, 1.0047678), (-0.5506674, 0.2991117, 1.003), (-0.55076295, 0.29983765, 1.0012323), (-0.5509937, 0.3015903, 1.0005), (-0.5512244, 0.30334294, 1.0012323), (-0.55132, 0.30406892, 1.003), (-0.5512244, 0.30334294, 1.0047678), (-0.5509937, 0.3015903, 1.0055), (-0.55076295, 0.29983765, 1.0047678), (-0.5414944, 0.3009363, 1.003), (-0.541684, 0.30164358, 1.0012323), (-0.5421415, 0.3033511, 1.0005), (-0.542599, 0.30505866, 1.0012323), (-0.5427885, 0.30576593, 1.003), (-0.542599, 0.30505866, 1.0047678), (-0.5421415, 0.3033511, 1.0055), (-0.541684, 0.30164358, 1.0047678), (-0.53263813, 0.30394262, 1.003), (-0.53291833, 0.3046191, 1.0012323), (-0.53359485, 0.3062523, 1.0005), (-0.53427136, 0.30788553, 1.0012323), (-0.53455156, 0.308562, 1.003), (-0.53427136, 0.30788553, 1.0047678), (-0.53359485, 0.3062523, 1.0055), (-0.53291833, 0.3046191, 1.0047678), (-0.52425, 0.30807918, 1.003), (-0.5246161, 0.30871332, 1.0012323), (-0.5255, 0.31024423, 1.0005), (-0.5263839, 0.31177518, 1.0012323), (-0.52675, 0.3124093, 1.003), (-0.5263839, 0.31177518, 1.0047678), (-0.5255, 0.31024423, 1.0055), (-0.5246161, 0.30871332, 1.0047678), (-0.51647353, 0.31327525, 1.003), (-0.5169193, 0.31385615, 1.0012323), (-0.5179955, 0.31525862, 1.0005), (-0.51907164, 0.3166611, 1.0012323), (-0.51951736, 0.317242, 1.003), (-0.51907164, 0.3166611, 1.0047678), (-0.5179955, 0.31525862, 1.0055), (-0.5169193, 0.31385615, 1.0047678), (-0.50944185, 0.31944185, 1.003), (-0.50995964, 0.31995964, 1.0012323), (-0.5112096, 0.32120964, 1.0005), (-0.51245964, 0.32245964, 1.0012323), (-0.5129774, 0.3229774, 1.003), (-0.51245964, 0.32245964, 1.0047678), (-0.5112096, 0.32120964, 1.0055), (-0.50995964, 0.31995964, 1.0047678), (-0.5032752, 0.32647356, 1.003), (-0.5038562, 0.32691932, 1.0012323), (-0.5052586, 0.32799545, 1.0005), (-0.50666106, 0.3290716, 1.0012323), (-0.507242, 0.32951736, 1.003), (-0.50666106, 0.3290716, 1.0047678), (-0.5052586, 0.32799545, 1.0055), (-0.5038562, 0.32691932, 1.0047678), (-0.49807918, 0.33425, 1.003), (-0.4987133, 0.33461612, 1.0012323), (-0.50024426, 0.3355, 1.0005), (-0.5017752, 0.33638388, 1.0012323), (-0.50240934, 0.33675, 1.003), (-0.5017752, 0.33638388, 1.0047678), (-0.50024426, 0.3355, 1.0055), (-0.4987133, 0.33461612, 1.0047678), (-0.49394262, 0.34263813, 1.003), (-0.4946191, 0.34291834, 1.0012323), (-0.4962523, 0.34359485, 1.0005), (-0.49788553, 0.34427133, 1.0012323), (-0.498562, 0.34455156, 1.003), (-0.49788553, 0.34427133, 1.0047678), (-0.4962523, 0.34359485, 1.0055), (-0.4946191, 0.34291834, 1.0047678), (-0.4909363, 0.35149443, 1.003), (-0.49164358, 0.35168394, 1.0012323), (-0.49335113, 0.3521415, 1.0005), (-0.49505866, 0.35259902, 1.0012323), (-0.49576592, 0.35278854, 1.003), (-0.49505866, 0.35259902, 1.0047678), (-0.49335113, 0.3521415, 1.0055), (-0.49164358, 0.35168394, 1.0047678), (-0.4891117, 0.36066738, 1.003), (-0.48983765, 0.36076295, 1.0012323), (-0.4915903, 0.36099368, 1.0005), (-0.49334294, 0.36122444, 1.0012323), (-0.49406892, 0.36132002, 1.003), (-0.49334294, 0.36122444, 1.0047678), (-0.4915903, 0.36099368, 1.0055), (-0.48983765, 0.36076295, 1.0047678), (-0.4885, 0.37, 1.003), (-0.48923224, 0.37, 1.0012323), (-0.491, 0.37, 1.0005), (-0.49276778, 0.37, 1.0012323), (-0.4935, 0.37, 1.003), (-0.49276778, 0.37, 1.0047678), (-0.491, 0.37, 1.0055), (-0.48923224, 0.37, 1.0047678)]
+                uniform token subdivisionScheme = "none"
+            }
+
+            def Cylinder "Branch2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.17135927170713589
+                rel material:binding = </World/Looks/metal>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                double radius = 0.009
+                quatf xformOp:orient = (0.8180679, -0.07133506, 0.5706805, 0)
+                double3 xformOp:translate = (-0.32, 0.37, 1.069)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "CupPad2" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.01
+                rel material:binding = </World/Looks/wood>
+                rel material:binding:physics = </World/Looks/Contact>
+                custom float physxCollision:contactOffset = 0.002
+                custom float physxCollision:restOffset = 0
+                color3f[] primvars:displayColor = [(0.58, 0.38, 0.22)]
+                double radius = 0.07
+                double3 xformOp:translate = (-0.24, 0.38, 1.1050000000000002)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "CupRim2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                float3[] extent = [(-0.3115, 0.3085, 1.1105), (-0.1685, 0.4515, 1.1155)]
+                int[] faceVertexCounts = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+                int[] faceVertexIndices = [0, 1, 9, 8, 1, 2, 10, 9, 2, 3, 11, 10, 3, 4, 12, 11, 4, 5, 13, 12, 5, 6, 14, 13, 6, 7, 15, 14, 7, 0, 8, 15, 8, 9, 17, 16, 9, 10, 18, 17, 10, 11, 19, 18, 11, 12, 20, 19, 12, 13, 21, 20, 13, 14, 22, 21, 14, 15, 23, 22, 15, 8, 16, 23, 16, 17, 25, 24, 17, 18, 26, 25, 18, 19, 27, 26, 19, 20, 28, 27, 20, 21, 29, 28, 21, 22, 30, 29, 22, 23, 31, 30, 23, 16, 24, 31, 24, 25, 33, 32, 25, 26, 34, 33, 26, 27, 35, 34, 27, 28, 36, 35, 28, 29, 37, 36, 29, 30, 38, 37, 30, 31, 39, 38, 31, 24, 32, 39, 32, 33, 41, 40, 33, 34, 42, 41, 34, 35, 43, 42, 35, 36, 44, 43, 36, 37, 45, 44, 37, 38, 46, 45, 38, 39, 47, 46, 39, 32, 40, 47, 40, 41, 49, 48, 41, 42, 50, 49, 42, 43, 51, 50, 43, 44, 52, 51, 44, 45, 53, 52, 45, 46, 54, 53, 46, 47, 55, 54, 47, 40, 48, 55, 48, 49, 57, 56, 49, 50, 58, 57, 50, 51, 59, 58, 51, 52, 60, 59, 52, 53, 61, 60, 53, 54, 62, 61, 54, 55, 63, 62, 55, 48, 56, 63, 56, 57, 65, 64, 57, 58, 66, 65, 58, 59, 67, 66, 59, 60, 68, 67, 60, 61, 69, 68, 61, 62, 70, 69, 62, 63, 71, 70, 63, 56, 64, 71, 64, 65, 73, 72, 65, 66, 74, 73, 66, 67, 75, 74, 67, 68, 76, 75, 68, 69, 77, 76, 69, 70, 78, 77, 70, 71, 79, 78, 71, 64, 72, 79, 72, 73, 81, 80, 73, 74, 82, 81, 74, 75, 83, 82, 75, 76, 84, 83, 76, 77, 85, 84, 77, 78, 86, 85, 78, 79, 87, 86, 79, 72, 80, 87, 80, 81, 89, 88, 81, 82, 90, 89, 82, 83, 91, 90, 83, 84, 92, 91, 84, 85, 93, 92, 85, 86, 94, 93, 86, 87, 95, 94, 87, 80, 88, 95, 88, 89, 97, 96, 89, 90, 98, 97, 90, 91, 99, 98, 91, 92, 100, 99, 92, 93, 101, 100, 93, 94, 102, 101, 94, 95, 103, 102, 95, 88, 96, 103, 96, 97, 105, 104, 97, 98, 106, 105, 98, 99, 107, 106, 99, 100, 108, 107, 100, 101, 109, 108, 101, 102, 110, 109, 102, 103, 111, 110, 103, 96, 104, 111, 104, 105, 113, 112, 105, 106, 114, 113, 106, 107, 115, 114, 107, 108, 116, 115, 108, 109, 117, 116, 109, 110, 118, 117, 110, 111, 119, 118, 111, 104, 112, 119, 112, 113, 121, 120, 113, 114, 122, 121, 114, 115, 123, 122, 115, 116, 124, 123, 116, 117, 125, 124, 117, 118, 126, 125, 118, 119, 127, 126, 119, 112, 120, 127, 120, 121, 129, 128, 121, 122, 130, 129, 122, 123, 131, 130, 123, 124, 132, 131, 124, 125, 133, 132, 125, 126, 134, 133, 126, 127, 135, 134, 127, 120, 128, 135, 128, 129, 137, 136, 129, 130, 138, 137, 130, 131, 139, 138, 131, 132, 140, 139, 132, 133, 141, 140, 133, 134, 142, 141, 134, 135, 143, 142, 135, 128, 136, 143, 136, 137, 145, 144, 137, 138, 146, 145, 138, 139, 147, 146, 139, 140, 148, 147, 140, 141, 149, 148, 141, 142, 150, 149, 142, 143, 151, 150, 143, 136, 144, 151, 144, 145, 153, 152, 145, 146, 154, 153, 146, 147, 155, 154, 147, 148, 156, 155, 148, 149, 157, 156, 149, 150, 158, 157, 150, 151, 159, 158, 151, 144, 152, 159, 152, 153, 161, 160, 153, 154, 162, 161, 154, 155, 163, 162, 155, 156, 164, 163, 156, 157, 165, 164, 157, 158, 166, 165, 158, 159, 167, 166, 159, 152, 160, 167, 160, 161, 169, 168, 161, 162, 170, 169, 162, 163, 171, 170, 163, 164, 172, 171, 164, 165, 173, 172, 165, 166, 174, 173, 166, 167, 175, 174, 167, 160, 168, 175, 168, 169, 177, 176, 169, 170, 178, 177, 170, 171, 179, 178, 171, 172, 180, 179, 172, 173, 181, 180, 173, 174, 182, 181, 174, 175, 183, 182, 175, 168, 176, 183, 176, 177, 185, 184, 177, 178, 186, 185, 178, 179, 187, 186, 179, 180, 188, 187, 180, 181, 189, 188, 181, 182, 190, 189, 182, 183, 191, 190, 183, 176, 184, 191, 184, 185, 193, 192, 185, 186, 194, 193, 186, 187, 195, 194, 187, 188, 196, 195, 188, 189, 197, 196, 189, 190, 198, 197, 190, 191, 199, 198, 191, 184, 192, 199, 192, 193, 201, 200, 193, 194, 202, 201, 194, 195, 203, 202, 195, 196, 204, 203, 196, 197, 205, 204, 197, 198, 206, 205, 198, 199, 207, 206, 199, 192, 200, 207, 200, 201, 209, 208, 201, 202, 210, 209, 202, 203, 211, 210, 203, 204, 212, 211, 204, 205, 213, 212, 205, 206, 214, 213, 206, 207, 215, 214, 207, 200, 208, 215, 208, 209, 217, 216, 209, 210, 218, 217, 210, 211, 219, 218, 211, 212, 220, 219, 212, 213, 221, 220, 213, 214, 222, 221, 214, 215, 223, 222, 215, 208, 216, 223, 216, 217, 225, 224, 217, 218, 226, 225, 218, 219, 227, 226, 219, 220, 228, 227, 220, 221, 229, 228, 221, 222, 230, 229, 222, 223, 231, 230, 223, 216, 224, 231, 224, 225, 233, 232, 225, 226, 234, 233, 226, 227, 235, 234, 227, 228, 236, 235, 228, 229, 237, 236, 229, 230, 238, 237, 230, 231, 239, 238, 231, 224, 232, 239, 232, 233, 241, 240, 233, 234, 242, 241, 234, 235, 243, 242, 235, 236, 244, 243, 236, 237, 245, 244, 237, 238, 246, 245, 238, 239, 247, 246, 239, 232, 240, 247, 240, 241, 249, 248, 241, 242, 250, 249, 242, 243, 251, 250, 243, 244, 252, 251, 244, 245, 253, 252, 245, 246, 254, 253, 246, 247, 255, 254, 247, 240, 248, 255, 248, 249, 257, 256, 249, 250, 258, 257, 250, 251, 259, 258, 251, 252, 260, 259, 252, 253, 261, 260, 253, 254, 262, 261, 254, 255, 263, 262, 255, 248, 256, 263, 256, 257, 265, 264, 257, 258, 266, 265, 258, 259, 267, 266, 259, 260, 268, 267, 260, 261, 269, 268, 261, 262, 270, 269, 262, 263, 271, 270, 263, 256, 264, 271, 264, 265, 273, 272, 265, 266, 274, 273, 266, 267, 275, 274, 267, 268, 276, 275, 268, 269, 277, 276, 269, 270, 278, 277, 270, 271, 279, 278, 271, 264, 272, 279, 272, 273, 281, 280, 273, 274, 282, 281, 274, 275, 283, 282, 275, 276, 284, 283, 276, 277, 285, 284, 277, 278, 286, 285, 278, 279, 287, 286, 279, 272, 280, 287, 280, 281, 289, 288, 281, 282, 290, 289, 282, 283, 291, 290, 283, 284, 292, 291, 284, 285, 293, 292, 285, 286, 294, 293, 286, 287, 295, 294, 287, 280, 288, 295, 288, 289, 297, 296, 289, 290, 298, 297, 290, 291, 299, 298, 291, 292, 300, 299, 292, 293, 301, 300, 293, 294, 302, 301, 294, 295, 303, 302, 295, 288, 296, 303, 296, 297, 305, 304, 297, 298, 306, 305, 298, 299, 307, 306, 299, 300, 308, 307, 300, 301, 309, 308, 301, 302, 310, 309, 302, 303, 311, 310, 303, 296, 304, 311, 304, 305, 313, 312, 305, 306, 314, 313, 306, 307, 315, 314, 307, 308, 316, 315, 308, 309, 317, 316, 309, 310, 318, 317, 310, 311, 319, 318, 311, 304, 312, 319, 312, 313, 321, 320, 313, 314, 322, 321, 314, 315, 323, 322, 315, 316, 324, 323, 316, 317, 325, 324, 317, 318, 326, 325, 318, 319, 327, 326, 319, 312, 320, 327, 320, 321, 329, 328, 321, 322, 330, 329, 322, 323, 331, 330, 323, 324, 332, 331, 324, 325, 333, 332, 325, 326, 334, 333, 326, 327, 335, 334, 327, 320, 328, 335, 328, 329, 337, 336, 329, 330, 338, 337, 330, 331, 339, 338, 331, 332, 340, 339, 332, 333, 341, 340, 333, 334, 342, 341, 334, 335, 343, 342, 335, 328, 336, 343, 336, 337, 345, 344, 337, 338, 346, 345, 338, 339, 347, 346, 339, 340, 348, 347, 340, 341, 349, 348, 341, 342, 350, 349, 342, 343, 351, 350, 343, 336, 344, 351, 344, 345, 353, 352, 345, 346, 354, 353, 346, 347, 355, 354, 347, 348, 356, 355, 348, 349, 357, 356, 349, 350, 358, 357, 350, 351, 359, 358, 351, 344, 352, 359, 352, 353, 361, 360, 353, 354, 362, 361, 354, 355, 363, 362, 355, 356, 364, 363, 356, 357, 365, 364, 357, 358, 366, 365, 358, 359, 367, 366, 359, 352, 360, 367, 360, 361, 369, 368, 361, 362, 370, 369, 362, 363, 371, 370, 363, 364, 372, 371, 364, 365, 373, 372, 365, 366, 374, 373, 366, 367, 375, 374, 367, 360, 368, 375, 368, 369, 377, 376, 369, 370, 378, 377, 370, 371, 379, 378, 371, 372, 380, 379, 372, 373, 381, 380, 373, 374, 382, 381, 374, 375, 383, 382, 375, 368, 376, 383, 376, 377, 385, 384, 377, 378, 386, 385, 378, 379, 387, 386, 379, 380, 388, 387, 380, 381, 389, 388, 381, 382, 390, 389, 382, 383, 391, 390, 383, 376, 384, 391]
+                rel material:binding = </World/Looks/metal>
+                point3f[] points = [(-0.1685, 0.38, 1.113), (-0.16923223, 0.38, 1.1112323), (-0.171, 0.38, 1.1105), (-0.17276777, 0.38, 1.1112323), (-0.1735, 0.38, 1.113), (-0.17276777, 0.38, 1.1147678), (-0.171, 0.38, 1.1155), (-0.16923223, 0.38, 1.1147678), (-0.1691117, 0.38933262, 1.113), (-0.16983767, 0.38923705, 1.1112323), (-0.1715903, 0.38900632, 1.1105), (-0.17334294, 0.38877556, 1.1112323), (-0.17406891, 0.38867998, 1.113), (-0.17334294, 0.38877556, 1.1147678), (-0.1715903, 0.38900632, 1.1155), (-0.16983767, 0.38923705, 1.1147678), (-0.1709363, 0.39850557, 1.113), (-0.17164358, 0.39831606, 1.1112323), (-0.17335112, 0.3978585, 1.1105), (-0.17505865, 0.39740098, 1.1112323), (-0.17576593, 0.39721146, 1.113), (-0.17505865, 0.39740098, 1.1147678), (-0.17335112, 0.3978585, 1.1155), (-0.17164358, 0.39831606, 1.1147678), (-0.17394261, 0.40736187, 1.113), (-0.17461911, 0.40708166, 1.1112323), (-0.1762523, 0.40640515, 1.1105), (-0.17788552, 0.40572867, 1.1112323), (-0.17856202, 0.40544844, 1.113), (-0.17788552, 0.40572867, 1.1147678), (-0.1762523, 0.40640515, 1.1155), (-0.17461911, 0.40708166, 1.1147678), (-0.17807919, 0.41575, 1.113), (-0.17871332, 0.41538388, 1.1112323), (-0.18024425, 0.4145, 1.1105), (-0.18177518, 0.41361612, 1.1112323), (-0.18240932, 0.41325, 1.113), (-0.18177518, 0.41361612, 1.1147678), (-0.18024425, 0.4145, 1.1155), (-0.17871332, 0.41538388, 1.1147678), (-0.18327524, 0.42352644, 1.113), (-0.18385616, 0.42308068, 1.1112323), (-0.18525863, 0.42200455, 1.1105), (-0.18666108, 0.4209284, 1.1112323), (-0.187242, 0.42048264, 1.113), (-0.18666108, 0.4209284, 1.1147678), (-0.18525863, 0.42200455, 1.1155), (-0.18385616, 0.42308068, 1.1147678), (-0.18944186, 0.43055815, 1.113), (-0.18995963, 0.43004036, 1.1112323), (-0.19120963, 0.42879036, 1.1105), (-0.19245963, 0.42754036, 1.1112323), (-0.1929774, 0.4270226, 1.113), (-0.19245963, 0.42754036, 1.1147678), (-0.19120963, 0.42879036, 1.1155), (-0.18995963, 0.43004036, 1.1147678), (-0.19647355, 0.43672475, 1.113), (-0.1969193, 0.43614385, 1.1112323), (-0.19799545, 0.43474138, 1.1105), (-0.19907162, 0.4333389, 1.1112323), (-0.19951737, 0.432758, 1.113), (-0.19907162, 0.4333389, 1.1147678), (-0.19799545, 0.43474138, 1.1155), (-0.1969193, 0.43614385, 1.1147678), (-0.20425, 0.44192082, 1.113), (-0.20461611, 0.44128668, 1.1112323), (-0.2055, 0.43975577, 1.1105), (-0.20638388, 0.43822482, 1.1112323), (-0.20675, 0.4375907, 1.113), (-0.20638388, 0.43822482, 1.1147678), (-0.2055, 0.43975577, 1.1155), (-0.20461611, 0.44128668, 1.1147678), (-0.21263814, 0.44605738, 1.113), (-0.21291834, 0.4453809, 1.1112323), (-0.21359484, 0.4437477, 1.1105), (-0.21427134, 0.44211447, 1.1112323), (-0.21455155, 0.441438, 1.113), (-0.21427134, 0.44211447, 1.1147678), (-0.21359484, 0.4437477, 1.1155), (-0.21291834, 0.4453809, 1.1147678), (-0.22149444, 0.4490637, 1.113), (-0.22168395, 0.44835642, 1.1112323), (-0.22214149, 0.4466489, 1.1105), (-0.22259901, 0.44494134, 1.1112323), (-0.22278853, 0.44423407, 1.113), (-0.22259901, 0.44494134, 1.1147678), (-0.22214149, 0.4466489, 1.1155), (-0.22168395, 0.44835642, 1.1147678), (-0.23066738, 0.4508883, 1.113), (-0.23076296, 0.45016235, 1.1112323), (-0.23099369, 0.4484097, 1.1105), (-0.23122443, 0.44665706, 1.1112323), (-0.23132001, 0.44593108, 1.113), (-0.23122443, 0.44665706, 1.1147678), (-0.23099369, 0.4484097, 1.1155), (-0.23076296, 0.45016235, 1.1147678), (-0.24, 0.4515, 1.113), (-0.24, 0.45076776, 1.1112323), (-0.24, 0.449, 1.1105), (-0.24, 0.44723225, 1.1112323), (-0.24, 0.4465, 1.113), (-0.24, 0.44723225, 1.1147678), (-0.24, 0.449, 1.1155), (-0.24, 0.45076776, 1.1147678), (-0.24933262, 0.4508883, 1.113), (-0.24923705, 0.45016235, 1.1112323), (-0.2490063, 0.4484097, 1.1105), (-0.24877557, 0.44665706, 1.1112323), (-0.24868, 0.44593108, 1.113), (-0.24877557, 0.44665706, 1.1147678), (-0.2490063, 0.4484097, 1.1155), (-0.24923705, 0.45016235, 1.1147678), (-0.25850555, 0.4490637, 1.113), (-0.25831604, 0.44835642, 1.1112323), (-0.2578585, 0.4466489, 1.1105), (-0.257401, 0.44494134, 1.1112323), (-0.25721148, 0.44423407, 1.113), (-0.257401, 0.44494134, 1.1147678), (-0.2578585, 0.4466489, 1.1155), (-0.25831604, 0.44835642, 1.1147678), (-0.26736188, 0.44605738, 1.113), (-0.26708165, 0.4453809, 1.1112323), (-0.26640517, 0.4437477, 1.1105), (-0.26572865, 0.44211447, 1.1112323), (-0.26544845, 0.441438, 1.113), (-0.26572865, 0.44211447, 1.1147678), (-0.26640517, 0.4437477, 1.1155), (-0.26708165, 0.4453809, 1.1147678), (-0.27575, 0.44192082, 1.113), (-0.2753839, 0.44128668, 1.1112323), (-0.2745, 0.43975577, 1.1105), (-0.2736161, 0.43822482, 1.1112323), (-0.27325, 0.4375907, 1.113), (-0.2736161, 0.43822482, 1.1147678), (-0.2745, 0.43975577, 1.1155), (-0.2753839, 0.44128668, 1.1147678), (-0.28352645, 0.43672475, 1.113), (-0.2830807, 0.43614385, 1.1112323), (-0.28200454, 0.43474138, 1.1105), (-0.2809284, 0.4333389, 1.1112323), (-0.28048265, 0.432758, 1.113), (-0.2809284, 0.4333389, 1.1147678), (-0.28200454, 0.43474138, 1.1155), (-0.2830807, 0.43614385, 1.1147678), (-0.29055813, 0.43055815, 1.113), (-0.29004037, 0.43004036, 1.1112323), (-0.28879037, 0.42879036, 1.1105), (-0.28754038, 0.42754036, 1.1112323), (-0.2870226, 0.4270226, 1.113), (-0.28754038, 0.42754036, 1.1147678), (-0.28879037, 0.42879036, 1.1155), (-0.29004037, 0.43004036, 1.1147678), (-0.29672477, 0.42352644, 1.113), (-0.29614383, 0.42308068, 1.1112323), (-0.2947414, 0.42200455, 1.1105), (-0.29333892, 0.4209284, 1.1112323), (-0.292758, 0.42048264, 1.113), (-0.29333892, 0.4209284, 1.1147678), (-0.2947414, 0.42200455, 1.1155), (-0.29614383, 0.42308068, 1.1147678), (-0.30192083, 0.41575, 1.113), (-0.3012867, 0.41538388, 1.1112323), (-0.29975575, 0.4145, 1.1105), (-0.29822484, 0.41361612, 1.1112323), (-0.2975907, 0.41325, 1.113), (-0.29822484, 0.41361612, 1.1147678), (-0.29975575, 0.4145, 1.1155), (-0.3012867, 0.41538388, 1.1147678), (-0.3060574, 0.40736187, 1.113), (-0.30538088, 0.40708166, 1.1112323), (-0.30374768, 0.40640515, 1.1105), (-0.3021145, 0.40572867, 1.1112323), (-0.301438, 0.40544844, 1.113), (-0.3021145, 0.40572867, 1.1147678), (-0.30374768, 0.40640515, 1.1155), (-0.30538088, 0.40708166, 1.1147678), (-0.3090637, 0.39850557, 1.113), (-0.3083564, 0.39831606, 1.1112323), (-0.30664888, 0.3978585, 1.1105), (-0.30494136, 0.39740098, 1.1112323), (-0.30423406, 0.39721146, 1.113), (-0.30494136, 0.39740098, 1.1147678), (-0.30664888, 0.3978585, 1.1155), (-0.3083564, 0.39831606, 1.1147678), (-0.31088832, 0.38933262, 1.113), (-0.31016234, 0.38923705, 1.1112323), (-0.3084097, 0.38900632, 1.1105), (-0.30665705, 0.38877556, 1.1112323), (-0.3059311, 0.38867998, 1.113), (-0.30665705, 0.38877556, 1.1147678), (-0.3084097, 0.38900632, 1.1155), (-0.31016234, 0.38923705, 1.1147678), (-0.3115, 0.38, 1.113), (-0.31076777, 0.38, 1.1112323), (-0.309, 0.38, 1.1105), (-0.30723223, 0.38, 1.1112323), (-0.3065, 0.38, 1.113), (-0.30723223, 0.38, 1.1147678), (-0.309, 0.38, 1.1155), (-0.31076777, 0.38, 1.1147678), (-0.31088832, 0.37066737, 1.113), (-0.31016234, 0.37076294, 1.1112323), (-0.3084097, 0.3709937, 1.1105), (-0.30665705, 0.37122443, 1.1112323), (-0.3059311, 0.37132, 1.113), (-0.30665705, 0.37122443, 1.1147678), (-0.3084097, 0.3709937, 1.1155), (-0.31016234, 0.37076294, 1.1147678), (-0.3090637, 0.36149445, 1.113), (-0.3083564, 0.36168396, 1.1112323), (-0.30664888, 0.3621415, 1.1105), (-0.30494136, 0.36259902, 1.1112323), (-0.30423406, 0.36278853, 1.113), (-0.30494136, 0.36259902, 1.1147678), (-0.30664888, 0.3621415, 1.1155), (-0.3083564, 0.36168396, 1.1147678), (-0.3060574, 0.35263813, 1.113), (-0.30538088, 0.35291836, 1.1112323), (-0.30374768, 0.35359484, 1.1105), (-0.3021145, 0.35427135, 1.1112323), (-0.301438, 0.35455155, 1.113), (-0.3021145, 0.35427135, 1.1147678), (-0.30374768, 0.35359484, 1.1155), (-0.30538088, 0.35291836, 1.1147678), (-0.30192083, 0.34425, 1.113), (-0.3012867, 0.34461612, 1.1112323), (-0.29975575, 0.3455, 1.1105), (-0.29822484, 0.34638387, 1.1112323), (-0.2975907, 0.34675, 1.113), (-0.29822484, 0.34638387, 1.1147678), (-0.29975575, 0.3455, 1.1155), (-0.3012867, 0.34461612, 1.1147678), (-0.29672477, 0.33647355, 1.113), (-0.29614383, 0.3369193, 1.1112323), (-0.2947414, 0.33799547, 1.1105), (-0.29333892, 0.3390716, 1.1112323), (-0.292758, 0.33951735, 1.113), (-0.29333892, 0.3390716, 1.1147678), (-0.2947414, 0.33799547, 1.1155), (-0.29614383, 0.3369193, 1.1147678), (-0.29055813, 0.32944188, 1.113), (-0.29004037, 0.32995963, 1.1112323), (-0.28879037, 0.33120963, 1.1105), (-0.28754038, 0.33245963, 1.1112323), (-0.2870226, 0.33297738, 1.113), (-0.28754038, 0.33245963, 1.1147678), (-0.28879037, 0.33120963, 1.1155), (-0.29004037, 0.32995963, 1.1147678), (-0.28352645, 0.32327524, 1.113), (-0.2830807, 0.32385615, 1.1112323), (-0.28200454, 0.3252586, 1.1105), (-0.2809284, 0.32666108, 1.1112323), (-0.28048265, 0.32724202, 1.113), (-0.2809284, 0.32666108, 1.1147678), (-0.28200454, 0.3252586, 1.1155), (-0.2830807, 0.32385615, 1.1147678), (-0.27575, 0.31807917, 1.113), (-0.2753839, 0.3187133, 1.1112323), (-0.2745, 0.32024425, 1.1105), (-0.2736161, 0.32177517, 1.1112323), (-0.27325, 0.3224093, 1.113), (-0.2736161, 0.32177517, 1.1147678), (-0.2745, 0.32024425, 1.1155), (-0.2753839, 0.3187133, 1.1147678), (-0.26736188, 0.3139426, 1.113), (-0.26708165, 0.3146191, 1.1112323), (-0.26640517, 0.31625232, 1.1105), (-0.26572865, 0.31788552, 1.1112323), (-0.26544845, 0.318562, 1.113), (-0.26572865, 0.31788552, 1.1147678), (-0.26640517, 0.31625232, 1.1155), (-0.26708165, 0.3146191, 1.1147678), (-0.25850555, 0.3109363, 1.113), (-0.25831604, 0.3116436, 1.1112323), (-0.2578585, 0.31335112, 1.1105), (-0.257401, 0.31505865, 1.1112323), (-0.25721148, 0.31576595, 1.113), (-0.257401, 0.31505865, 1.1147678), (-0.2578585, 0.31335112, 1.1155), (-0.25831604, 0.3116436, 1.1147678), (-0.24933262, 0.30911168, 1.113), (-0.24923705, 0.30983767, 1.1112323), (-0.2490063, 0.3115903, 1.1105), (-0.24877557, 0.31334296, 1.1112323), (-0.24868, 0.3140689, 1.113), (-0.24877557, 0.31334296, 1.1147678), (-0.2490063, 0.3115903, 1.1155), (-0.24923705, 0.30983767, 1.1147678), (-0.24, 0.3085, 1.113), (-0.24, 0.30923223, 1.1112323), (-0.24, 0.311, 1.1105), (-0.24, 0.31276777, 1.1112323), (-0.24, 0.3135, 1.113), (-0.24, 0.31276777, 1.1147678), (-0.24, 0.311, 1.1155), (-0.24, 0.30923223, 1.1147678), (-0.23066738, 0.30911168, 1.113), (-0.23076296, 0.30983767, 1.1112323), (-0.23099369, 0.3115903, 1.1105), (-0.23122443, 0.31334296, 1.1112323), (-0.23132001, 0.3140689, 1.113), (-0.23122443, 0.31334296, 1.1147678), (-0.23099369, 0.3115903, 1.1155), (-0.23076296, 0.30983767, 1.1147678), (-0.22149444, 0.3109363, 1.113), (-0.22168395, 0.3116436, 1.1112323), (-0.22214149, 0.31335112, 1.1105), (-0.22259901, 0.31505865, 1.1112323), (-0.22278853, 0.31576595, 1.113), (-0.22259901, 0.31505865, 1.1147678), (-0.22214149, 0.31335112, 1.1155), (-0.22168395, 0.3116436, 1.1147678), (-0.21263814, 0.3139426, 1.113), (-0.21291834, 0.3146191, 1.1112323), (-0.21359484, 0.31625232, 1.1105), (-0.21427134, 0.31788552, 1.1112323), (-0.21455155, 0.318562, 1.113), (-0.21427134, 0.31788552, 1.1147678), (-0.21359484, 0.31625232, 1.1155), (-0.21291834, 0.3146191, 1.1147678), (-0.20425, 0.31807917, 1.113), (-0.20461611, 0.3187133, 1.1112323), (-0.2055, 0.32024425, 1.1105), (-0.20638388, 0.32177517, 1.1112323), (-0.20675, 0.3224093, 1.113), (-0.20638388, 0.32177517, 1.1147678), (-0.2055, 0.32024425, 1.1155), (-0.20461611, 0.3187133, 1.1147678), (-0.19647355, 0.32327524, 1.113), (-0.1969193, 0.32385615, 1.1112323), (-0.19799545, 0.3252586, 1.1105), (-0.19907162, 0.32666108, 1.1112323), (-0.19951737, 0.32724202, 1.113), (-0.19907162, 0.32666108, 1.1147678), (-0.19799545, 0.3252586, 1.1155), (-0.1969193, 0.32385615, 1.1147678), (-0.18944186, 0.32944188, 1.113), (-0.18995963, 0.32995963, 1.1112323), (-0.19120963, 0.33120963, 1.1105), (-0.19245963, 0.33245963, 1.1112323), (-0.1929774, 0.33297738, 1.113), (-0.19245963, 0.33245963, 1.1147678), (-0.19120963, 0.33120963, 1.1155), (-0.18995963, 0.32995963, 1.1147678), (-0.18327524, 0.33647355, 1.113), (-0.18385616, 0.3369193, 1.1112323), (-0.18525863, 0.33799547, 1.1105), (-0.18666108, 0.3390716, 1.1112323), (-0.187242, 0.33951735, 1.113), (-0.18666108, 0.3390716, 1.1147678), (-0.18525863, 0.33799547, 1.1155), (-0.18385616, 0.3369193, 1.1147678), (-0.17807919, 0.34425, 1.113), (-0.17871332, 0.34461612, 1.1112323), (-0.18024425, 0.3455, 1.1105), (-0.18177518, 0.34638387, 1.1112323), (-0.18240932, 0.34675, 1.113), (-0.18177518, 0.34638387, 1.1147678), (-0.18024425, 0.3455, 1.1155), (-0.17871332, 0.34461612, 1.1147678), (-0.17394261, 0.35263813, 1.113), (-0.17461911, 0.35291836, 1.1112323), (-0.1762523, 0.35359484, 1.1105), (-0.17788552, 0.35427135, 1.1112323), (-0.17856202, 0.35455155, 1.113), (-0.17788552, 0.35427135, 1.1147678), (-0.1762523, 0.35359484, 1.1155), (-0.17461911, 0.35291836, 1.1147678), (-0.1709363, 0.36149445, 1.113), (-0.17164358, 0.36168396, 1.1112323), (-0.17335112, 0.3621415, 1.1105), (-0.17505865, 0.36259902, 1.1112323), (-0.17576593, 0.36278853, 1.113), (-0.17505865, 0.36259902, 1.1147678), (-0.17335112, 0.3621415, 1.1155), (-0.17164358, 0.36168396, 1.1147678), (-0.1691117, 0.37066737, 1.113), (-0.16983767, 0.37076294, 1.1112323), (-0.1715903, 0.3709937, 1.1105), (-0.17334294, 0.37122443, 1.1112323), (-0.17406891, 0.37132, 1.113), (-0.17334294, 0.37122443, 1.1147678), (-0.1715903, 0.3709937, 1.1155), (-0.16983767, 0.37076294, 1.1147678), (-0.1685, 0.38, 1.113), (-0.16923223, 0.38, 1.1112323), (-0.171, 0.38, 1.1105), (-0.17276777, 0.38, 1.1112323), (-0.1735, 0.38, 1.113), (-0.17276777, 0.38, 1.1147678), (-0.171, 0.38, 1.1155), (-0.16923223, 0.38, 1.1147678)]
+                uniform token subdivisionScheme = "none"
+            }
+        }
+    }
+
+    def "Lights"
+    {
+        def DomeLight "Ambient"
+        {
+            float inputs:intensity = 650
+        }
+
+        def RectLight "Key"
+        {
+            float inputs:height = 2
+            float inputs:intensity = 1800
+            float inputs:width = 2
+            double3 xformOp:translate = (0.3, -0.5, 2.7)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "Overview"
+        {
+            float2 clippingRange = (0.01, 100)
+            float focalLength = 26
+            float horizontalAperture = 24
+            float verticalAperture = 15
+            matrix4d xformOp:transform = ( (0.8114709974181052, 0.5843926936138618, 0, 0), (-0.1966362496664803, 0.27304347810831264, 0.9416907371210659, -0), (0.550317186417403, -0.7641547217110224, 0.3364796511237834, 0), (1.75, -2.25, 1.7499999999999998, 0.9999999999999998) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "TopDown"
+        {
+            float2 clippingRange = (0.01, 100)
+            float focalLength = 26
+            float horizontalAperture = 24
+            float verticalAperture = 15
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -0, 3.2, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

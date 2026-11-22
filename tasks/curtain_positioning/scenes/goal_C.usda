@@ -1,0 +1,55 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "C"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @curtain_positioning_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Fixtures"
+    {
+        over "Left"
+        {
+            over "LeftLink"
+            {
+                double3 xformOp:translate = (-0.4, -0.02, 1.12)
+            }
+
+            over "Joints"
+            {
+                over "left"
+                {
+                    float state:linear:physics:position = 0
+                    float state:linear:physics:velocity = 0
+                }
+            }
+        }
+
+        over "Right"
+        {
+            over "RightLink"
+            {
+                double3 xformOp:translate = (0.4, -0.02, 1.12)
+            }
+
+            over "Joints"
+            {
+                over "right"
+                {
+                    float state:linear:physics:position = 0
+                    float state:linear:physics:velocity = 0
+                }
+            }
+        }
+    }
+}
+

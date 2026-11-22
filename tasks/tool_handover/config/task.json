@@ -1,0 +1,158 @@
+{
+  "task_id": 36,
+  "title": "Tool Handover",
+  "task_type": "tool_handover",
+  "scene_name": "tool_handover",
+  "instruction": "Hand me the tool.",
+  "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.94,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.0,
+      -2.6,
+      2.2
+    ],
+    "target": [
+      0,
+      0.1,
+      0.8
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "tool": {
+      "prim_path": "/World/Objects/Tool",
+      "initial_position": [
+        0,
+        -0.12,
+        0.774
+      ],
+      "size": [
+        0.05,
+        0.3,
+        0.024
+      ],
+      "shape": "cutting_tool",
+      "color": "silver",
+      "mass": 0.25,
+      "movable": true,
+      "kind": "tool"
+    },
+    "human": {
+      "prim_path": "/World/Objects/Human",
+      "initial_position": [
+        0,
+        1.1,
+        0.85
+      ],
+      "size": [
+        0.35,
+        0.3,
+        1.7
+      ],
+      "shape": "human",
+      "color": "blue",
+      "mass": 65,
+      "movable": true,
+      "kind": "human",
+      "kinematic": true
+    },
+    "receiver_left_finger": {
+      "prim_path": "/World/Objects/ReceiverLeftFinger",
+      "initial_position": [
+        -0.055,
+        0.56,
+        1.0
+      ],
+      "size": [
+        0.012,
+        0.09,
+        0.04
+      ],
+      "shape": "receiver_finger",
+      "color": "cream",
+      "mass": 0.05,
+      "movable": true,
+      "kind": "receiver_left_finger",
+      "kinematic": true
+    },
+    "receiver_right_finger": {
+      "prim_path": "/World/Objects/ReceiverRightFinger",
+      "initial_position": [
+        0.055,
+        0.56,
+        1.0
+      ],
+      "size": [
+        0.012,
+        0.09,
+        0.04
+      ],
+      "shape": "receiver_finger",
+      "color": "cream",
+      "mass": 0.05,
+      "movable": true,
+      "kind": "receiver_right_finger",
+      "kinematic": true
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "worktable": {
+      "min_xy": [
+        -0.9,
+        -0.42500000000000004
+      ],
+      "max_xy": [
+        0.9,
+        0.625
+      ],
+      "surface_z": 0.76,
+      "height": 0.6
+    }
+  },
+  "landmarks": {},
+  "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+  "evidence_schema_version": 1,
+  "settling_required": true,
+  "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+  "behavior": {
+    "receiver_hand": [
+      0,
+      0.58,
+      1.0
+    ],
+    "handover_tolerance_m": 0.12,
+    "handle_local_axis": [
+      0,
+      -1,
+      0
+    ],
+    "speed_range_m_s": {
+      "A": [
+        0.04,
+        0.22
+      ],
+      "B": [
+        0.28,
+        0.65
+      ]
+    },
+    "minimum_grasp_force_n": 1.0,
+    "safe_wait_s": 0.35
+  }
+}

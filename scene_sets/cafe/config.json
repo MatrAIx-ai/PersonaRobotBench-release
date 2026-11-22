@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "persona_cafe_v1",
+  "title": "Persona Café",
+  "scene": "scene_sets/cafe/cafe.usda",
+  "robot_prim": "/World/Robot",
+  "physics_prim": "/World/PhysicsScene",
+  "default_station": "coffee",
+  "head_camera": {
+    "focal_length_mm": 10.5,
+    "horizontal_aperture_mm": 24.0,
+    "vertical_aperture_mm": 18.0,
+    "resolution_px": [640, 480],
+    "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+  },
+  "room_dimensions_m": [10.4, 8.4, 3.1],
+  "coordinate_convention": "metres, Z up; each station retains its native task axes; yaw is about +Z",
+  "robot_transition": "Fixed-base station reset before an episode; no navigation controller is included.",
+  "evaluation_scope": "Native final-state task scoring plus measured settling; no end-to-end restaurant-service or physical human-transfer claim.",
+  "stations": [
+    {
+      "id": "coffee",
+      "title": "Coffee bar",
+      "task_id": 5,
+      "folder": "coffee_station",
+      "prim_path": "/World/Stations/Coffee",
+      "translation_m": [-3.4, 2.7, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/coffee_station/scenes/coffee_station.usda",
+      "camera_path": "/World/Cameras/Coffee",
+      "retained_children": ["Looks", "Objects", "Station"]
+    },
+    {
+      "id": "tea",
+      "title": "Tea service",
+      "task_id": 79,
+      "folder": "tea_service",
+      "prim_path": "/World/Stations/Tea",
+      "translation_m": [-1.35, 2.7, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/tea_service/scenes/tea_service.usda",
+      "camera_path": "/World/Cameras/Tea",
+      "retained_children": ["Looks", "Objects", "Counter"]
+    },
+    {
+      "id": "glasses",
+      "title": "Glass return",
+      "task_id": 2,
+      "folder": "glass_organization",
+      "prim_path": "/World/Stations/Glasses",
+      "translation_m": [1.3, 2.6, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/glass_organization/scenes/glass_organization.usda",
+      "camera_path": "/World/Cameras/Glasses",
+      "retained_children": ["Looks", "Objects", "Staging", "Storage"]
+    },
+    {
+      "id": "tray",
+      "title": "Service island",
+      "task_id": 26,
+      "folder": "serving_tray_loading",
+      "prim_path": "/World/Stations/Tray",
+      "translation_m": [-2.7, 0.0, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/serving_tray_loading/scenes/serving_tray_loading.usda",
+      "camera_path": "/World/Cameras/Tray",
+      "retained_children": ["Looks", "Objects", "ServingTable", "ServingTray"]
+    },
+    {
+      "id": "handover",
+      "title": "Guest pickup",
+      "task_id": 11,
+      "folder": "mug_handover",
+      "prim_path": "/World/Stations/Handover",
+      "translation_m": [1.0, 0.0, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/mug_handover/scenes/mug_handover.usda",
+      "camera_path": "/World/Cameras/Handover",
+      "retained_children": ["Looks", "Objects", "HandoverTable", "Receiver"]
+    },
+    {
+      "id": "dining",
+      "title": "Window table",
+      "task_id": 9,
+      "folder": "dining_table",
+      "prim_path": "/World/Stations/Dining",
+      "translation_m": [2.9, -2.45, 0.0],
+      "yaw_degrees": 0,
+      "source_scene": "tasks/dining_table/scenes/dining_table.usda",
+      "camera_path": "/World/Cameras/Dining",
+      "retained_children": ["Looks", "Objects", "DiningTable"]
+    }
+  ],
+  "task_sets": [
+    {
+      "id": "barista_setup",
+      "title": "Prepare the drinks station",
+      "stations": ["coffee", "tea", "glasses"],
+      "description": "Three independent persona-conditioned episodes in the same café backbar."
+    },
+    {
+      "id": "guest_service",
+      "title": "Prepare and serve a guest",
+      "stations": ["tray", "handover", "dining"],
+      "description": "Three independent service episodes sharing the room and robot; objects are not transferred between task definitions."
+    },
+    {
+      "id": "full_cafe",
+      "title": "All six café stations",
+      "stations": ["coffee", "tea", "glasses", "tray", "handover", "dining"],
+      "description": "A complete station sweep with a reset between episodes and separate native task scores."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "target_isaac_sim": "6.0",
+  "model": "Unitree G1",
+  "preferred_hand": "three-finger dexterous hand (thumb, index, middle)",
+  "asset_relative_path": "/Isaac/Robots/Unitree/G1/g1.usd",
+  "public_asset_url": "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.0/Isaac/Robots/Unitree/G1/g1.usd",
+  "base_link_name": "pelvis",
+  "fix_base": true,
+  "base_note": "Pelvis is fixed for desk manipulation. This task does not include a walking/balance policy.",
+  "external_dex3_asset_example": "unitree_sim_isaaclab/assets/robots/g1-29dof-dex3-base-fix-usd/g1_29dof_with_dex3_base_fix.usd",
+  "hand_joint_patterns": [".*_(index|middle|thumb)_.*", ".*_hand_.*", "(left|right)_(zero|one|two|three|four|five|six)_joint"],
+  "home_joint_positions_rad": {
+    ".*_hip_pitch_joint": -0.1,
+    ".*_knee_joint": 0.3,
+    ".*_ankle_pitch_joint": -0.2,
+    ".*_elbow_joint": 0.8,
+    ".*_elbow_pitch_joint": 0.8,
+    "left_shoulder_roll_joint": 0.16,
+    "right_shoulder_roll_joint": -0.16,
+    ".*_shoulder_pitch_joint": 0.15
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "A": [
+    {
+      "name": "bottle_in_rack_slot",
+      "check": "inside",
+      "object": "wine_bottle",
+      "region": "rack_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "bottle_lying",
+      "check": "axis",
+      "object": "wine_bottle",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "max_abs_cos": 0.17
+    }
+  ],
+  "B": [
+    {
+      "name": "bottle_on_shelf",
+      "check": "on_region",
+      "object": "wine_bottle",
+      "region": "shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "bottle_upright",
+      "check": "axis",
+      "object": "wine_bottle",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    }
+  ]
+}

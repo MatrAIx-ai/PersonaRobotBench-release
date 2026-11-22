@@ -1,0 +1,70 @@
+{
+  "A": [
+    {
+      "name": "book_on_side_table",
+      "check": "on_region",
+      "object": "book",
+      "region": "side_table_top",
+      "tolerance": 0.02
+    },
+    {
+      "name": "glasses_case_on_book",
+      "check": "on_object",
+      "object": "glasses_case",
+      "other": "book",
+      "tolerance": 0.02
+    },
+    {
+      "name": "lamp_full_brightness",
+      "check": "joint",
+      "fixture": "dimmer_knob",
+      "range": [
+        255,
+        271
+      ]
+    },
+    {
+      "name": "drawer_left_open",
+      "check": "joint",
+      "fixture": "side_drawer",
+      "range": [
+        -0.23,
+        -0.1
+      ]
+    }
+  ],
+  "B": [
+    {
+      "name": "book_on_armchair_seat",
+      "check": "on_region",
+      "object": "book",
+      "region": "seat",
+      "tolerance": 0.02
+    },
+    {
+      "name": "glasses_case_in_drawer",
+      "check": "inside",
+      "object": "glasses_case",
+      "region": "drawer_interior_closed",
+      "tolerance": 0.01
+    },
+    {
+      "name": "drawer_closed",
+      "check": "joint",
+      "fixture": "side_drawer",
+      "range": [
+        -0.015,
+        0.005
+      ]
+    },
+    {
+      "name": "lamp_30_percent",
+      "check": "joint",
+      "fixture": "dimmer_knob",
+      "range": [
+        66,
+        96
+      ]
+    }
+  ]
+}

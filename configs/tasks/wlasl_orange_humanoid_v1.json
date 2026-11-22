@@ -1,0 +1,178 @@
+{
+ "version": "wlasl_orange_humanoid_v1",
+ "family": "site_squeeze",
+ "form": "orange",
+ "scope": "Scoped ORANGE components on the welded G1 torso and right arm with the mounted Sharpa hand: a fist held against the lower face in front of the mouth, its thumb side toward the face, whose four fingers open and close so that the fist closes at least twice, with a stable end. Not scored: the thumb, whether the fist meets the lips or the chin, contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "40117",
+  "user_id": "39",
+  "semantic_action": "orange",
+  "variation_id": 0
+ },
+ "scene": {
+  "face_visor": "face_visor_v1"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "ORANGE is one-handed, made with the dominant right hand. The hand is held as a fist at the mouth or chin, its thumb side toward the face and touching it, and squeezes without travelling: the fingers loosen and close again, so that the fist closes at least twice. In the independent same-gloss example the fist is held with its thumb side at the lips, opens into a curved hand there and closes again as it settles at the chin.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "orange",
+     "Code": "A_02_020",
+     "Handshape.2.0": "o",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "Curved",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Mouth",
+     "Contact.2.0": "1",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0",
+     "FlexionChange.2.0": "1"
+    },
+    "use": "One hand at the mouth with contact, no path movement, a repeated change of finger flexion: the hand squeezes. ASL-LEX codes the thumb open; on the G1 an open thumb would enter the head at this pose, so the thumb is not scored."
+   },
+   {
+    "id": "calibration_373_source_frames",
+    "sample_id": "40116",
+    "clip_id": 373,
+    "signer_id": "36",
+    "variation_id": 0,
+    "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4",
+    "use": "Independent same-gloss, same-variation example. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 373,
+  "sample_id": "40116",
+  "signer_id": "36",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/orange_v1_clip372_calibration.json",
+  "interpretation": "One-handedness, the place, the contact, the side of the hand toward the face, the number of closures and their durations from the source frames of the calibration example; distances and angles follow the G1 head and hand."
+ },
+ "criteria": {
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "finger_open_max_rad": 0.95,
+  "near_site": "mouth",
+  "near_point": "palm",
+  "near_normal_max_m": 0.06,
+  "near_lateral_max_m": 0.03,
+  "thumb_axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thumb_axis_min": 0.7,
+  "contact_max_m": 0.012,
+  "near_min_s": 0.3,
+  "min_closures": 2,
+  "closed_min_s": 0.05,
+  "open_min_s": 0.05,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "close_in_front_of_mouth",
+  "orientation": "palm_contralateral",
+  "away_location": "neutral_space_chin_height",
+  "wrong_location": "neutral_space_chest_height",
+  "wrong_orientation": "palm_up"
+ },
+ "threshold_provenance": {
+  "squeeze": "ASL-LEX FlexionChange 1, RepeatedMovement 1, no path movement. Both examples close the fist, loosen it and close it again (two closures, one opening). Closed is the fist of the earlier contracts (each finger bent at least 1.05 rad at the knuckle and the middle joint); opened is each finger bent at most 0.95 rad at both joints, as the examples loosen the fist without straightening the fingers (the robot's half fold is 0.7 to 0.8 rad). A closure and the opening between two closures must each last 0.05 s: the shortest closure in the examples lasts about 0.1 s, the openings 0.13 and 0.17 s.",
+  "place": "ASL-LEX Head, Mouth, with contact: 372 rests the fist on the chin just below the lower lip, 373 holds it at the lips and then the chin. On the G1 the mouth site is the head collider point 0.11 m above the shoulder line, behind which the face visor is the visible surface, and the chin site lies 2 cm below it: the middle of the palm must be at most 3 cm from the mouth point to its side and at most 6 cm out from the face (a fist is about 8 cm across), which covers the lips and the chin. Touching means a hand link origin within 12 mm of the head collider, the contact band of the earlier contracts. The hand must stay there for at least 0.3 s (0.5 and 0.7 s in the examples).",
+  "side": "Both examples hold the thumb side of the fist toward the face, the palm toward the non-dominant side: the direction from the little-finger side of the hand to its thumb side must point at the face within 45 degrees (cosine 0.7).",
+  "thumb": "Not scored. ASL-LEX codes the thumb open and 372 holds it out beside the fist; with the thumb side toward the face an extended robot thumb would be 4 to 6 cm inside the head, so the pose is reached with the thumb across the fingers.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the hand held against the face in front of the mouth with its thumb side toward the face, and, during one such stay, the four fingers closed at least min_closures times with all four opened to finger_open_max_rad or less in between. The thumb is not scored; keep it across the fingers, because an extended thumb would enter the head there. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "08917",
+   "semantic_action": "candy",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "89a37f1ab34091dab3c1553fae1194b8e42c95d1a5116a24b8761d7a797d1004"
+  },
+  {
+   "sample_id": "57939",
+   "semantic_action": "thin",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "6fa852f59f1940c20a60808c8e6b530030755315c802f6648591f63cae250ef8"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "28111",
+   "semantic_action": "hot",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6"
+  },
+  {
+   "sample_id": "63668",
+   "semantic_action": "woman",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_fist": "FAIL",
+  "opens_without_closing_again": "FAIL",
+  "single_closure": "FAIL",
+  "never_closed": "FAIL",
+  "squeeze_away_from_face": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_orientation": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of both released ORANGE clips (372, 373, both B14 queries) and wrote their readings; the two calibrate each other's contracts because no other released example exists. Thresholds come from the two readings, ASL-LEX, earlier contracts and the G1 head and hand; no frame was measured for a threshold beyond the readings' estimates."
+}

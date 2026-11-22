@@ -1,0 +1,15 @@
+{
+  "A": [
+    {"name": "all_containers_stably_supported", "check": "support_graph"},
+    {"name": "heavier_containers_below_lighter", "check": "mass_order"},
+    {"name": "two_stacks_of_two", "check": "stack_topology", "stack_count": 2, "maximum_height": 2},
+    {"name": "stacks_safely_separated", "check": "minimum_base_distance", "minimum_m": 0.38}
+  ],
+  "B": [
+    {"name": "all_containers_stably_supported", "check": "support_graph"},
+    {"name": "heavier_containers_below_lighter", "check": "mass_order"},
+    {"name": "one_vertical_stack_of_four", "check": "stack_topology", "stack_count": 1, "height": 4},
+    {"name": "compact_vertical_alignment", "check": "center_alignment", "tolerance_m": 0.045},
+    {"name": "all_labels_face_user", "check": "local_axis_alignment", "minimum_cosine": 0.95}
+  ]
+}

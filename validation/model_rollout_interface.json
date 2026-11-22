@@ -1,0 +1,36 @@
+{
+  "schema": "persona_robot_bench.model_interface_validation/1",
+  "checked_at": "2026-10-18",
+  "scope": "Offline interface and task-adapter validation; no model success-rate observations",
+  "profiles": {
+    "gemini4": "gemini-4-argon",
+    "opus5.5": "claude-opus-5-5",
+    "fable5.1": "claude-fable-5-1"
+  },
+  "release_tasks": 100,
+  "authored_personas": 217,
+  "trials_per_persona_per_model": 10,
+  "planned_trials_per_model": 2170,
+  "planned_trials_all_three_models": 6510,
+  "checks": {
+    "pytest_tests_passed": 528,
+    "pytest_tests_skipped": 2,
+    "pytest_subtests_passed": 612,
+    "all_current_task_packages_load": true,
+    "all_current_robot_scene_paths_exist": true,
+    "all_native_reference_arrangements_pass_geometry_checks": true,
+    "all_task_metadata_keys_present": true,
+    "plan_doctor_report_offline_pipeline": true,
+    "provider_rpc_recording_report_fake_http_integration": true,
+    "copied_receipt_and_report_portability": true,
+    "original_scenes_and_native_scoring_unchanged": true,
+    "paid_model_api_calls": 0,
+    "new_simulator_processes": 0
+  },
+  "physical_runtime_limitations": [
+    "The new 100-task runtime adapters have not received a fresh all-task GPU smoke run in this change.",
+    "Task20 contact-filter runtime behavior and Task36 authored receiver hand behavior require first-run validation.",
+    "CPU reference fixtures are not physical completions or planner success-rate observations.",
+    "Automatic scoring does not include visual review."
+  ]
+}

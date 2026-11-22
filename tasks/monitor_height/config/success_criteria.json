@@ -1,0 +1,16 @@
+{
+  "A": [
+    {"name": "riser_in_back_left_corner", "check": "on_region", "object": "riser", "region": "desk_back_left", "tolerance": 0.02},
+    {"name": "riser_level", "check": "axis", "object": "riser", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "monitor_on_desk_center", "check": "on_region", "object": "monitor", "region": "desk_center", "tolerance": 0.02},
+    {"name": "monitor_upright", "check": "axis", "object": "monitor", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "monitor_faces_chair", "check": "facing", "object": "monitor", "axis": "-Y", "direction": [0, -1, 0], "max_deg": 20}
+  ],
+  "B": [
+    {"name": "riser_on_desk_center", "check": "on_region", "object": "riser", "region": "desk_center", "tolerance": 0.02},
+    {"name": "riser_level", "check": "axis", "object": "riser", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "monitor_on_riser", "check": "on_object", "object": "monitor", "other": "riser", "tolerance": 0.015},
+    {"name": "monitor_upright", "check": "axis", "object": "monitor", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95},
+    {"name": "monitor_faces_chair", "check": "facing", "object": "monitor", "axis": "-Y", "direction": [0, -1, 0], "max_deg": 20}
+  ]
+}

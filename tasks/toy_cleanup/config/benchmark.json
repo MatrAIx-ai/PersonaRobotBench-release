@@ -1,0 +1,119 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^ball_in_bin$",
+      "^ball_on_shelf$",
+      "^block_in_bin$",
+      "^block_on_shelf$",
+      "^car_in_bin$",
+      "^car_left_of_ball$",
+      "^car_on_shelf$",
+      "^lid_closed$",
+      "^lid_open$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "ball": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "toy_car": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "block": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.61,
+    "keep_out": [
+      {
+        "center_xy": [
+          -1.8,
+          -0.62
+        ],
+        "radius_m": 0.84,
+        "from_deg": -90,
+        "to_deg": 90
+      }
+    ],
+    "note": "Keep robot base in front of PlayTable (min_y=-0.244) and ToyBin/LowShelf (min_y=-0.35), and prevent far-left stances (x < -0.71) that swing held toys across the ToyBin rim."
+  },
+  "fixture_handles": {
+    "bin_lid": {
+      "position": [
+        -0.57,
+        -0.02,
+        1.002
+      ],
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    }
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "operate": {
+    "approach": "tracked",
+    "wrist": "loose"
+  },
+  "expert": {
+    "pick_side": {
+      "A": {
+        "ball": "left",
+        "toy_car": "left",
+        "block": "right"
+      },
+      "B": {
+        "block": "left",
+        "toy_car": "right",
+        "ball": "right"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "ball": "commanded",
+        "toy_car": "commanded",
+        "block": "commanded"
+      },
+      "B": {
+        "block": "commanded",
+        "toy_car": "commanded",
+        "ball": "commanded"
+      }
+    }
+  }
+}

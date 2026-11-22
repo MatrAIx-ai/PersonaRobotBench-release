@@ -1,0 +1,328 @@
+{
+  "task_id": 25,
+  "scene_name": "document_camera_setup",
+  "title": "Document Camera Work Surface",
+  "instruction": "Set up the document camera.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "page": {
+      "prim_path": "/World/Objects/Page",
+      "initial_position": [
+        -0.55,
+        -0.25,
+        0.786
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.18,
+        0.24,
+        0.022
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "white",
+      "label": "ABC"
+    },
+    "specimen": {
+      "prim_path": "/World/Objects/Specimen",
+      "initial_position": [
+        0.55,
+        -0.25,
+        0.8150000000000001
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.16,
+        0.12,
+        0.08
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "orange",
+      "role": "three-dimensional specimen"
+    }
+  },
+  "fixtures": {
+    "view_tilt": {
+      "prim_path": "/World/Fixtures/View_Tilt",
+      "link_path": "/World/Fixtures/View_Tilt/View_TiltLink",
+      "joint_path": "/World/Fixtures/View_Tilt/Joints/view_tilt",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        -0.31,
+        1.38
+      ],
+      "initial": 15,
+      "limits": [
+        -60,
+        15
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.11
+          ],
+          "size": [
+            0.12,
+            0.06,
+            0.2
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            -0.22
+          ],
+          "radius": 0.027,
+          "height": 0.02,
+          "color": "glass",
+          "axis": "Z"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.012,
+          "height": 0.32,
+          "color": "silver",
+          "axis": "X",
+          "collision": false
+        }
+      ]
+    }
+  },
+  "regions": {
+    "viewing": {
+      "min_xy": [
+        -0.215,
+        -0.43000000000000005
+      ],
+      "max_xy": [
+        0.215,
+        -0.13000000000000003
+      ],
+      "surface_z": 0.8,
+      "height": 0.65,
+      "marker": false
+    },
+    "page_source": {
+      "min_xy": [
+        -0.6950000000000001,
+        -0.425
+      ],
+      "max_xy": [
+        -0.405,
+        -0.07500000000000001
+      ],
+      "surface_z": 0.775,
+      "height": 0.65,
+      "marker": false
+    },
+    "specimen_source": {
+      "min_xy": [
+        0.41500000000000004,
+        -0.375
+      ],
+      "max_xy": [
+        0.685,
+        -0.125
+      ],
+      "surface_z": 0.775,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "DemoDesk",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.6,
+      "depth": 0.95,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "ViewingMat",
+      "kind": "cube",
+      "position": [
+        0,
+        -0.28,
+        0.78
+      ],
+      "size": [
+        0.45,
+        0.32,
+        0.04
+      ],
+      "color": "darkgreen"
+    },
+    {
+      "name": "CameraFoot",
+      "kind": "cube",
+      "position": [
+        0.25,
+        0.15,
+        0.785
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.05
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "CameraPost",
+      "kind": "cube",
+      "position": [
+        0.25,
+        0.15,
+        1.095
+      ],
+      "size": [
+        0.035,
+        0.035,
+        0.57
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CameraArm",
+      "kind": "cube",
+      "position": [
+        0.25,
+        -0.09,
+        1.38
+      ],
+      "size": [
+        0.035,
+        0.48,
+        0.035
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CameraBracket",
+      "kind": "cube",
+      "position": [
+        0.21,
+        -0.31,
+        1.38
+      ],
+      "size": [
+        0.08,
+        0.035,
+        0.035
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "page_source",
+      "kind": "tray",
+      "position": [
+        -0.55,
+        -0.25,
+        0.775
+      ],
+      "size": [
+        0.32,
+        0.38,
+        0.03
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "specimen_source",
+      "kind": "tray",
+      "position": [
+        0.55,
+        -0.25,
+        0.775
+      ],
+      "size": [
+        0.3,
+        0.28,
+        0.04
+      ],
+      "color": "wood"
+    }
+  ],
+  "progress_regions": {
+    "page": [
+      "viewing"
+    ],
+    "specimen": [
+      "viewing"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 102,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1–94 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "office"
+}

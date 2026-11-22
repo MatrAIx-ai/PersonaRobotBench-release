@@ -1,0 +1,63 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^preferred_side$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 60,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 1.14,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  },
+  "expert": {
+    "pick_side": {
+      "A": {
+        "container": "right"
+      },
+      "B": {
+        "container": "left"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "container": "commanded"
+      },
+      "B": {
+        "container": "commanded"
+      }
+    },
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "note": "Controller configuration for the privileged scripted expert: from the +Y robot side facing -Y, user A's left-of-obstacle (-X) route sits on the robot's right side and user B's right-of-obstacle (+X) route sits on the robot's left side; seeding carry IK from commanded joints prevents mid-path elbow/waist branch switches under physics."
+  }
+}

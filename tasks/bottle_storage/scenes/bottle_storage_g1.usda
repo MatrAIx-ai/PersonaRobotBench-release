@@ -1,0 +1,276 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @bottle_storage.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Xform "Robot" (
+        prepend references = @../assets/vendor/Isaac/Robots/Unitree/G1/g1.usd@
+        variants = {
+            string Physics = "PhysX"
+            string Sensor = "None"
+            string Thor = "None"
+            string left_hand = "ThreeFinger"
+            string right_hand = "ThreeFinger"
+        }
+        prepend variantSets = ["left_hand", "right_hand", "Physics", "Sensor", "Thor"]
+    )
+    {
+        matrix4d xformOp:transform = ( (-2.220446049250313e-16, 1.0000000000000002, 0, 0), (-1.0000000000000002, -2.220446049250313e-16, 0, 0), (0, 0, 1, 0), (0, -0.72, 0.79, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def PhysicsFixedJoint "TaskBaseAnchor" (
+            prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            rel physics:body1 = </World/Robot/pelvis>
+            point3f physics:localPos0 = (0, -0.72, 0.79)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        over "pelvis" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+        }
+
+        over "left_hand"
+        {
+            over "joints"
+            {
+                over "left_hand_index_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_index_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_middle_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_middle_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_thumb_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_thumb_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "left_hand_thumb_2_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+            }
+        }
+
+        over "joints"
+        {
+            over "left_hip_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = -5.729578
+            }
+
+            over "left_hip_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_hip_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_knee_joint"
+            {
+                float drive:angular:physics:targetPosition = 17.188734
+            }
+
+            over "left_ankle_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = -11.459156
+            }
+
+            over "left_ankle_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_hip_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = -5.729578
+            }
+
+            over "right_hip_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_hip_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_knee_joint"
+            {
+                float drive:angular:physics:targetPosition = 17.188734
+            }
+
+            over "right_ankle_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = -11.459156
+            }
+
+            over "right_ankle_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "waist_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "waist_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "waist_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_shoulder_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = 8.594367
+            }
+
+            over "left_shoulder_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 9.167325
+            }
+
+            over "left_shoulder_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_elbow_joint"
+            {
+                float drive:angular:physics:targetPosition = 45.836624
+            }
+
+            over "left_wrist_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_wrist_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "left_wrist_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_shoulder_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = 8.594367
+            }
+
+            over "right_shoulder_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = -9.167325
+            }
+
+            over "right_shoulder_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_elbow_joint"
+            {
+                float drive:angular:physics:targetPosition = 45.836624
+            }
+
+            over "right_wrist_roll_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_wrist_pitch_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+
+            over "right_wrist_yaw_joint"
+            {
+                float drive:angular:physics:targetPosition = 0
+            }
+        }
+
+        over "right_hand"
+        {
+            over "joints"
+            {
+                over "right_hand_index_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_index_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_middle_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_middle_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_thumb_0_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_thumb_1_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+
+                over "right_hand_thumb_2_joint"
+                {
+                    float drive:angular:physics:targetPosition = 0
+                }
+            }
+        }
+    }
+}
+

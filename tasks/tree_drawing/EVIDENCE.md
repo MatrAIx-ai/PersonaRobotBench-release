@@ -1,0 +1,7 @@
+# Evidence and implementation assumptions
+
+Measured pen-contact strokes must match explicit outline, rounded-cartoon, or triangular templates within 2.5 cm on the paper plane. Stroke order, contact force, plane height and separation are checked. Templates specify initial benchmark drawings rather than a general aesthetic classifier. The reference curves are illustrations. No ink deposition/contact sensor extractor is supplied.
+
+All dimensions, targets, timing, force, appearance, and process thresholds are initial implementation choices, not experimentally calibrated benchmark standards. The scene assets are generated from `config/task.json` using `scripts/behavior_task_scene.py`. Runtime availability and successful physical task completion have not been validated.
+
+`evaluate(state, persona, require_contacts=False)` still requires history. `_evidence` contains `schema_version: 1`, `origin`, `events` and `samples`. Samples have strictly increasing `time`, measured `objects`, named `joints` and `robot_position`; events use the exact schemas in `scripts/behavior_task_logic.py::EVENT_FIELDS`. Unknown fields, malformed numeric values, event reordering and duplicates are rejected. Successful synthetic fixture evaluation is reported as `evidence_origin: synthetic_fixture`, with `runtime_completion_verified: false`. Only the runtime adapter can report an observed simulator completion, after geometry, event/trajectory and applicable stationarity checks pass.

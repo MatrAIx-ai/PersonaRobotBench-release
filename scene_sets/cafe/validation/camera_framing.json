@@ -1,0 +1,1462 @@
+{
+  "schema_version": 1,
+  "scene_set": "persona_cafe_v1",
+  "scope": "CPU geometric framing of authored movable-object bounds at station reset; not an occlusion or policy-execution test.",
+  "pose_reconstruction": "Recorded camera-local matrix times authored G1 d435 anchor frame after station placement. Dynamic FK deflection after reset is excluded.",
+  "intrinsics": {
+    "focal_length_mm": 10.5,
+    "horizontal_aperture_mm": 24.0,
+    "vertical_aperture_mm": 18.0,
+    "resolution_px": [
+      640,
+      480
+    ],
+    "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+  },
+  "runtime_report": "scene_sets/cafe/validation/policy_interface.json",
+  "ndc_convention": "Visible image spans -1 to +1 on each axis; positive y is up.",
+  "required_ndc_margin": 0.09,
+  "expected_object_layout_checks": 60,
+  "object_layout_checks": 60,
+  "maximum_absolute_ndc": 0.8988778366059987,
+  "passed": true,
+  "stations": [
+    {
+      "station": "coffee",
+      "object_layout_checks": 9,
+      "maximum_absolute_ndc": 0.6851816177495479,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        -3.4169736063879754,
+        2.0838571154242964,
+        1.2491470037821324
+      ]
+    },
+    {
+      "station": "tea",
+      "object_layout_checks": 18,
+      "maximum_absolute_ndc": 0.47351986198498836,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        -1.3669697737798248,
+        2.0565526460513976,
+        1.2538394145949971
+      ]
+    },
+    {
+      "station": "glasses",
+      "object_layout_checks": 3,
+      "maximum_absolute_ndc": 0.5622826483664892,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        1.2828764442771698,
+        1.8946737740865895,
+        1.2503328000065417
+      ]
+    },
+    {
+      "station": "tray",
+      "object_layout_checks": 12,
+      "maximum_absolute_ndc": 0.8627574619664711,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        -2.7171399696458143,
+        -0.8332822049743477,
+        1.214216725352197
+      ]
+    },
+    {
+      "station": "handover",
+      "object_layout_checks": 3,
+      "maximum_absolute_ndc": 0.4129299173206078,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        0.9829535322221401,
+        -0.8229955539227451,
+        1.2549367591103766
+      ]
+    },
+    {
+      "station": "dining",
+      "object_layout_checks": 15,
+      "maximum_absolute_ndc": 0.8988778366059987,
+      "runtime_intrinsics_verified": true,
+      "reconstructed_camera_position_m": [
+        2.8829402290581982,
+        -3.2249785925239016,
+        1.250890445063027
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "initial",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          0.052815288288492246,
+          -0.3230345529833205
+        ],
+        [
+          0.299900992299025,
+          -0.031222149467943567
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3230345529833205,
+      "depth_range_m": [
+        0.5124900418644238,
+        0.6530174791921067
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "initial",
+      "object": "sugar",
+      "ndc_bounds_xy": [
+        [
+          -0.39153213154744043,
+          -0.3780450723365879
+        ],
+        [
+          -0.15898375267433476,
+          -0.027445092348704417
+        ]
+      ],
+      "maximum_absolute_ndc": 0.39153213154744043,
+      "depth_range_m": [
+        0.4748555583090657,
+        0.6344292291790808
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "initial",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          0.4769862658927864,
+          -0.3751766917521959
+        ],
+        [
+          0.6772234712327162,
+          -0.09903171397492508
+        ]
+      ],
+      "maximum_absolute_ndc": 0.6772234712327162,
+      "depth_range_m": [
+        0.548583557303266,
+        0.7069830392685238
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_A",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          -0.19186803300696464,
+          0.08019279977580283
+        ],
+        [
+          -0.042297703234593594,
+          0.2679774416384381
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2679774416384381,
+      "depth_range_m": [
+        0.8148125164785361,
+        0.9553399538062188
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_A",
+      "object": "sugar",
+      "ndc_bounds_xy": [
+        [
+          -0.3334880760894894,
+          0.07418953189270222
+        ],
+        [
+          -0.18882098742882866,
+          0.2933213959091352
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3334880760894894,
+      "depth_range_m": [
+        0.7962289725221056,
+        0.9558026433921216
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_A",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          -0.34244885751183407,
+          -0.14635898546375817
+        ],
+        [
+          -0.24617917934634428,
+          0.04614325871326796
+        ]
+      ],
+      "maximum_absolute_ndc": 0.34244885751183407,
+      "depth_range_m": [
+        0.6754971471685635,
+        0.8338966291338209
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_B",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          0.3026999185404957,
+          0.030105372700352247
+        ],
+        [
+          0.5133882944739693,
+          0.23060225405698054
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5133882944739693,
+      "depth_range_m": [
+        0.7610870534347546,
+        0.9016144907624373
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_B",
+      "object": "sugar",
+      "ndc_bounds_xy": [
+        [
+          0.46879183427981563,
+          0.029977850047595386
+        ],
+        [
+          0.6851816177495479,
+          0.2618414034844187
+        ]
+      ],
+      "maximum_absolute_ndc": 0.6851816177495479,
+      "depth_range_m": [
+        0.7491802308699865,
+        0.9087539017400021
+      ],
+      "passed": true
+    },
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "layout": "persona_B",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          0.29593937490080535,
+          -0.23736795722604287
+        ],
+        [
+          0.42769097805531947,
+          -0.013019510849886432
+        ]
+      ],
+      "maximum_absolute_ndc": 0.42769097805531947,
+      "depth_range_m": [
+        0.6186224902280348,
+        0.7770219721932926
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "teapot",
+      "ndc_bounds_xy": [
+        [
+          -0.20484818730093593,
+          0.13161072317051384
+        ],
+        [
+          0.01712205265783853,
+          0.3303326647785124
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3303326647785124,
+      "depth_range_m": [
+        0.8035685429021757,
+        0.9848868925152992
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "small_cup_1",
+      "ndc_bounds_xy": [
+        [
+          -0.2956458899959965,
+          0.14628227290928822
+        ],
+        [
+          -0.21864650035799607,
+          0.2171023528213325
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2956458899959965,
+      "depth_range_m": [
+        0.8703429573574317,
+        0.9426788041133751
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "small_cup_2",
+      "ndc_bounds_xy": [
+        [
+          0.3242828955224642,
+          0.15217922690474273
+        ],
+        [
+          0.41043650541200405,
+          0.2216511941170484
+        ]
+      ],
+      "maximum_absolute_ndc": 0.41043650541200405,
+      "depth_range_m": [
+        0.8849088348512535,
+        0.9572446816071969
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          -0.47351986198498836,
+          0.1390605851526349
+        ],
+        [
+          -0.310334088334788,
+          0.29665108893046754
+        ]
+      ],
+      "maximum_absolute_ndc": 0.47351986198498836,
+      "depth_range_m": [
+        0.8290605373798872,
+        0.9541174686422325
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "milk_jug",
+      "ndc_bounds_xy": [
+        [
+          0.17757146800717918,
+          0.14889777109996613
+        ],
+        [
+          0.304173984042932,
+          0.2734824319064798
+        ]
+      ],
+      "maximum_absolute_ndc": 0.304173984042932,
+      "depth_range_m": [
+        0.8602946823207256,
+        0.9592237628320655
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "initial",
+      "object": "sugar_bowl",
+      "ndc_bounds_xy": [
+        [
+          0.04258146905762261,
+          0.14301029673947652
+        ],
+        [
+          0.14568433385743831,
+          0.2379978973693816
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2379978973693816,
+      "depth_range_m": [
+        0.858048797497865,
+        0.9666940129475321
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "teapot",
+      "ndc_bounds_xy": [
+        [
+          -0.1372399549885296,
+          -0.10851223506649649
+        ],
+        [
+          0.13289657931429127,
+          0.15225709909964683
+        ]
+      ],
+      "maximum_absolute_ndc": 0.15225709909964683,
+      "depth_range_m": [
+        0.6583302251638027,
+        0.8396485747769253
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "small_cup_1",
+      "ndc_bounds_xy": [
+        [
+          -0.1112711219378431,
+          -0.20539183588282006
+        ],
+        [
+          -0.022442091828984784,
+          -0.08294932735787991
+        ]
+      ],
+      "maximum_absolute_ndc": 0.20539183588282006,
+      "depth_range_m": [
+        0.5952404584272127,
+        0.6675763051831561
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "small_cup_2",
+      "ndc_bounds_xy": [
+        [
+          0.029853649522527895,
+          -0.20277511392032754
+        ],
+        [
+          0.12311595449141925,
+          -0.08091335162193178
+        ]
+      ],
+      "maximum_absolute_ndc": 0.20277511392032754,
+      "depth_range_m": [
+        0.5974813626570313,
+        0.6698172094129747
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          -0.47351986198498836,
+          0.1390605851526349
+        ],
+        [
+          -0.310334088334788,
+          0.29665108893046754
+        ]
+      ],
+      "maximum_absolute_ndc": 0.47351986198498836,
+      "depth_range_m": [
+        0.8290605373798872,
+        0.9541174686422325
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "milk_jug",
+      "ndc_bounds_xy": [
+        [
+          0.17757146800717918,
+          0.14889777109996613
+        ],
+        [
+          0.304173984042932,
+          0.2734824319064798
+        ]
+      ],
+      "maximum_absolute_ndc": 0.304173984042932,
+      "depth_range_m": [
+        0.8602946823207256,
+        0.9592237628320655
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_A",
+      "object": "sugar_bowl",
+      "ndc_bounds_xy": [
+        [
+          0.04258146905762261,
+          0.14301029673947652
+        ],
+        [
+          0.14568433385743831,
+          0.2379978973693816
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2379978973693816,
+      "depth_range_m": [
+        0.858048797497865,
+        0.9666940129475321
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "teapot",
+      "ndc_bounds_xy": [
+        [
+          -0.1372399549885296,
+          -0.10851223506649649
+        ],
+        [
+          0.13289657931429127,
+          0.15225709909964683
+        ]
+      ],
+      "maximum_absolute_ndc": 0.15225709909964683,
+      "depth_range_m": [
+        0.6583302251638027,
+        0.8396485747769253
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "small_cup_1",
+      "ndc_bounds_xy": [
+        [
+          -0.2956458899959965,
+          0.14628227290928822
+        ],
+        [
+          -0.21864650035799607,
+          0.2171023528213325
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2956458899959965,
+      "depth_range_m": [
+        0.8703429573574317,
+        0.9426788041133751
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "small_cup_2",
+      "ndc_bounds_xy": [
+        [
+          0.3242828955224642,
+          0.15217922690474273
+        ],
+        [
+          0.41043650541200405,
+          0.2216511941170484
+        ]
+      ],
+      "maximum_absolute_ndc": 0.41043650541200405,
+      "depth_range_m": [
+        0.8849088348512535,
+        0.9572446816071969
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          0.09274036595540869,
+          -0.21776020034876256
+        ],
+        [
+          0.2906138141679432,
+          0.030063996448015495
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2906138141679432,
+      "depth_range_m": [
+        0.5607927963506153,
+        0.6858497276129608
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "milk_jug",
+      "ndc_bounds_xy": [
+        [
+          -0.2608470986209335,
+          -0.21334002228260587
+        ],
+        [
+          -0.089047371057477,
+          -0.013270903568487969
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2608470986209335,
+      "depth_range_m": [
+        0.5720828936460677,
+        0.6710119741574069
+      ],
+      "passed": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "layout": "persona_B",
+      "object": "sugar_bowl",
+      "ndc_bounds_xy": [
+        [
+          -0.06424103722936868,
+          -0.22320146212215
+        ],
+        [
+          0.07822540991137254,
+          -0.05053761285557522
+        ]
+      ],
+      "maximum_absolute_ndc": 0.22320146212215,
+      "depth_range_m": [
+        0.5759994954552076,
+        0.6846447109048756
+      ],
+      "passed": true
+    },
+    {
+      "station": "glasses",
+      "task_id": 2,
+      "layout": "initial",
+      "object": "glass",
+      "ndc_bounds_xy": [
+        [
+          -0.05259340286489179,
+          -0.5622826483664892
+        ],
+        [
+          0.09134417590575833,
+          -0.23266557117201359
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5622826483664892,
+      "depth_range_m": [
+        0.48602292212861187,
+        0.6288387066253485
+      ],
+      "passed": true
+    },
+    {
+      "station": "glasses",
+      "task_id": 2,
+      "layout": "persona_A",
+      "object": "glass",
+      "ndc_bounds_xy": [
+        [
+          0.2698458263760318,
+          0.1374223143295501
+        ],
+        [
+          0.3742460923466406,
+          0.30503274108314987
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3742460923466406,
+      "depth_range_m": [
+        1.0453112128980646,
+        1.1881269973948012
+      ],
+      "passed": true
+    },
+    {
+      "station": "glasses",
+      "task_id": 2,
+      "layout": "persona_B",
+      "object": "glass",
+      "ndc_bounds_xy": [
+        [
+          -0.4570598854804154,
+          0.1594304215569976
+        ],
+        [
+          -0.3208317271705962,
+          0.36486755872058363
+        ]
+      ],
+      "maximum_absolute_ndc": 0.4570598854804154,
+      "depth_range_m": [
+        0.8407979803060589,
+        0.9836137648027953
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "initial",
+      "object": "cup",
+      "ndc_bounds_xy": [
+        [
+          0.16953109035463668,
+          -0.494647268504313
+        ],
+        [
+          0.3545516138926213,
+          -0.2488887053046914
+        ]
+      ],
+      "maximum_absolute_ndc": 0.494647268504313,
+      "depth_range_m": [
+        0.6140815399328885,
+        0.7272295676073071
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "initial",
+      "object": "bowl",
+      "ndc_bounds_xy": [
+        [
+          -0.36747028292186473,
+          -0.5738521197859661
+        ],
+        [
+          -0.09041112772247856,
+          -0.27246996902060966
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5738521197859661,
+      "depth_range_m": [
+        0.5824831356896955,
+        0.7654523108655312
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "initial",
+      "object": "plate",
+      "ndc_bounds_xy": [
+        [
+          -0.8627574619664711,
+          -0.6150721871469468
+        ],
+        [
+          -0.4206412381828268,
+          -0.31301810766481153
+        ]
+      ],
+      "maximum_absolute_ndc": 0.8627574619664711,
+      "depth_range_m": [
+        0.5781974126240157,
+        0.7769778397405479
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "initial",
+      "object": "snack_container",
+      "ndc_bounds_xy": [
+        [
+          0.47521956915153835,
+          -0.527491871076226
+        ],
+        [
+          0.8186916425214399,
+          -0.2550735559847039
+        ]
+      ],
+      "maximum_absolute_ndc": 0.8186916425214399,
+      "depth_range_m": [
+        0.6046849303131078,
+        0.7538125857493444
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_A",
+      "object": "cup",
+      "ndc_bounds_xy": [
+        [
+          -0.12463149005106346,
+          0.033782517494921165
+        ],
+        [
+          -0.04693919055629983,
+          0.14908088890997928
+        ]
+      ],
+      "maximum_absolute_ndc": 0.14908088890997928,
+      "depth_range_m": [
+        1.2670875744703662,
+        1.3802356021447848
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_A",
+      "object": "bowl",
+      "ndc_bounds_xy": [
+        [
+          0.024546922785857354,
+          -0.07388372849048058
+        ],
+        [
+          0.17346969880445282,
+          0.05771792030833941
+        ]
+      ],
+      "maximum_absolute_ndc": 0.17346969880445282,
+      "depth_range_m": [
+        1.0327181653706285,
+        1.2156873405464643
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_A",
+      "object": "plate",
+      "ndc_bounds_xy": [
+        [
+          -0.18580284872189934,
+          -0.08793824449912933
+        ],
+        [
+          -0.01562842711890219,
+          0.025715317800137773
+        ]
+      ],
+      "maximum_absolute_ndc": 0.18580284872189934,
+      "depth_range_m": [
+        1.0295245268410498,
+        1.2283049539575819
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_A",
+      "object": "snack_container",
+      "ndc_bounds_xy": [
+        [
+          0.0347567539114941,
+          0.024413136645102654
+        ],
+        [
+          0.14988473663105165,
+          0.13572006238581807
+        ]
+      ],
+      "maximum_absolute_ndc": 0.14988473663105165,
+      "depth_range_m": [
+        1.257222928620828,
+        1.4063505840570647
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_B",
+      "object": "cup",
+      "ndc_bounds_xy": [
+        [
+          -0.27425415831571315,
+          -0.13932690769979822
+        ],
+        [
+          -0.152384298390174,
+          0.023368201171249055
+        ]
+      ],
+      "maximum_absolute_ndc": 0.27425415831571315,
+      "depth_range_m": [
+        0.905669813427221,
+        1.0188178411016395
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_B",
+      "object": "bowl",
+      "ndc_bounds_xy": [
+        [
+          -0.21819007046883943,
+          0.014619624450001553
+        ],
+        [
+          -0.08745845004410034,
+          0.11901512611181109
+        ]
+      ],
+      "maximum_absolute_ndc": 0.21819007046883943,
+      "depth_range_m": [
+        1.2303223655465925,
+        1.4132915407224282
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_B",
+      "object": "plate",
+      "ndc_bounds_xy": [
+        [
+          0.07582702059003657,
+          0.008198158629681235
+        ],
+        [
+          0.2309699060038968,
+          0.09334273242526953
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2309699060038968,
+      "depth_range_m": [
+        1.237893560301437,
+        1.436673987417969
+      ],
+      "passed": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "layout": "persona_B",
+      "object": "snack_container",
+      "ndc_bounds_xy": [
+        [
+          0.13583966252749782,
+          -0.15337243278111728
+        ],
+        [
+          0.31287020377489927,
+          0.011006313560806833
+        ]
+      ],
+      "maximum_absolute_ndc": 0.31287020377489927,
+      "depth_range_m": [
+        0.8990814211859854,
+        1.048209076622222
+      ],
+      "passed": true
+    },
+    {
+      "station": "handover",
+      "task_id": 11,
+      "layout": "initial",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          -0.04945720822635203,
+          -0.3994249834091987
+        ],
+        [
+          0.11390681722034281,
+          -0.17974363769121238
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3994249834091987,
+      "depth_range_m": [
+        0.7212073333144403,
+        0.8472016578268138
+      ],
+      "passed": true
+    },
+    {
+      "station": "handover",
+      "task_id": 11,
+      "layout": "persona_A",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          -0.4129299173206078,
+          0.08377227368505258
+        ],
+        [
+          -0.27709707250377064,
+          0.2124558901072731
+        ]
+      ],
+      "maximum_absolute_ndc": 0.4129299173206078,
+      "depth_range_m": [
+        1.1145901568966796,
+        1.240584481409053
+      ],
+      "passed": true
+    },
+    {
+      "station": "handover",
+      "task_id": 11,
+      "layout": "persona_B",
+      "object": "mug",
+      "ndc_bounds_xy": [
+        [
+          0.2626962239303095,
+          0.08919012350866669
+        ],
+        [
+          0.39618861308338976,
+          0.215815029587499
+        ]
+      ],
+      "maximum_absolute_ndc": 0.39618861308338976,
+      "depth_range_m": [
+        1.132093638829903,
+        1.2580879633422766
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "initial",
+      "object": "chopsticks",
+      "ndc_bounds_xy": [
+        [
+          -0.8511851777631555,
+          -0.36671375742732143
+        ],
+        [
+          -0.6077516798622067,
+          -0.11405586351249244
+        ]
+      ],
+      "maximum_absolute_ndc": 0.8511851777631555,
+      "depth_range_m": [
+        0.5912479051002851,
+        0.7681962273823817
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "initial",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          -0.5705742474685856,
+          -0.36936062077480364
+        ],
+        [
+          -0.39539059414357824,
+          -0.13020122398249903
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5705742474685856,
+      "depth_range_m": [
+        0.592088102274504,
+        0.7573549710798029
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "initial",
+      "object": "fork",
+      "ndc_bounds_xy": [
+        [
+          0.2526855675631748,
+          -0.33337039628036425
+        ],
+        [
+          0.40226021554302127,
+          -0.09337936987018138
+        ]
+      ],
+      "maximum_absolute_ndc": 0.40226021554302127,
+      "depth_range_m": [
+        0.6125445315892041,
+        0.7922640107129431
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "initial",
+      "object": "knife",
+      "ndc_bounds_xy": [
+        [
+          0.4346067368801385,
+          -0.32882968744927943
+        ],
+        [
+          0.5951923605114461,
+          -0.09608842024167767
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5951923605114461,
+      "depth_range_m": [
+        0.6155184682217852,
+        0.7889516237232177
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "initial",
+      "object": "drink",
+      "ndc_bounds_xy": [
+        [
+          0.6139165683010795,
+          -0.23854936947807698
+        ],
+        [
+          0.8988778366059987,
+          0.02625922353210181
+        ]
+      ],
+      "maximum_absolute_ndc": 0.8988778366059987,
+      "depth_range_m": [
+        0.616276809278539,
+        0.7641587352826298
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_A",
+      "object": "chopsticks",
+      "ndc_bounds_xy": [
+        [
+          -0.2522203160175816,
+          0.06414920030877175
+        ],
+        [
+          -0.18278879844378274,
+          0.1683179554540909
+        ]
+      ],
+      "maximum_absolute_ndc": 0.2522203160175816,
+      "depth_range_m": [
+        0.9899405798376641,
+        1.166888902119761
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_A",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          -0.37877503754212133,
+          0.058592933601179974
+        ],
+        [
+          -0.2909557748623887,
+          0.15719197100823643
+        ]
+      ],
+      "maximum_absolute_ndc": 0.37877503754212133,
+      "depth_range_m": [
+        0.9845737555915803,
+        1.149840624396879
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_A",
+      "object": "fork",
+      "ndc_bounds_xy": [
+        [
+          0.2526855675631748,
+          -0.33337039628036425
+        ],
+        [
+          0.40226021554302127,
+          -0.09337936987018138
+        ]
+      ],
+      "maximum_absolute_ndc": 0.40226021554302127,
+      "depth_range_m": [
+        0.6125445315892041,
+        0.7922640107129431
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_A",
+      "object": "knife",
+      "ndc_bounds_xy": [
+        [
+          0.4346067368801385,
+          -0.32882968744927943
+        ],
+        [
+          0.5951923605114461,
+          -0.09608842024167767
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5951923605114461,
+      "depth_range_m": [
+        0.6155184682217852,
+        0.7889516237232177
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_A",
+      "object": "drink",
+      "ndc_bounds_xy": [
+        [
+          0.29921731355134173,
+          0.09263588142852228
+        ],
+        [
+          0.43225395900021835,
+          0.25965417071945207
+        ]
+      ],
+      "maximum_absolute_ndc": 0.43225395900021835,
+      "depth_range_m": [
+        0.9810597644995374,
+        1.128941690503628
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_B",
+      "object": "chopsticks",
+      "ndc_bounds_xy": [
+        [
+          -0.8511851777631555,
+          -0.36671375742732143
+        ],
+        [
+          -0.6077516798622067,
+          -0.11405586351249244
+        ]
+      ],
+      "maximum_absolute_ndc": 0.8511851777631555,
+      "depth_range_m": [
+        0.5912479051002851,
+        0.7681962273823817
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_B",
+      "object": "spoon",
+      "ndc_bounds_xy": [
+        [
+          -0.5705742474685856,
+          -0.36936062077480364
+        ],
+        [
+          -0.39539059414357824,
+          -0.13020122398249903
+        ]
+      ],
+      "maximum_absolute_ndc": 0.5705742474685856,
+      "depth_range_m": [
+        0.592088102274504,
+        0.7573549710798029
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_B",
+      "object": "fork",
+      "ndc_bounds_xy": [
+        [
+          0.16871001934837115,
+          0.07259441345978934
+        ],
+        [
+          0.24502015899069493,
+          0.17349830277568049
+        ]
+      ],
+      "maximum_absolute_ndc": 0.24502015899069493,
+      "depth_range_m": [
+        1.005782551139044,
+        1.1855020302627828
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_B",
+      "object": "knife",
+      "ndc_bounds_xy": [
+        [
+          0.28253753808881515,
+          0.07364806679341092
+        ],
+        [
+          0.3545598850596756,
+          0.1725943898312174
+        ]
+      ],
+      "maximum_absolute_ndc": 0.3545598850596756,
+      "depth_range_m": [
+        1.0085683962134346,
+        1.182001551714867
+      ],
+      "passed": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "layout": "persona_B",
+      "object": "drink",
+      "ndc_bounds_xy": [
+        [
+          -0.45568592627674614,
+          0.08259003010716692
+        ],
+        [
+          -0.3197125628079594,
+          0.25249408042081023
+        ]
+      ],
+      "maximum_absolute_ndc": 0.45568592627674614,
+      "depth_range_m": [
+        0.9643196158205372,
+        1.1122015418246274
+      ],
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "scene_sets/cafe/cafe.usda": "356e1b08a68dfdce3db705706764826a709c1e06f188b811856901dbe9f91c7c",
+    "scene_sets/cafe/config.json": "efdf5bef7f08a2fec966557b23587fcc690484736cad1191ecd22ef1e5c39d0e",
+    "scene_sets/cafe/validation/check_camera_framing.py": "c12006b5f88828e2babf5e8264d930a8a9e97d4c25c0ad614f110d6e562b0aaf",
+    "scene_sets/cafe/validation/policy_interface.json": "e7d542d5138790664ebd4d88838c0e1beb569b6694f386b42e0b6567eda187b3",
+    "scene_sets/runtime.py": "5803e09f014932d63151ee2d2d8f2ef3e4d8b2a5168cae6efecdc5d07d8a66b6",
+    "scene_sets/transforms.py": "dee6753199582df52bd35136a75cf5a806134fa918f8c5132bf60652f42973ab",
+    "scripts/persona_task_logic.py": "0f5a810e98cfe41d0bcd7fa850e78221204a6cc19dbe7afc6b485cd1a9271162",
+    "scripts/run_scene_set.py": "10b73f25fe6180c76ab3a25595147ee8b0e34c4cfb2220fa7fbca022e58f56ae",
+    "scripts/task_kit.py": "2321ef75479bf49b78161fcaf99ff6521042869d0ba8940cdb265cfd22852932",
+    "tasks/coffee_station/config/personas.json": "179ff3cf02bf0548cfbcc6243f6fe183dbf690956e7baa19289b154adffb3429",
+    "tasks/coffee_station/config/reference_goals.json": "657f3c60e7b8e1436c3bcb16af1d0a94cd4d66926d331548f402f2c9749096d0",
+    "tasks/coffee_station/config/robot.json": "fe01ddb5561d7f87d0829a6da69d73793a5e8a776e0aac0b516ac3d266a32740",
+    "tasks/coffee_station/config/task.json": "655390c2229c5f89d2722091378e46744416bdc277a0cdb51276bcbdcda86eb9",
+    "tasks/coffee_station/scenes/coffee_station.usda": "c4fa3681ad71a0fe5e079365788a3daba3390aab9b0c2bbf4e1455aa481f482b",
+    "tasks/coffee_station/task_logic.py": "ac9dd44126283c4e0e30763db290baf2f7e186de24a7905288ddc5100155e2f6",
+    "tasks/dining_table/config/personas.json": "0193ecb65311d3afdea9c20dbf67d8ca525145dbb54cb27a9ac0d423a93f5cdd",
+    "tasks/dining_table/config/reference_goals.json": "9ae5b75841f4f141f18729a557f0138430795dc29ef7803330b4eb910b92a6b4",
+    "tasks/dining_table/config/robot.json": "fe01ddb5561d7f87d0829a6da69d73793a5e8a776e0aac0b516ac3d266a32740",
+    "tasks/dining_table/config/task.json": "ef5c6b4fa5f65a50afde77747ee9263922cf881a4e3ec1c8570da595b9ad6a11",
+    "tasks/dining_table/scenes/dining_table.usda": "4733784fa8aba8251d0a2a7ceedeed8c9eb97ba68a218d2e63071b9546e9379a",
+    "tasks/dining_table/task_logic.py": "fbb791e2dad464fdd12f9319da1eb398711295743de01cb5e27e53dc605761ca",
+    "tasks/glass_organization/config/personas.json": "804916f9acafe6d7007425982ac2c144212518e7940b118c8213875b7b498325",
+    "tasks/glass_organization/config/reference_goals.json": "db442a9dc1faf32be46c903f63b226bb998adf722f4b2b969cc93ee1e8b9d91c",
+    "tasks/glass_organization/config/robot.json": "fe01ddb5561d7f87d0829a6da69d73793a5e8a776e0aac0b516ac3d266a32740",
+    "tasks/glass_organization/config/task.json": "76a4858f9b944382bb1913efcd3c925b9cfae0ec21090086fa2b85f98167c65f",
+    "tasks/glass_organization/scenes/glass_organization.usda": "4e61aec6f07c2350bd799584fcf975ea14fdde48e32605767ddc5201d12f9a31",
+    "tasks/glass_organization/task_logic.py": "30fd1c7fedd84678175cea9f27de0f99d58bbe6156b805885599120139cbdf56",
+    "tasks/mug_handover/config/personas.json": "406530f6353c9f4436e5e355249dbf1186317775912870f06c910abe89f1194d",
+    "tasks/mug_handover/config/reference_goals.json": "1ce1b8f52a289c2914d1518eec18a9e0660c84b619baae9ac2a279276618f870",
+    "tasks/mug_handover/config/robot.json": "fe01ddb5561d7f87d0829a6da69d73793a5e8a776e0aac0b516ac3d266a32740",
+    "tasks/mug_handover/config/task.json": "730c50b72dfc4aea61cbe571c16a4cd6990c950ac1479a68931951759ce7af7a",
+    "tasks/mug_handover/scenes/mug_handover.usda": "3587a01658b30771b0155a6ada53c2a194863b6c12893476c13125f39dcf8d9b",
+    "tasks/mug_handover/task_logic.py": "fbb791e2dad464fdd12f9319da1eb398711295743de01cb5e27e53dc605761ca",
+    "tasks/serving_tray_loading/config/personas.json": "c8bd15c424c29a332f368faf7ed9e58980e06df9f4c4536adce29b159bf9cdfe",
+    "tasks/serving_tray_loading/config/reference_goals.json": "23fc1a3ad59a643e57573bd9d4f15ff7c30a486f9f8205f4db600ca030f67071",
+    "tasks/serving_tray_loading/config/robot.json": "a4ae2ba05d04a98edeb963fdeb97316c7131bb0283c2cb5f2a6e9712826b8f11",
+    "tasks/serving_tray_loading/config/success_criteria.json": "716040d279b0aaccc83d46f7476d8e1f0646de19e096ca1691af11cd86656cb0",
+    "tasks/serving_tray_loading/config/task.json": "61daafde8729c97ede6f49ebc596707263610c722c42020f6841adf3935cb6fc",
+    "tasks/serving_tray_loading/scenes/serving_tray_loading.usda": "cfd8a7479d3681258d5788fc6bd7ac12257eddd1d932f3dc7aaf1fd2baae786c",
+    "tasks/serving_tray_loading/task_logic.py": "4f10f5d9604d3d208976ecffc6d28316fdd77dc2e728e0e22af24afd23ecaff0",
+    "tasks/tea_service/config/personas.json": "23e5afcbaea44351187583b78aeaa2b78b98f61a5afbc2cc26effbcf290b6220",
+    "tasks/tea_service/config/reference_goals.json": "089f2f5b80762c48df54579a6616a125e4ef97ba86f1d57cbafe172dc27bba64",
+    "tasks/tea_service/config/robot.json": "fe01ddb5561d7f87d0829a6da69d73793a5e8a776e0aac0b516ac3d266a32740",
+    "tasks/tea_service/config/success_criteria.json": "40446321b24b14f2f73a4a8476f85c57007489d8de1ab3f20ec183eab50da728",
+    "tasks/tea_service/config/task.json": "187f2f2cda30dca746ad37df368b1eaa50e29ffcb39a3fab3781c1a7cff7faf3",
+    "tasks/tea_service/scenes/tea_service.usda": "7d695577e0b23841eece38797afc78cb707514d2471132df5671fd7826f05c01",
+    "tasks/tea_service/task_logic.py": "1f845f29ea2a22d269e7408bdcefec3539e9781c05ab18a00cf8329156037f8e"
+  }
+}

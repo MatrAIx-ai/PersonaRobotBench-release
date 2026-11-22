@@ -1,0 +1,90 @@
+{
+  "scope": "Isaac Sim 6 on dual-5080 GPU 1: scene smoke tests, lift-table goal stability, and Task 87 common-runner physical policy",
+  "cases": {
+    "task83_initial": {
+      "report": "validation/industrial_worksite_runtime/task83_initial.json",
+      "sha256": "f7ad7a9f688fdf226eb59c59b9d33d02aa3767a1c8130e59411565a56c9bc573",
+      "scope": "Initial-state physics loading/settling smoke test with no policy",
+      "success": false,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task84_initial": {
+      "report": "validation/industrial_worksite_runtime/task84_initial.json",
+      "sha256": "65705e68a388b28cc564844b2faa28eb6c29d80eff307633c56f74eda7805d0d",
+      "scope": "Initial-state physics loading/settling smoke test with no policy",
+      "success": false,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task85_goal_A": {
+      "report": "validation/industrial_worksite_runtime/task85_goal_A.json",
+      "sha256": "e2b95bfd053a0e671145866d833b79751080ce058254d5601a014280a9645d2a",
+      "scope": "Goal-seeded passive settling; no robot manipulation",
+      "success": true,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task85_goal_B": {
+      "report": "validation/industrial_worksite_runtime/task85_goal_B.json",
+      "sha256": "378611d1860a81c0139f0049c0250faecb270704c4f1209b42c93b2d23f74e0f",
+      "scope": "Goal-seeded passive settling; no robot manipulation",
+      "success": true,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task85_initial": {
+      "report": "validation/industrial_worksite_runtime/task85_initial.json",
+      "sha256": "1e7cbeb1089f98a701148ec9e2e7f1b19bdf81af52de60cac49ce43cc936f4a5",
+      "scope": "Initial-state physics loading/settling smoke test with no policy",
+      "success": false,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task86_initial": {
+      "report": "validation/industrial_worksite_runtime/task86_initial.json",
+      "sha256": "ec5677a08009477af3d0207dabd1154b3b0d2a7a8b6dd64f1476daf7b4152b07",
+      "scope": "Initial-state physics loading/settling smoke test with no policy",
+      "success": false,
+      "physics_steps": 240,
+      "policy": null
+    },
+    "task87_A": {
+      "report": "validation/industrial_worksite_runtime/task87_A.json",
+      "sha256": "536e29cf98bbc534efa76fc48c7c61089829e5ca87d8e0da4c6c2c40850b69c4",
+      "scope": "Physical G1 button-press policy from common initial state",
+      "success": true,
+      "physics_steps": 1440,
+      "policy": "painter_speaker_volume.controller:create_policy"
+    },
+    "task87_B": {
+      "report": "validation/industrial_worksite_runtime/task87_B.json",
+      "sha256": "419935347094daa3a600ea2a50694f800050031716ee8ad760bf4db7805efa25",
+      "scope": "Physical G1 button-press policy from common initial state",
+      "success": true,
+      "physics_steps": 1440,
+      "policy": "painter_speaker_volume.controller:create_policy"
+    }
+  },
+  "checks": {
+    "task83_initial/expected_score": true,
+    "task83_initial/physics_steps": true,
+    "task84_initial/expected_score": true,
+    "task84_initial/physics_steps": true,
+    "task85_goal_A/expected_score": true,
+    "task85_goal_A/physics_steps": true,
+    "task85_goal_B/expected_score": true,
+    "task85_goal_B/physics_steps": true,
+    "task85_initial/expected_score": true,
+    "task85_initial/physics_steps": true,
+    "task86_initial/expected_score": true,
+    "task86_initial/physics_steps": true,
+    "task87_A/expected_score": true,
+    "task87_A/physics_steps": true,
+    "task87_B/expected_score": true,
+    "task87_B/physics_steps": true
+  },
+  "passed": 16,
+  "failed": [],
+  "limits": "Tasks 83\u201386 were not solved by robot policies. Task 85 high/low states were loaded as authored goals and measured after 240 physics steps; these runs establish passive settling only. Task 87 uses a fixed-base scripted state-informed baseline."
+}

@@ -1,0 +1,277 @@
+{
+  "task_id": 63,
+  "title": "Personalized Dish Storage",
+  "task_type": "dish_putaway",
+  "scene_name": "dish_putaway",
+  "instruction": "Put away the dishes.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; cabinet door 0 = closed (negative = open); drawer slides toward -Y (negative travel = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.85,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.9,
+      -2.3,
+      2.1
+    ],
+    "target": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "focal_length_mm": 24
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "plate": {
+      "prim_path": "/World/Objects/Plate",
+      "initial_position": [
+        -0.52,
+        -0.21,
+        0.8912
+      ],
+      "size": [
+        0.22,
+        0.22,
+        0.0227
+      ],
+      "mass": 0.5,
+      "movable": true,
+      "kind": "dinner_plate",
+      "shape": "plate",
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.006
+      ],
+      "grasp_height_m": 0.024,
+      "grasp_approach_target_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "authoring_size": [
+        0.22,
+        0.22,
+        0.02
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.0014
+      ],
+      "pick_lift_only": true
+    },
+    "bowl": {
+      "prim_path": "/World/Objects/Bowl",
+      "initial_position": [
+        -0.27,
+        -0.21,
+        0.916
+      ],
+      "size": [
+        0.16,
+        0.16,
+        0.0793
+      ],
+      "mass": 0.35,
+      "movable": true,
+      "kind": "bowl",
+      "shape": "bowl",
+      "grasp_center_local": [
+        0.0,
+        0.0,
+        0.020
+      ],
+      "grasp_height_m": 0.048,
+      "grasp_approach_target_only": true,
+      "release_lift_m": 0.05,
+      "release_keep_orientation": true,
+      "authoring_size": [
+        0.16,
+        0.16,
+        0.07
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.0046
+      ]
+    },
+    "cup": {
+      "prim_path": "/World/Objects/Cup",
+      "initial_position": [
+        -0.08,
+        -0.21,
+        0.9258
+      ],
+      "size": [
+        0.1027,
+        0.08,
+        0.0753
+      ],
+      "bounds_offset": [
+        0.0175,
+        0,
+        -0.0073
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "kind": "cup",
+      "shape": "cup",
+      "grasp_center_local": [
+        0.0175,
+        0.0,
+        0.012
+      ],
+      "grasp_height_m": 0.048,
+      "grasp_approach_target_only": true,
+      "release_lift_m": 0.04,
+      "release_keep_orientation": true,
+      "authoring_size": [
+        0.115,
+        0.08,
+        0.09
+      ],
+      "authoring_bounds_offset": [
+        0.0175,
+        0,
+        0
+      ]
+    }
+  },
+  "fixtures": {
+    "cabinet_door": {
+      "prim_path": "/World/UpperCabinet",
+      "link_path": "/World/UpperCabinet/Door",
+      "joint_path": "/World/UpperCabinet/DoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -100,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        -0.72,
+        -0.1,
+        1.23
+      ],
+      "mass": 1.2,
+      "friction": 0.6,
+      "damping": 1.0,
+      "note": "hinge on the left edge; the door swings toward -Y when opening"
+    },
+    "drawer": {
+      "prim_path": "/World/CounterDrawer",
+      "link_path": "/World/CounterDrawer/Drawer",
+      "joint_path": "/World/CounterDrawer/Slide",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.3,
+        0.0
+      ],
+      "initial": -0.2,
+      "unit": "m",
+      "kind": "drawer",
+      "link_initial_position": [
+        0.25,
+        0.03,
+        0.765
+      ],
+      "mass": 1.5,
+      "friction": 0.4,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "cabinet_shelf": {
+      "min_xy": [
+        -0.7,
+        -0.09
+      ],
+      "max_xy": [
+        -0.14,
+        0.32499999999999996
+      ],
+      "surface_z": 1.0,
+      "height": 0.45,
+      "authoring_surface_z": 1.0
+    },
+    "drawer_interior_closed": {
+      "min_xyz": [
+        0.032,
+        -0.168,
+        0.765
+      ],
+      "max_xyz": [
+        0.468,
+        0.228,
+        0.86
+      ],
+      "authoring_floor_z": 0.765
+    },
+    "cup_rack": {
+      "min_xy": [
+        0.48,
+        -0.23
+      ],
+      "max_xy": [
+        0.7,
+        -0.01
+      ],
+      "surface_z": 0.93,
+      "height": 0.3,
+      "authoring_surface_z": 0.93
+    },
+    "counter": {
+      "min_xy": [
+        -0.7,
+        -0.3
+      ],
+      "max_xy": [
+        0.7,
+        0.3
+      ],
+      "surface_z": 0.88,
+      "height": 0.6,
+      "authoring_surface_z": 0.88
+    },
+    "cabinet_interior": {
+      "min_xyz": [
+        -0.705,
+        -0.095,
+        1.0
+      ],
+      "max_xyz": [
+        -0.135,
+        0.32999999999999996,
+        1.46
+      ],
+      "authoring_floor_z": 1.0
+    }
+  }
+}

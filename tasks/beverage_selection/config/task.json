@@ -1,0 +1,152 @@
+{
+  "task_id": 18,
+  "title": "Personalized Beverage Selection",
+  "task_type": "beverage",
+  "scene_name": "beverage_selection",
+  "instruction": "Get me a bottle of something to drink from the fridge.",
+  "coordinate_convention": "meters; Z up; refrigerator opens toward -Y",
+  "robot_mount": {
+    "position": [
+      -0.12,
+      -0.36,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.7,
+      -2.4,
+      1.9
+    ],
+    "target": [
+      0,
+      -0.02,
+      0.9
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "Exact object poses, beverage semantics and robot joints.",
+  "regions": {
+    "fridge": {
+      "min_xy": [
+        -0.38,
+        -0.04
+      ],
+      "max_xy": [
+        0.38,
+        0.3
+      ],
+      "surface_z": 0.84
+    },
+    "receiver": {
+      "min_xy": [
+        0.2,
+        -0.49
+      ],
+      "max_xy": [
+        0.4,
+        -0.21
+      ],
+      "surface_z": 0.82
+    }
+  },
+  "delivery_position": [
+    0.3,
+    -0.35,
+    0.93
+  ],
+  "support_tolerance_m": 0.01,
+  "objects": {
+    "sparkling_water": {
+      "prim_path": "/World/Objects/sparkling_water",
+      "initial_position": [
+        -0.27,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.065,
+        0.065,
+        0.22
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "water",
+      "label": "Sugar-free sparkling water",
+      "sugar_g_per_100ml": 0,
+      "carbonated": true,
+      "color": "teal"
+    },
+    "orange_juice": {
+      "prim_path": "/World/Objects/orange_juice",
+      "initial_position": [
+        -0.09,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.065,
+        0.065,
+        0.22
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "juice",
+      "label": "Orange juice",
+      "sugar_g_per_100ml": 9,
+      "carbonated": false,
+      "color": "orange"
+    },
+    "still_water": {
+      "prim_path": "/World/Objects/still_water",
+      "initial_position": [
+        0.09,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.065,
+        0.065,
+        0.22
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "water",
+      "label": "Still water",
+      "sugar_g_per_100ml": 0,
+      "carbonated": false,
+      "color": "blue"
+    },
+    "cola": {
+      "prim_path": "/World/Objects/cola",
+      "initial_position": [
+        0.27,
+        0.0,
+        0.95
+      ],
+      "size": [
+        0.065,
+        0.065,
+        0.22
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "cola",
+      "label": "Cola",
+      "sugar_g_per_100ml": 10.6,
+      "carbonated": true,
+      "color": "brown"
+    }
+  }
+}

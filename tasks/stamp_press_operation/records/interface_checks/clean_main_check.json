@@ -1,0 +1,41 @@
+{
+  "base": "b5085b6bc5bc253581b217b977e87bb07a8bacab",
+  "success": true,
+  "source_scope": "git archive of main plus only the three proposed task folders; no contribution_workspace or local root registry edits",
+  "simulator_environment": "Existing Isaac Sim environment supplied via ISAACSIM_PYTHON; task imports and USD assets resolve inside the clean checkout",
+  "complete_paired_initial_state_equal": true,
+  "runs": [
+    {
+      "persona": "A",
+      "passed": true,
+      "checks": {
+        "process_success": true,
+        "persona_success": true,
+        "opposite_persona_fails": true,
+        "valid_trace": true,
+        "full_horizon": true,
+        "camera_shape": true,
+        "camera_clock": true,
+        "camera_freshness": true
+      },
+      "report": "clean_main_a_report.json",
+      "camera_image": "clean_main_a_overview.png"
+    },
+    {
+      "persona": "B",
+      "passed": true,
+      "checks": {
+        "process_success": true,
+        "persona_success": true,
+        "opposite_persona_fails": true,
+        "valid_trace": true,
+        "full_horizon": true,
+        "camera_shape": true,
+        "camera_clock": true,
+        "camera_freshness": true
+      },
+      "report": "clean_main_b_report.json",
+      "camera_image": "clean_main_b_overview.png"
+    }
+  ]
+}

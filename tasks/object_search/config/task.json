@@ -1,0 +1,142 @@
+{
+  "task_id": 31,
+  "title": "Object Search",
+  "task_type": "object_search",
+  "scene_name": "object_search",
+  "instruction": "Find my keys.",
+  "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.94,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.0,
+      -2.6,
+      2.2
+    ],
+    "target": [
+      0,
+      0.1,
+      0.8
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "keys": {
+      "prim_path": "/World/Objects/Keys",
+      "initial_position": [
+        0.55,
+        0.2,
+        0.8
+      ],
+      "size": [
+        0.09,
+        0.06,
+        0.02
+      ],
+      "shape": "keys",
+      "color": "silver",
+      "mass": 0.06,
+      "movable": true,
+      "kind": "keys",
+      "hidden": true
+    }
+  },
+  "fixtures": {
+    "box_lid": {
+      "prim_path": "/World/Fixtures/BoxLid",
+      "link_path": "/World/Fixtures/BoxLid/Link",
+      "joint_path": "/World/Fixtures/BoxLid/Joint",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -120,
+        0
+      ],
+      "initial": 0,
+      "link_initial_position": [
+        0.55,
+        0.37,
+        0.9
+      ],
+      "mass": 0.8,
+      "unit": "rad",
+      "kind": "lid",
+      "friction": 0.5,
+      "damping": 0.5
+    },
+    "drawer": {
+      "prim_path": "/World/Fixtures/Drawer",
+      "link_path": "/World/Fixtures/Drawer/Link",
+      "joint_path": "/World/Fixtures/Drawer/Joint",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.35,
+        0
+      ],
+      "initial": 0,
+      "link_initial_position": [
+        0,
+        0.2,
+        0.83
+      ],
+      "mass": 0.8,
+      "unit": "m",
+      "kind": "drawer",
+      "friction": 0.5,
+      "damping": 0.5
+    }
+  },
+  "regions": {
+    "worktable": {
+      "min_xy": [
+        -0.9,
+        -0.42500000000000004
+      ],
+      "max_xy": [
+        0.9,
+        0.625
+      ],
+      "surface_z": 0.76,
+      "height": 0.6
+    }
+  },
+  "landmarks": {},
+  "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+  "evidence_schema_version": 1,
+  "settling_required": true,
+  "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+  "hidden_locations": {
+    "keys": "box"
+  },
+  "behavior": {
+    "search_order": {
+      "A": [
+        "shelf",
+        "drawer",
+        "box"
+      ],
+      "B": [
+        "drawer",
+        "box"
+      ],
+      "C": [
+        "box"
+      ]
+    },
+    "visible_fraction_min": 0.4
+  }
+}

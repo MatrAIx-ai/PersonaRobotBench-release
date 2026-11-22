@@ -1,0 +1,184 @@
+{
+ "version": "wlasl_woman5_humanoid_v1",
+ "family": "thumb_contact_sequence",
+ "form": "woman",
+ "scope": "Scoped WOMAN (woman) components on the welded G1 torso and right arm with the mounted Sharpa hand: thumb-tip contact with the chin in handshape 5, then with the upper chest in handshape 5, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "63668",
+  "user_id": "39",
+  "semantic_action": "woman",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "WOMAN (5-hand form) is one-handed, made with the dominant right hand. Handshape 5: all four fingers extended and spread apart, thumb extended. The tip of the thumb touches the chin, then the hand moves down and the thumb tip touches the upper chest. In the independent same-gloss example the thumb tip touches the chin with the palm forward and then the upper chest with the fingers toward the non-dominant side.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "woman",
+     "Code": "C_02_028",
+     "Handshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "Spread.2.0": "1",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Chin",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "0",
+     "HandshapeM2.2.0": "5",
+     "FlexionM2.2.0": "FullyOpen",
+     "SpreadM2.2.0": "1",
+     "ThumbPositionM2.2.0": "Open",
+     "MajorLocationM2.2.0": "Body",
+     "MinorLocationM2.2.0": "TorsoTop",
+     "ContactM2.2.0": "1"
+    },
+    "use": "Handshapes, one-handedness, the chin and upper-chest locations with contact and their order. Palm direction and the contacting hand point are not coded."
+   },
+   {
+    "id": "calibration_383_source_frames",
+    "sample_id": "63665",
+    "clip_id": 383,
+    "signer_id": "36",
+    "variation_id": 0,
+    "video_sha256": "42f6730433ed3a4f85f2fd507cf227e852dfc81e23e5c27e3608ffc755c5a459",
+    "use": "Independent same-gloss, same-form example (woman). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 383,
+  "sample_id": "63665",
+  "signer_id": "36",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/woman5_v1_clip382_calibration.json",
+  "interpretation": "Sites, order, contacting point and handshapes from the source frames; robot-geometry thresholds separate the forms from each other and from closed hands."
+ },
+ "criteria": {
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "palm_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "palm_axis_min": -1.0,
+  "contact_point": "thumb_tip",
+  "sequence": [
+   {
+    "site": "chin",
+    "handshape": "5"
+   },
+   {
+    "site": "chest",
+    "handshape": "5"
+   }
+  ],
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "release_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX woman: 5, FullyOpen, spread, thumb open, at both locations. 5 bounds as in MOTHER and FINE: palmward bend at most 20 degrees per finger, an index-to-little fan of at least 0.2 rad and a thumb tip at least 7 cm from the index knuckle.",
+  "contact": "ASL-LEX Head/Chin with contact, then Body/TorsoTop with contact. The thumb tip must reach each site as in MOTHER and FINE (-6 to +12 mm along the outward normal, 25 mm laterally); the chest step counts only after the thumb has left the chin by 2 cm. The chin-only (MOTHER-like), chest-only (FINE-like) and reversed sequences must fail.",
+  "palm": "The two 5-form examples differ at the chin (382 palm toward the non-dominant side, 383 palm forward), so palm direction is not required.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires, in this order: the thumb tip touching the chin in handshape 5, then, after leaving the chin, the thumb tip touching the upper chest in handshape 5, each for at least contact_min_s. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "08917",
+   "semantic_action": "candy",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "89a37f1ab34091dab3c1553fae1194b8e42c95d1a5116a24b8761d7a797d1004"
+  },
+  {
+   "sample_id": "57939",
+   "semantic_action": "thin",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "6fa852f59f1940c20a60808c8e6b530030755315c802f6648591f63cae250ef8"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "28111",
+   "semantic_action": "hot",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6"
+  },
+  {
+   "sample_id": "40117",
+   "semantic_action": "orange",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4a1684bec0cfcac32c7bba95150bb35b23acf491e68a6e7f297ee9d8558bd61d"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_near_sites": "FAIL",
+  "first_site_only": "FAIL",
+  "second_site_only": "FAIL",
+  "reversed_order": "FAIL",
+  "swapped_first_handshape": "FAIL",
+  "wrong_handshape_closed": "FAIL",
+  "wrong_contact_point": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of all four WOMAN clips (382-385) to sort them into the two citation forms that ASL-LEX lists (woman: 5 hand at the chin, then the chest; woman_2: A hand at the chin, then 5 at the chest). Each clip is the query of one contract and the calibration example of another. Thresholds come from ASL-LEX, the MOTHER and FINE contracts and robot geometry; no query frame was measured for a threshold."
+}

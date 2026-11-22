@@ -1,0 +1,158 @@
+{
+  "task_id": 47,
+  "title": "Personalized Toy Cleanup",
+  "task_type": "toy_cleanup",
+  "scene_name": "toy_cleanup",
+  "instruction": "Put away the toys.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.62,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      -2.2,
+      -1.0,
+      1.7
+    ],
+    "target": [
+      0.2,
+      0.15,
+      0.5
+    ],
+    "focal_length_mm": 24
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "ball": {
+      "prim_path": "/World/Objects/Ball",
+      "initial_position": [
+        -0.18,
+        -0.13,
+        0.655
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mass": 0.15,
+      "movable": true,
+      "kind": "ball",
+      "shape": "ball"
+    },
+    "toy_car": {
+      "prim_path": "/World/Objects/ToyCar",
+      "initial_position": [
+        0.0,
+        -0.13,
+        0.645
+      ],
+      "size": [
+        0.082,
+        0.14,
+        0.08
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.005
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "toy_car",
+      "shape": "toy_car"
+    },
+    "block": {
+      "prim_path": "/World/Objects/Block",
+      "initial_position": [
+        0.16,
+        -0.13,
+        0.645
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass": 0.15,
+      "movable": true,
+      "kind": "building_block",
+      "shape": "block"
+    }
+  },
+  "fixtures": {
+    "bin_lid": {
+      "prim_path": "/World/ToyBin",
+      "link_path": "/World/ToyBin/Lid",
+      "joint_path": "/World/ToyBin/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -110,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        -0.57,
+        -0.05,
+        0.7
+      ],
+      "mass": 0.4,
+      "friction": 0.5,
+      "damping": 1.0,
+      "note": "0 rad = closed on the bin rim; negative = opened backwards"
+    }
+  },
+  "regions": {
+    "bin_interior": {
+      "min_xyz": [
+        -0.738,
+        -0.318,
+        0.4569
+      ],
+      "max_xyz": [
+        -0.402,
+        -0.062,
+        0.7
+      ]
+    },
+    "low_shelf": {
+      "min_xy": [
+        0.4,
+        -0.32
+      ],
+      "max_xy": [
+        0.76,
+        -0.06
+      ],
+      "surface_z": 0.5446,
+      "height": 0.5
+    },
+    "play_table": {
+      "min_xy": [
+        -0.35,
+        -0.24
+      ],
+      "max_xy": [
+        0.35,
+        0.26
+      ],
+      "surface_z": 0.605,
+      "height": 0.6
+    }
+  }
+}

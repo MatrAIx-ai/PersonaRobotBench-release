@@ -1,0 +1,118 @@
+{
+  "status": "starting",
+  "task_id": 87,
+  "folder": "painter_speaker_volume",
+  "persona": "A",
+  "seed": 115,
+  "seconds": 2.0,
+  "physics_dt": 0.008333333333333333,
+  "physics_steps_planned": 240,
+  "sensor_smoke": true,
+  "policy_parameters": {
+    "execute_steps": 8,
+    "target_rate_rad_s": 2.0,
+    "tool_y_deg": 0.0,
+    "action_mode": "joint"
+  },
+  "policy_prompt_override": null,
+  "model_actions_applied": false,
+  "native_task_success": null,
+  "benchmark_commit": "d79b4835a0fcf97f2e2d32ac1ee171d082b087a6",
+  "hostname": "csci-cscidl01",
+  "gpu": 3,
+  "scene": "/dev/shm/personarobotbench_gr00t_20261019/repo/tasks/painter_speaker_volume/scenes/painter_speaker_volume_g1.usda",
+  "initial_layout": "initial",
+  "persona_bridge": {
+    "protocol": "persona_bridge_sensors_v1",
+    "policy_context": "PublicPolicyContext",
+    "instruction_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/evaluation_final_100tasks_seed100_30s/instructions/task087_A_seed100.json",
+    "instruction_sha256": "0a411911a7d904b45250264cb780e8e9a77af6a4182038ddf9084fe2e4212e7e",
+    "compiled_result": {
+      "schema_version": "1.0",
+      "status": "ready",
+      "task": {
+        "id": 87,
+        "folder": "painter_speaker_volume"
+      },
+      "raw_instruction": "Adjust the speaker for me.",
+      "personalized_instruction": "Adjust the speaker for me. Set the speaker volume to 30 percent using its volume buttons. Release the button after pressing and leave the speaker stable.",
+      "resolved_preferences": {
+        "music_preference": "gentle music",
+        "target_volume_percent": 30,
+        "button": "volume_down"
+      },
+      "constraints": [
+        {
+          "key": "music_preference",
+          "value": "gentle music",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "target_volume_percent",
+          "value": 30,
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "button",
+          "value": "volume_down",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        }
+      ],
+      "clarification_questions": [],
+      "evidence": [
+        {
+          "id": "task-preference",
+          "source_path": "task_preferences.87",
+          "kind": "legacy_authored_explicit_profile",
+          "content": {
+            "preferences": {
+              "music_preference": "gentle music",
+              "target_volume_percent": 30,
+              "button": "volume_down"
+            },
+            "evidence_source": "legacy_authored_explicit_profile",
+            "preference_text": "I prefer gentle music at a low listening volume of 30%."
+          }
+        }
+      ],
+      "evaluation_binding": {
+        "task_id": 87,
+        "case_id": "A",
+        "compatibility": "matched_legacy_case",
+        "candidate_cases": [
+          "A"
+        ]
+      },
+      "provenance": {
+        "compiler": "deterministic_explicit_preferences_v1",
+        "profile_sha256": "a62c7647d6182792b9938e0d35aa3ff475ca86eca6df178e632a55dd74e0cc26",
+        "profile_source_format": "persona_bridge",
+        "persona_id": "task-87/case-A",
+        "profile_provenance": {
+          "source": "tasks/painter_speaker_volume/config/personas.json",
+          "kind": "legacy_authored_explicit_profile",
+          "identity_scope": "task_local_case"
+        },
+        "mapping_sha256": null,
+        "evidence_track": "explicit_profile",
+        "uses_reference_goals": false,
+        "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+      }
+    },
+    "config_instruction": "Adjust the speaker for me.",
+    "raw_instruction_override": false,
+    "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+    "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+    "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+    "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+  },
+  "interface": "persona_bridge_sensors_v1",
+  "controller_scope": "fixed-base arm/hand/waist",
+  "seed_scope": "model diffusion, Python, NumPy, torch; native initial layout, no layout randomization"
+}

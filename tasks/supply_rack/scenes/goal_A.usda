@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Scorer fixture; directly authored layout, not robot execution"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @supply_rack_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "exam_gloves"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.305, 0, 1.0875000000000001)
+        }
+
+        over "gauze_pads"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.11, 0, 1.0925)
+        }
+
+        over "alcohol_prep_pads"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.03, 0, 1.0875000000000001)
+        }
+
+        over "adhesive_tape"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.1625, 0, 1.09)
+        }
+
+        over "specimen_bags"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.32, 0, 1.0775000000000001)
+        }
+    }
+}
+

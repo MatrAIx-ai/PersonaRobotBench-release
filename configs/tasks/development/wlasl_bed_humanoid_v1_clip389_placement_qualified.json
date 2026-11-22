@@ -1,0 +1,360 @@
+{
+  "version": "wlasl_bed_humanoid_v1",
+  "family": "site_contact",
+  "form": "bed",
+  "scope": "Scoped BED (one-handed form) components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape B with the palm laid on the dominant side of the head, palm toward the head, with a stable end. Not complete ASL recognition, the head tilt or other nonmanual production, or source-motion fidelity.",
+  "source_condition": {
+    "dataset": "wlasl",
+    "sample_id": "05633",
+    "user_id": "4",
+    "semantic_action": "bed",
+    "variation_id": 0
+  },
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "paraphrase": true,
+    "same_text_for_every_persona_condition": true,
+    "text": "BED (one-handed form) is made with the dominant right hand. Handshape B: the four fingers extended and together, the thumb alongside. The palm is laid against the side of the face, in front of and below the ear, with the fingers pointing up, as if resting the head on a pillow; one contact. In the independent same-gloss example the palm rests on the right cheek with the fingers pointing up while the head tilts onto the hand.",
+    "sources": [
+      {
+        "id": "asl_lex_2_0",
+        "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+        "data_url": "https://osf.io/download/9nygd/",
+        "data_file": "signdata.csv",
+        "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+        "entry": {
+          "EntryID": "bed",
+          "Code": "A_03_037",
+          "Handshape.2.0": "open_b",
+          "SelectedFingers.2.0": "imrp",
+          "Flexion.2.0": "FullyOpen",
+          "Spread.2.0": "0",
+          "ThumbPosition.2.0": "Open",
+          "SignType.2.0": "OneHanded",
+          "MajorLocation.2.0": "Head",
+          "MinorLocation.2.0": "Other",
+          "SecondMinorLocation.2.0": "NA",
+          "Contact.2.0": "1",
+          "Movement.2.0": "Straight",
+          "RepeatedMovement.2.0": "0"
+        },
+        "use": "Handshape open B, one-handedness, location on the side of the head with contact. The straight movement is the approach to the head; the head tilt is a nonmanual component and is not evaluated."
+      },
+      {
+        "id": "calibration_388_source_frames",
+        "sample_id": "05632",
+        "clip_id": 388,
+        "signer_id": "4",
+        "variation_id": 0,
+        "video_sha256": "9d91f6f754b936269b6f0a6496f1eca0f60001b680135e614a047ab3b2e27445",
+        "use": "Independent same-gloss, same-variation example. Not the held-out query."
+      }
+    ]
+  },
+  "calibration": {
+    "clip_id": 388,
+    "sample_id": "05632",
+    "signer_id": "4",
+    "variation_id": 0,
+    "report": "reports/v2d_sign_development_20261113/sign_development_clip389.json",
+    "palm_reading_key": "palm_toward_head",
+    "interpretation": "Handshape, palm direction, site, contact point and contact count from the source frames of the calibration example, checked against its retarget where that is usable; robot-geometry thresholds as in the earlier contact contracts. The two one-handed examples share signer 4."
+  },
+  "criteria": {
+    "handshape": "B",
+    "finger_extension_max_rad": 0.35,
+    "finger_together_max_rad": 0.15,
+    "contact_site": "ear_right",
+    "contact_point": "palm",
+    "palm_axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "palm_axis_min": 0.5,
+    "contact_normal_band_m": [
+      -0.006,
+      0.012
+    ],
+    "contact_lateral_max_m": 0.025,
+    "contact_min_s": 0.05,
+    "release_min_m": 0.02,
+    "min_contacts": 1,
+    "penetration_max_m": 0.01,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1
+  },
+  "wrong_location_site": "chest",
+  "control_placement": {
+    "location": "beside_head_right",
+    "orientation": "palm_contralateral",
+    "wrong_orientation": "palm_forward",
+    "wrong_location_placement": {
+      "location": "neutral_space_chest_height",
+      "orientation": "fingers_up_left_palm_toward_body"
+    }
+  },
+  "threshold_provenance": {
+    "handshape": "ASL-LEX open_b: selected index, middle, ring and little FullyOpen, thumb Open. Extension bound as for the 5 hand; each neighbouring pair of fingers at most 0.15 rad apart, as for H, so a spread 5 hand fails. The thumb is not scored.",
+    "contact": "ASL-LEX Head/Other with contact. On the G1 the side of the head at cheekbone height (ear_right, 8.3 mm from the visible mesh). The contact point is the middle of the palm surface, 18.8 mm from the palm centre along the palmar axis (the support of the hand base collider). Contact bands as in the earlier contact contracts.",
+    "palm": "Palm toward the non-dominant side, at least 0.5, as for MOTHER: beside the dominant side of the head this is the palm facing the head. Both examples face the palm to the head.",
+    "count": "One contact: ASL-LEX RepeatedMovement 0, and each example touches once.",
+    "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+  },
+  "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape B while the middle of the palm touches the dominant side of the head with the palm toward the head, at least once. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. The head tilt, other nonmanual markers and source persona are not evaluated.",
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+  "user_history": [
+    {
+      "sample_id": "12314",
+      "semantic_action": "computer",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "1f22ed11f652aac926edfb87a884e8163ac476dd4d8b4bf2cb23b46ea3cfc7e5"
+    },
+    {
+      "sample_id": "12318",
+      "semantic_action": "computer",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367"
+    },
+    {
+      "sample_id": "12316",
+      "semantic_action": "computer",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 2,
+      "video_sha256": "47421232251b255ee6d91d3712861ecdccab0f015dff9ff2d8cdee64a4922728"
+    },
+    {
+      "sample_id": "12317",
+      "semantic_action": "computer",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 2,
+      "video_sha256": "0c81a808c7315c2e560b37c78d19f1bf242f0b202d77059ca67ea0ec3a4a9f0a"
+    },
+    {
+      "sample_id": "05731",
+      "semantic_action": "before",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5"
+    },
+    {
+      "sample_id": "08920",
+      "semantic_action": "candy",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a"
+    },
+    {
+      "sample_id": "08919",
+      "semantic_action": "candy",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 1,
+      "video_sha256": "9476ad1b8e9275ec9dfea95cad28373a2e9b3f909b26a8adee4472b4f3b89649"
+    },
+    {
+      "sample_id": "14884",
+      "semantic_action": "deaf",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30"
+    },
+    {
+      "sample_id": "14886",
+      "semantic_action": "deaf",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "0b19d16536d0e35cabde6abb0ee6f1848e4e7286d5c03b10c79224167a5eaf7f"
+    },
+    {
+      "sample_id": "27207",
+      "semantic_action": "help",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "368957deeb991fbb1ef309c1712e941c61abb9fcf82022573ee34cb5e8ebc515"
+    },
+    {
+      "sample_id": "57937",
+      "semantic_action": "thin",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 1,
+      "video_sha256": "c00a68fff38010b0f820740da4bdd402b0bf89aec508bc2b6b2a9c4a5a87c92a"
+    },
+    {
+      "sample_id": "64212",
+      "semantic_action": "year",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "bd56a3e9eca41eea46d69e3291fe419834849882be8079c85421f32650411520"
+    },
+    {
+      "sample_id": "64283",
+      "semantic_action": "yes",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0"
+    },
+    {
+      "sample_id": "06473",
+      "semantic_action": "black",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "7b67c48305e75c3160e54330228bc1dbb260346949ea5e04e6de1fdaab668979"
+    },
+    {
+      "sample_id": "36931",
+      "semantic_action": "mother",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "3c707aecb8c238943abea533f5ab88e143d35779001087dce3434fa9ea7d0918"
+    },
+    {
+      "sample_id": "56557",
+      "semantic_action": "table",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "d8a9a041813988f3912106d3a9b302a0951795e58234348a8482a09ec0498783"
+    },
+    {
+      "sample_id": "57632",
+      "semantic_action": "thanksgiving",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "0c7c6e3986b9d5fdf9a759ae61c04f16a5c01f706f964d881d39e8f765db83ab"
+    },
+    {
+      "sample_id": "62966",
+      "semantic_action": "what",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "b6ecaf97b0051f31c1b194a75c8277c1b841d79cb7e806e39b44dc6799e5b026"
+    },
+    {
+      "sample_id": "63667",
+      "semantic_action": "woman",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "b9f9912dc69f4f00c526f8878d2b75bc388b4106e64e8d63fd0f3776b86b1cea"
+    },
+    {
+      "sample_id": "07393",
+      "semantic_action": "bowling",
+      "signer_id": "4",
+      "split": "train",
+      "variation_id": 0,
+      "video_sha256": "fa3ce5d300682f08923d5a2e8656e31b73c27a695e10cbc2b854e78d8ae56bf9"
+    }
+  ],
+  "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+  "excluded_policy_inputs": [
+    "Query video",
+    "Query target trajectory",
+    "Calibration trajectory",
+    "Unreleased demographics",
+    "Source website as persona",
+    "Inferred/completed fingers as ground truth",
+    "Calibration source video or frames"
+  ],
+  "source_persona_evaluation": "N/A",
+  "controls_required": {
+    "positive": "PASS",
+    "no_action": "FAIL",
+    "static_near_site": "FAIL",
+    "single_contact": "PASS",
+    "wrong_handshape_5": "FAIL",
+    "wrong_handshape_s": "FAIL",
+    "wrong_location": "FAIL",
+    "wrong_contact_point": "FAIL",
+    "wrong_orientation": "FAIL"
+  },
+  "design_exposure": "The coding agent viewed source frames of all four B14 BED clips (386-389) to sort them into the one-handed form (387, 388) and the two-handed form (386, 389; ASL-LEX bed_2). 387 and 388 calibrate each other's contracts. Thresholds come from ASL-LEX, earlier contracts and robot geometry; no query frame was measured for a threshold.",
+  "source_persona_applicability": {
+    "status": "N/A",
+    "evaluation_track": "TASK_ONLY",
+    "retained_for_evaluation": true,
+    "retained_source_persona_criteria": [],
+    "evidence": [
+      {
+        "path": "reports/v2d_sign_development_20261113/persona_absence_clip389.json",
+        "sha256": "fd0ec9b6920be9a829478f6b4e8a49dd3f10c0de98639333d0f19d5be4e6c8ea",
+        "status": "NOT_EVALUATED",
+        "constraint_count": 0,
+        "reason": "Authoritative criterion-retention record has TASK_ONLY and no source-persona criterion; no legacy snapshot is present."
+      }
+    ],
+    "current_native_sign_persona_scorer_available": false,
+    "frozen_criterion_dropped": false,
+    "scope": "No retained source-persona criterion; new authoritative-absence record, not historical calibration."
+  },
+  "evaluation_scope": {
+    "scope": "DEVELOPMENT_ONLY",
+    "independent_holdout": false,
+    "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+    "query_in_declared_design_exposure": true,
+    "calibration_same_query": false,
+    "calibration_same_user": true,
+    "design_exposure_clip_ids": [
+      386,
+      387,
+      388,
+      389
+    ],
+    "new_query_media_inspected": false,
+    "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+  },
+  "source_binding_derivation": {
+    "generator": "scripts/bind_sign_development_contracts.py",
+    "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+    "template_contract": "configs/tasks/wlasl_bed_humanoid_v1.json",
+    "template_contract_sha256": "6df2c51474b752e22f2478c65709983ea01f2599d5e753a6707f69f0ae3b1e3b",
+    "historical_calibration_report": "reports/wlasl_sign_smoke/bed_v1_clip387_calibration.json",
+    "historical_calibration_report_sha256": "e694d34ab993155f5d97bc1ea6c2748c641aac2feace2cbe659a00d39fd38949",
+    "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+  },
+  "native_adapter": {
+    "id": "bed389_source_task_equivalence_v1",
+    "clip_id": 389,
+    "anchor_clip_id": 386,
+    "qualification": {
+      "path": "reports/v2d_sign_development_20261113/bed386_placement_native_qualification.json",
+      "sha256": "b3c0934dc16033e1b9eeb4c23ef0c21b3c9f4200eccec3b8a3d3e7496dfa2ac9"
+    },
+    "anchor_actual": {
+      "path": "reports/v2d_sign_development_20261113/bed386_actual01_independent_review.json",
+      "sha256": "f21d3fa01be8f4036c81169bd287fae067db005532fe687b174ffb31a563fcfa"
+    },
+    "placement_adapter_sha256": "a4a00ed85f0e68a1b05219b9142eb05b45a3a238a821cb6bdea1ba27c86cf1eb",
+    "target_success_inherited": false,
+    "source_persona_success_inherited": false,
+    "scope": "Own389 existing BED manual alternative using equivalent qualified placement mechanics. The two-handed source form remains valid. Original389 history/calibration exposure stays separate; no fullASL/persona or inherited outcome."
+  }
+}

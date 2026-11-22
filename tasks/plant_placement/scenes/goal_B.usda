@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @plant_placement_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Plant"
+        {
+            quatf xformOp:orient = (0.99991, -0.01271, 0.00444, 0.00006)
+            double3 xformOp:translate = (0.7513, 0.0038, 0.7022)
+        }
+    }
+}
+

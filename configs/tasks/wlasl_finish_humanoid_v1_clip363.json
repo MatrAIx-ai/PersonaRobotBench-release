@@ -1,0 +1,181 @@
+{
+ "version": "wlasl_finish_humanoid_v1",
+ "family": "neutral_twist",
+ "form": "finish",
+ "scope": "Scoped FINISH (one-handed variation) components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape 5 raised in front at shoulder to face height and a forearm twist there, clear of the body, with a stable end. Not complete ASL recognition, the two-handed citation form, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "21943",
+  "user_id": "32",
+  "semantic_action": "finish",
+  "variation_id": 1
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "FINISH, in the released one-handed variation, is made with the dominant right hand. Handshape 5: all fingers extended and spread, thumb open. The hand is raised in front of the body between shoulder and face height and the forearm twists, turning the palm. In the independent same-gloss example the hand is raised in front of the right shoulder and the forearm turns the palm from facing the midline to facing forward and back, more than once.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "finish",
+     "Code": "B_03_025",
+     "Handshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "0",
+     "UlnarRotation.2.0": "1"
+    },
+    "use": "Handshape 5, neutral space, no contact, ulnar rotation (forearm twist), not repeated. ASL-LEX codes two hands; both released variation-1 examples use the dominant hand only, so the second hand is not scored."
+   },
+   {
+    "id": "calibration_362_source_frames",
+    "sample_id": "21944",
+    "clip_id": 362,
+    "signer_id": "45",
+    "variation_id": 1,
+    "video_sha256": "75fd8e067838e6fdcfa6c5e18381e2495315cae3542a49872ba7043727de1d8e",
+    "use": "Independent same-gloss, same-variation example: the hand is raised in front of the right shoulder and the forearm turns the palm from facing the midline to facing forward and back, more than once. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 362,
+  "sample_id": "21944",
+  "signer_id": "45",
+  "variation_id": 1,
+  "report": "reports/wlasl_sign_smoke/finish_v1_clip363_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "5",
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "location_box_body_m": {
+   "x": [
+    0.14,
+    0.42
+   ],
+   "y": [
+    -0.3,
+    0.05
+   ],
+   "z": [
+    -0.05,
+    0.25
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "twist_min_rad": 0.35,
+  "twist_reversals_min": 0,
+  "twist_reversal_min_rad": 0.1,
+  "twist_run_min_s": 0.3,
+  "twist_axis_dominance_min": 1.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "neutral_space_shoulder_height",
+  "orientation": "palm_contralateral",
+  "wrong_location": "neutral_space_chest_height"
+ },
+ "threshold_provenance": {
+  "handshape": "ASL-LEX 5: all fingers FullyOpen, thumb Open; bounds as for the MOTHER and FINE 5 hand.",
+  "location": "ASL-LEX Neutral space without contact. The examples raise the hand in front of the shoulder (362) and the face (363); on the G1 a box in front of the body (x 0.14 to 0.42 m), on the dominant side (y -0.30 to 0.05 m), from 0.05 m below to 0.25 m above the shoulder line, with the YES clearance of 1 cm from the body.",
+  "twist": "ASL-LEX UlnarRotation 1, RepeatedMovement 0: one twist suffices (363 twists once, 362 more than once). The 0.35 rad span is the visible-rotation bound of the CANDY twist; a reversal counts after 0.1 rad of return; the hand must stay in the box with the handshape for at least 0.3 s. ASL-LEX Movement None (no path movement), and 363 raises the hand before it twists: a step counts toward the twist only if its turn about the finger axis is at least as large as its change of finger direction (dominance 1), so the turning that comes with raising the hand into place is excluded. Added after the kinematic emulator showed that the placement turn inside the box (0.22 rad) lifted a 0.30 rad control twist over the bound; set before any physical run.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape 5 held in front of the body between shoulder and face height, clear of the body, while the hand turns about its finger axis by at least twist_min_rad; turning that comes with raising or moving the hand does not count. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "05728",
+   "semantic_action": "before",
+   "signer_id": "32",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ee638bb8127d3b2d5df0a2976ae05f390a8b38b2f9e2e86c06cc1d75e010c1f9"
+  },
+  {
+   "sample_id": "05730",
+   "semantic_action": "before",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "5baa2b0ad77fa152d2132747da1b8123f31afd2156aa6ea0cce8e8b34de87ada"
+  },
+  {
+   "sample_id": "57936",
+   "semantic_action": "thin",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "c12ed11c94792abe04607afc35a0f1b0189e1772f9ff4ac37fadbc11dbcff835"
+  },
+  {
+   "sample_id": "62968",
+   "semantic_action": "what",
+   "signer_id": "32",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "2fd2e20e2166d6aea81771f305e4c3d7a9639c31a4c4ce4e71855702576e92a4"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_in_place": "FAIL",
+  "small_twist": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_motion_nod": "FAIL",
+  "wrong_motion_wave": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of both B14 FINISH clips (362, 363), which calibrate each other's contracts; no other variation-1 example exists. Thresholds come from ASL-LEX, earlier contracts and the G1 body; no query frame was measured for a threshold.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_finish_humanoid_v1.json",
+  "base_sha256": "630aaf0b255951b9eceb26f5ee11c68a473b165911b003159284b93c37d2f16b",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "Criteria are those of the base FINISH contract."
+ }
+}

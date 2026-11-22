@@ -1,0 +1,49 @@
+{
+  "source_of_truth": "task_logic.evaluate on observed per-step trace; this file records initial evaluator defaults",
+  "trace_schema": {
+    "time_s": "finite nonnegative seconds, strictly increasing",
+    "positions_m": "finite fixture travel in meters, zero at common released/initial pose",
+    "velocities_m_s": "finite observed fixture speed",
+    "robot_contact": "observed native robot-fixture contact boolean, or use robot_contacts mapping",
+    "readiness": "required boolean for shutter task"
+  },
+  "evaluation": {
+    "fixture_name": "press",
+    "initial_tolerance_m": 0.003,
+    "press_on_m": 0.01,
+    "release_m": 0.004,
+    "minimum_travel_m": -0.004,
+    "maximum_travel_m": 0.075,
+    "depth_A_m": [
+      0.02,
+      0.035
+    ],
+    "depth_B_m": [
+      0.045,
+      0.065
+    ],
+    "dwell_A_s": [
+      0.25,
+      0.65
+    ],
+    "dwell_B_s": [
+      1.0,
+      1.8
+    ],
+    "spring_stiffness_n_m": 200.0,
+    "settled_speed_m_s": 0.015,
+    "settle_duration_s": 0.25,
+    "minimum_duration_s": 1.0,
+    "max_sample_gap_s": 0.05,
+    "max_initial_time_s": 0.05,
+    "require_robot_contact": true
+  },
+  "negative_controls": [
+    "no action",
+    "wrong persona",
+    "missing/nonfinite state",
+    "missing native contact evidence",
+    "insufficient settling or robot not disengaged"
+  ],
+  "progress_definition": "Persona-independent press-cycle stages completed, each worth one third: a press cycle occurred, the platen reached at least the shallow persona depth, and the control was released and settled afterwards."
+}

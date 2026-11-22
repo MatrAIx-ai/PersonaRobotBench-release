@@ -1,0 +1,415 @@
+# Checking tasks under physics
+
+How to set up the benchmark, register a task package, check whether its scripted expert works under
+physics, and record many trajectories once it does. This works on your own machine or a cluster.
+Each check produces one row in [TASKS.md](TASKS.md). It uses the `infra_core` branch.
+[BENCHMARK.md](BENCHMARK.md) describes the benchmark layer itself.
+
+A check answers one question per task and user: **out of 10 layouts, how many episodes reach this
+user's goal while the simulator faithfully executes what the robot commanded?** If an episode fails,
+the check also says why. A check does not change the task: scenes, `task_logic.py`, specs and skills
+stay as they are (see [Rules](#9-rules)).
+
+## 1. What a physics pass means
+
+The expert is privileged and scripted. It reads the user's goal and preferences and plans skills:
+pick, place, operate (doors, drawers, knobs, lids), fold and table height. Each skill is planned from
+the current scene state, then run in Isaac Sim 6.0. Every 1/30 s, the arm, waist and hand joint
+targets go to the PhysX joint drives. Everything is recorded at 30 Hz.
+
+The control track is **assisted** (see the recorded `assisted_grasp` and `track` fields):
+
+- **Base.** The pelvis is moved kinematically along the planned path, with the legs posed under it.
+  There is no balance controller.
+- **Grasp.** A hand closing within 3.5 cm of an object attaches it rigidly to the palm.
+- **Fixtures.** Fixture operations may position state or joint coordinates directly;
+  they do not demonstrate force-controlled operation. The external-planner track
+  documents these assists in [its control guide](docs/astra_physics_checks.md).
+
+So a pass means the task can be done under physics **with the documented control assists**, by this
+expert. It does not show that any other policy can do it.
+
+## 2. Setup
+
+```bash
+git clone <repo> PersonaRobotBench && cd PersonaRobotBench && git checkout infra_core
+python3 -m venv .venv-preview && .venv-preview/bin/pip install usd-core numpy h5py pyarrow av pillow pytest
+bash install_isaacsim.sh        # Isaac Sim 6.0; or set ISAACSIM_PYTHON / ISAACSIM_ROOT to an existing install
+PY=.venv-preview/bin/python     # used below; run everything from the repository root
+$PY -m pytest -q tests          # expect all to pass (one skipped)
+$PY -m persona_robot_bench tasks   # registered tasks: number, key, users
+```
+
+The CPU environment above is exactly what the test suite runs on (Python 3.12). Isaac Sim needs
+internet access while installing and about 30 GB of disk.
+
+Physics needs Linux and an NVIDIA RTX-class GPU. Round 27 used an RTX A6000, A5000, A40, L40S or
+6000 Ada. On drivers 570.00–570.158, Isaac Sim's renderer needs `--skip-driver-check`.
+`scripts/phys_check.sh` adds it automatically. Physics itself runs either way.
+
+**On a SLURM cluster.** Clone the repository and install the environments on the shared filesystem.
+`scripts/slurm/` submits the commands below as jobs:
+
+| Script | Submits |
+|---|---|
+| `submit_phys.sh <task> [task …]` | One GPU job per task running `scripts/phys_check.sh` |
+| `submit_cpu.sh <python args>` | One CPU job: sweep, tests, summary or dataset build |
+| `snapshot.sh` | Used by both: freezes the code for the job |
+
+Set your cluster's account and partition once, for example in `~/.bashrc`:
+
+```bash
+export SLURM_ACCOUNT=<account> SLURM_PARTITION=<partition>
+export SLURM_CONSTRAINT="a6000|a40|l40s"       # optional: GPU types that run Isaac Sim well
+export SLURM_GPU=gpu:nvidia_rtx_a6000:1        # if your cluster wants the GPU type in the request
+export PRB_PYTHON=$PWD/.venv-preview/bin/python  # the CPU Python, if not at .venv-preview
+```
+
+Each script's header lists its other settings: time, CPUs, memory, GPU request, nodes to avoid, Isaac
+Sim install, and cache home.
+
+A physics job that stops within seconds with `Failed to get device handle for GPU` or `An active NVIDIA
+driver is required` was given a broken GPU. Find the node with `sacct -j <job> -o NodeList` and submit
+the task again with `SLURM_EXCLUDE=<node>`.
+
+Every job runs from a **snapshot**, `runs/snapshots/<commit>-<time>`: a copy of `persona_robot_bench/`,
+`scripts/` and `tests/`, plus links to everything else. So you can keep editing the checkout while
+jobs wait in the queue. The snapshot records the commit, and `run_info.json` copies it. Results under
+`runs/` land in the real `runs/` folder. Commit before submitting: a snapshot with uncommitted changes
+is flagged in the run record.
+
+## 3. Register a task
+
+A task package is a folder that the benchmark layer can load once it has an entry in
+`persona_robot_bench/registry.py`. The 89 registered tasks are listed by `$PY -m persona_robot_bench
+tasks`. To add one:
+
+**3.1 Check that the package has what the layer reads.**
+
+- `config/task.json`: `task_id` (its number), `instruction`, and `preview_camera.target`.
+- `scenes/<scene_name>_g1.usda`: the robot scene, with an `Overview` and a `TopDown` camera aimed at
+  `preview_camera.target`.
+- `task_logic.py`:
+  - `CONFIG` (objects, and fixtures if any), `PERSONAS` and `read_config`;
+  - `initial_state()` and `reference_state(persona)`;
+  - `evaluate(state, persona)` returning `success` and per-check `checks`;
+  - `make_observation(state, persona)`.
+
+The task kit, setup, expansion and process task families provide all of this. Behaviour, draft and
+most own-format packages do not. Task 87 has a dedicated adapter backed by its native contact trace;
+see [the external-planner checking guide](docs/astra_physics_checks.md).
+
+**3.2 Add the registry entry.** Add one line to `TASKS` in `persona_robot_bench/registry.py`, in
+number order:
+
+```python
+TaskEntry(29, "fan_adjustment", "fan_adjustment", "Fan adjustment"),   # number, key, folder, title
+```
+
+- The number must equal `task_id`.
+- The key must be unique; it names run folders and data entries. The folder name is the default.
+- `layout_id` (optional, last field) is only for tasks renumbered after they were registered, so their
+  layouts keep their seeds.
+
+**3.3 Extract the scene data** (CPU, needs `usd-core`):
+
+```bash
+$PY -m persona_robot_bench obstacles <key>
+# cluster: SNAPSHOT=0 bash scripts/slurm/submit_cpu.sh -m persona_robot_bench obstacles <key>
+```
+
+This writes the task's static colliders, fixture joints (doors, drawers, knobs, lids) and cameras into
+`persona_robot_bench/data/`.
+
+**3.4 Draft the benchmark spec:**
+
+```bash
+$PY -m persona_robot_bench draft-spec --task <key> --write
+```
+
+This writes `<folder>/config/benchmark.json` from the native checks. Review it before committing:
+
+- `check_tags`: each native check is `validity` (the same for every user) or `preference` (encodes the
+  user).
+- `process`: how each user wants it done (pace, order, keep-out zones, approach, carry tilt).
+- `layout_randomization`: how far objects move between seeds. It is empty for process and transfer
+  tasks, whose checks need the shared initial layout.
+- `episode`: the time limit.
+
+**3.5 Check the logic, then run the tests:**
+
+```bash
+$PY - <key> <<'EOF'
+import sys
+from persona_robot_bench.task_api import load_task
+t = load_task(sys.argv[1]); users = t.persona_ids()
+goal = {p: t.reference_state(p) for p in users}
+ok = lambda state, p: t.native_evaluate(state, p)["success"]
+print("start unsolved for every user:", not any(ok(t.initial_state(), p) for p in users))
+print("each goal solves its own user:", all(ok(goal[p], p) for p in users))
+print("each goal fails the other users:", not any(ok(goal[q], p) for p in users for q in users if q != p))
+EOF
+$PY -m pytest -q tests
+```
+
+All three logic checks must print `True`. For process tasks (88–92), every user shares one final state,
+so the goals include each user's reference trajectory. The tests check the spec's tags against the
+users' goals, that seeded layouts are valid and unsolved, and that the scene cameras look at their
+targets.
+
+**3.6 Commit** the registry line, `config/benchmark.json` and `persona_robot_bench/data/*.json` together.
+Then check the task (section 5).
+
+**Trying a package without registering it.** This is how a whole batch is screened before deciding what
+to register. It leaves `registry.py` and the package untouched:
+
+- `PRB_TRIAL_TASKS=<file.json>` adds trial entries, as a list of `[number, key, folder, title]` rows.
+- `PRB_SPEC_DIR=<dir>` holds the drafted specs instead of the package's `config/`.
+
+Export both in the shell, then run 3.3–3.5 and section 5. 3.3 writes to `persona_robot_bench/data/`, so
+use a separate checkout.
+
+## 4. Which tasks to check
+
+Check only registered tasks (`persona_robot_bench tasks`). [TASKS.md](TASKS.md) assigns them to people.
+The task's type decides what its checks read:
+
+| Type | Tasks | What its checks read | Checkable now? |
+|---|---|---|---|
+| Kit | original tasks, jars, plates, pantry, … | Final object poses | Yes. Stove and mugs (93/94) are now registered using their existing Overview and TopDown cameras |
+| Setup | fan, monitor, masonry, cnc, … | Final poses, plus every object and fixture at rest at the end | Yes |
+| Process | 88–92 | The recorded trajectory: order, trips, route, speed. All users share one final state | Yes |
+| Native contact | 87 | Measured button travel, contact and speaker volume | Yes, with the external planner and native button primitive; a CPU reference trace is not physical evidence |
+| Transfer | 66–69 | Trajectory and contact forces | **No**: contacts are not recorded yet, so they are not registered |
+| Behaviour, draft, other own-format | Remaining packages without adapters | — | **No**: not supported yet |
+
+## 5. Procedure for one task
+
+### Step 1. CPU pre-check (minutes, no GPU)
+
+```bash
+$PY -m persona_robot_bench sweep --tasks <task> --seeds 100-102 --out runs/check/<task>-kin.jsonl
+# cluster: bash scripts/slurm/submit_cpu.sh -m persona_robot_bench sweep --tasks <task> [<task> ...] \
+#              --seeds 100-102 --out runs/check/kin.jsonl --resume
+```
+
+This runs the same expert and the same skills on the **no-physics backend**:
+
+- joints reach their targets exactly;
+- a grasped object moves with the hand;
+- nothing falls, slides or pushes back.
+
+What it can show is whether a plan exists for every user and layout: a reachable place to stand, a
+carrying path around the furniture, the goal met at the end. It also measures how deep the planned
+arm, hand or carried object would go into furniture, which is what physics would block. It can't show
+anything physics decides: whether objects settle, lids stay closed, or a held object is pushed off the
+hand. So it filters out tasks, it never passes them. Its episodes are never used as demonstrations.
+
+The sweep prints a table with one row per task and user. Continue only if every user has at least one
+success. Otherwise, record the `skills_failed` reasons from the JSON lines in TASKS.md and stop. A
+physics run cannot succeed where the plan fails. Typical reasons:
+
+- `no collision-free stance` means no place to stand reaches the target;
+- `could not carry` means no carrying path clears the furniture.
+
+### Step 2. Physics run (one GPU job, 1–4 hours)
+
+```bash
+bash scripts/phys_check.sh <task>                        # every user, train seeds 100-109, out runs/check
+bash scripts/slurm/submit_phys.sh <task> [<task> ...]    # cluster: the same, one GPU job per task
+```
+
+- **Seeds.** Each seed is a different layout, from the task's layout randomization. Process tasks
+  keep the layout fixed. Always use **100–109**, so results from different people compare.
+- **Runtime.** In round 27, 132 episodes took a median of 3 minutes each, 90% took under 8 minutes,
+  and the slowest took 28. Most tasks (2–3 users × 10 seeds) finish in 1–3 hours, so give the job 4
+  hours. For a slow task, split the seeds over two jobs with the same output folder:
+  `SEEDS=100-104 bash scripts/slurm/submit_phys.sh mugs`, then the same with `SEEDS=105-109`.
+- **Resuming.** Rerunning the same command skips scored episodes, so a preempted or timed-out job
+  continues where it stopped.
+- **Run record.** `runs/check/<task>/run_info.json` records the commit, local changes, GPU, driver
+  and command.
+- **Cameras.** They are off by default. Render the episodes you want to watch in Step 4; this
+  produces the same frames.
+
+- **Cluster.** `submit_phys.sh` writes job ids to `runs/check/jobs.txt` and logs to
+  `runs/check/logs/<task>-<job>.out`. Jobs requeue on preemption.
+- **Freeze the code.** On a cluster, the snapshot does this. Without one, a run uses whatever is in
+  the checkout when it starts, so don't edit the checkout while a run is going. Either way,
+  `run_info.json` records the commit and the number of local changes.
+
+### Step 3. Summarize
+
+```bash
+$PY scripts/phys_summary.py runs/check/<task>              # per user: usable count, categories, top failures
+$PY scripts/phys_summary.py runs/check/<task> --episodes   # plus one line per episode with the numbers
+$PY scripts/phys_summary.py runs/check/<task> --markdown   # the table for TASKS.md
+```
+
+Example (round 27, seeds 100–104):
+
+```
+jars         A   usable  5/5   [-]  checks: -  skills: -
+pantry       B   usable  1/5   [goal+physics 4]  checks: water_pack_on_low_shelf 4, held_objects_followed 4, ...
+```
+
+Check that the episode count is users × 10. An episode that raised an error has no `result.json`; look
+for a traceback in the job log.
+
+### Step 4. Watch videos
+
+Render the recorded episodes with cameras, without simulating them again:
+
+```bash
+bash scripts/isaac_python.sh -m persona_robot_bench.sim.render \
+    runs/check/<task>/<task>/<task>-A-structured-skill-expert-s0103 ... \
+    --cameras head,overview --headless --out runs/check-video     # add --skip-driver-check on 570.00-570.158
+```
+
+This writes `runs/check-video/<task>/<episode>/<camera>.mp4`. Watch at least:
+
+- **one usable episode per user.** A pass can still look wrong;
+- **two non-usable episodes per category.**
+
+Look for:
+
+- **Object snapping or floating.** An object jumps to the hand when grasped, or moves without
+  contact. The assisted grasp attaches at up to 3.5 cm, so a small jump is expected; anything larger
+  is a bug.
+- **Hand or carried object inside furniture.** This is what the penetration checks measure; confirm
+  where it happens.
+- **Lids, doors and drawers.** Whether they stay where the skill left them, or bounce back open.
+- **Objects at rest.** Whether objects tip, roll or slide after release, and whether the end state
+  looks settled.
+- **Users differ.** Whether user A's and user B's episodes for the same seed visibly differ in the way
+  the task describes.
+
+### Step 5. Categorize and report
+
+Give each user's non-usable episodes one category. `phys_summary.py` proposes one per episode
+(table below), and the video confirms it. Then fill in the task's row in TASKS.md (see
+[Reporting](#7-reporting)).
+
+## 6. When an episode is usable
+
+**usable = the user's goal is met AND the physics is faithful.** Both come from `result.json` in each
+episode folder (`runs/check/<task>/<task>/<task>-<user>-structured-skill-expert-s<seed>/`). The folder
+also holds `episode.npz`, the full 30 Hz recording.
+
+**Goal met:** `outcome.personalized_success`. It requires both of these:
+
+- **The task's own checks pass for this user.** For process tasks this includes their process rules
+  on the recorded trajectory. `outcome.failed_checks` lists those that failed.
+- **`objects_stationary`.** At the end of the episode, after release and 1 s of settling, every
+  object is moving slower than **0.015 m/s and 0.1 rad/s**. Setup tasks also check each object and
+  fixture (`<name>_stationary`), measured over the recording's last 0.1 s.
+
+**Physics faithful:** `execution.faithful`. All seven checks in `execution.checks` must pass:
+
+| Check | Measures | Limit | What a failure usually means |
+|---|---|---|---|
+| `waist_tracked` | Joint tracking error of the waist: measured minus commanded, 95th percentile over the episode | ≤ 0.10 rad | The torso was blocked, or its drive saturated |
+| `left_arm_tracked`, `right_arm_tracked` | The same, per arm | ≤ 0.10 rad | The arm hit something, or carried more than its drives hold |
+| `base_followed` | Pelvis position error against the commanded (assisted) base, 95th percentile | ≤ 1 cm | The base was pushed by a contact |
+| `held_objects_followed` | Held object's drift from its grasp pose in the hand, 95th percentile while held | ≤ 1 cm | The object is pushed off the hand, usually by furniture |
+| `arm_clear_of_furniture` | Deepest point of the arm or hand inside a static furniture collider, maximum over the episode | ≤ 2 cm | The plan passes through furniture; physics blocks it |
+| `held_object_clear_of_furniture` | Deepest point of a carried object inside furniture, maximum | ≤ 2 cm | The carry or place path clips the furniture |
+
+The measured values are next to the checks: `execution.joint_tracking`, `base_position_error_m`,
+`held_drift_m`, `furniture_penetration` and `held_object_penetration`. The penetration entries also
+name the collider and the time. The limits are the same for every task, and checkers do not change
+them. If an episode fails only on a limit but looks right in the video, report it as such.
+
+`phys_summary.py` gives each non-usable episode one category:
+
+| Category | Meaning | Who usually fixes it |
+|---|---|---|
+| `goal` | A task check failed and the physics was faithful. Examples: wrong spot, wrong orientation, a lid left open | Skill or planner (infra). The task spec (task author) if the video shows the expert did the right thing |
+| `not settled` | Only `objects_stationary` failed: something was still moving | Placing (infra), or an unstable goal pose (task author) |
+| `unfaithful` | The goal was met, but a physics check failed, so the result cannot be trusted | Skill or planner (infra) |
+| `goal+physics` | Both failed. Usually the physics failure caused the goal failure | Fix the physics first (infra) |
+| `timeout` | The episode hit the task's time limit | Infra |
+| `error` | No outcome; see the job log | Infra |
+
+## 7. Reporting
+
+Fill in one row per task in TASKS.md. Paste the `--markdown` table, then add:
+
+- **commit:** from `run_info.json`;
+- **seeds:** 100–109;
+- **category:** one per user, confirmed by video: `task spec`, `skill/planner`, `physics`,
+  `blocked by type` or `ok`;
+- **note:** one line naming the first failing moment, for example "user B: saucepan pushed off the
+  hand by the stove rail while placing (s103, t≈41 s)";
+- **checked by:** name and date.
+
+A user counts as **physics-pass** with **at least 8/10 usable**. That is the bar for recording
+training demonstrations (seeds 100–149). The 10-seed count screens a task, it does not measure it: 8/10
+has a 95% interval of about 49–94%. The reliable rate comes from the 50-seed recording.
+
+## 8. Recording many trajectories
+
+Once a user is physics-pass (at least 8/10), the same run on more seeds records training
+demonstrations. Each episode is one complete trajectory: 30 Hz joints, targets, base, palms, every
+object and fixture, events, and camera video.
+
+```bash
+CAMERAS=head,overview bash scripts/phys_check.sh <task> 100-124 runs/record   # two runs, same output folder
+CAMERAS=head,overview bash scripts/phys_check.sh <task> 125-149 runs/record
+# cluster: SEEDS=100-124 OUT=runs/record CAMERAS=head,overview SLURM_TIME=08:00:00 \
+#              bash scripts/slurm/submit_phys.sh <task> [<task> ...]     (then SEEDS=125-149)
+$PY scripts/phys_summary.py runs/record/<task>
+```
+
+- **Seeds.** 100–149 is 50 layouts per user, from the train split. Never record seeds 1000 and up:
+  they are the test split, and the dataset builder refuses them.
+- **Cameras.** Record them live here (`CAMERAS=...`), so the videos are stored with each episode and
+  go into the dataset. Rendering afterwards (Step 4) is for review only.
+- **Runtime.** Plan on about 6–7 minutes per episode with cameras, so 2 users × 50 seeds takes about
+  11 GPU hours. Split the seeds over several jobs. `--resume` makes a rerun continue where it stopped.
+  The estimate comes from round 27:
+  - physics alone took a median of 3 minutes per episode;
+  - episodes simulate a median of 69 s, which is about 2,100 frames;
+  - rendering two cameras at 424×240 costs about 0.1 s per frame on an RTX A6000, which adds about 3.5
+    minutes.
+- **Code.** Record every seed of a task from one pushed commit. Hand the run folder and its
+  `run_info.json` to whoever builds the dataset.
+
+**Building the dataset.** One person builds it from everyone's recording folders:
+
+```bash
+$PY -m persona_robot_bench dataset runs/record --out datasets/prb-v1 --require-physics --split train --paired
+```
+
+- **What goes in.** One LeRobot v2.1 dataset per task, with only usable episodes: goal met, process
+  validity met, physics faithful.
+- **Flagged set.** Everything else goes to `flagged/<task>` with its exclusion reasons.
+- **`--paired`.** Keeps only seeds where every user has a usable episode, so the user information is
+  the only difference between users' demonstrations on the same layout.
+- **Manifest.** Every file is listed with its SHA-256. Nothing is uploaded.
+
+The no-physics sweep (Step 1) is never used for demonstrations: its trajectories haven't been checked
+by physics.
+
+## 9. Rules
+
+- **Report, don't fix.** Don't edit scenes, `task_logic.py`, specs, skills or thresholds as part of a
+  check. Report the problem: task spec issues go to the task author, everything else to the
+  `infra_core` maintainers. After a fix, the task is checked again from Step 1.
+- **One commit per check.** Every episode of a check comes from the same pushed commit. Don't mix runs
+  from different commits in one summary.
+- **Fixed seeds.** Use 100–109 for checks and 100–149 for recording (section 8). Seeds 1000 and up are the test
+  split, used only for final evaluation. Never run the expert on them.
+- **Re-check after changes.** When a skill or the planner changes, run Steps 1–3 again for the tasks
+  that were physics-pass.
+
+## 10. Later: customizing a task's personas
+
+Once a task is physics-pass, its owner can adjust the persona side in `<task>/config/benchmark.json`:
+process preferences (pace, order, keep-out zones, approach, carry tilt), the user descriptions used for
+the `text` and `profile` conditioning, and layout randomization. New users, or new preferences in the
+final state, need changes to `task_logic.py` by the task author.
+
+Make each change on a branch. Before merging, run `pytest tests` (it checks that the preference tags
+still match the users' goals) and Steps 1–5 again. Then confirm that the users' episodes still differ in
+the video.

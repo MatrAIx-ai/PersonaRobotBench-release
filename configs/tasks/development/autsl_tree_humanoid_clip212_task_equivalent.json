@@ -1,0 +1,321 @@
+{
+  "version": "AUTSL-TREE211-SOURCE-MANUAL-DEVELOPMENT-1",
+  "family": "tree211_upright_over_cross_forearm",
+  "hands": "two",
+  "hand_contact": true,
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer0_sample29",
+    "user_id": "signer0",
+    "semantic_action": "tree",
+    "variation_id": null
+  },
+  "scope": "Source-derived TREE211 upright open-hand over cross-body forearm manual-form development task. No broad TID recognition, source trajectory/style, persona, balance or real hardware claim.",
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "text": "Establish and hold the observed TREE211 manual form: left open/fanned hand and forearm upright on its own side, with a roughly vertical palm facing forward or toward the midline; right open flat hand points across the body with its palm down and horizontal forearm below/near the raised left elbow. Keep the hands at different heights. This is one scoped visible form, not a complete TID TREE recognizer.",
+    "sources": [
+      {
+        "id": "exact_autsl_tree211_development_video",
+        "path": "reports/v2d_sign_development_20261113/tree211_source_review/review.json",
+        "sha256": "663af919a8f75d575fd72357d0212d546ccab6c7282a3149fa7333d0d9dc6d65",
+        "calibration_exposure": true
+      }
+    ]
+  },
+  "source_video": {
+    "path": "/home/haichao/code/persona_pilot_staging/data/pilot/autsl/signer0_sample29_color.mp4",
+    "sha256": "460d4d78e71da6194d14ea95469800489e06c9424ce90bc6c4dd181e0e9b1a72"
+  },
+  "criteria": {
+    "finger_curvature_max_deg": 45.0,
+    "finger_reach_min": 0.8,
+    "thumb_curvature_max_deg": 60.0,
+    "thumb_reach_min": 0.75,
+    "upper_fan_min_rad": 0.3490658503988659,
+    "upper_fingers_up_min": 0.7,
+    "upper_palm_vertical_max": 0.6,
+    "upper_palm_forward_or_inward_min": 0.3,
+    "upper_forearm_up_min": 0.65,
+    "upper_side_min_m": 0.07,
+    "lower_palm_down_min": 0.5,
+    "lower_fingers_across_min": 0.8,
+    "lower_forearm_vertical_max": 0.25,
+    "lower_forearm_across_min": 0.6,
+    "height_difference_min_m": 0.2,
+    "height_difference_max_m": 0.4,
+    "support_horizontal_gap_max_m": 0.18,
+    "support_below_max_m": 0.1,
+    "support_above_max_m": 0.02,
+    "front_min_m": 0.12,
+    "front_max_m": 0.4,
+    "form_hold_s": 0.5,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1,
+    "penetration_max_m": 0.01,
+    "hands_gap_min_m": 0.02,
+    "hands_penetration_max_m": 0.01,
+    "hands_guard_margin_m": 0.003
+  },
+  "threshold_provenance": {
+    "spatial": "Measured existing packaged source retarget frames20-55: upper palm z0.089..0.167m and lower -0.181..-0.108m; height difference0.252..0.340m; lower palm relative upper elbow x0.021..0.086,y-0.154..-0.079,z-0.076..-0.020m. Boxes/margins are explicit robot manual-task allowances, not calibrated human semantic boundaries.",
+    "shape": "Video visibly shows open/fanned upper fingers and flat lower fingers. Curvature/reach and20deg fan are explicit engineering representations using measured rigid chains, not human recognition thresholds. Thumb loose extension allows60deg/.75; lower thumb is unscored.",
+    "orientation": "Video and retarget show upright upper fingers/forearm, upper palm rotating between forward and inward, lower fingers across and palm down. Cones are explicit robot allowances; no source wrist trajectory or repetition count is copied.",
+    "timing": "0.5s stable final hold is an authored robot demonstration of the visible form, not copied source timing. Every final-window measured frame counts.",
+    "physical": "Same native robot-engineering anchor,joint,sampling,body and inter-limb separation bounds as existing sign interfaces; no original benchmark criterion is replaced."
+  },
+  "evaluation_scope": {
+    "status": "DEVELOPMENT_ONLY",
+    "automatic_evaluation_registration": false,
+    "broad_task_validity": "NOT_EVALUATED",
+    "alternative_variants": "The unchanged MEB bilateral TREE form remains a verified alternative. A future disjunction or independent semantic adjudication is required for broad TREE success.",
+    "scope": "DEVELOPMENT_ONLY",
+    "independent_holdout": false,
+    "reason": "Explicit task-mechanics binding to the retained anchor development task. Anchor source/calibration exposure stays attributed to its original ID; no new target exposure or independent-holdout claim is made.",
+    "target_calibration_or_exposure_claim": false,
+    "anchor_clip_id": 211
+  },
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A.",
+  "source_persona_applicability": {
+    "status": "N/A",
+    "evaluation_track": "TASK_ONLY",
+    "retained_for_evaluation": true,
+    "retained_source_persona_criteria": [],
+    "evidence": [
+      {
+        "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_212/criteria.json",
+        "sha256": "406275e180129c8d480fa6fb34fca3e0aea19d4144719abafee79504de05ac20",
+        "status": "NOT_EVALUATED",
+        "constraint_count": 0,
+        "reason": "No admissible criterion for this user and sign."
+      }
+    ],
+    "current_native_sign_persona_scorer_available": false,
+    "frozen_criterion_dropped": false,
+    "scope": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A."
+  },
+  "user_history": [
+    {
+      "sample_id": "signer0_sample431",
+      "semantic_action": "sister",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "6e9933952c4ea9145ebbd78fbfbd4405e54b2b9a8a4ddfa9b96edecff90e9008"
+    },
+    {
+      "sample_id": "signer0_sample515",
+      "semantic_action": "sister",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "b50f54304f15cd4aa40f5bc170588e6472fb1f10bbf9c4d63e464ec666fa412a"
+    },
+    {
+      "sample_id": "signer0_sample25",
+      "semantic_action": "hurry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "3948bcad064f6f17951cbe6af6655605265f17a9bf06f95c1a2c8ba80f132dd3"
+    },
+    {
+      "sample_id": "signer0_sample109",
+      "semantic_action": "hurry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "3648961930cd427cfaf53e7b580109b372640f20d8d1d8e57bb6c82cd0708797"
+    },
+    {
+      "sample_id": "signer0_sample46",
+      "semantic_action": "hungry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "78edb80310703b216453d5d12f591324efe84694ee1a28f41bf5b01fde412c34"
+    },
+    {
+      "sample_id": "signer0_sample130",
+      "semantic_action": "hungry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "a0ef452f99d00dde9d2c336909268ffe627cf940641f0ccbb385d78ffaebea3c"
+    },
+    {
+      "sample_id": "signer0_sample83",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "4ad312bb545bda0b774b09b5d6ae9f6204d1f7f78034394d1f6c586afa74d056"
+    },
+    {
+      "sample_id": "signer0_sample209",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "5ac1237ba3bd8f801aa69282c7420af978b3000310120b0087c6cdba4711eb5e"
+    },
+    {
+      "sample_id": "signer0_sample465",
+      "semantic_action": "brother",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "c8c782b6fec5a3eb040890932be9e343cd2eb86c61db4ccea408e31d66e075ca"
+    },
+    {
+      "sample_id": "signer0_sample699",
+      "semantic_action": "brother",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "f0660affa598e572b387b8d2abbb78c884a2fcf566082d15d3d831d9bd04fd63"
+    },
+    {
+      "sample_id": "signer0_sample61",
+      "semantic_action": "heavy",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "821add6da899676cde97807b7265208cf3234c8086b18ffce480f244c0fb9b41"
+    },
+    {
+      "sample_id": "signer0_sample434",
+      "semantic_action": "heavy",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "9e9dd6a6152d71c2b37738b78292fa8bc920eac77c30aaea0f55eba38f84034b"
+    },
+    {
+      "sample_id": "signer0_sample341",
+      "semantic_action": "cry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "96270946627e4d38751157d0ca8fe345ba709037d8f413519431c85022868b5f"
+    },
+    {
+      "sample_id": "signer0_sample812",
+      "semantic_action": "cry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "c772d0903251dc5a5d98ec1846250c7f6dffcae8a0e9c2792a3968b0aa1bf65c"
+    },
+    {
+      "sample_id": "signer0_sample30",
+      "semantic_action": "family",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "1189470dab4a1a894b9009115f50979682ca925037ebc97385ede5b256f53a4d"
+    },
+    {
+      "sample_id": "signer0_sample100",
+      "semantic_action": "family",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "2bd93422b46af551694b0ccd69d3ddbac3e149fe1ae1b0b53c4024c570e566bf"
+    },
+    {
+      "sample_id": "signer0_sample193",
+      "semantic_action": "wise",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "a7d18fe11f529f27ebe80f394767f224f4ea45198fc832ff3208343f52107857"
+    },
+    {
+      "sample_id": "signer0_sample472",
+      "semantic_action": "wise",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "8d855e60ac6e5775bc8ef6af41c0b060221db1c9da1c441c27598121134cb5d6"
+    }
+  ],
+  "history_usage": "Exact same-user other-gloss training records are provenance only. No source history/persona scorer is installed and no new query media was viewed for this binding.",
+  "controls_required": {
+    "positive": "PASS",
+    "no_action": "FAIL",
+    "wrong_handshape_s": "FAIL"
+  },
+  "controls_scope": "Authored controls only, zero model calls. FAIL means scoped manual-form failure, never general TID invalidity.",
+  "evidence_bindings": [
+    {
+      "path": "reports/v2d_sign_development_20261113/tree211_source_review/review.json",
+      "sha256": "663af919a8f75d575fd72357d0212d546ccab6c7282a3149fa7333d0d9dc6d65"
+    },
+    {
+      "path": "examples/real_human/signing_humanoid_cohort35/samples/autsl_signer0_sample16/robot_motion.npz",
+      "sha256": "b2291ecb7a9fba814d3667b08fcdc8b258a8ded7e9dbf6bd123306b836b57821"
+    },
+    {
+      "path": "configs/signing_semantics/tid_agac_v10.json",
+      "sha256": "f40db21cd48e556e9eec09bd4b0c9099eb3d788fccc9c75de8410136b469fac3"
+    }
+  ],
+  "additional_diagnostic_controls": {
+    "palms_down": "CPU placement unreachable: not admitted as a matched semantic qualification control",
+    "right_hand_only": "CPU lower placement refused by inter-limb clearance with the upper hand at rest: not admitted as a matched semantic qualification control"
+  },
+  "source_persona_evaluation": "N/A",
+  "execution_contract": "Establish and hold the observed TREE211 manual form: left open/fanned hand and forearm upright on its own side, with a roughly vertical palm facing forward or toward the midline; right open flat hand points across the body with its palm down and horizontal forearm below/near the raised left elbow. Keep the hands at different heights. This is one scoped visible form, not a complete TID TREE recognizer. Every action is a bounded native joint-drive skill; no reference fallback. The unchanged native physics/geometry modules are pinned to the measured three-control qualification.",
+  "native_adapter": {
+    "id": "released_sign_task_equivalence_v1",
+    "clip_id": 212,
+    "anchor_clip_id": 211,
+    "qualification": {
+      "path": "reports/v2d_sign_development_20261113/tree211_native_qualification_bound.json",
+      "sha256": "d86b405ecb0487886f50a704caccc78453497454c71c3fdfc79abba60966e814"
+    },
+    "admission": "TASK_MECHANICS_EQUIVALENCE_ONLY",
+    "target_success_inherited": false,
+    "source_persona_score_inherited": false
+  },
+  "manual_task_reference": {
+    "anchor_clip_id": 211,
+    "contract_path": "configs/tasks/development/autsl_tree_humanoid_clip211_manual_v1_qualified.json",
+    "contract_sha256": "37e871aca17c025cc3e2f9f9671a868f95421e339d7611b6e0aaf4324c0e7849",
+    "source_condition": {
+      "dataset": "autsl",
+      "sample_id": "signer0_sample16",
+      "user_id": "signer0",
+      "semantic_action": "tree",
+      "variation_id": null
+    },
+    "source_video": {
+      "path": "/home/haichao/code/PersonaRobotBench/data/pilot/autsl/signer0_sample16_color.mp4",
+      "sha256": "5d2c970ebb22dd6df274bd518c1bd14909ada9f7332681f05436c2065f605bef",
+      "frames": 75,
+      "fps": 30,
+      "width": 512,
+      "height": 512
+    },
+    "original_evaluation_scope": {
+      "status": "DEVELOPMENT_ONLY",
+      "automatic_evaluation_registration": false,
+      "source_calibration_exposure": true,
+      "broad_task_validity": "NOT_EVALUATED",
+      "alternative_variants": "The unchanged MEB bilateral TREE form remains a verified alternative. A future disjunction or independent semantic adjudication is required for broad TREE success.",
+      "scope": "DEVELOPMENT_ONLY",
+      "independent_holdout": false,
+      "reason": "Exact source211 video and packaged kinematic retarget were exposed to define this scoped visible manual form; not independent held-out evaluation."
+    }
+  }
+}

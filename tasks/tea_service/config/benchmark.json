@@ -1,0 +1,81 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^milk_jug_on_back_shelf$",
+      "^milk_jug_on_tray$",
+      "^mug_on_back_shelf$",
+      "^mug_on_tray$",
+      "^small_cup_1_in_front_part_of_tray$",
+      "^small_cup_1_near_teapot$",
+      "^small_cup_1_on_back_shelf$",
+      "^small_cup_1_on_tray$",
+      "^small_cup_2_in_front_part_of_tray$",
+      "^small_cup_2_near_teapot$",
+      "^small_cup_2_on_back_shelf$",
+      "^small_cup_2_on_tray$",
+      "^small_cups_in_one_row$",
+      "^small_cups_next_to_each_other$",
+      "^sugar_bowl_on_back_shelf$",
+      "^sugar_bowl_on_tray$",
+      "^teapot_at_back_of_tray$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "teapot": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "small_cup_1": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "small_cup_2": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "mug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "milk_jug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "sugar_bowl": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.44,
+    "note": "Keep robot stances in front of the counter front face (y = -0.23) so shelf and tray grasps approach frontally."
+  }
+}

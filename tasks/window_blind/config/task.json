@@ -1,0 +1,818 @@
+{
+  "task_id": 44,
+  "scene_name": "window_blind",
+  "title": "Personalized Window Blind Adjustment",
+  "instruction": "Adjust the blind for me.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.2
+    ],
+    "target": [
+      0,
+      0.2,
+      0.45
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "raise": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/RaiseLink",
+      "joint_path": "/World/Fixtures/Blind/Joints/raise",
+      "type": "prismatic",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.85
+      ],
+      "initial": 0.55,
+      "limits": [
+        0,
+        1.15
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.53
+          ],
+          "size": [
+            1.15,
+            0.09,
+            0.03
+          ],
+          "color": "silver"
+        }
+      ],
+      "counterbalanced": true
+    },
+    "slats": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/SlatsLink",
+      "joint_path": "/World/Fixtures/Blind/Joints/slats",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.85
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.16,
+            0
+          ],
+          "size": [
+            0.04,
+            0.24,
+            0.02
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0
+      ],
+      "slat_index": 6,
+      "counterbalanced": true
+    },
+    "slat_0": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_0Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_0",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.37
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.48
+      ],
+      "slat_index": 0,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_1": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_1Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_1",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.45
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.39999999999999997
+      ],
+      "slat_index": 1,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_2": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_2Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_2",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.53
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.31999999999999995
+      ],
+      "slat_index": 2,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_3": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_3Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_3",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.61
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.24
+      ],
+      "slat_index": 3,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_4": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_4Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_4",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.69
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.15999999999999998
+      ],
+      "slat_index": 4,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_5": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_5Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_5",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.77
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        -0.07999999999999996
+      ],
+      "slat_index": 5,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_7": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_7Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_7",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        0.93
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.08000000000000007
+      ],
+      "slat_index": 7,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_8": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_8Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_8",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        1.01
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.16000000000000003
+      ],
+      "slat_index": 8,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_9": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_9Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_9",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        1.09
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.24
+      ],
+      "slat_index": 9,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_10": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_10Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_10",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        1.17
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.32000000000000006
+      ],
+      "slat_index": 10,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_11": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_11Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_11",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        1.25
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.4
+      ],
+      "slat_index": 11,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    },
+    "slat_12": {
+      "prim_path": "/World/Fixtures/Blind",
+      "link_path": "/World/Fixtures/Blind/Slat_12Link",
+      "joint_path": "/World/Fixtures/Blind/Joints/slat_12",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.57,
+        1.33
+      ],
+      "initial": 0,
+      "limits": [
+        -75,
+        75
+      ],
+      "unit": "rad",
+      "mass": 0.03,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            1.13,
+            0.065,
+            0.014
+          ],
+          "color": "white"
+        }
+      ],
+      "parent_fixture": "raise",
+      "parent_offset": [
+        0,
+        0,
+        0.48
+      ],
+      "slat_index": 12,
+      "counterbalanced": true,
+      "coupled_to_fixture": "slats"
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "name": "WindowGlass",
+      "kind": "cube",
+      "position": [
+        0,
+        0.7,
+        0.8
+      ],
+      "size": [
+        1.22,
+        0.035,
+        1.12
+      ],
+      "color": "glass"
+    },
+    {
+      "name": "WindowFrameLeft",
+      "kind": "cube",
+      "position": [
+        -0.65,
+        0.66,
+        0.85
+      ],
+      "size": [
+        0.06,
+        0.12,
+        1.3
+      ],
+      "color": "white"
+    },
+    {
+      "name": "WindowFrameRight",
+      "kind": "cube",
+      "position": [
+        0.65,
+        0.66,
+        0.85
+      ],
+      "size": [
+        0.06,
+        0.12,
+        1.3
+      ],
+      "color": "white"
+    },
+    {
+      "name": "BlindValance",
+      "kind": "cube",
+      "position": [
+        0,
+        0.445,
+        2.37
+      ],
+      "size": [
+        1.4,
+        0.04,
+        0.48
+      ],
+      "color": "white"
+    },
+    {
+      "name": "BlindRecessBack",
+      "kind": "cube",
+      "position": [
+        0,
+        0.705,
+        2.01
+      ],
+      "size": [
+        1.4,
+        0.04,
+        1.2
+      ],
+      "color": "white"
+    },
+    {
+      "name": "BlindRecessLeft",
+      "kind": "cube",
+      "position": [
+        -0.68,
+        0.575,
+        2.01
+      ],
+      "size": [
+        0.04,
+        0.3,
+        1.2
+      ],
+      "color": "white"
+    },
+    {
+      "name": "BlindRecessRight",
+      "kind": "cube",
+      "position": [
+        0.68,
+        0.575,
+        2.01
+      ],
+      "size": [
+        0.04,
+        0.3,
+        1.2
+      ],
+      "color": "white"
+    },
+    {
+      "name": "BlindRecessCap",
+      "kind": "cube",
+      "position": [
+        0,
+        0.575,
+        2.63
+      ],
+      "size": [
+        1.4,
+        0.3,
+        0.04
+      ],
+      "color": "white"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 44
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "progress_mode": "fixtures"
+}

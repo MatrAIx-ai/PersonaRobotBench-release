@@ -1,0 +1,8 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "check_tags": {"preference": ["^distance$", "^elevation$", "^over_product$"]},
+  "episode": {"time_limit_s": 120, "record_hz": 30},
+  "layout_randomization": {"seed_zero_is_canonical": true, "objects": {}},
+  "note": "Existing fixed-scene NativeCameraPolicy, native PhysX friction grasp and unchanged 120 Hz evaluate_episode. Seeds name ten repetitions of one authored layout; no randomized-layout robustness is claimed. Contact lifecycle, impulses and full trajectory are preserved; RTX rendering is not required by the native scorer.",
+  "process": {"validity": {}, "personas": {"A": {"preferences": {}}, "B": {"preferences": {}}, "C": {"preferences": {}}}}
+}

@@ -1,0 +1,937 @@
+{
+  "accepted": true,
+  "environment": "Isaac Sim 5.1.0 / RTX 5090 / PhysX 120 Hz / 1920x1080 capture at 20 Hz",
+  "effective_self_collision_on_all_wrapped_roots": true,
+  "collider_inventory": {
+    "home_A_baseline_0": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_B_baseline_0": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_A_baseline_1": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_B_baseline_1": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_A_wrong_drink_0": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_A_noop_0": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    },
+    "home_A_drop_0": {
+      "robot_colliders": 51,
+      "environment_colliders": 77
+    }
+  },
+  "all_seven_initial_states_exactly_equal": true,
+  "initial_state_sha256": "eb4742dd89a117e7909452e277837d8d8d9226514f6079c304b7541e45742fea",
+  "all_seven_source_manifests_equal": true,
+  "reviewed_artifacts_sha256": {
+    "home_A_baseline_0": {
+      "report.json": "4a6e6f4df0b0edde66b8e187eb45631152dc631589cbfd9ae228ad6bb6000b67",
+      "clearance.json": "6ee4986a9c22cc1d9613437a788f4c2aefc96e13159bfa73dafe7e8597408e71",
+      "video_probe.json": "1ed2ea3f9ebdb7b9ae9362650c366c440f5b9e33ddebf5175588a8c2d338b02d"
+    },
+    "home_B_baseline_0": {
+      "report.json": "5d42e7fec983ab2c3a98a76e776baf2cb8bf4fbc89750f1f259c0bc41835d8d5",
+      "clearance.json": "9d89304301eeca680700d4f4779c92c2fea72cc4da1027e755c4b56c171db8d3",
+      "video_probe.json": "7ca457febfe925808d91d092774bda12cc57f05605469ab8b8d2a0e73ee85204"
+    },
+    "home_A_baseline_1": {
+      "report.json": "42f739981d44cdcc8789aed9fe5767ca92ae278ea97a2253d7eeb2b82bbf3d21",
+      "clearance.json": "864af3a8424811c8fb2ba396a1be50a07d7300ce907b15906360b238fb325f3c"
+    },
+    "home_B_baseline_1": {
+      "report.json": "cc891b267ac6963afed065e0f03cc93d7135df826e9c3d324e9b90a5ae27b5c7",
+      "clearance.json": "7824e9eb789ba2a2861be512a01bda65d691858d48da1b253e2bf21ba16fcaff"
+    },
+    "home_A_wrong_drink_0": {
+      "report.json": "8d941de698f71f8cb47bc6edc97753414f4ea972f5ff748d683e06910ea6a155",
+      "clearance.json": "33a1604998669e4b3e47aadd73a86fa3557d64dcce0341ddf5bfd15da62663a9"
+    },
+    "home_A_noop_0": {
+      "report.json": "2757f737b75d954c0a4844793fd60cbb824a8f1d888ab8cf6c70be8cdc046d10",
+      "clearance.json": "f25db3c7155677a9ac2627080b5d557aa39ded61a292ef38e87a3cc254f8f762"
+    },
+    "home_A_drop_0": {
+      "report.json": "fbe1563a8c4caec30cb70a348507201ff40fb24e3088e185677eb0a2e7507b14",
+      "clearance.json": "227e88d594125e0c74ec4289d00ef019c7f0752e36549318019f4066da725aa8"
+    }
+  },
+  "episodes": {
+    "home_A_baseline_0": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": true,
+      "progress": 1.0,
+      "physics_steps": 11596,
+      "geometry_input_sha256": "c83bb5d7abae75da2a882db4ced7b08a968888bd5df718447d5490c4c1a09b81",
+      "minimum_clearance_m": {
+        "self": 0.005701640563305932,
+        "environment": 0.006027175656356777,
+        "idle_environment": 0.010333662103776554
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.0058333271302837275,
+        "max_target_speed_rad_s": 0.6999992556340473,
+        "max_target_acceleration_rad_s2": 110.95341324382821,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -1.2999571561813354,
+            0.4501335322856903
+          ],
+          "left_shoulder_pitch_joint": [
+            -1.7929744720458984,
+            0.2760387361049652
+          ],
+          "right_shoulder_pitch_joint": [
+            0.10043437033891678,
+            0.5504854917526245
+          ],
+          "left_shoulder_roll_joint": [
+            0.1199600100517273,
+            1.0778923034667969
+          ],
+          "right_shoulder_roll_joint": [
+            -0.37445494532585144,
+            -0.14938250184059143
+          ],
+          "left_shoulder_yaw_joint": [
+            -1.2447106838226318,
+            0.3618001341819763
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00020907637372147292,
+            0.30017590522766113
+          ],
+          "left_elbow_joint": [
+            -1.020014762878418,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.2006344497203827,
+            0.6013794541358948
+          ],
+          "left_wrist_roll_joint": [
+            -1.9722228050231934,
+            0.04621383175253868
+          ],
+          "right_wrist_roll_joint": [
+            0.0002071326889563352,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.22994856536388397,
+            1.3500179052352905
+          ],
+          "right_wrist_pitch_joint": [
+            -9.847149158304092e-06,
+            5.506817979039624e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.35782527923583984,
+            1.3796547651290894
+          ],
+          "right_wrist_yaw_joint": [
+            -0.00016566725389566272,
+            0.0002887369482778013
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_B_baseline_0": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": true,
+      "progress": 1.0,
+      "physics_steps": 11024,
+      "geometry_input_sha256": "ed33b866da5c1c9676d427997a0759f8efd670b51684eee0830af99b2eab9386",
+      "minimum_clearance_m": {
+        "self": 0.0064460034134137196,
+        "environment": 0.01498521256022001,
+        "idle_environment": 0.01498521256022001
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.00583332860084218,
+        "max_target_speed_rad_s": 0.6999994321010616,
+        "max_target_acceleration_rad_s2": 83.40897514444646,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -1.3000309467315674,
+            0.6274603605270386
+          ],
+          "left_shoulder_pitch_joint": [
+            -1.792974829673767,
+            0.2440415322780609
+          ],
+          "right_shoulder_pitch_joint": [
+            0.10045681893825531,
+            0.5504471659660339
+          ],
+          "left_shoulder_roll_joint": [
+            0.11962105333805084,
+            0.787832498550415
+          ],
+          "right_shoulder_roll_joint": [
+            -0.3744538724422455,
+            -0.14937567710876465
+          ],
+          "left_shoulder_yaw_joint": [
+            -1.2435377836227417,
+            0.46082812547683716
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00019239111861679703,
+            0.30042776465415955
+          ],
+          "left_elbow_joint": [
+            -0.541264533996582,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.20060992240905762,
+            0.6014288067817688
+          ],
+          "left_wrist_roll_joint": [
+            -1.5387266874313354,
+            0.021959437057375908
+          ],
+          "right_wrist_roll_joint": [
+            0.00010472373105585575,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.2309749275445938,
+            1.350080966949463
+          ],
+          "right_wrist_pitch_joint": [
+            -7.5892189670412336e-06,
+            4.6084231144050136e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.9832856059074402,
+            0.8119070529937744
+          ],
+          "right_wrist_yaw_joint": [
+            -0.0002210723760072142,
+            0.00021296153136063367
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_A_baseline_1": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": true,
+      "progress": 1.0,
+      "physics_steps": 11596,
+      "geometry_input_sha256": "c83bb5d7abae75da2a882db4ced7b08a968888bd5df718447d5490c4c1a09b81",
+      "minimum_clearance_m": {
+        "self": 0.005701640563305932,
+        "environment": 0.006027175656356777,
+        "idle_environment": 0.010333662103776554
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.0058333271302837275,
+        "max_target_speed_rad_s": 0.6999992556340473,
+        "max_target_acceleration_rad_s2": 110.95341324382821,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -1.2999571561813354,
+            0.4501335322856903
+          ],
+          "left_shoulder_pitch_joint": [
+            -1.7929744720458984,
+            0.2760387361049652
+          ],
+          "right_shoulder_pitch_joint": [
+            0.10043437033891678,
+            0.5504854917526245
+          ],
+          "left_shoulder_roll_joint": [
+            0.1199600100517273,
+            1.0778923034667969
+          ],
+          "right_shoulder_roll_joint": [
+            -0.37445494532585144,
+            -0.14938250184059143
+          ],
+          "left_shoulder_yaw_joint": [
+            -1.2447106838226318,
+            0.3618001341819763
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00020907637372147292,
+            0.30017590522766113
+          ],
+          "left_elbow_joint": [
+            -1.020014762878418,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.2006344497203827,
+            0.6013794541358948
+          ],
+          "left_wrist_roll_joint": [
+            -1.9722228050231934,
+            0.04621383175253868
+          ],
+          "right_wrist_roll_joint": [
+            0.0002071326889563352,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.22994856536388397,
+            1.3500179052352905
+          ],
+          "right_wrist_pitch_joint": [
+            -9.847149158304092e-06,
+            5.506817979039624e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.35782527923583984,
+            1.3796547651290894
+          ],
+          "right_wrist_yaw_joint": [
+            -0.00016566725389566272,
+            0.0002887369482778013
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_B_baseline_1": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": true,
+      "progress": 1.0,
+      "physics_steps": 11024,
+      "geometry_input_sha256": "ed33b866da5c1c9676d427997a0759f8efd670b51684eee0830af99b2eab9386",
+      "minimum_clearance_m": {
+        "self": 0.0064460034134137196,
+        "environment": 0.01498521256022001,
+        "idle_environment": 0.01498521256022001
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.00583332860084218,
+        "max_target_speed_rad_s": 0.6999994321010616,
+        "max_target_acceleration_rad_s2": 83.40897514444646,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -1.3000309467315674,
+            0.6274603605270386
+          ],
+          "left_shoulder_pitch_joint": [
+            -1.792974829673767,
+            0.2440415322780609
+          ],
+          "right_shoulder_pitch_joint": [
+            0.10045681893825531,
+            0.5504471659660339
+          ],
+          "left_shoulder_roll_joint": [
+            0.11962105333805084,
+            0.787832498550415
+          ],
+          "right_shoulder_roll_joint": [
+            -0.3744538724422455,
+            -0.14937567710876465
+          ],
+          "left_shoulder_yaw_joint": [
+            -1.2435377836227417,
+            0.46082812547683716
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00019239111861679703,
+            0.30042776465415955
+          ],
+          "left_elbow_joint": [
+            -0.541264533996582,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.20060992240905762,
+            0.6014288067817688
+          ],
+          "left_wrist_roll_joint": [
+            -1.5387266874313354,
+            0.021959437057375908
+          ],
+          "right_wrist_roll_joint": [
+            0.00010472373105585575,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.2309749275445938,
+            1.350080966949463
+          ],
+          "right_wrist_pitch_joint": [
+            -7.5892189670412336e-06,
+            4.6084231144050136e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.9832856059074402,
+            0.8119070529937744
+          ],
+          "right_wrist_yaw_joint": [
+            -0.0002210723760072142,
+            0.00021296153136063367
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_A_wrong_drink_0": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": false,
+      "progress": 1.0,
+      "physics_steps": 11024,
+      "geometry_input_sha256": "ed33b866da5c1c9676d427997a0759f8efd670b51684eee0830af99b2eab9386",
+      "minimum_clearance_m": {
+        "self": 0.0064460034134137196,
+        "environment": 0.01498521256022001,
+        "idle_environment": 0.01498521256022001
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.00583332860084218,
+        "max_target_speed_rad_s": 0.6999994321010616,
+        "max_target_acceleration_rad_s2": 83.40897514444646,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -1.3000309467315674,
+            0.6274603605270386
+          ],
+          "left_shoulder_pitch_joint": [
+            -1.792974829673767,
+            0.2440415322780609
+          ],
+          "right_shoulder_pitch_joint": [
+            0.10045681893825531,
+            0.5504471659660339
+          ],
+          "left_shoulder_roll_joint": [
+            0.11962105333805084,
+            0.787832498550415
+          ],
+          "right_shoulder_roll_joint": [
+            -0.3744538724422455,
+            -0.14937567710876465
+          ],
+          "left_shoulder_yaw_joint": [
+            -1.2435377836227417,
+            0.46082812547683716
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00019239111861679703,
+            0.30042776465415955
+          ],
+          "left_elbow_joint": [
+            -0.541264533996582,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.20060992240905762,
+            0.6014288067817688
+          ],
+          "left_wrist_roll_joint": [
+            -1.5387266874313354,
+            0.021959437057375908
+          ],
+          "right_wrist_roll_joint": [
+            0.00010472373105585575,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.2309749275445938,
+            1.350080966949463
+          ],
+          "right_wrist_pitch_joint": [
+            -7.5892189670412336e-06,
+            4.6084231144050136e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.9832856059074402,
+            0.8119070529937744
+          ],
+          "right_wrist_yaw_joint": [
+            -0.0002210723760072142,
+            0.00021296153136063367
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_A_noop_0": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": false,
+      "progress": 0.0,
+      "physics_steps": 362,
+      "geometry_input_sha256": "0dcd9bbd870d85e5a47809ae1bf8fd1bbfd704b1c41321aefb1d20af7bf9e8d0",
+      "minimum_clearance_m": {
+        "self": 0.009499920877257907,
+        "environment": 0.033799307782179454,
+        "idle_environment": 0.033799307782179454
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.0,
+        "max_target_speed_rad_s": 0.0,
+        "max_target_acceleration_rad_s2": 0.0,
+        "final_vs_initial_arm_and_waist_error_rad": 0.0011259615421295166,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            3.626902980613522e-05,
+            7.249806367326528e-05
+          ],
+          "left_shoulder_pitch_joint": [
+            0.15045452117919922,
+            0.15090763568878174
+          ],
+          "right_shoulder_pitch_joint": [
+            0.4004020690917969,
+            0.4008030593395233
+          ],
+          "left_shoulder_roll_joint": [
+            0.15950347483158112,
+            0.1597515046596527
+          ],
+          "right_shoulder_roll_joint": [
+            -0.14970164000988007,
+            -0.1494033932685852
+          ],
+          "left_shoulder_yaw_joint": [
+            -0.0002398546930635348,
+            -0.00011968542821705341
+          ],
+          "right_shoulder_yaw_joint": [
+            3.672916500363499e-05,
+            7.351724343607202e-05
+          ],
+          "left_elbow_joint": [
+            0.8010648488998413,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.40112730860710144,
+            0.40225329995155334
+          ],
+          "left_wrist_roll_joint": [
+            -0.0008719576289877295,
+            -0.00043640966759994626
+          ],
+          "right_wrist_roll_joint": [
+            0.00040466515929438174,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.00013129292347002774,
+            -6.568020035047084e-05
+          ],
+          "right_wrist_pitch_joint": [
+            2.060864062514156e-05,
+            4.118642391404137e-05
+          ],
+          "left_wrist_yaw_joint": [
+            6.949635917408159e-06,
+            1.85543922270881e-05
+          ],
+          "right_wrist_yaw_joint": [
+            -1.680399145698175e-05,
+            -8.105161214189138e-06
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    },
+    "home_A_drop_0": {
+      "accepted": true,
+      "checks": {
+        "archive_verified": true,
+        "runtime_integrity": true,
+        "motion_quality": true,
+        "measured_clearance_passed": true,
+        "clearance_trace_hash": true,
+        "clearance_geometry_input_hash": true,
+        "expected_task_outcome": true,
+        "expected_progress": true,
+        "intentional_drop_observed": true,
+        "opposite_persona_outcome": true
+      },
+      "success": false,
+      "progress": 0.8,
+      "physics_steps": 4107,
+      "geometry_input_sha256": "59a1c05c001e63604a4b74bbbce5d1d3f33b4309514bea56eb9a908180f21e51",
+      "minimum_clearance_m": {
+        "self": 0.006445572769052219,
+        "environment": 0.01615057974271856,
+        "idle_environment": 0.01615057974271856
+      },
+      "motion_quality": {
+        "checks": {
+          "finite_commands": true,
+          "arm_and_waist_target_speed_at_most_0_7_rad_s": true,
+          "neutral_idle_wrist_targets": true,
+          "return_to_initial_arms_for_completed_delivery": true
+        },
+        "passed": true,
+        "max_target_step_rad": 0.0058333271302837275,
+        "max_target_speed_rad_s": 0.6999992556340473,
+        "max_target_acceleration_rad_s2": 110.95341324377546,
+        "final_vs_initial_arm_and_waist_error_rad": 1.1515094197238795,
+        "measured_joint_ranges_rad": {
+          "waist_yaw_joint": [
+            -0.020672032609581947,
+            0.45012781023979187
+          ],
+          "left_shoulder_pitch_joint": [
+            -0.8297712206840515,
+            0.2760387361049652
+          ],
+          "right_shoulder_pitch_joint": [
+            0.4004020690917969,
+            0.5504647493362427
+          ],
+          "left_shoulder_roll_joint": [
+            0.15950347483158112,
+            1.252234935760498
+          ],
+          "right_shoulder_roll_joint": [
+            -0.37443310022354126,
+            -0.14938466250896454
+          ],
+          "left_shoulder_yaw_joint": [
+            -0.2773441970348358,
+            0.36172062158584595
+          ],
+          "right_shoulder_yaw_joint": [
+            -0.00017488679441157728,
+            0.0006355539662763476
+          ],
+          "left_elbow_joint": [
+            -1.0197893381118774,
+            0.8021281957626343
+          ],
+          "right_elbow_joint": [
+            0.20091931521892548,
+            0.4022541046142578
+          ],
+          "left_wrist_roll_joint": [
+            -1.9722228050231934,
+            0.04613145440816879
+          ],
+          "right_wrist_roll_joint": [
+            0.00023374789452645928,
+            0.0008087981841526926
+          ],
+          "left_wrist_pitch_joint": [
+            -0.00013129292347002774,
+            1.3500133752822876
+          ],
+          "right_wrist_pitch_joint": [
+            -8.373079253942706e-06,
+            4.118505967198871e-05
+          ],
+          "left_wrist_yaw_joint": [
+            -0.6311554908752441,
+            1.0083558559417725
+          ],
+          "right_wrist_yaw_joint": [
+            -0.00010193169873673469,
+            0.0002707570092752576
+          ]
+        },
+        "scope": "Position and speed continuity, neutral idle wrists and return to rest; not human ergonomics, torque feasibility, or whole-body balance certification."
+      }
+    }
+  },
+  "geometry_reuse": {
+    "home_A_baseline_0": null,
+    "home_B_baseline_0": null,
+    "home_A_baseline_1": "beverage_selection/records/home_A_baseline_0",
+    "home_B_baseline_1": "beverage_selection/records/home_B_baseline_0",
+    "home_A_wrong_drink_0": "beverage_selection/records/home_B_baseline_0",
+    "home_A_noop_0": null,
+    "home_A_drop_0": null
+  },
+  "media": {
+    "home_A_baseline_0": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 20,
+      "encoded_frames": 1934,
+      "duration_s": 96.7,
+      "metadata_validation": "Remote ffprobe: H264, 1920x1080, 20/1 fps; encoded frames equal capture count minus separate final PNG; duration within 0.1 s of measured physics.",
+      "visual_review": {
+        "method": "Actual MP4-decoded sampled frame inspection; not uninterrupted playback review.",
+        "sample_times_s": [
+          4,
+          45,
+          65,
+          96
+        ],
+        "observed": "Full furnished room; native selected bottle transported and released upright onto the pad; idle wrist neutral with arm beside torso; final arms returned to rest."
+      },
+      "video_sha256": "514ff08ccf68a9e725811860e4198f636d89d5e6d3b5c26b5975de7a2b506034",
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "20/1",
+        "duration": "96.700000",
+        "nb_frames": "1934",
+        "expected_encoded_frames": 1934,
+        "physics_duration_s": 96.6333383731544,
+        "passed": true
+      }
+    },
+    "home_B_baseline_0": {
+      "codec": "h264",
+      "width": 1920,
+      "height": 1080,
+      "fps": 20,
+      "encoded_frames": 1839,
+      "duration_s": 91.95,
+      "metadata_validation": "Remote ffprobe: H264, 1920x1080, 20/1 fps; encoded frames equal capture count minus separate final PNG; duration within 0.1 s of measured physics.",
+      "visual_review": {
+        "method": "Actual MP4-decoded sampled frame inspection; not uninterrupted playback review.",
+        "sample_times_s": [
+          4,
+          40,
+          65,
+          91.85
+        ],
+        "observed": "Full furnished room; native selected bottle transported and released upright onto the pad; idle wrist neutral with arm beside torso; final arms returned to rest."
+      },
+      "video_sha256": "7685228f1468dd01cb988f0d61cc4304e52f977b5efaf3a86c2d65a47eb7741d",
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "20/1",
+        "duration": "91.950000",
+        "nb_frames": "1839",
+        "expected_encoded_frames": 1839,
+        "physics_duration_s": 91.8666714578867,
+        "passed": true
+      }
+    }
+  },
+  "validation": {
+    "selection_tests": 9,
+    "unittest_discovery": 18,
+    "usd_scene_checks": 184,
+    "all_passed": true,
+    "logs": "validation_logs/"
+  },
+  "furniture_physx_query": {
+    "passed": true,
+    "scope": "Independent PhysX ray queries on static furniture; not an action-success episode",
+    "physics_steps": 1,
+    "scene_sha256": "62e9b99b9ac18245356821a270d60857dae30dd26e137439e4d826489afe2652",
+    "setup_sha256": "6b668002c2f368d1d840152d37f129ec342a8b850eaaca94d757ae42addee60b",
+    "script_sha256": "6b89dcdb33818db43c359561c5bfc0f8111c340a9aa4eefaf260bf2e2442a57e",
+    "queries": [
+      {
+        "surface": "/World/HomeSet/KitchenBaseBody",
+        "origin": [
+          -1.0799999997764826,
+          0.46000000491738313,
+          0.51
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range_m": 0.35,
+        "hit": true,
+        "collision": "/World/HomeSet/KitchenBaseDrawer1",
+        "distance_m": 0.08949996531009674,
+        "passed": true
+      },
+      {
+        "surface": "/World/HomeSet/DiningSideboardBody",
+        "origin": [
+          1.0599999997764826,
+          0.46000000491738313,
+          0.495
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range_m": 0.35,
+        "hit": true,
+        "collision": "/World/HomeSet/DiningSideboardDrawer1",
+        "distance_m": 0.08949996531009674,
+        "passed": true
+      },
+      {
+        "surface": "/World/HomeSet/KitchenUpperBody",
+        "origin": [
+          -1.0799999997764826,
+          0.6499999935925006,
+          1.9100000000000001
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range_m": 0.35,
+        "hit": true,
+        "collision": "/World/HomeSet/KitchenUpperBody",
+        "distance_m": 0.12000003457069397,
+        "passed": true
+      },
+      {
+        "surface": "/World/HomeSet/RearWallLeft",
+        "origin": [
+          -0.9849999845027924,
+          1.0900000381469725,
+          4.0
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range_m": 0.35,
+        "hit": true,
+        "collision": "/World/HomeSet/RearWallLeft",
+        "distance_m": 0.12000000476837158,
+        "passed": true
+      }
+    ],
+    "script_source": "\"\"\"Read-only scene queries proving that furnished surfaces enter PhysX.\"\"\"\nfrom isaacsim import SimulationApp\napp=SimulationApp({'headless':True,'enable_crashreporter':False})\nimport sys,json,hashlib\nfrom pathlib import Path\nP=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))\ntry:\n import omni.usd\n from pxr import Usd,UsdGeom\n from omni.physx import get_physx_scene_query_interface\n from isaacsim.core.api import SimulationContext\n from beverage_selection._support.scene_setup import configure_stage\n scene=P/'home_backgrounds/beverage_selection_home_initial.usda'\n omni.usd.get_context().open_stage(str(scene));stage=omni.usd.get_context().get_stage();stage.SetEditTarget(stage.GetSessionLayer());configure_stage(stage)\n sim=SimulationContext(physics_dt=1/120,rendering_dt=1/120,stage_units_in_meters=1.,physics_prim_path='/World/PhysicsScene',backend='numpy',device='cpu')\n sim.initialize_physics();sim.play();sim.step(render=True)\n cache=UsdGeom.BBoxCache(Usd.TimeCode.Default(),['default','render','proxy']);results=[]\n for name,prefix in [('KitchenBaseBody','KitchenBase'),('DiningSideboardBody','DiningSideboard'),('KitchenUpperBody','KitchenUpper'),('RearWallLeft','RearWallLeft')]:\n  path='/World/HomeSet/'+name;box=cache.ComputeWorldBound(stage.GetPrimAtPath(path)).ComputeAlignedBox();lo,hi=box.GetMin(),box.GetMax()\n  origin=[float((lo[0]+hi[0])/2),float(lo[1]-.12),float((lo[2]+hi[2])/2)]\n  hit=get_physx_scene_query_interface().raycast_closest(origin,[0.,1.,0.],.35)\n  collision=str(hit.get('collision',''));passed=bool(hit.get('hit')) and collision.startswith('/World/HomeSet/'+prefix)\n  results.append({'surface':path,'origin':origin,'direction':[0.,1.,0.],'range_m':.35,'hit':bool(hit.get('hit')),'collision':collision,'distance_m':float(hit.get('distance',0.)),'passed':passed})\n out=P/'tmp/beverage-home/furniture_collision_probe.json'\n out.write_text(json.dumps({'passed':all(r['passed'] for r in results),'scope':'Independent PhysX ray queries on static furniture; not an action-success episode','physics_steps':1,'scene_sha256':hashlib.sha256(scene.read_bytes()).hexdigest(),'setup_sha256':hashlib.sha256((P/'beverage_selection/_support/scene_setup.py').read_bytes()).hexdigest(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'queries':results},indent=2)+'\\n')\n print(out.read_text(),flush=True)\n sim.stop()\nfinally:app.close()\n",
+    "original_script_relative_path": "tmp/furniture_collision_probe.py"
+  },
+  "review_scope": "Source/hash/rescore and numerical checks for all seven archives; decoded video frame inspection for primary A/B; sampled geometry is not continuous-time clearance or hardware certification."
+}

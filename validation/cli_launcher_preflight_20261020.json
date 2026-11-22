@@ -1,0 +1,35 @@
+{
+  "schema": "persona_robot_bench.cli_launcher_preflight_validation/1",
+  "checked_at": "2026-10-20T10:17:59.985126+00:00",
+  "completed": true,
+  "returncode": 0,
+  "tests_run": 72,
+  "model_calls": 0,
+  "sdk_started": false,
+  "command_modules": [
+    "tests.test_astra_launcher_preflight",
+    "tests.test_astra_pilot_broker",
+    "tests.test_astra_reliability",
+    "tests.test_astra_coverage_pilot"
+  ],
+  "test_log_sha256": "bf69187bb630e6b00ce65d1cd0655eb554d39032874cc63706c0f552c4ccc88b",
+  "verified_behavior": [
+    "Missing/nonexecutable launcher fails before a call directory or inference reservation.",
+    "CLI entrypoint fails before creating its exchange when the launcher is missing.",
+    "Executable names resolve to absolute paths; paths containing spaces are passed as one argument.",
+    "Historical receipt decoding, reservation accounting and call caps retain their meaning."
+  ],
+  "service_environment_check": {
+    "authenticated": true,
+    "login_status_returncode": 0,
+    "model_calls": 0,
+    "inference_requests": 0,
+    "environment": "Real systemd-user service with explicit PATH and absolute Codex binary",
+    "codex_binary_sha256": "73b73b048546993298234a295de01ef2424e7a8b29def9d0ecb1ca7cb77500d4"
+  },
+  "source_sha256": {
+    "scripts/astra_pilot_broker.py": "e42f8c371fff7a8ab30726e0a9a874f033f7f2dae43a2fce63a0164a32817eeb",
+    "tests/test_astra_launcher_preflight.py": "5b37df2ecd6475a0482932c2b7a5c9d6a33ddc4c47e347f501a77107e7a35694"
+  },
+  "scope": "Local launch preflight only. Native adapters and scoring are unchanged from runtime_reliability_20261020.json. A later OS exec race can still consume an honestly retained reservation."
+}

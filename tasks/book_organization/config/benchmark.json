@@ -1,0 +1,131 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^personalized_book_organization$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 210,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "book_1": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "book_2": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "book_3": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "book_4": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "book_5": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "book_6": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      },
+      "C": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.105,
+    "note": "Keep robot stances cleanly in front of the side-by-side sorting table and bookcase."
+  },
+  "expert": {
+    "loading_order": {
+      "A": [
+        "book_4",
+        "book_1",
+        "book_5",
+        "book_2",
+        "book_6",
+        "book_3"
+      ],
+      "B": [
+        "book_5",
+        "book_3",
+        "book_1",
+        "book_6",
+        "book_4",
+        "book_2"
+      ],
+      "C": [
+        "book_6",
+        "book_5",
+        "book_4",
+        "book_3",
+        "book_2",
+        "book_1"
+      ]
+    },
+    "pick_side": {
+      "A": {
+        "book_1": "left",
+        "book_2": "left",
+        "book_3": "left",
+        "book_4": "left",
+        "book_5": "left",
+        "book_6": "left"
+      },
+      "B": {
+        "book_1": "left",
+        "book_2": "left",
+        "book_3": "left",
+        "book_4": "left",
+        "book_5": "left",
+        "book_6": "left"
+      },
+      "C": {
+        "book_1": "left",
+        "book_2": "left",
+        "book_3": "left",
+        "book_4": "left",
+        "book_5": "left",
+        "book_6": "left"
+      }
+    },
+    "fresh_controller_state": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  }
+}

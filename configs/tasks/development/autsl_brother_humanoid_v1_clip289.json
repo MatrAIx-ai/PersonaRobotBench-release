@@ -1,0 +1,339 @@
+{
+ "version": "autsl_brother_humanoid_v1",
+ "family": "site_carry",
+ "form": "abi",
+ "scope": "Scoped ABI (older brother, Turkish Sign Language; AUTSL class agabey) components on the welded G1 torso and right arm with the mounted Sharpa hand: the thumb tip of a fist laid on the chin site with the thumb up, then the hand carried at least 10 cm away from it, not raised, the fist and the upright thumb kept, with a stable end. Contact is geometric (the thumb tip against the head collider). Not complete TID recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "autsl",
+  "sample_id": "signer5_sample226",
+  "user_id": "signer5",
+  "semantic_action": "brother",
+  "variation_id": null
+ },
+ "source_labels": {
+  "class_id": 4,
+  "turkish_gloss": "agabey",
+  "language": "Turkish Sign Language (TID)"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "ABI (older brother) is one-handed, made with the dominant right hand. Handshape: a fist with the thumb extended. The thumb tip is laid on the chin with the thumb pointing up; then the hand is carried away from the chin, not upward, the fist and the upright thumb kept, and is held there. The dictionary entry moves the hand down and forward; the independent examples carry it forward and to the dominant side, to about shoulder height. In the independent same-sign example the thumb tip of the fist rests at the chin for about 0.4 s, then the fist moves out to the dominant side and is held at shoulder height with the thumb up.",
+  "sources": [
+   {
+    "id": "tid_meb_dictionary_2015",
+    "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+    "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "entry": {
+     "headword": "ABİ",
+     "pdf_page": 17,
+     "printed_page": 2,
+     "text_tr": "Sağ elin başparmağı açık, diğer parmakları kapalıdır. Açık başparmak, çeneye konur, aşağı ve öne doğru hareket ettirilir.",
+     "text_en": "The thumb of the right hand is open, its other fingers are closed. The open thumb is placed on the chin and moved down and forward."
+    },
+    "use": "A fist with the thumb open; the thumb is placed on the chin and moved down and forward. AUTSL names the class agabey; the dictionary lists the sign under ABI, the everyday form of the same word. The four AUTSL examples viewed carry the fist forward and to the dominant side and hold it at about shoulder height, thumb up."
+   },
+   {
+    "id": "calibration_209_source_frames",
+    "sample_id": "signer0_sample465",
+    "clip_id": 209,
+    "signer_id": "signer0",
+    "variation_id": null,
+    "video_sha256": "c8c782b6fec5a3eb040890932be9e343cd2eb86c61db4ccea408e31d66e075ca",
+    "use": "Independent same-sign example by another signer. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 209,
+  "sample_id": "signer0_sample465",
+  "signer_id": "signer0",
+  "variation_id": null,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip289.json",
+  "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the contact, its duration and the timing from the frames; the distance and height of the carry and the upright thumb from the example's packaged retarget (which does not reproduce the contact); the contact band follows the G1 chin site."
+ },
+ "criteria": {
+  "handshape": "10",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_cross_max_m": 0.008,
+  "thumb_extension_min_m": 0.07,
+  "contact_site": "chin",
+  "contact_point": "thumb_tip",
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "thumb_up_min_m": 0.03,
+  "contact_min_s": 0.1,
+  "carry_min_m": 0.1,
+  "carry_rise_max_m": 0.05,
+  "carry_max_s": 4.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "site": "chin",
+  "point": "thumb_tip",
+  "wrong_site": "forehead",
+  "location": "neutral_space_chin_height",
+  "orientation": "palm_contralateral",
+  "away_location": "neutral_space_shoulder_height",
+  "away_orientation": "palm_contralateral",
+  "raised_location": "neutral_space_forehead_height",
+  "wrong_away_orientation": "index_across_palm_down"
+ },
+ "threshold_provenance": {
+  "handshape": "Dictionary: the thumb open, the other fingers closed; the examples show a fist with the thumb straight. Scored as the 10 hand of BEFORE with its bounds: the four fingers closed (knuckle and middle joint at least 1.05 rad), the thumb beside the fist, not across the fingers (thumb.cross_m above 0.008 m), and extended (its tip at least 0.07 m from the index knuckle).",
+  "place": "Dictionary: the thumb is placed on the chin; the examples lay the thumb tip at the chin from below and in front. Scored at the chin site of the G1 (a visible surface 6 mm behind the head collider): the thumb tip within the contact band of the one-site contact signs (6 mm inside to 12 mm outside the collider surface, at most 2.5 cm to the side) for at least 0.1 s (the example rests about 0.4 s).",
+  "thumb": "The examples keep the thumb pointing up at the chin and afterwards. The thumb tip at least 3 cm above the palm centre, the bound of BEFORE (the example's retarget: 5 to 11 cm).",
+  "carry": "Dictionary: moved down and forward. The examples carry the fist forward and to the dominant side and hold it at about shoulder height, about as high as it was at the chin. Scored: the thumb tip at least 0.10 m from the chin site (the example's retarget carries it 0.13 to 0.16 m), the palm centre at most 5 cm above its height at the end of the contact (carried away, not raised; the example ends between 1 cm lower and 2 cm higher), reached within 4 s of the contact (the example takes 0.3 s, the bounded robot skills take seconds), the fist and the upright thumb kept. The direction is not scored beyond that: the entry and the examples differ in it. The episode must end carried: the examples hold the fist there.",
+  "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the thumb tip of a fist with the thumb extended on the chin site, the thumb up, then, within carry_max_s, the thumb tip at least carry_min_m from the chin site with the palm centre no more than carry_rise_max_m above its height at the contact, the fist and the upright thumb kept, and the episode to end carried like that, stable. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "The exact-source frozen persona criteria are retained with their original hashes. Native geometry/ready-state transfer is unproven; persona remains pending and is not scored by this development task.",
+ "user_history": [
+  {
+   "sample_id": "signer5_sample383",
+   "semantic_action": "sister",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 0,
+   "video_sha256": "d233e4504f2664f1c9211b3e70266ea9904014533bebe332609ec4e4333dfede"
+  },
+  {
+   "sample_id": "signer5_sample444",
+   "semantic_action": "sister",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 0,
+   "video_sha256": "036319218a837042272fbfeb87972f087d0ed7c0df608de6fe463d5be4d46ce1"
+  },
+  {
+   "sample_id": "signer5_sample2",
+   "semantic_action": "hurry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 1,
+   "video_sha256": "eeba0b47f76994651e7bec3734d2abf2d0f9b7533f75438342aa22234515a6dd"
+  },
+  {
+   "sample_id": "signer5_sample149",
+   "semantic_action": "hurry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 1,
+   "video_sha256": "18876dd829617efcb490ebe1e00345e9cf0fbbc7510f7acd18a488704bfc68c8"
+  },
+  {
+   "sample_id": "signer5_sample109",
+   "semantic_action": "hungry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 2,
+   "video_sha256": "19c83e885f3f3a6df932078afc40cbbec3f1cdb814d28a07bd705e8ee363683a"
+  },
+  {
+   "sample_id": "signer5_sample213",
+   "semantic_action": "hungry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 2,
+   "video_sha256": "032dabec100f917c86f1788b378ca8b8fcc8894e3fc52a711b5f7aa11ed39cf4"
+  },
+  {
+   "sample_id": "signer5_sample189",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 3,
+   "video_sha256": "ba5a68e5ae6ccb0db522b12c050cfe067eeb53d7b54f3d1d6377146c56a79384"
+  },
+  {
+   "sample_id": "signer5_sample232",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 3,
+   "video_sha256": "70e05d2783c4f343901239afdefd5a5949c4addc17470a0fdd480d9d82a456d6"
+  },
+  {
+   "sample_id": "signer5_sample20",
+   "semantic_action": "tree",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 5,
+   "video_sha256": "dc0f2552411466ee4b6ce81b72bb9b52860401532d905db23774711498bfeebf"
+  },
+  {
+   "sample_id": "signer5_sample426",
+   "semantic_action": "tree",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 5,
+   "video_sha256": "b1e1b7b6d65150c5d26eb660081e6cb542fabe111aacc122f185ffa89e802d23"
+  },
+  {
+   "sample_id": "signer5_sample111",
+   "semantic_action": "heavy",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 6,
+   "video_sha256": "5ce582130673c807e51d3bd72700f967a0636bf5c6279f35e4c260c8f3e8bc5a"
+  },
+  {
+   "sample_id": "signer5_sample153",
+   "semantic_action": "heavy",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 6,
+   "video_sha256": "a952cb931f2d2d2cae6389f5ce8e874f807d96558539697a104fb38b9464bbea"
+  },
+  {
+   "sample_id": "signer5_sample51",
+   "semantic_action": "cry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 7,
+   "video_sha256": "bccbaa028331d8160b7bdfd07f7f3da753957c8d5c44b0b092bcfea7e13f2009"
+  },
+  {
+   "sample_id": "signer5_sample360",
+   "semantic_action": "cry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 7,
+   "video_sha256": "e7aa45624707138f0cf0ccc17d542c418bccefa188b39d1e2d2e7043d0b4a000"
+  },
+  {
+   "sample_id": "signer5_sample7",
+   "semantic_action": "family",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 8,
+   "video_sha256": "b3c40e2267f472ee97272428953d1dd481dc721510a5823d489692ebb2dc566f"
+  },
+  {
+   "sample_id": "signer5_sample43",
+   "semantic_action": "family",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 8,
+   "video_sha256": "be909fc34fdcff5c4216d6b4ce40777df7b04d22eeeb8f96e4f1797ad7a9fe08"
+  },
+  {
+   "sample_id": "signer5_sample38",
+   "semantic_action": "wise",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 9,
+   "video_sha256": "452775408e428180cc93c18f738864658ff499e302e01081a7ae0016289d3c8f"
+  },
+  {
+   "sample_id": "signer5_sample169",
+   "semantic_action": "wise",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 9,
+   "video_sha256": "e9961110feb950314f0125468e0fff4e75cf4294741c9a750b91ee3dbed1bc2b"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Recording conditions as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "PENDING_SOURCE_PERSONA_ADAPTER",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_on_site": "FAIL",
+  "carry_without_the_site": "FAIL",
+  "small_carry": "FAIL",
+  "raised_instead": "FAIL",
+  "thumb_not_up": "FAIL",
+  "returns_to_the_site": "FAIL",
+  "reversed_order": "FAIL",
+  "wrong_handshape_5": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clips 209, 249, 269, 289 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (229) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+ "source_persona_applicability": {
+  "status": "FROZEN_PENDING_ADAPTER",
+  "evaluation_track": "TASK_AND_SOURCE_PERSONA",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [
+   {
+    "kind": "source_persona",
+    "status": "IMPLEMENTED_CANDIDATE",
+    "paths": [
+     "reports/v2d_tasks/interface_snapshots/20261106/clip_289/criteria.json"
+    ],
+    "scorer": "scripts/v2d_persona_contract.py",
+    "scope": "Consistency with independent same-user support; not proof of identity-specific style."
+   }
+  ],
+  "evidence": [
+   {
+    "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_289/criteria.json",
+    "sha256": "3d946f3ea567a91e2e7b9bf3d9eb6e6aa786981502e88c5aaf1a78ae625f5262",
+    "status": "FROZEN",
+    "binding": {
+     "query_id": "signer5_sample226",
+     "source_dataset": "autsl",
+     "source_record_sha256": "a5639fa5daeb794cee5d1ade5157941cc36fc1f23c212c75526c5339c73a0290",
+     "source_subject_id": "signer5",
+     "user_id": "signer5"
+    },
+    "constraint_count": 1
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "Task binding only. Existing persona criteria retain their original scene/neutral trace and remain pending a compatible scorer."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": false,
+  "calibration_same_user": false,
+  "design_exposure_clip_ids": [
+   209,
+   249,
+   269,
+   289
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/autsl_brother_humanoid_v1_clip229.json",
+  "template_contract_sha256": "8a7cbf7c1054d45913fb956f37cfe8139988dccf0ce182caf05b10d6f388b903",
+  "historical_calibration_report": "reports/autsl_sign/brother_v1_clip229_calibration.json",
+  "historical_calibration_report_sha256": "e13b88ee5ee3da32888a18c600dcdc04d94887d34b2ed01dadabcae7c83ebc2a",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

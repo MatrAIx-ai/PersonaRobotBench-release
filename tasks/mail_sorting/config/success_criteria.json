@@ -1,0 +1,90 @@
+{
+  "A": [
+    {
+      "name": "letter_1_in_tray",
+      "check": "inside",
+      "object": "letter_1",
+      "region": "tray_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "letter_2_in_tray",
+      "check": "inside",
+      "object": "letter_2",
+      "region": "tray_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "magazine_flat_at_right_end",
+      "check": "on_region",
+      "object": "magazine",
+      "region": "table_right_end",
+      "tolerance": 0.012
+    },
+    {
+      "name": "magazine_level",
+      "check": "axis",
+      "object": "magazine",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "parcel_in_cubby",
+      "check": "inside",
+      "object": "parcel",
+      "region": "cubby_interior",
+      "tolerance": 0.01
+    }
+  ],
+  "B": [
+    {
+      "name": "letter_1_in_tray",
+      "check": "inside",
+      "object": "letter_1",
+      "region": "tray_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "letter_2_on_letter_1",
+      "check": "above",
+      "object": "letter_2",
+      "other": "letter_1",
+      "tolerance": 0.04,
+      "min_dz": 0.015
+    },
+    {
+      "name": "letter_2_in_tray",
+      "check": "inside",
+      "object": "letter_2",
+      "region": "tray_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "magazine_on_letter_2",
+      "check": "above",
+      "object": "magazine",
+      "other": "letter_2",
+      "tolerance": 0.04,
+      "min_dz": 0.006
+    },
+    {
+      "name": "magazine_in_tray",
+      "check": "inside",
+      "object": "magazine",
+      "region": "tray_interior",
+      "tolerance": 0.02
+    },
+    {
+      "name": "parcel_at_right_end",
+      "check": "on_region",
+      "object": "parcel",
+      "region": "table_right_end",
+      "tolerance": 0.02
+    }
+  ]
+}

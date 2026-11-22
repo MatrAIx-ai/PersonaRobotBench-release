@@ -1,0 +1,34 @@
+{
+  "version": "v2d_persona_distance_half_v1",
+  "status": "FIXED_DEVELOPMENT_EVALUATION_POLICY",
+  "factor": 0.5,
+  "previous_manifest": "manifests/v2d_release/official_v2d_20261114.json",
+  "previous_manifest_sha256": "48bf7ccedbc8f998bc1a3aad2458dda6d88edefeab059f04c46e66c17706bb17",
+  "semantics": {
+    "gait3d": "normalized RMS distance <= original radius / 2",
+    "autsl": "shrink source-history feature-ratio intervals to half-width about same center",
+    "wlasl": "shrink source-history feature-ratio intervals to half-width about same center",
+    "ntu120": "shrink source-history feature-ratio intervals to half-width about same center",
+    "actionsense": "apply frozen release lambda, then shrink adjusted pause-fraction interval half-width by 0.5",
+    "arctic": "apply frozen release tau, then shrink adjusted proximity-share interval half-width by 0.5",
+    "epic_kitchens": "unchanged: reversal/order counts and detector/minimum-motion settings are not upper-distance acceptance tolerances"
+  },
+  "unchanged": [
+    "motion arrays and timestamps",
+    "feature extraction",
+    "source history and profile",
+    "interval centers",
+    "neutral-control denominators",
+    "source metadata",
+    "task criteria",
+    "physical checks",
+    "EPIC count/order criteria",
+    "minimum motion and detector thresholds",
+    "original scores"
+  ],
+  "parameter_search": false,
+  "per_sample_tuning": false,
+  "held_out_validation": false,
+  "selection_provenance": "Requested one additional half-tolerance policy after observing prior development scores. No success-rate target optimization. This is post-hoc development sensitivity, not independent model performance.",
+  "future_application": "Apply to original authenticated score exactly once; do not rehalve an already derived result."
+}

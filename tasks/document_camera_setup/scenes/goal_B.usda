@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @document_camera_setup_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Fixtures"
+    {
+        over "View_Tilt"
+        {
+            over "View_TiltLink"
+            {
+                quatf xformOp:orient = (0.95371693, -0.3007058, -0, -0)
+            }
+
+            over "Joints"
+            {
+                over "view_tilt"
+                {
+                    float state:angular:physics:position = -35
+                    float state:angular:physics:velocity = 0
+                }
+            }
+        }
+    }
+
+    over "Objects"
+    {
+        over "Specimen"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.28, 0.8400000000000001)
+        }
+    }
+}
+

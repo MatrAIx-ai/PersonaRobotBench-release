@@ -1,0 +1,274 @@
+{
+ "version": "wlasl_book_humanoid_v1",
+ "family": "two_hand_book",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "book",
+ "scope": "Scoped BOOK (variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: both hands B (the four fingers extended and together), their little-finger edges in contact, turned from closed (each palm within 30 degrees of facing the other hand) to open (each palm at least 35 degrees from facing the other hand, toward up), twice, each opening from a new closed hold, both palm centres in front of the trunk near the midline, then a stable end. Contact is geometric (collider hulls; the two hands do not resolve contact physically). Not complete ASL recognition, the palms pressed together in the closed book (the robot thumb bases keep each palm at least 20 degrees from facing the other: the closed book stays 40 degrees open), the book held up in front of the lower chest (the G1 opens it level at the waist), which way the fingers point (the example: up when closed, up and forward when open; the G1: forward), contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "07068",
+  "user_id": "36",
+  "semantic_action": "book",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "BOOK is made with both hands open and flat (B hands: the four fingers extended and together), like the two covers of a book: the hands are held palm to palm in front of the body and turn apart about their little-finger edges, which stay together, until the palms face up; in the released variation 0 the book is closed and opened again. In the independent same-gloss example the closed hands, fingers up, open in front of the lower chest, close again and open a second time, the open book held up as if to be read; each turn from closed to open takes less than 0.1 s.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "book",
+     "Code": "A_01_027",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "open_b",
+     "NonDominantHandshape.2.0": "open_b",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Two open B hands (all four fingers selected, fully open, the thumb open), symmetrical, in neutral space, a curved movement, repeated, with contact: the hands turning apart about their touching edges like the covers of a book, more than once."
+   },
+   {
+    "id": "calibration_301_source_frames",
+    "sample_id": "07069",
+    "clip_id": 301,
+    "signer_id": "31",
+    "variation_id": 0,
+    "video_sha256": "a24beb3e86e5451e89136b558d00dbe2b7956ad9b4b38152f04b46b5899daa8c",
+    "use": "Independent same-gloss, same-variation example of another signer (B13, not a query of B04, B08 or B14). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 301,
+  "sample_id": "07069",
+  "signer_id": "31",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/book_v1_clip302_calibration.json",
+  "interpretation": "Both hands of the calibration example measured on its packaged hand retarget (two floating hands, no body; the left one a mirror-image hand) in the frames the reading names: each hand's opening, half the book's opening (180 degrees less the angle between the two palm normals), and the openings counted with the checker's rule. The handshape, the little-finger edges in contact and where the book is held come from the reading of the source frames."
+ },
+ "criteria": {
+  "handshape": "B",
+  "finger_extension_max_rad": 0.35,
+  "finger_together_max_rad": 0.15,
+  "closed_max_rad": 0.5236,
+  "open_min_rad": 0.6109,
+  "contact_max_m": 0.012,
+  "location_box_body_m": {
+   "x": [
+    0.15,
+    0.45
+   ],
+   "y": [
+    -0.12,
+    0.02
+   ],
+   "z": [
+    -0.35,
+    -0.05
+   ]
+  },
+  "closed_hold_min_s": 0.08,
+  "open_hold_min_s": 0.0,
+  "open_within_s": 1.0,
+  "openings_min": 2,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "book_waist_center",
+  "orientation": "book_closed"
+ },
+ "threshold_provenance": {
+  "handshape": "Open B on both hands in the example (the thumbs alongside while closed, spread when open) and in ASL-LEX (open_b, fingers imrp fully open, the thumb open). The four fingers at most 0.35 rad at the knuckle and middle joint and spread at most 0.15 rad, the B hand of BEFORE; the thumb is not scored.",
+  "opening": "Each hand's opening is the angle of its palm normal from facing the other hand toward up (atan2(z, y) in the body frame; the left hand in its mirror image). On the example's packaged retarget (two floating hands without a body: each hand's opening is taken as half the book's) the hands are closed at 7 to 12 degrees in frames 9, 10 and 14 to 16, open to 35.5 degrees in frame 12 between them, and to 38 to 48 degrees in frames 18 to 23. Closed: both openings at most 30 degrees (8 of the 10 frames of the reading's closed windows on the retarget); open: both at least 35 degrees (6 of the 7 frames of its open windows), the highest whole-degree bound under which the first, shorter opening of the example counts. The reading sees the palms up when open; the retarget, from RGB video, does not reach 50 degrees, and the bound follows the retarget. On the robot the thumb bases stop each hand at 20 degrees (a book 40 degrees open); the hinge skill opens each hand to 90 degrees.",
+  "contact": "The little-finger edges stay together while the book opens in the example (the reading), and ASL-LEX codes contact; on its retarget the little-finger knuckles, centre to centre, are 41 to 76 mm apart in frames 9 to 24, while the book closes and opens. hand_regions_m[\"little_side|little_side\"] (the collider hulls of the little fingers and their metacarpals) within 12 mm, the contact bound of every hand-contact contract, never more than 10 mm into each other.",
+  "location": "The example holds the book in front of the lower chest at the midline; on the G1 the forearms of the opening hands meet there (kinematic emulator) and the book opens at the waist. Both palm centres in a box 0.15 to 0.45 m forward, from 0.12 m out to 0.02 m across the midline and 0.05 to 0.35 m below the shoulder line (lower chest to waist on the G1, the base box of HELP).",
+  "timing": "In the example (23.976 frames per second) the closed holds last 3 and 7 source frames (0.08 and 0.25 s) in the reading, 5 frames each on the retarget; each turn from closed to open takes one frame (0.04 s); the first opening is open for a single frame, the second for 6 (0.21 s). An opening: closed for at least 0.08 s, then open in at least one measured frame (open_hold_min_s 0), beginning at most 1 s after the closed hold ends (the hinge skill turns in 10-degree steps, a full turn in 1 s at its default pace); at least two openings, each from a new closed hold, as in the example.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand the following actions move, and the hinge skill turns both hands together about their little-finger edges. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; contact from the collider hulls of both hands). It requires, with both hands in the B handshape, their little-finger edges within contact_max_m of each other and both palm centres in location_box_body_m: the book closed (each palm within closed_max_rad of facing the other hand) for at least closed_hold_min_s, then open (each palm at least open_min_rad from facing the other hand, toward up) beginning within open_within_s, at least openings_min times, each opening from a new closed hold; neither hand sinking into the body or into the other hand; and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "24941",
+   "semantic_action": "go",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe977e6230106557cd7eef03b63f8b8a0e9906987e54770bb9af063cbbbc0148"
+  },
+  {
+   "sample_id": "56838",
+   "semantic_action": "tall",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "deecd6aa24f48db21ee747e9d0673415ce19b44c371052b3a3e18dfb25bbf6bd"
+  },
+  {
+   "sample_id": "50038",
+   "semantic_action": "secretary",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5092bbae9e5fd2b45e801bf45f94076eb08d87a99f161e37c6ed8942a2e7953e"
+  },
+  {
+   "sample_id": "17710",
+   "semantic_action": "drink",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3e2c68beffdd0e66368ad6781274cd0fd07f85c5beffdcebd6e9dd58163290fc"
+  },
+  {
+   "sample_id": "08916",
+   "semantic_action": "candy",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "3cb8ee3e936881f1356c91f37d21a9bae975c1187ca0f006b8ca65222efac15d"
+  },
+  {
+   "sample_id": "14882",
+   "semantic_action": "deaf",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "68e1926771fc2e00d68702c167abf239c8e6301e77f2d5fc6561026b8b59f096"
+  },
+  {
+   "sample_id": "21871",
+   "semantic_action": "fine",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58"
+  },
+  {
+   "sample_id": "27206",
+   "semantic_action": "help",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a06fe3d48371a502afa5216074ef1e4f44b2c398f8015fd5dd62d75e55c6aea9"
+  },
+  {
+   "sample_id": "62159",
+   "semantic_action": "walk",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4aafbfb7f522badc092c20b23d2f688920ca3bb543c48281cd95f00853686e64"
+  },
+  {
+   "sample_id": "64281",
+   "semantic_action": "yes",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9f9050112c8249a61c6577061f9a535f07540e37fc169fc505b4ce380c3587e2"
+  },
+  {
+   "sample_id": "06472",
+   "semantic_action": "black",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb75499401733c8cfa3c6f10f8f2ff2458c93456fab28e3eed0b6063d8ce2032"
+  },
+  {
+   "sample_id": "28108",
+   "semantic_action": "hot",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "105b780d2fc8647242957cba90daf8a1dbbc3dff59d0f952d65cc19b97091b17"
+  },
+  {
+   "sample_id": "36930",
+   "semantic_action": "mother",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4b88b54948740256e8d72ed4da6a1be52720293e734cdea0a1f7db7a07735630"
+  },
+  {
+   "sample_id": "40116",
+   "semantic_action": "orange",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4"
+  },
+  {
+   "sample_id": "63665",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "42f6730433ed3a4f85f2fd507cf227e852dfc81e23e5c27e3608ffc755c5a459"
+  },
+  {
+   "sample_id": "63666",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "26e170ec89c0ce029f3b0b26335b6ad97914df707dd1568fe39c816d4167d65f"
+  },
+  {
+   "sample_id": "20980",
+   "semantic_action": "family",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a5577793cfde2f1b3cfb4519de974f0c507476d68b2a390c59cb5fd0a5849bb2"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "closed_only": "FAIL",
+  "single_opening": "FAIL",
+  "small_openings": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent that wrote this contract read every source frame of the calibration example 301 (B13, another signer), wrote its reading and measured its packaged retarget; the query 302 was not viewed. Thresholds come from ASL-LEX, the reading, the retarget, earlier contracts and the G1 body; no query frame was measured. The pose of the book, the steps of its hinge and the controls were chosen on the kinematic emulator. A first draft of the bounds (closed at most 35 degrees, open at least 70, open held 0.2 s), set before the retarget was measured, was dropped: on the retarget the openings of the example reach 35.5 and 48 degrees, and its first opening is open for a single frame. There is no wrong-handshape control: with the fingers spread (5), curled (C) or closed (S, A) the two hands meet in the closed book or as it opens and the skills refuse; the handshape is still scored."
+}

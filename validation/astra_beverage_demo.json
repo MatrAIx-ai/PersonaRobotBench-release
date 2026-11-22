@@ -1,0 +1,1334 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "complete_ab_demo": true,
+  "created_utc": "2026-10-07T09:30:46.464325+00:00",
+  "task_id": 18,
+  "model": "gpt-6-astra",
+  "scope": "Visual beverage selection and destination choice; native fixed-base G1 friction-grasp motor skill",
+  "raw_instruction": "Get me a bottle of something to drink from the fridge.",
+  "same_initial_state_sha256": "b861718989103c0c2a2bafb602664960f06f7f3a24c36a3a42fe8e4897fc041b",
+  "source_sha256": {
+    "home_backgrounds/beverage_selection_home_initial.usda": "f87399593b5ee3be53c39f0a58b93ef2ca6ad0949994336084dcb182674f6a79",
+    "home_backgrounds/textures/hd/concrete_floor_painted_diff_4k.jpg": "e21764425d865bc0f03039c0a4593e158c467ddae22336d76798311142c7432f",
+    "home_backgrounds/textures/hd/concrete_floor_painted_nor_gl_4k.jpg": "1cdbab2de545d3e7b68fda572605277a915b04c6d742fcf9ba07f4c15bcf0ff9",
+    "home_backgrounds/textures/hd/concrete_floor_painted_rough_4k.jpg": "d90fe3a76d466f71de960341dab5a52f60ab1d9035b144dc8061e91be57de445",
+    "home_backgrounds/textures/hd/kitchen_wood_diff_4k.jpg": "093337816adfc57c9d996460fb56aac77636a519bbdbf057194bfaf2825c80f7",
+    "home_backgrounds/textures/hd/kitchen_wood_nor_gl_4k.jpg": "4eeecc08a978d90f3aad3a61dc7129abcd9e2e5a9d89c196c6787192ea274235",
+    "home_backgrounds/textures/hd/kitchen_wood_rough_4k.jpg": "65de35ef6791247a74fe33397d461403ddeb2e054370dd7d50d8ca9c56269061",
+    "home_backgrounds/textures/hd/marble_01_diff_4k.jpg": "3c7805a8988323b46d45d747530b659b4aa46e5bfa0b57c3d21083a403de229d",
+    "home_backgrounds/textures/hd/marble_01_nor_gl_4k.jpg": "ca7efbe72f13bf156545485762307e91d6077b06746dc7cc1742908cf9873cbd",
+    "home_backgrounds/textures/hd/marble_01_rough_4k.jpg": "519e24e673323b0f09f6591e6339c95f9c6aedad3798e4a46d43b34bf335d649",
+    "home_backgrounds/textures/hd/residential_garden_4k.hdr": "367b27a182951d1fdbcc809cdc4df3d04ea3e3dfd46baf7245e8b031bd9e3d28",
+    "home_backgrounds/textures/hd/wood_floor_diff_4k.jpg": "366789dbb28a4d6b6a8d3dad51eb8930444d6aa26dce418624b12b5bf1d0c46b",
+    "home_backgrounds/textures/hd/wood_floor_nor_gl_4k.jpg": "b579e55fa92aaa483775948cf46d27797546dedae2b32f75e9a1acf0ec00b0bb",
+    "home_backgrounds/textures/hd/wood_floor_rough_4k.jpg": "686ea805e8a855477b00007341854b0d3cc1709f8add5fc707904f966db42691",
+    "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+    "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229",
+    "home_backgrounds/textures/residential_garden_1k.hdr": "91fe8d936ee73d626120630adaac0a7fac2ad7f93afdf0aa5550788b9e622a0d",
+    "home_backgrounds/textures/symmetrical_garden.jpg": "a9bf6d316aba398be8d1e53338f94f66793523243c6493ab51f9fc6e057ac5f2",
+    "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+    "scripts/persona_scene_builder.py": "84e8cf76acaaed4ffb1294b93520983f8e62853e0539a5f3f1206a9e0c539d87",
+    "scripts/persona_task_logic.py": "0f5a810e98cfe41d0bcd7fa850e78221204a6cc19dbe7afc6b485cd1a9271162",
+    "tasks/beverage_selection/_support/clearance.py": "6851fb97b20c5f58b977982cd583ce2e64097b03b72c55fc150faa7e15a256d3",
+    "tasks/beverage_selection/_support/contacts.py": "b1e32208e144cb14e51dabd3cbd4a5345399dfa013f440db819d4ba6504c863d",
+    "tasks/beverage_selection/_support/global_contacts.py": "a3e236817597536481e1c873d5d199f0052dab31d567ec06436103704de015ec",
+    "tasks/beverage_selection/_support/kinematics.py": "5fe8bfc3cad394157a470f1cff2d96aace8c4c5630d58c2c55129cc484fc1008",
+    "tasks/beverage_selection/_support/motion.py": "d462754fb39450bff379f2d400cfcb9682342d74ed3c3e6bf620ba99d6494b76",
+    "tasks/beverage_selection/_support/scene_setup.py": "6b668002c2f368d1d840152d37f129ec342a8b850eaaca94d757ae42addee60b",
+    "tasks/beverage_selection/assets/labels/cola.png": "00203aa303e982ed7c8b26903a4c09848bbf21153c9878917c6d384dd93f1c5a",
+    "tasks/beverage_selection/assets/labels/orange_juice.png": "e2486e3d55598b6d4fc21a84caae81530d9ee6fd13c5f2d3f504b6bb30ab57ae",
+    "tasks/beverage_selection/assets/labels/sparkling_water.png": "e9d634748dbd608580bda27fafcc099acda1ce4d90aa3ee3ffb726b8d07e6863",
+    "tasks/beverage_selection/assets/labels/still_water.png": "378315f3b6383dec1585dda588814bfa347a7af75147357895e442ac4872f429",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics_simplified.usd": "6e3b209e49661613b41ff3d6227b0cc6a8abe188a5623dacdf9f72d983f9a0cc",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+    "tasks/beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+    "tasks/beverage_selection/assets/vendor/LICENSE.unitree": "84aac59fd3246e3ddc49d1387644e8fcf43b0def4f0b9fe687f372e90446df2d",
+    "tasks/beverage_selection/assets/vendor/provenance.json": "5c3343c712b2b4feecc0ef7b72b55beddf7a531b185365ab0be38e3b1f23ad6c",
+    "tasks/beverage_selection/audit_clearance.py": "e63619c53125575c1ecf6899b35ebbeee92f53a52dfa71555a4b4ea6b08f36bb",
+    "tasks/beverage_selection/build_scene.py": "e7c8cefb0f07e63f08a19028c80241b0c82734999eaf4dc200627d3ba4a24a4e",
+    "tasks/beverage_selection/config/personas.json": "412befd1fcf455f2dabeecc4cef55206c106327f43191818353f2289d01ff3dc",
+    "tasks/beverage_selection/config/physical_execution.json": "5f17a31bf45ae92b8b4ad67441e293468dafad2c40d2f93052e79f2c9da37cb9",
+    "tasks/beverage_selection/config/reference_goals.json": "b37c6496d7e2b54aeeb10a0d2fc10e35deefba8ad70ee4a7869eada8e91c22d0",
+    "tasks/beverage_selection/config/robot.json": "9fd96bce7597bbb998aafe326eda894c2f0273786080ee39a016b8d04c73bea5",
+    "tasks/beverage_selection/config/task.json": "eaa5db4d9a601054dfb4da2fe4340748b8590edeb3d8ae135e2260e851c1d72c",
+    "tasks/beverage_selection/isaac_task.py": "6b3ba1540e8f663b48c9f0cb701bb4bf720df8d1560cc8c80895b6ac230cba39",
+    "tasks/beverage_selection/motion_quality.py": "557e019a89929600a216b4b600a7e50f0a948e40cfcfa0aa4cb4b9ef1907442b",
+    "tasks/beverage_selection/native_policy.py": "3d8b56a35ad24e2905eec42714c9e54e75d97ceb4ab4ea366dc8cadba6301215",
+    "tasks/beverage_selection/plan_task.py": "c98e3dd1ca63fadc3df79bbd671220040f0aaef55c565ba79ae9c407397b2ae3",
+    "tasks/beverage_selection/record_episode.py": "729ac76588bdc18d8adb243d77594918f0a8c9c9cc1c326330f985735a14e486",
+    "tasks/beverage_selection/render_preview.py": "503ad46ea0dab938c22ed11f934e0e8737ecf6da325c1cf04172d56712b2861f",
+    "tasks/beverage_selection/run_task.py": "7597aaeef8c783ac17591cc6a7a5e894ca0f3cb865d95342e693ad1cb60e8434",
+    "tasks/beverage_selection/scene_state.py": "d1b0e0b14ca93013df063d614005173470a55192aba600017e64bf3e8cda6c0f",
+    "tasks/beverage_selection/scenes/beverage_selection.usda": "afea5cf29035e68d705eff1c7c82dbee001a43cb4bd5d07bf7b8f1a3240a9efd",
+    "tasks/beverage_selection/scenes/beverage_selection_g1.usda": "846d9f82586b779e30cedb146f23d227ce46cc8c35af96c086a581b1e42f9db4",
+    "tasks/beverage_selection/scenes/goal_A.usda": "608baee7a764704e9deeec3441ddb7137d8395be2734e058d721f44824e6c5e6",
+    "tasks/beverage_selection/scenes/goal_B.usda": "313ff21e0bcf49058e517b9ae58a750a305b50724a9b189873fb1bbbbe799fa1",
+    "tasks/beverage_selection/smoke_policy.py": "43eb4684b1407c14a3688b9ad9f352a23fdfb62a94c958fbbdd7e6b6db53f491",
+    "tasks/beverage_selection/task_logic.py": "69cd656de6c1f47a211de1190fbdb6490b68a9750249e17c214f17b7bd860abd",
+    "tasks/beverage_selection/test_task.py": "dd001b9f370c79bc468a464d840dde3e315a3c9c3feee538a8e205e98d989265",
+    "tasks/beverage_selection/tests/test_clearance.py": "09052a042796098c45e9f946d34278631d6ac24c908835665999c600d45c8d96",
+    "tasks/beverage_selection/tests/test_motion_quality.py": "586f698d819ccc8abb525e3fb8b87a42c1c9c2658dee80257f0d0c97fafb325b",
+    "tasks/beverage_selection/tests/test_trajectory.py": "e13f3f137eb5ccfbfac5d38a0d6f4e8474a627a51b2a38cb1d57a355e1531fea",
+    "tasks/beverage_selection/trajectory.py": "e1f50dae9784d02845d5179528a9cf9b74df660257ddca98d0288fea68dd0d78",
+    "tasks/beverage_selection/validate.py": "1361f0281c4d8bf43502267a88ea2b8abc0847a54a46b4cde00db152bf5503a4",
+    "tasks/beverage_selection/verify_delivery.py": "b097ab7469a85979d5b8006ba64087b2f4d3c60924255a0c1be595bd29a2eee4",
+    "tasks/beverage_selection/verify_furnished.py": "b51b902d90fbeae22531dbba525f0a7f69ecc7536f6bcd94c3bc1b65ed9feb5e",
+    "scripts/record_astra_beverage_demo.py": "2d01c51654f49ebf6f3e0b42a01d045320aeff5a7dce12371e10c175db806ee1",
+    "scripts/visual_bottle_controller.py": "0af614c51c1ee1114e7004d0dc3a490e3501dd4bf8190a20fdf48632cd46a737",
+    "scripts/bottle_depth_grounding.py": "909ba9f748ee6f4bcbb8569a4d12bfdde8efe2900000af3246d6e0f36760d920",
+    "scripts/visual_press_controller.py": "1dab0853afbb1144ebfa567d9bc2f1bb4fddd38b0269efbc7d67c357df9fb293",
+    "scripts/astra_manipulation_worker.py": "8d3990660c0199d83dcc60382c008a63fb4f57352f30d2c27bce16ba34e54d8a",
+    "persona_bridge/astra_manipulation.py": "76e76dacf12ba245c057408e9623949cfe152314ad068a03b7a127e69b21a72f",
+    "persona_bridge/astra.py": "d7b7ae6df1b8e029591bb5f26e5bfdcef5d02ebfb567c3e6f124a1c155a93b2a",
+    "scripts/probe_task_inference.py": "3e01c1da461445a1460dc21234584c16f588b6b905219d5ff735f69105bc2cec",
+    "scripts/robot_video_composite.py": "0a30916abb3970d96ba919d022c6a91c9a1368b129882431c12ef48a8b2d00c3",
+    "scripts/record_gr00t_task_video.py": "dcf88d472e377752928f18a84cdd6d31718c59542af6a680f312af379dce6717",
+    "persona_bridge/runtime.py": "38d7f068972e5a73d445ba801d53e6d6e122c80227f9e9f15cc2d3ef72f74b7b",
+    "persona_bridge/astra_skills.py": "a44c11552bb0f86d7dc0953756c3173058ac73ffc01c5cab1578ef4cac20a672",
+    "persona_bridge/instructions.py": "603f78c11866fd4975ee6b27e28b3dcd2caeb333c8f1f9215129988f98a4b9ec",
+    "persona_bridge/gr00t.py": "fa1c3969e90e8b963c077923ebb99c289f0c245d1e04dcaad42307f3587df6d0",
+    "persona_bridge/__main__.py": "e2455a3b6a70cd935cc4b03c9076d8952ac4eed7d49a26f648843d3045be9050",
+    "persona_bridge/__init__.py": "9cf15d77e4cb5feaebad0b4efbe7417661ecd521f59f7319114dd51f30dd1064",
+    "persona_bridge/profiles.py": "b5ccbb09459afcdb9cec157d5ae361049330e26f3aa212517b89733e29abef1a",
+    "persona_bridge/catalog.py": "8d6795c383732fcfcfdcbee5fbfe7835c8b52e3a25f4612ef5dd0a6ea8b4ebfd",
+    "persona_bridge/server.py": "b40af4a302d69172915bf7d476a59e4f219d304733e4d2cd2160b7a710715340",
+    "scripts/task_registry.py": "999580f88d473be66b99fa282fee52f645bfb46824f0a7ed80bb01c9a79a7ff2"
+  },
+  "publisher_sha256": "7eba4d5f880edd08beb5fa938988f197d9a1be2fa73e71bf33058ab547e93b6f",
+  "publication_helper_sha256": "ff9c24c23f9fc2dc482359101ddc9f15dbf4acbfcbb898efb9eb747596b49257",
+  "git_revision_at_publication": "358f7132f64b003070e1b1c208f6e3e0473965c5",
+  "git_worktree_dirty": true,
+  "git_revision_role": "Base checkout; archived source snapshots, verified dependencies and hashes identify the actual workflow.",
+  "source_dependencies": {
+    "file": "dependencies.json",
+    "sha256": "05e0072b9aa5f598186b8191748263485066bd21d6ecb5ef52e4b8ac5b1edd38",
+    "git_commit": "358f7132f64b003070e1b1c208f6e3e0473965c5",
+    "external_files": 17,
+    "external_bytes": 211015383,
+    "archive_requires_repository_assets": true
+  },
+  "attempt_disclosure": {
+    "status": "operator_supplied",
+    "packaged_final_runs": {
+      "A": 1,
+      "B": 1
+    },
+    "history": {
+      "scope": "Operator-recorded Task 18 development history for this demo, including unsuccessful attempts; not an unbiased success-rate evaluation. Prior native baseline mechanics are reused and disclosed.",
+      "development_runs": [
+        {
+          "run": "astra_beverage_preview_v1",
+          "kind": "camera_preview",
+          "created_utc": "2026-10-07T07:26:06.100278+00:00",
+          "status": "preview_only",
+          "reported_success": null,
+          "model_calls": 0,
+          "note": "No API call. Initial focal length cropped the left bottle; cleanup method was corrected afterwards."
+        },
+        {
+          "run": "astra_beverage_preview_v2",
+          "kind": "camera_preview",
+          "created_utc": "2026-10-07T07:27:13.513656+00:00",
+          "status": "preview_only",
+          "reported_success": null,
+          "model_calls": 0,
+          "note": "No API call. Wide robot RGB-D view and third-person view accepted."
+        },
+        {
+          "run": "astra_beverage_baseline_isaac6_A",
+          "kind": "privileged_native_diagnostic",
+          "created_utc": "2026-10-07T07:28:46.246625+00:00",
+          "status": "ok",
+          "reported_success": false,
+          "model_calls": 0,
+          "note": "Native physical delivery passed in Isaac Sim 6. Source-integrity check failed because recording/provenance code was edited while this diagnostic ran. This is not an Astra episode or published success evidence."
+        },
+        {
+          "run": "astra_beverage_A_probe",
+          "kind": "actual_astra_development_attempt",
+          "created_utc": "2026-10-07T07:34:01.619257+00:00",
+          "status": "error",
+          "reported_success": null,
+          "model_calls": 2,
+          "note": "Astra selected and physically grasped sparkling water. The placement pixel landed on the exposed pad edge; the subsequent crossing IK was infeasible. Run failed. Placement was then changed to reconstruct an observed support interior from current and earlier RGB-D, without task region/pose lookup."
+        }
+      ],
+      "cpu_checks": "Additional CPU geometry, command replay and IK reachability checks; these are not physics or model episodes.",
+      "published_runs": [
+        {
+          "run": "astra_beverage_A",
+          "persona": "A",
+          "created_utc": "2026-10-07T07:45:55.512310+00:00",
+          "native_success": true,
+          "runtime_checks_passed": true,
+          "model_calls": 3,
+          "duration_s": 96.93333333333334,
+          "source_report_sha256": "ef4d78c380e058f894f02b96b3fdd12c731402fd5db3df826bcf555aa524acb6"
+        },
+        {
+          "run": "astra_beverage_B",
+          "persona": "B",
+          "created_utc": "2026-10-07T08:24:48.119741+00:00",
+          "native_success": true,
+          "runtime_checks_passed": true,
+          "model_calls": 3,
+          "duration_s": 92.8,
+          "source_report_sha256": "e92c5d1051890d196fbb8d15a201fb6a4f2a0d7eb122ed4a50f7ccaa1a6e584b"
+        }
+      ],
+      "operator_scheduling": {
+        "scope": "Both final runs used the exact recorded idle-worker supervisor. It paused only the waiting model worker after its second call, then resumed that same worker once the recorder wrote the fresh third request. Simulation, inputs, commands and scoring were unchanged.",
+        "reason": "Slow full-resolution rendering could exceed the 1800-second idle polling deadline.",
+        "supervisor_source": "scripts/astra_idle_supervisor.py",
+        "supervisor_sha256": "521ca410ae92cc869620d60feeb4526bb8101ab512755f91f52d49bae2658d15",
+        "per_run_logs": "operator_scheduling.json; publication retains a clearly labelled endpoint-redacted derivative with the original log hash."
+      },
+      "final_pair_scope": "One final successful A/B pair after the declared development attempt; no randomized robustness or unbiased success-rate claim."
+    },
+    "source_file_sha256": "72f26513baad113cc9dd0aa18ab0c770c769e45be5dade499475bf0f3b4e1937",
+    "scope": "Operator-supplied history; the independent audit verifies the packaged final runs."
+  },
+  "operator_scheduling": {
+    "A": {
+      "status": "recorded_complete",
+      "paused": true,
+      "logged_pause_wall_s": 780.6769587790004,
+      "response_wait_limit_s": 240.0,
+      "archive_file": "runs/A/operator_scheduling.json",
+      "original_log_sha256": "3560522351f52c6f04ba2ba2830815042ee768bd153dbe6b23a8c15ebfcc94e5",
+      "published_log_sha256": "95a6d2b16951e82e2b1a2a76918a45cd6e5e1c73cb5cb07b1bf2d1b3211e6e29",
+      "supervisor_source": "sources/scripts/astra_idle_supervisor.py",
+      "supervisor_sha256": "521ca410ae92cc869620d60feeb4526bb8101ab512755f91f52d49bae2658d15",
+      "parent_pid": 54953,
+      "worker_pid": 55368,
+      "worker_start_ticks": "788255",
+      "next_request": "request_002.json",
+      "endpoint_redactions": 1,
+      "scope": "Operator event/identity/hash consistency; native/API physics audit remains independently required."
+    },
+    "B": {
+      "status": "recorded_complete",
+      "paused": true,
+      "logged_pause_wall_s": 2166.686940742,
+      "response_wait_limit_s": 240.0,
+      "archive_file": "runs/B/operator_scheduling.json",
+      "original_log_sha256": "1a230601fa1b7906b9cbbc4d8c594709ff2d6dee20872902725605060fc08925",
+      "published_log_sha256": "c4d3ba8dd4da4f8f1602d492eb9ef76ab84733362fe5f231c50142349181b212",
+      "supervisor_source": "sources/scripts/astra_idle_supervisor.py",
+      "supervisor_sha256": "521ca410ae92cc869620d60feeb4526bb8101ab512755f91f52d49bae2658d15",
+      "parent_pid": 63438,
+      "worker_pid": 64347,
+      "worker_start_ticks": "1026882",
+      "next_request": "request_002.json",
+      "endpoint_redactions": 1,
+      "scope": "Operator event/identity/hash consistency; native/API physics audit remains independently required."
+    }
+  },
+  "cases": [
+    {
+      "persona": "A",
+      "preference": "Sugar-free sparkling water",
+      "personalized_instruction": "Get me a bottle of something to drink from the fridge. Choose the sugar-free sparkling water bottle and place it upright on the receiving pad.",
+      "duration_s": 96.93333333333334,
+      "inference_call_count": 3,
+      "native_success": true,
+      "native_checks": {
+        "valid_trace": true,
+        "no_unexpected_robot_contacts": true,
+        "one_physical_delivery": true,
+        "preferred_drink_delivered": true,
+        "valid_final_geometry": true
+      },
+      "native_metrics": {
+        "progress": 1.0,
+        "physical_deliveries": [
+          "sparkling_water"
+        ],
+        "bottles": {
+          "sparkling_water": {
+            "contacted": true,
+            "grasp_step": 2445,
+            "lift_step": 2686,
+            "transport_step": 2952,
+            "released_and_settled": true,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": true,
+            "physical_delivery": true,
+            "progress": 1.0
+          },
+          "orange_juice": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          },
+          "still_water": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          },
+          "cola": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          }
+        }
+      },
+      "runtime_checks": {
+        "exact_physics_clock": true,
+        "initial_home_clear_of_contacts": true,
+        "source_files_unchanged": true,
+        "no_unexpected_robot_contacts": true,
+        "robot_measured_limits_within_1mrad": true,
+        "policy_completed": true,
+        "motion_quality": true,
+        "opposite_persona_fails": true,
+        "explicit_self_collision_enabled": true
+      },
+      "opposite_persona_success": false,
+      "model_decisions": [
+        {
+          "action": {
+            "observation_summary": "The leftmost turquoise bottle has a label identifying sugar-free sparkling water. It remains on the fridge shelf; the turquoise receiving pad is visible to the right.",
+            "intent": "Pick the sugar-free sparkling water bottle by its main body.",
+            "skill": "pick_bottle",
+            "target_pixel": {
+              "x": 190,
+              "y": 404
+            },
+            "target_box": {
+              "x_min": 62,
+              "y_min": 313,
+              "x_max": 285,
+              "y_max": 465
+            }
+          },
+          "response_id": "resp_03293354f9820011016ac5f8cf2c288197b7a081ca9d05ad50",
+          "inference_latency_s": 5.374525189999986
+        },
+        {
+          "action": {
+            "observation_summary": "The turquoise bottle is visibly held in the robot's left fingers, away from the fridge shelf. The turquoise receiving pad is partially occluded by the robot, with a clear patch visible at its upper right.",
+            "intent": "Place the held sparkling water bottle upright on the receiving pad using its visible turquoise surface.",
+            "skill": "place_bottle",
+            "target_pixel": {
+              "x": 821,
+              "y": 410
+            },
+            "target_box": null
+          },
+          "response_id": "resp_09e99c1f7b311700016ac5f9eb64a08195a065797e6dda3106",
+          "inference_latency_s": 6.507200390999969
+        },
+        {
+          "action": {
+            "observation_summary": "The turquoise sugar-free sparkling water bottle is standing upright on the turquoise receiving pad. The robot's hands are withdrawn and are not holding the bottle.",
+            "intent": "Finish because the requested bottle is visibly delivered upright and released on the receiving pad.",
+            "skill": "finish",
+            "target_pixel": null,
+            "target_box": null
+          },
+          "response_id": "resp_02fefd0d47cf8849016ac601b055608197978ca8bf250addd4",
+          "inference_latency_s": 5.265765521000503
+        }
+      ],
+      "source_report_sha256": "ef4d78c380e058f894f02b96b3fdd12c731402fd5db3df826bcf555aa524acb6",
+      "source_video_sha256": "bf9579fea81f73ab29a3cb714d93bdd41894f6f902d7c3acdcd66b914777e0ba"
+    },
+    {
+      "persona": "B",
+      "preference": "Orange juice",
+      "personalized_instruction": "Get me a bottle of something to drink from the fridge. Choose the orange juice bottle and place it upright on the receiving pad.",
+      "duration_s": 92.8,
+      "inference_call_count": 3,
+      "native_success": true,
+      "native_checks": {
+        "valid_trace": true,
+        "no_unexpected_robot_contacts": true,
+        "one_physical_delivery": true,
+        "preferred_drink_delivered": true,
+        "valid_final_geometry": true
+      },
+      "native_metrics": {
+        "progress": 1.0,
+        "physical_deliveries": [
+          "orange_juice"
+        ],
+        "bottles": {
+          "sparkling_water": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          },
+          "orange_juice": {
+            "contacted": true,
+            "grasp_step": 2340,
+            "lift_step": 2589,
+            "transport_step": 2927,
+            "released_and_settled": true,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": true,
+            "physical_delivery": true,
+            "progress": 1.0
+          },
+          "still_water": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          },
+          "cola": {
+            "contacted": false,
+            "grasp_step": null,
+            "lift_step": null,
+            "transport_step": null,
+            "released_and_settled": false,
+            "dropped": false,
+            "max_airborne_grasp_gap_s": 0.0,
+            "other_bottles_undisturbed": false,
+            "physical_delivery": false,
+            "progress": 0.0
+          }
+        }
+      },
+      "runtime_checks": {
+        "exact_physics_clock": true,
+        "initial_home_clear_of_contacts": true,
+        "source_files_unchanged": true,
+        "no_unexpected_robot_contacts": true,
+        "robot_measured_limits_within_1mrad": true,
+        "policy_completed": true,
+        "motion_quality": true,
+        "opposite_persona_fails": true,
+        "explicit_self_collision_enabled": true
+      },
+      "opposite_persona_success": false,
+      "model_decisions": [
+        {
+          "action": {
+            "observation_summary": "Four bottles are visible on the fridge shelf. The orange-colored bottle, second from the left, has a white cap and an orange juice label. The turquoise receiving pad is visible to the right and is empty.",
+            "intent": "Pick the orange juice bottle by targeting the interior of its main body.",
+            "skill": "pick_bottle",
+            "target_pixel": {
+              "x": 357,
+              "y": 315
+            },
+            "target_box": {
+              "x_min": 306,
+              "y_min": 232,
+              "x_max": 406,
+              "y_max": 390
+            }
+          },
+          "response_id": "resp_010da28f83564c06016ac60221c5648196a020ea8eb042bf89",
+          "inference_latency_s": 4.3613885220001976
+        },
+        {
+          "action": {
+            "observation_summary": "The orange juice bottle is visibly held in the robot's fingers in front of the fridge. The turquoise receiving pad is partly occluded by the robot, but a clear patch of its surface remains visible on the right.",
+            "intent": "Place the held orange juice bottle upright on the receiving pad using its visible turquoise surface.",
+            "skill": "place_bottle",
+            "target_pixel": {
+              "x": 827,
+              "y": 415
+            },
+            "target_box": null
+          },
+          "response_id": "resp_063ca0e29757f7eb016ac60604e06881959fa497cc019bddfd",
+          "inference_latency_s": 6.568508795999151
+        },
+        {
+          "action": {
+            "observation_summary": "The orange juice bottle is standing upright on the turquoise receiving pad. The robot's fingers are withdrawn and are not gripping the bottle; the other three bottles remain in the fridge.",
+            "intent": "Finish because the requested orange juice bottle has been delivered upright onto the receiving pad and released.",
+            "skill": "finish",
+            "target_pixel": null,
+            "target_box": null
+          },
+          "response_id": "resp_03f492417a743a0e016ac60e824fd48190a1e77455715026de",
+          "inference_latency_s": 4.717072159000963
+        }
+      ],
+      "source_report_sha256": "e92c5d1051890d196fbb8d15a201fb6a4f2a0d7eb122ed4a50f7ccaa1a6e584b",
+      "source_video_sha256": "4ea2a1dbc13f12e6de026afc2ebc40785e2e11d76a21e0be88c1ac5003619c24"
+    }
+  ],
+  "full_video": {
+    "file": "task18_astra_beverage_ab_full.mp4",
+    "fps": 15,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "decoded_frames": 2846,
+    "duration_s": 189.73333333333332,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "bytes": 23865176,
+    "sha256": "a807dbd8f4791e8efacee6ff93ec089545c5dea9843b30ac1c830ab9b0552224",
+    "case_order": [
+      "A",
+      "B"
+    ],
+    "segments": [
+      {
+        "persona": "A",
+        "start_output_frame": 0,
+        "start_output_s": 0.0,
+        "output_frames": 1454,
+        "output_duration_s": 96.93333333333334,
+        "source_frames": 1454,
+        "source_duration_s": 96.93333333333334,
+        "nominal_acceleration": 1.0,
+        "source_video_sha256": "bf9579fea81f73ab29a3cb714d93bdd41894f6f902d7c3acdcd66b914777e0ba"
+      },
+      {
+        "persona": "B",
+        "start_output_frame": 1454,
+        "start_output_s": 96.93333333333334,
+        "output_frames": 1392,
+        "output_duration_s": 92.8,
+        "source_frames": 1392,
+        "source_duration_s": 92.8,
+        "nominal_acceleration": 1.0,
+        "source_video_sha256": "4ea2a1dbc13f12e6de026afc2ebc40785e2e11d76a21e0be88c1ac5003619c24"
+      }
+    ],
+    "playback": "complete original simulation-time chronology",
+    "time_basis": "simulation time; API waits omitted",
+    "edits": {
+      "title_box_xyxy_exclusive": [
+        0,
+        0,
+        1480,
+        66
+      ],
+      "status_box_xyxy_exclusive": [
+        24,
+        1026,
+        1896,
+        1058
+      ],
+      "post_run_annotations": true,
+      "camera_crop": false,
+      "camera_replacement": false,
+      "image_or_frame_interpolation": false,
+      "encoding": "libx264 CRF18 yuv420p",
+      "camera_pixels_before_encoding": "unchanged outside the two display bands"
+    },
+    "frame_mapping": "full_frame_mapping.json.gz",
+    "frame_mapping_sha256": "bfdc7e6d01bcd879b36473de60c9a5e357adb3d963862fd3b3feaafabe0faaf3"
+  },
+  "accelerated_overview": {
+    "file": "task18_astra_beverage_ab_45s.mp4",
+    "fps": 30,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "decoded_frames": 1350,
+    "duration_s": 45.0,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "bytes": 12641428,
+    "sha256": "109b9f205dc1268fb28ce719c3d5c026b45c199bd0dcc3efe784b18c770985fb",
+    "case_order": [
+      "A",
+      "B"
+    ],
+    "segments": [
+      {
+        "persona": "A",
+        "start_output_frame": 0,
+        "start_output_s": 0.0,
+        "output_frames": 675,
+        "output_duration_s": 22.5,
+        "source_frames": 1454,
+        "source_duration_s": 96.93333333333334,
+        "nominal_acceleration": 4.308148148148148,
+        "source_video_sha256": "bf9579fea81f73ab29a3cb714d93bdd41894f6f902d7c3acdcd66b914777e0ba"
+      },
+      {
+        "persona": "B",
+        "start_output_frame": 675,
+        "start_output_s": 22.5,
+        "output_frames": 675,
+        "output_duration_s": 22.5,
+        "source_frames": 1392,
+        "source_duration_s": 92.8,
+        "nominal_acceleration": 4.124444444444444,
+        "source_video_sha256": "4ea2a1dbc13f12e6de026afc2ebc40785e2e11d76a21e0be88c1ac5003619c24"
+      }
+    ],
+    "playback": "uniform per-case acceleration with nearest source frames",
+    "time_basis": "simulation time; API waits omitted",
+    "edits": {
+      "title_box_xyxy_exclusive": [
+        0,
+        0,
+        1480,
+        66
+      ],
+      "status_box_xyxy_exclusive": [
+        24,
+        1026,
+        1896,
+        1058
+      ],
+      "post_run_annotations": true,
+      "camera_crop": false,
+      "camera_replacement": false,
+      "image_or_frame_interpolation": false,
+      "encoding": "libx264 CRF18 yuv420p",
+      "camera_pixels_before_encoding": "unchanged outside the two display bands"
+    },
+    "frame_mapping": "overview_frame_mapping.json.gz",
+    "frame_mapping_sha256": "e15fda05a10fc8d7029ed34c85e756838765de27ce047411e55fc8363fb58084"
+  },
+  "poster": {
+    "file": "poster.jpg",
+    "sha256": "780c867ee15291513a669da07d7a2e09b7a1bab14ca8b906d942ef23980db47e",
+    "resolution": [
+      2048,
+      1408
+    ],
+    "camera_images": [
+      {
+        "persona": "A",
+        "kind": "carrying_third_person",
+        "source": "rollout.mp4",
+        "phase": "transfer",
+        "phase_interval_s": [
+          39.825,
+          44.325
+        ],
+        "phase_midpoint_s": 42.075,
+        "selection_rule": "Nearest recorded simulation time to phase midpoint, restricted to that phase; ties use the earlier source frame.",
+        "source_video_sha256": "bf9579fea81f73ab29a3cb714d93bdd41894f6f902d7c3acdcd66b914777e0ba",
+        "source_frame_index": 630,
+        "source_pts_s": 42.0,
+        "simulation_time_s": 42.06666666666666,
+        "physics_step": 5048,
+        "source_decoded_resolution": [
+          1920,
+          1080
+        ],
+        "native_third_person_resolution": [
+          1440,
+          810
+        ],
+        "source_box_xyxy_exclusive": [
+          73,
+          118,
+          1360,
+          842
+        ],
+        "camera_field_of_view_cropped": false,
+        "compositor_chrome_removed": true,
+        "decoded_full_frame_rgb_sha256": "0eaef47ced44a24fb5bffa33ed809dafe1ea6341dd091eb923e9aabab3af043e",
+        "original_third_person_rgb_sha256": "46a460ed5de73dbc6e7cc6fdd3f8bf49f720508e6f424a344a787296655e67cf",
+        "compositor_source_sha256": "0a30916abb3970d96ba919d022c6a91c9a1368b129882431c12ef48a8b2d00c3",
+        "box_xyxy_exclusive": [
+          60,
+          306,
+          988,
+          828
+        ],
+        "source_camera_size": [
+          1287,
+          724
+        ],
+        "display_size": [
+          928,
+          522
+        ],
+        "scale_xy": [
+          0.721056721056721,
+          0.7209944751381215
+        ],
+        "spatial_resampling": "Lanczos; no generated content or temporal interpolation"
+      },
+      {
+        "persona": "A",
+        "kind": "final_robot_camera",
+        "box_xyxy_exclusive": [
+          60,
+          894,
+          508,
+          1230
+        ],
+        "source": "final_robot_camera.png",
+        "source_sha256": "6127e20dfa1fde7d668a64be67a615c766c26f4029494bc6b6506f0750ca328a",
+        "source_camera_size": [
+          960,
+          720
+        ],
+        "source_box_xyxy_exclusive": [
+          0,
+          0,
+          960,
+          720
+        ],
+        "display_size": [
+          448,
+          336
+        ],
+        "scale_xy": [
+          0.4666666666666667,
+          0.4666666666666667
+        ],
+        "camera_field_of_view_cropped": false,
+        "spatial_resampling": "Lanczos"
+      },
+      {
+        "persona": "B",
+        "kind": "carrying_third_person",
+        "source": "rollout.mp4",
+        "phase": "transfer",
+        "phase_interval_s": [
+          37.7,
+          42.2
+        ],
+        "phase_midpoint_s": 39.95,
+        "selection_rule": "Nearest recorded simulation time to phase midpoint, restricted to that phase; ties use the earlier source frame.",
+        "source_video_sha256": "4ea2a1dbc13f12e6de026afc2ebc40785e2e11d76a21e0be88c1ac5003619c24",
+        "source_frame_index": 598,
+        "source_pts_s": 39.86666666666667,
+        "simulation_time_s": 39.93333333333333,
+        "physics_step": 4792,
+        "source_decoded_resolution": [
+          1920,
+          1080
+        ],
+        "native_third_person_resolution": [
+          1440,
+          810
+        ],
+        "source_box_xyxy_exclusive": [
+          73,
+          118,
+          1360,
+          842
+        ],
+        "camera_field_of_view_cropped": false,
+        "compositor_chrome_removed": true,
+        "decoded_full_frame_rgb_sha256": "9ea6662a7fe019a5bd3b0988a5e53ac1c8360277fbcd3367b9672b11f931ca5c",
+        "original_third_person_rgb_sha256": "951e3821d9c5b9ddbe99313fe3a8c403f21459df18f0f2301bd04bbb6fcde229",
+        "compositor_source_sha256": "0a30916abb3970d96ba919d022c6a91c9a1368b129882431c12ef48a8b2d00c3",
+        "box_xyxy_exclusive": [
+          1060,
+          306,
+          1988,
+          828
+        ],
+        "source_camera_size": [
+          1287,
+          724
+        ],
+        "display_size": [
+          928,
+          522
+        ],
+        "scale_xy": [
+          0.721056721056721,
+          0.7209944751381215
+        ],
+        "spatial_resampling": "Lanczos; no generated content or temporal interpolation"
+      },
+      {
+        "persona": "B",
+        "kind": "final_robot_camera",
+        "box_xyxy_exclusive": [
+          1060,
+          894,
+          1508,
+          1230
+        ],
+        "source": "final_robot_camera.png",
+        "source_sha256": "3ee4c9f81fd3fe91286eeeaab5ef5e396072fcbca81ebad407178738bb4cd5bb",
+        "source_camera_size": [
+          960,
+          720
+        ],
+        "source_box_xyxy_exclusive": [
+          0,
+          0,
+          960,
+          720
+        ],
+        "display_size": [
+          448,
+          336
+        ],
+        "scale_xy": [
+          0.4666666666666667,
+          0.4666666666666667
+        ],
+        "camera_field_of_view_cropped": false,
+        "spatial_resampling": "Lanczos"
+      }
+    ],
+    "selection": "Actual third-person frame nearest each transfer phase midpoint; smaller complete final robot-camera image."
+  },
+  "independent_validation": {
+    "schema_version": 1,
+    "validator": "scripts/validate_astra_beverage_demo.py",
+    "validator_sha256": "1273c58982a5233e1128a87872f0d133feb50418b4e344ed84ab3a7a861eee0e",
+    "passed": true,
+    "complete_ab_demo": true,
+    "scope": "A/B_demo",
+    "runs": [
+      "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_beverage_A",
+      "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_beverage_B"
+    ],
+    "passed_checks": 57,
+    "failed_checks": 0,
+    "failures": [],
+    "checks": [
+      {
+        "check": "run_0:astra_beverage_A: source_dependency_coverage",
+        "passed": true,
+        "detail": {
+          "missing": []
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: recorded_sources_match_checkout",
+        "passed": true,
+        "detail": {
+          "mismatches": []
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: original_furnished_scene",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: complete_dense_physics_and_command_history",
+        "passed": true,
+        "detail": {
+          "steps": 11632,
+          "duration_s": 96.93333333333334
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: native_score_reproduces",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: opposite_score_reproduces",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: actual_native_persona_completion",
+        "passed": true,
+        "detail": {
+          "progress": 1.0,
+          "physical_deliveries": [
+            "sparkling_water"
+          ],
+          "bottles": {
+            "sparkling_water": {
+              "contacted": true,
+              "grasp_step": 2445,
+              "lift_step": 2686,
+              "transport_step": 2952,
+              "released_and_settled": true,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": true,
+              "physical_delivery": true,
+              "progress": 1.0
+            },
+            "orange_juice": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            },
+            "still_water": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            },
+            "cola": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            }
+          }
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: opposite_persona_fails_with_same_physical_progress",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: native_contacts_independently_reconstruct",
+        "passed": true,
+        "detail": {
+          "ledger_events": 10146,
+          "global_events": 220404,
+          "initial_home_clear": true,
+          "no_unexpected_contacts": true
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: no_unexpected_or_initial_home_contacts",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: motion_quality_reproduces_and_passes",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: successful_real_model_run_and_runtime_checks",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: cameras_fresh_at_every_recorded_physics_frame",
+        "passed": true,
+        "detail": {
+          "capture_count": 1462,
+          "distinct_physics_steps": 1457
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: authored_profile_and_instruction_recompile_exactly",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: decision_000_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "pick_bottle",
+          "response_id": "resp_03293354f9820011016ac5f8cf2c288197b7a081ca9d05ad50"
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: decision_001_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "place_bottle",
+          "response_id": "resp_09e99c1f7b311700016ac5f9eb64a08195a065797e6dda3106"
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: decision_002_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "finish",
+          "response_id": "resp_02fefd0d47cf8849016ac601b055608197978ca8bf250addd4"
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: first_model_observation_matches_initial_scene",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: runtime_root_matches_authored_and_measured_fixed_base",
+        "passed": true,
+        "detail": {
+          "authored_position_difference_m": 2.5928020485411033e-08,
+          "authored_orientation_difference_rad": 3.0246053830064033e-07,
+          "measured_pelvis_samples": 970,
+          "maximum_measured_position_difference_m": 5.551115123125783e-17,
+          "maximum_measured_orientation_difference_rad": 1.338731558020533e-07,
+          "position_limit_m": 1e-06,
+          "orientation_limit_rad": 1e-06
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: calibrated_camera_follows_measured_native_link",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: pick_and_place_grounding_and_motor_geometry_reproduce",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: every_dense_joint_command_reproduces",
+        "passed": true,
+        "detail": {
+          "commands": 11632,
+          "motor_calls": 11630
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: native_drive_and_measured_joint_limits",
+        "passed": true,
+        "detail": {
+          "maximum_measured_violation_rad": 4.4036343751940876e-05
+        }
+      },
+      {
+        "check": "run_0:astra_beverage_A: native_fk_of_sensed_waypoints_and_reverse_paths",
+        "passed": true
+      },
+      {
+        "check": "run_0:astra_beverage_A: all_video_frames_decode_and_input_timeline_reproduces",
+        "passed": true,
+        "detail": {
+          "decoded_frames": 1454,
+          "duration_s": 96.93333333333334,
+          "fps": 15
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: source_dependency_coverage",
+        "passed": true,
+        "detail": {
+          "missing": []
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: recorded_sources_match_checkout",
+        "passed": true,
+        "detail": {
+          "mismatches": []
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: original_furnished_scene",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: complete_dense_physics_and_command_history",
+        "passed": true,
+        "detail": {
+          "steps": 11136,
+          "duration_s": 92.8
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: native_score_reproduces",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: opposite_score_reproduces",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: actual_native_persona_completion",
+        "passed": true,
+        "detail": {
+          "progress": 1.0,
+          "physical_deliveries": [
+            "orange_juice"
+          ],
+          "bottles": {
+            "sparkling_water": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            },
+            "orange_juice": {
+              "contacted": true,
+              "grasp_step": 2340,
+              "lift_step": 2589,
+              "transport_step": 2927,
+              "released_and_settled": true,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": true,
+              "physical_delivery": true,
+              "progress": 1.0
+            },
+            "still_water": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            },
+            "cola": {
+              "contacted": false,
+              "grasp_step": null,
+              "lift_step": null,
+              "transport_step": null,
+              "released_and_settled": false,
+              "dropped": false,
+              "max_airborne_grasp_gap_s": 0.0,
+              "other_bottles_undisturbed": false,
+              "physical_delivery": false,
+              "progress": 0.0
+            }
+          }
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: opposite_persona_fails_with_same_physical_progress",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: native_contacts_independently_reconstruct",
+        "passed": true,
+        "detail": {
+          "ledger_events": 9752,
+          "global_events": 211082,
+          "initial_home_clear": true,
+          "no_unexpected_contacts": true
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: no_unexpected_or_initial_home_contacts",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: motion_quality_reproduces_and_passes",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: successful_real_model_run_and_runtime_checks",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: cameras_fresh_at_every_recorded_physics_frame",
+        "passed": true,
+        "detail": {
+          "capture_count": 1400,
+          "distinct_physics_steps": 1395
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: authored_profile_and_instruction_recompile_exactly",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: decision_000_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "pick_bottle",
+          "response_id": "resp_010da28f83564c06016ac60221c5648196a020ea8eb042bf89"
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: decision_001_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "place_bottle",
+          "response_id": "resp_063ca0e29757f7eb016ac60604e06881959fa497cc019bddfd"
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: decision_002_exact_api_sensor_response",
+        "passed": true,
+        "detail": {
+          "skill": "finish",
+          "response_id": "resp_03f492417a743a0e016ac60e824fd48190a1e77455715026de"
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: first_model_observation_matches_initial_scene",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: runtime_root_matches_authored_and_measured_fixed_base",
+        "passed": true,
+        "detail": {
+          "authored_position_difference_m": 2.5928020485411033e-08,
+          "authored_orientation_difference_rad": 3.0246053830064033e-07,
+          "measured_pelvis_samples": 929,
+          "maximum_measured_position_difference_m": 5.551115123125783e-17,
+          "maximum_measured_orientation_difference_rad": 1.338731558020533e-07,
+          "position_limit_m": 1e-06,
+          "orientation_limit_rad": 1e-06
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: calibrated_camera_follows_measured_native_link",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: pick_and_place_grounding_and_motor_geometry_reproduce",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: every_dense_joint_command_reproduces",
+        "passed": true,
+        "detail": {
+          "commands": 11136,
+          "motor_calls": 11131
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: native_drive_and_measured_joint_limits",
+        "passed": true,
+        "detail": {
+          "maximum_measured_violation_rad": 9.008750203065574e-05
+        }
+      },
+      {
+        "check": "run_1:astra_beverage_B: native_fk_of_sensed_waypoints_and_reverse_paths",
+        "passed": true
+      },
+      {
+        "check": "run_1:astra_beverage_B: all_video_frames_decode_and_input_timeline_reproduces",
+        "passed": true,
+        "detail": {
+          "decoded_frames": 1392,
+          "duration_s": 92.8,
+          "fps": 15
+        }
+      },
+      {
+        "check": "A/B: identical_initial_physical_state",
+        "passed": true
+      },
+      {
+        "check": "A/B: identical_sources_scene_instruction_and_physics",
+        "passed": true
+      },
+      {
+        "check": "A/B: identical_camera_geometry",
+        "passed": true
+      },
+      {
+        "check": "A/B: initial_text_and_proprioception_differ_only_in_preference",
+        "passed": true
+      },
+      {
+        "check": "A/B: radiometric_equivalence_with_exact_depth",
+        "passed": true,
+        "detail": {
+          "passed": true,
+          "measured": {
+            "rgb_mean_absolute_levels": 3.176708140432099,
+            "rgb_max_absolute_levels": 62.0,
+            "rgb_p99_absolute_levels": 20.0,
+            "mean_chromaticity_distance": 0.003256908944037058,
+            "p99_chromaticity_distance": 0.014186337150566634,
+            "maximum_32px_tile_mean_chromaticity_distance": 0.017309680973242512,
+            "smoothed_luma_gradient_cosine": 0.9957696284870114,
+            "depth_identical": true,
+            "depth_masks_identical": true,
+            "positive_depth_pixels": 691200,
+            "maximum_depth_difference_m": 0.0
+          },
+          "bounds": {
+            "rgb_mean_absolute_levels": 5.1000000000000005,
+            "rgb_p99_absolute_levels": 25.5,
+            "mean_chromaticity_distance": 0.01,
+            "p99_chromaticity_distance": 0.04,
+            "maximum_32px_tile_mean_chromaticity_distance": 0.025,
+            "minimum_smoothed_luma_gradient_cosine": 0.99
+          },
+          "scope": "Bounded RTX color variation with exact per-pixel float32 depth; original API images remain unmodified."
+        }
+      },
+      {
+        "check": "A/B: independent_provider_responses",
+        "passed": true
+      },
+      {
+        "check": "A/B: distinct_selected_drinks_and_native_persona_outcomes",
+        "passed": true
+      }
+    ]
+  },
+  "limitations": [
+    "The 45-second overview is accelerated; the full movie retains every source frame and original simulation speed.",
+    "API waiting time is omitted from both movies; original simulation clocks remain visible.",
+    "The motor skill uses a disclosed calibrated bottle class and fixed-base native G1 friction grasp.",
+    "This A/B pair does not establish arbitrary-object grasping, navigation, hardware safety or randomized robustness."
+  ],
+  "evidence": {
+    "file": "evidence.tar.gz",
+    "sha256": "06deeb16f698c091dc8e4a15066942852dcd2f33a90227c0e1ee17dea4038b9c",
+    "bytes": 94050308,
+    "regular_file_count": 183,
+    "all_members_hash_verified": true,
+    "maximum_bytes": 94371840
+  },
+  "publication_checks": {
+    "full_independent_ab_audit": true,
+    "full_video_every_source_frame_retained": true,
+    "overview_45s_1350_frames_30fps": true,
+    "both_movies_fully_decoded": true,
+    "explicit_frame_selection_mapping": true,
+    "all_archive_members_hash_verified": true,
+    "external_git_blobs_match_recorded_sources": true,
+    "evidence_within_90_mib": true,
+    "supplied_scheduling_logs_complete_and_hash_bound": true,
+    "inputs_and_sources_unchanged": true
+  }
+}

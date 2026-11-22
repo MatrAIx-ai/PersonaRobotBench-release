@@ -1,0 +1,224 @@
+{
+  "format": "persona_robot_bench.result/1",
+  "episode_id": "main_cup_grasp-A-structured-skill-s0100",
+  "task": "main_cup_grasp",
+  "persona": "A",
+  "seed": 100,
+  "split": "train",
+  "conditioning": "structured",
+  "track": "skill",
+  "policy": "expert",
+  "assisted_grasp": true,
+  "physics": true,
+  "scope": "runtime",
+  "duration_s": 72.86666666666666,
+  "time_limit_s": 150.0,
+  "timeout": false,
+  "outcome": {
+    "persona": "A",
+    "scope": "runtime",
+    "personalized_success": true,
+    "any_persona_success": true,
+    "wrong_persona_success": false,
+    "validity": true,
+    "preference_satisfaction": 1.0,
+    "satisfied_personas": [
+      "A"
+    ],
+    "cross": {
+      "A": {
+        "success": true,
+        "preference_satisfaction": 1.0
+      },
+      "B": {
+        "success": false,
+        "preference_satisfaction": 0.0
+      }
+    },
+    "failed_checks": [],
+    "checks": {
+      "final_pose": true,
+      "valid_trajectory": true,
+      "starts_at_shared_initial_pose": true,
+      "trace_matches_final_state": true,
+      "sufficient_duration": true,
+      "settled_at_goal": true,
+      "upright_throughout": true,
+      "within_table_and_lift_bounds": true,
+      "meaningful_transport": true,
+      "carried_above_table": true,
+      "preferred_grasp_contacts": true,
+      "objects_stationary": true
+    },
+    "tags": {
+      "final_pose": "validity",
+      "valid_trajectory": "validity",
+      "starts_at_shared_initial_pose": "validity",
+      "trace_matches_final_state": "validity",
+      "sufficient_duration": "validity",
+      "settled_at_goal": "validity",
+      "upright_throughout": "validity",
+      "within_table_and_lift_bounds": "validity",
+      "meaningful_transport": "validity",
+      "carried_above_table": "validity",
+      "preferred_grasp_contacts": "preference",
+      "objects_stationary": "validity"
+    },
+    "native_metrics": {
+      "progress": 0.9713855319685204,
+      "goal_error_m": 0.01716868081888779,
+      "horizontal_path_m": 0.7206690560991438,
+      "maximum_lift_m": 0.09390866813519816,
+      "airborne_distance_fraction": 0.923451312878768,
+      "supported_distance_fraction": 0.05771211615568328,
+      "preferred_grasp_distance_fraction": 0.9714089668405226,
+      "contact_sources": [
+        "physx_contact_report"
+      ],
+      "evidence_kind": "recorded_trajectory"
+    },
+    "error": null
+  },
+  "process": {
+    "persona": "A",
+    "checks": {
+      "no_drops": true,
+      "no_side_effects": true
+    },
+    "tags": {
+      "no_drops": "validity",
+      "no_side_effects": "validity"
+    },
+    "details": {
+      "no_drops": {
+        "min_vertical_speed_mps": {
+          "container": -0.08767157793045754
+        }
+      },
+      "no_side_effects": {
+        "disturbed_m": {}
+      }
+    },
+    "metrics": {
+      "transit_speed_p95_mps": 0.1664305092448299,
+      "transit_speed_p75_mps": 0.08121835463739521,
+      "transit_speed_median_mps": 0.04979148041089378,
+      "duration_s": 72.86666666666666,
+      "objects_moved": [
+        "container"
+      ],
+      "object_path_length_m": {
+        "container": 0.838362875807849
+      },
+      "motion_segments": {
+        "container": 19
+      },
+      "left_palm_path_m": 2.448483467102051,
+      "left_palm_mean_abs_jerk": 4.895432472229004,
+      "right_palm_path_m": 2.122877597808838,
+      "right_palm_mean_abs_jerk": 3.749223232269287
+    },
+    "validity": true,
+    "preference_satisfaction": null,
+    "preference_success": null,
+    "cross": {
+      "A": {
+        "preference_satisfaction": null,
+        "preference_success": null
+      },
+      "B": {
+        "preference_satisfaction": null,
+        "preference_success": null
+      }
+    }
+  },
+  "execution": {
+    "joint_tracking": {
+      "waist": {
+        "max_rad": 0.006403326988220215,
+        "p95_rad": 0.0021943897008895874
+      },
+      "left_arm": {
+        "max_rad": 1.3744518756866455,
+        "p95_rad": 0.033115506172180176
+      },
+      "right_arm": {
+        "max_rad": 1.3782347440719604,
+        "p95_rad": 0.012302277609705925
+      },
+      "legs": {
+        "max_rad": 0.00030891597270965576,
+        "p95_rad": 3.3795833587646484e-05
+      },
+      "hands": {
+        "max_rad": 1.0653530359268188,
+        "p95_rad": 0.1124730184674263
+      }
+    },
+    "furniture_penetration": {
+      "max_m": 0.011851522648300361,
+      "collider": "/World/Worktable/Top",
+      "time_s": 4.8
+    },
+    "held_object_penetration": {
+      "max_m": 0.0,
+      "object": null,
+      "collider": null,
+      "time_s": null
+    },
+    "physics_steps": 8744,
+    "base_support": {
+      "kind": "kinematic_root_support",
+      "requested": false,
+      "applied": false,
+      "authored_world_anchors": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "application": "Before every PhysX substep, including reset settling: latest commanded root pose and zero root linear/angular velocity. No post-step pose correction.",
+      "scope": "Assisted floating-base control only; fixed-base and native speaker episodes unchanged.",
+      "unassisted_balance": false
+    },
+    "base_support_steps": 0,
+    "base_position_error_m": {
+      "max": 2.2636036051018955e-08,
+      "p95": 2.2636036051018955e-08
+    },
+    "base_yaw_error_rad": {
+      "max": 7.891108336121181e-24,
+      "p95": 7.891108336121181e-24
+    },
+    "held_drift_m": {
+      "max": 0.0,
+      "p95": 0.0
+    },
+    "checks": {
+      "waist_tracked": true,
+      "left_arm_tracked": true,
+      "right_arm_tracked": true,
+      "arm_clear_of_furniture": true,
+      "held_object_clear_of_furniture": true,
+      "base_followed": true,
+      "held_objects_followed": true,
+      "native_dense_native_trace": true,
+      "native_native_trace_covers_episode": true,
+      "native_no_assisted_state_writes": true,
+      "native_physx_contact_capture": true
+    },
+    "faithful": true,
+    "native_audit": {
+      "checks": {
+        "dense_native_trace": true,
+        "native_trace_covers_episode": true,
+        "no_assisted_state_writes": true,
+        "physx_contact_capture": true
+      },
+      "metrics": {
+        "samples": 8745,
+        "max_gap_s": 0.008333333333339965,
+        "mutations": []
+      }
+    }
+  },
+  "privileged_policy": true,
+  "wall_time_s": 79.24738121032715
+}

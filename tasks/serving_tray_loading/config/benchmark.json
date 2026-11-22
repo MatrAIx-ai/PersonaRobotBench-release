@@ -1,0 +1,75 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^bowl_near_center$",
+      "^bowl_plate_easy_retrieval_spacing$",
+      "^bowl_snack_container_easy_retrieval_spacing$",
+      "^center_of_mass_near_tray_center$",
+      "^cup_and_snack_near_front$",
+      "^cup_bowl_easy_retrieval_spacing$",
+      "^cup_plate_easy_retrieval_spacing$",
+      "^cup_snack_container_easy_retrieval_spacing$",
+      "^frequent_items_closer_than_others$",
+      "^objects_distributed_around_center$",
+      "^plate_near_center$",
+      "^plate_snack_container_easy_retrieval_spacing$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "cup": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "bowl": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "plate": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "snack_container": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "expert": {
+    "pick_retry": true,
+    "clear_placed_objects": true,
+    "fresh_controller_state": ["A", "B"],
+    "loading_order": {"B": ["bowl", "plate", "cup", "snack_container"]},
+    "note": "Retry a dislodged pick once while keeping its place queued; carried objects must also clear objects already set down on the tray."
+  },
+  "stance": {
+    "max_y": 0.35,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  }
+}

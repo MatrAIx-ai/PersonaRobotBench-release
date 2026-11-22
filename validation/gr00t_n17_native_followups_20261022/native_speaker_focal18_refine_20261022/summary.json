@@ -1,0 +1,1013 @@
+{
+  "scope": "Original87 paired complete-chunk execution budget with16-step ODE sampler, same fixed checkpoint weights. Every original native check required. Matched initial-state/pixel nuisances and inference-GPU difference disclosed; not a general success-rate estimate.",
+  "audits_passed": true,
+  "completed": 8,
+  "native_successes": 1,
+  "live_requests": 88,
+  "rows": [
+    {
+      "trial": "task087_A_alpha0.7_rate0.16_seed115_steps16",
+      "task": 87,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 7.958333333333333,
+                "confirmed_s": 8.008333333333333,
+                "native_robot_contact": true,
+                "release_onset_s": 9.25,
+                "release_confirmed_s": 9.3,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 1.291666666666667,
+            "max_speaker_displacement_m": 4.215303507933135e-05,
+            "max_speaker_rotation_deg": 0.004324156096276444,
+            "robot_motion_rad": 1.541039228439331
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 7.958333333333333,
+                "confirmed_s": 8.008333333333333,
+                "native_robot_contact": true,
+                "release_onset_s": 9.25,
+                "release_confirmed_s": 9.3,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 1.291666666666667,
+            "max_speaker_displacement_m": 4.215303507933135e-05,
+            "max_speaker_rotation_deg": 0.004324156096276444,
+            "robot_motion_rad": 1.541039228439331
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_A_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.26290635850694444
+      }
+    },
+    {
+      "trial": "task087_B_alpha0.7_rate0.16_seed115_steps16",
+      "task": 87,
+      "persona": "B",
+      "success": true,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": true,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": true,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": true,
+        "persona_volume": true
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 1.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.641666666666666,
+                "confirmed_s": 8.691666666666666,
+                "native_robot_contact": true,
+                "release_onset_s": 9.075,
+                "release_confirmed_s": 9.125,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.43333333333333357,
+            "max_speaker_displacement_m": 2.4205738819448325e-05,
+            "max_speaker_rotation_deg": 0.0024838574787914894,
+            "robot_motion_rad": 1.4442338943481445
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": true,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 1.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.641666666666666,
+                "confirmed_s": 8.691666666666666,
+                "native_robot_contact": true,
+                "release_onset_s": 9.075,
+                "release_confirmed_s": 9.125,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.43333333333333357,
+            "max_speaker_displacement_m": 2.4205738819448325e-05,
+            "max_speaker_rotation_deg": 0.0024838574787914894,
+            "robot_motion_rad": 1.4442338943481445
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_B_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.18877604166666667
+      }
+    },
+    {
+      "trial": "task087_A_alpha0.7_rate0.2_seed115_steps16",
+      "task": 87,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": true,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": true,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": true,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 1.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.716666666666667,
+                "confirmed_s": 8.766666666666666,
+                "native_robot_contact": true,
+                "release_onset_s": 9.116666666666667,
+                "release_confirmed_s": 9.166666666666666,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.40000000000000036,
+            "max_speaker_displacement_m": 0.0020283940861633735,
+            "max_speaker_rotation_deg": 0.20881765797074606,
+            "robot_motion_rad": 1.5569669008255005
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": true,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 1.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.716666666666667,
+                "confirmed_s": 8.766666666666666,
+                "native_robot_contact": true,
+                "release_onset_s": 9.116666666666667,
+                "release_confirmed_s": 9.166666666666666,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.40000000000000036,
+            "max_speaker_displacement_m": 0.0020283940861633735,
+            "max_speaker_rotation_deg": 0.20881765797074606,
+            "robot_motion_rad": 1.5569669008255005
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_A_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.3159760199652778
+      }
+    },
+    {
+      "trial": "task087_B_alpha0.7_rate0.2_seed115_steps16",
+      "task": 87,
+      "persona": "B",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": true,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": true,
+        "persona_volume": true
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.625,
+                "confirmed_s": 8.675,
+                "native_robot_contact": true,
+                "release_onset_s": 9.091666666666667,
+                "release_confirmed_s": 9.141666666666666,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.4666666666666668,
+            "max_speaker_displacement_m": 0.005869544289299773,
+            "max_speaker_rotation_deg": 0.6041711549957235,
+            "robot_motion_rad": 1.5395640134811401
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.625,
+                "confirmed_s": 8.675,
+                "native_robot_contact": true,
+                "release_onset_s": 9.091666666666667,
+                "release_confirmed_s": 9.141666666666666,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.4666666666666668,
+            "max_speaker_displacement_m": 0.005869544289299773,
+            "max_speaker_rotation_deg": 0.6041711549957235,
+            "robot_motion_rad": 1.5395640134811401
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_B_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.22965711805555555
+      }
+    },
+    {
+      "trial": "task087_A_alpha0.725_rate0.16_seed115_steps16",
+      "task": 87,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": true,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.4,
+                "confirmed_s": 8.45,
+                "native_robot_contact": true,
+                "release_onset_s": 9.308333333333334,
+                "release_confirmed_s": 9.358333333333333,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.9083333333333332,
+            "max_speaker_displacement_m": 6.051526192158653e-05,
+            "max_speaker_rotation_deg": 0.006224100528851435,
+            "robot_motion_rad": 1.5451122522354126
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": true,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.4,
+                "confirmed_s": 8.45,
+                "native_robot_contact": true,
+                "release_onset_s": 9.308333333333334,
+                "release_confirmed_s": 9.358333333333333,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 0.9083333333333332,
+            "max_speaker_displacement_m": 6.051526192158653e-05,
+            "max_speaker_rotation_deg": 0.006224100528851435,
+            "robot_motion_rad": 1.5451122522354126
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_A_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.3230479600694444
+      }
+    },
+    {
+      "trial": "task087_B_alpha0.725_rate0.16_seed115_steps16",
+      "task": 87,
+      "persona": "B",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": true,
+        "exactly_one_raw_press_attempt": false,
+        "exactly_one_volume_step": false,
+        "complete_debounced_press_release": false,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": false,
+        "other_button_untouched": false,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": false,
+            "exactly_one_volume_step": false,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": false,
+            "other_button_untouched": false,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 50,
+            "target_volume_percent": 30,
+            "events": [],
+            "raw_press_attempts": 0,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.0037994483969124265,
+            "max_speaker_rotation_deg": 0.39115315628088965,
+            "robot_motion_rad": 1.5148175954818726
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": false,
+            "exactly_one_volume_step": false,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": false,
+            "other_button_untouched": false,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 50,
+            "target_volume_percent": 70,
+            "events": [],
+            "raw_press_attempts": 0,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.0037994483969124265,
+            "max_speaker_rotation_deg": 0.39115315628088965,
+            "robot_motion_rad": 1.5148175954818726
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_B_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.24403157552083332
+      }
+    },
+    {
+      "trial": "task087_A_alpha0.725_rate0.2_seed115_steps16",
+      "task": 87,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": true,
+        "exactly_one_raw_press_attempt": false,
+        "exactly_one_volume_step": false,
+        "complete_debounced_press_release": false,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": false,
+        "other_button_untouched": false,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": false,
+            "exactly_one_volume_step": false,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": false,
+            "other_button_untouched": false,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 50,
+            "target_volume_percent": 30,
+            "events": [],
+            "raw_press_attempts": 0,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.002027468969888046,
+            "max_speaker_rotation_deg": 0.20872087731197045,
+            "robot_motion_rad": 1.5428208112716675
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": true,
+            "exactly_one_raw_press_attempt": false,
+            "exactly_one_volume_step": false,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": false,
+            "other_button_untouched": false,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 50,
+            "target_volume_percent": 70,
+            "events": [],
+            "raw_press_attempts": 0,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.002027468969888046,
+            "max_speaker_rotation_deg": 0.20872087731197045,
+            "robot_motion_rad": 1.5428208112716675
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_A_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.23851508246527778
+      }
+    },
+    {
+      "trial": "task087_B_alpha0.725_rate0.2_seed115_steps16",
+      "task": 87,
+      "persona": "B",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": true,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": true,
+        "buttons_released_and_settled": true,
+        "robot_disengaged": true,
+        "speaker_settled": true,
+        "persona_button": true,
+        "persona_volume": true
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.1,
+                "confirmed_s": 8.15,
+                "native_robot_contact": true,
+                "release_onset_s": 9.858333333333333,
+                "release_confirmed_s": 9.908333333333333,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 1.7583333333333329,
+            "max_speaker_displacement_m": 0.00011600454788481793,
+            "max_speaker_rotation_deg": 0.011922002511439418,
+            "robot_motion_rad": 1.560726523399353
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": true,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": true,
+            "buttons_released_and_settled": true,
+            "robot_disengaged": true,
+            "speaker_settled": true,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 70,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_up",
+                "onset_s": 8.1,
+                "confirmed_s": 8.15,
+                "native_robot_contact": true,
+                "release_onset_s": 9.858333333333333,
+                "release_confirmed_s": 9.908333333333333,
+                "delta_percent": 20,
+                "volume_percent": 70
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": 1.7583333333333329,
+            "max_speaker_displacement_m": 0.00011600454788481793,
+            "max_speaker_rotation_deg": 0.011922002511439418,
+            "robot_motion_rad": 1.560726523399353
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 11,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_rt2_zoom16_20261022/episodes/task087_B_blend0.75_focal18_seed115_steps16",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.27768174913194443
+      }
+    }
+  ]
+}

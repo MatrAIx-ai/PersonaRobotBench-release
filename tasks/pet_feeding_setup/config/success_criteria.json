@@ -1,0 +1,98 @@
+{
+  "A": [
+    {
+      "name": "food_in_mat",
+      "check": "on_region",
+      "object": "food",
+      "region": "mat",
+      "tolerance": 0.018
+    },
+    {
+      "name": "food_upright",
+      "check": "axis",
+      "object": "food",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "water_in_mat",
+      "check": "on_region",
+      "object": "water",
+      "region": "mat",
+      "tolerance": 0.018
+    },
+    {
+      "name": "water_upright",
+      "check": "axis",
+      "object": "water",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "bowl_order",
+      "check": "left_of",
+      "object": "food",
+      "other": "water",
+      "min_gap": 0.15,
+      "max_dy": 0.03
+    }
+  ],
+  "B": [
+    {
+      "name": "food_in_raised",
+      "check": "on_region",
+      "object": "food",
+      "region": "raised",
+      "tolerance": 0.018
+    },
+    {
+      "name": "food_upright",
+      "check": "axis",
+      "object": "food",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "water_in_raised",
+      "check": "on_region",
+      "object": "water",
+      "region": "raised",
+      "tolerance": 0.018
+    },
+    {
+      "name": "water_upright",
+      "check": "axis",
+      "object": "water",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "bowl_order",
+      "check": "left_of",
+      "object": "water",
+      "other": "food",
+      "min_gap": 0.15,
+      "max_dy": 0.03
+    }
+  ]
+}

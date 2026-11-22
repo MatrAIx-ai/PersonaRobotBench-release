@@ -1,0 +1,61 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^preferred_transport_orientation$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 60,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 1.14,
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  },
+  "expert": {
+    "carry_yaw_deg": {
+      "B": {
+        "container": 180
+      }
+    },
+    "carry_lift_m": {
+      "B": {
+        "container": 0.03
+      }
+    },
+    "note": "Controller configuration for the privileged scripted expert: user B's container is carried turned half round (label away from the user) and turned back above the target. It is lifted 3 cm for the first turn and turned back 4.5 cm above the target (carry_lift_m; with the default 8 cm lift the left shoulder roll and wrist yaw reach their limits during the top-down turn). The native preferred_transport_orientation check scores the recorded poses."
+  },
+  "carry_turn": {
+    "ik_seed": "commanded",
+    "hold_gain": 0.0,
+    "shape_steps": 2,
+    "shape_order": 3,
+    "pick_speed_mps": 0.15,
+    "note": "Controller configuration of user B's carry turn (persona_robot_bench.control.skills._turn_setting). Under physics the G1 torso rings at about 6.4 Hz with the arm out (its drives have almost no damping); streamed from the measured joints and with the turn's hold on the measured centre, the half turn fed that swing until the container shook by centimetres and the turn missed its end. Here the pick before the turn is slower, the lift, turns and carries stream from the joint targets with the hold off, and the arm and waist targets are shaped (1/8, 3/8, 3/8, 1/8 two control steps apart) so the commanded motion does not excite the swing."
+  }
+}

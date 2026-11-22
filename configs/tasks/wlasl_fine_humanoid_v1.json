@@ -1,0 +1,214 @@
+{
+ "version": "wlasl_fine_humanoid_v1",
+ "family": "thumb_contact",
+ "scope": "Scoped FINE components on the welded G1 torso and right arm with the mounted Sharpa hand: 5 handshape, palm direction and thumb-tip contact with the upper chest, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "21870",
+  "user_id": "38",
+  "semantic_action": "fine",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "FINE is one-handed, made with the dominant right hand. Handshape 5: all four fingers fully extended and spread apart, thumb extended. The tip of the thumb touches the upper chest, once or twice; the hand may then move a little forward. In the independent same-gloss example the thumb rests on the upper chest with the palm facing forward and the fingers pointing up toward the non-dominant side.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "fine_1",
+     "Code": "C_01_043",
+     "Handshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "Spread.2.0": "1",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Body",
+     "MinorLocation.2.0": "TorsoTop",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "Handshape, one-handedness, upper-chest location with contact and repetition. Palm direction and the contacting hand point are not coded."
+   },
+   {
+    "id": "lifeprint_fine",
+    "url": "https://www.lifeprint.com/asl101/pages-signs/f/fine.htm",
+    "use": "Five handshape; the thumb touches the chest once or twice; a version moves outward from the chest. Paraphrased, not quoted."
+   },
+   {
+    "id": "calibration_342_source_frames",
+    "sample_id": "21871",
+    "clip_id": 342,
+    "signer_id": "36",
+    "variation_id": 0,
+    "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58",
+    "use": "Independent same-gloss, same-variation example: the thumb tip touches the upper chest with the palm facing forward, then the hand moves forward. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 342,
+  "sample_id": "21871",
+  "signer_id": "36",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/fine_v1_clip341_calibration.json",
+  "interpretation": "Contact site and contacting point, palm direction and the 5 handshape from the source frames; the robot-geometry thresholds separate the 5 hand from closed or flat hands."
+ },
+ "criteria": {
+  "finger_extension_max_rad": 0.35,
+  "thumb_extension_min_m": 0.07,
+  "palm_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "palm_axis_min": -1.0,
+  "contact_site": "chest",
+  "contact_point": "thumb_tip",
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "release_min_m": 0.02,
+  "min_contacts": 1,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1,
+  "finger_fan_min_rad": 0.2
+ },
+ "wrong_location_site": "chin",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX 5: FullyOpen, spread, thumb open. Palmward bend at most 20 degrees per finger, an index-to-little fan of at least 0.2 rad and thumb opening are robot-geometry bounds that reject a fist and a flat closed hand; packaged human retargets do not resolve finger spread reliably.",
+  "contact": "ASL-LEX Body/TorsoTop with contact; Lifeprint: thumb on the chest. The thumb tip must reach the upper-chest surface (fingertip origin within -6 to +12 mm along the outward normal, 25 mm laterally); MOTHER at the chin must fail.",
+  "repetition": "Lifeprint: once or twice; one contact suffices.",
+  "palm": "Not required: the independent examples differ (342 palm forward, 341 palm toward the body); ASL-LEX does not code it. Measured and reported only.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the 5 handshape (four fingers extended and spread, thumb open) while the thumb tip touches the upper chest, for at least contact_min_s. Separate contacts must withdraw by release_min_m. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12313",
+   "semantic_action": "computer",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "61cedf2ca7629d6a46390871ce85432a1cf0946259b4b4d60bd5fb91a13a6de5"
+  },
+  {
+   "sample_id": "09849",
+   "semantic_action": "chair",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5b75717bea83f2fa15935a8043aa8f12bd38e48a7f225a7daafa319b09a6bb18"
+  },
+  {
+   "sample_id": "57935",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e"
+  },
+  {
+   "sample_id": "57934",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "22405d1ab4e1566af4101cc7e3a2f4ca4a2d32a1190e2bc82a50aec5750d8579"
+  },
+  {
+   "sample_id": "34824",
+   "semantic_action": "many",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "e67f210d5b575bcc45653977583199c121eae745eed64a49bd9d151467b5e694"
+  },
+  {
+   "sample_id": "56556",
+   "semantic_action": "table",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e"
+  },
+  {
+   "sample_id": "57630",
+   "semantic_action": "thanksgiving",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c"
+  },
+  {
+   "sample_id": "05630",
+   "semantic_action": "bed",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "bc9062038dbd0e74b9fcc50e16efc69388de9711f0a379f096669b6706989dbe"
+  },
+  {
+   "sample_id": "07389",
+   "semantic_action": "bowling",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1"
+  },
+  {
+   "sample_id": "25322",
+   "semantic_action": "graduate",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe87414601fd85fa1814fc036abb1ebe9ff4f0c6cbd1e2f9fef6f97c08e09e66"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_near_site": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_handshape_closed": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_contact_point": "FAIL",
+  "single_contact": "PASS",
+  "wrong_orientation": "PASS"
+ },
+ "design_exposure": "The coding agent viewed source frames of both FINE clips (341 and 342) while designing this adapter. Thresholds come from ASL-LEX, Lifeprint and robot geometry. Palm direction is not required because the two examples differ (342 palm forward, 341 palm toward the body); that decision used both clips, including each contract's query."
+}

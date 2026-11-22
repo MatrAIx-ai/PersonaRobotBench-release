@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @mail_sorting_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Letter1"
+        {
+            quatf xformOp:orient = (0.99482, -0.01539, -0.03941, 0.09246)
+            double3 xformOp:translate = (-0.4087, 0.0281, 0.8667)
+        }
+
+        over "Letter2"
+        {
+            quatf xformOp:orient = (0.99968, -0.00336, -0.0219, -0.01212)
+            double3 xformOp:translate = (-0.3576, 0.0579, 0.8644)
+        }
+
+        over "Magazine"
+        {
+            quatf xformOp:orient = (1, 0.00043, -0.00006, 0)
+            double3 xformOp:translate = (0.46, -0, 0.8602)
+        }
+
+        over "Parcel"
+        {
+            quatf xformOp:orient = (0.99995, 0.00179, 0.00687, 0.007)
+            double3 xformOp:translate = (0.45, 0.3115, 1.0669)
+        }
+    }
+}
+

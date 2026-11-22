@@ -1,0 +1,96 @@
+{
+  "scope": "Cross-head self-consistency of neural predictions, not paired training data or actual execution error. Raw predicted joints (before limits) FK compared to same-step decoded neural EEF; first eight actions/call. These outputs share conditioning and need not be exactly kinematically constrained. Cannot establish true training-frame calibration.",
+  "rows": [
+    {
+      "case": "task002_B_position_native",
+      "input_tool_y_deg": 0,
+      "model_output_self_consistency": {
+        "left": {
+          "position": {
+            "median": 0.1524871715112095,
+            "p90": 0.528718854802167,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 41.86941024177636,
+            "p90": 71.72184545373213,
+            "samples": 880
+          }
+        },
+        "right": {
+          "position": {
+            "median": 0.23575033856522726,
+            "p90": 0.4783413746117494,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 45.136131716993816,
+            "p90": 81.1769845795988,
+            "samples": 880
+          }
+        }
+      }
+    },
+    {
+      "case": "task002_B_joint_minus90",
+      "input_tool_y_deg": -90,
+      "model_output_self_consistency": {
+        "left": {
+          "position": {
+            "median": 0.05179148261535607,
+            "p90": 0.08718032088311817,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 20.234966793019858,
+            "p90": 35.82062397517386,
+            "samples": 880
+          }
+        },
+        "right": {
+          "position": {
+            "median": 0.06684099178997421,
+            "p90": 0.1219859952199628,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 26.51973115814252,
+            "p90": 49.98346488469755,
+            "samples": 880
+          }
+        }
+      }
+    },
+    {
+      "case": "task002_B_joint_plus90",
+      "input_tool_y_deg": 90,
+      "model_output_self_consistency": {
+        "left": {
+          "position": {
+            "median": 0.08352532923261763,
+            "p90": 0.1769590242294377,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 23.93938013397569,
+            "p90": 40.304219578261815,
+            "samples": 880
+          }
+        },
+        "right": {
+          "position": {
+            "median": 0.0880651249052403,
+            "p90": 0.16053580891165883,
+            "samples": 880
+          },
+          "rotation_deg": {
+            "median": 26.580321024670315,
+            "p90": 47.42079720947389,
+            "samples": 880
+          }
+        }
+      }
+    }
+  ],
+  "comparison_limitations": "Closed-loop cases use different controllers and states (native-tool case uses position IK; rotated-tool cases use joint execution). Differences between these cases are not causal evidence for a tool rotation. Prefer the separate matched-input counterfactual probe for isolating input rotation effects."
+}

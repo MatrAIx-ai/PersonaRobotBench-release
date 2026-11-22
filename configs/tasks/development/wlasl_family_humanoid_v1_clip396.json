@@ -1,0 +1,332 @@
+{
+ "version": "wlasl_family_humanoid_v1",
+ "family": "two_hand_arc_meet",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "family",
+ "scope": "Scoped FAMILY (variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: two F hands together with the palms forward and the index-thumb sides touching, parting at least 20 cm, then together again with the palms toward the body and the little-finger sides touching, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, the path between the contacts, contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "20980",
+  "user_id": "36",
+  "semantic_action": "family",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "FAMILY, in the released variation 0, is made with two F hands (the index and the thumb touching in a ring, the other three fingers straight and spread). The hands start together in front of the chest with the palms forward and the index-thumb sides touching, move apart in an arc, and come back together with the palms toward the body and the little-finger sides touching. In the independent same-gloss example the hands part out and up to either side of the face, wider than the shoulders, turning, and meet again in front of the chest for about 0.3 s.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "family",
+     "Code": "C_01_025",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "f",
+     "NonDominantHandshape.2.0": "f",
+     "SelectedFingers.2.0": "i",
+     "Flexion.2.0": "Curved",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Two f hands, symmetrical, neutral space, contact, a curved movement, not repeated; the released variation-0 calibration example signs this form."
+   },
+   {
+    "id": "calibration_396_source_frames",
+    "sample_id": "20980",
+    "clip_id": 396,
+    "signer_id": "36",
+    "variation_id": 0,
+    "video_sha256": "a5577793cfde2f1b3cfb4519de974f0c507476d68b2a390c59cb5fd0a5849bb2",
+    "use": "Independent same-gloss, same-variation example (outside B14). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 396,
+  "sample_id": "20980",
+  "signer_id": "36",
+  "variation_id": 0,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip396.json",
+  "interpretation": "The calibration example has no packaged retarget: its source frames give the handshapes, the palms at the start and the end, both contacts and the parting in between."
+ },
+ "criteria": {
+  "handshape": "F",
+  "finger_extension_max_rad": 0.35,
+  "index_curve_min_rad": 0.5,
+  "thumb_index_tip_max_m": 0.015,
+  "palm_forward_min": 0.5,
+  "palm_back_min": 0.5,
+  "contact_max_m": 0.012,
+  "contact_min_s": 0.1,
+  "end_hold_s": 0.3,
+  "apart_min_m": 0.2,
+  "out_min_m": 0.1,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "start": {
+   "location": "together_upper_chest",
+   "orientation": "palm_forward"
+  },
+  "out": [
+   [
+    "away_from_midline",
+    "large"
+   ],
+   [
+    "up",
+    "large"
+   ]
+  ],
+  "turn": {
+   "location": "apart_chest_height_wide",
+   "orientation": "palm_contralateral"
+  },
+  "end": {
+   "location": "together_lower_chest",
+   "orientation": "palm_toward_body"
+  },
+  "start_apart": {
+   "location": "neutral_space_shoulder_height",
+   "orientation": "palm_forward"
+  },
+  "end_apart": {
+   "location": "apart_chest_height_wide",
+   "orientation": "palm_toward_body"
+  },
+  "wrong_handshape": "5"
+ },
+ "threshold_provenance": {
+  "handshapes": "F on both hands in the example (ASL-LEX f): the middle, ring and little fingers straight (at most 0.35 rad, as for straight fingers elsewhere), the index curved (knuckle at least 0.5 rad) with its tip on the thumb tip (thumb.index_tip_m at most 0.015 m between the fingertip link origins, which lie a few millimetres inside the pads). The robot's F: index knuckle 0.91 rad, tips 0 mm apart (thumb joints optimised on the kinematic model).",
+  "start": "Palms forward on both hands (palm normal x at least 0.5, within 60 degrees of forward) with the index-thumb sides touching for about 0.13 s in the example: hand_regions_m[\"index_side|index_side\"] within 12 mm (the contact band of the other hand-contact contracts), never more than 10 mm deep, for at least 0.1 s.",
+  "parting": "The example parts to either side of the face, wider than the shoulders: the palm centres at least 0.20 m apart and each at least 0.10 m from the midline (both hands open the arc; the controls reach 0.31 m).",
+  "end": "Palms toward the body on both hands (palm normal x at most -0.5) with the little-finger sides touching for about 0.33 s in the example: hand_regions_m[\"little_side|little_side\"] within the same band for at least 0.3 s.",
+  "path": "Not scored: the example goes out, up and round; the controls go out and up, turn the palms toward the midline at the side and come in.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves (both_mirrored moves them as mirror images). The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires two F hands with the palms forward and the index-thumb sides touching for at least contact_min_s, then the hands at least apart_min_m apart, each at least out_min_m from the midline, then the palms toward the body with the little-finger sides touching for at least end_hold_s, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "07068",
+   "semantic_action": "book",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "17f871f3c5e6a78c30c3864e77e2ba6620fe1ad23ec45e2a8dc38bad15e922e4"
+  },
+  {
+   "sample_id": "24941",
+   "semantic_action": "go",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fe977e6230106557cd7eef03b63f8b8a0e9906987e54770bb9af063cbbbc0148"
+  },
+  {
+   "sample_id": "56838",
+   "semantic_action": "tall",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "deecd6aa24f48db21ee747e9d0673415ce19b44c371052b3a3e18dfb25bbf6bd"
+  },
+  {
+   "sample_id": "50038",
+   "semantic_action": "secretary",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "5092bbae9e5fd2b45e801bf45f94076eb08d87a99f161e37c6ed8942a2e7953e"
+  },
+  {
+   "sample_id": "17710",
+   "semantic_action": "drink",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "3e2c68beffdd0e66368ad6781274cd0fd07f85c5beffdcebd6e9dd58163290fc"
+  },
+  {
+   "sample_id": "08916",
+   "semantic_action": "candy",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "3cb8ee3e936881f1356c91f37d21a9bae975c1187ca0f006b8ca65222efac15d"
+  },
+  {
+   "sample_id": "14882",
+   "semantic_action": "deaf",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "68e1926771fc2e00d68702c167abf239c8e6301e77f2d5fc6561026b8b59f096"
+  },
+  {
+   "sample_id": "21871",
+   "semantic_action": "fine",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58"
+  },
+  {
+   "sample_id": "27206",
+   "semantic_action": "help",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "a06fe3d48371a502afa5216074ef1e4f44b2c398f8015fd5dd62d75e55c6aea9"
+  },
+  {
+   "sample_id": "62159",
+   "semantic_action": "walk",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "4aafbfb7f522badc092c20b23d2f688920ca3bb543c48281cd95f00853686e64"
+  },
+  {
+   "sample_id": "64281",
+   "semantic_action": "yes",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "9f9050112c8249a61c6577061f9a535f07540e37fc169fc505b4ce380c3587e2"
+  },
+  {
+   "sample_id": "06472",
+   "semantic_action": "black",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fb75499401733c8cfa3c6f10f8f2ff2458c93456fab28e3eed0b6063d8ce2032"
+  },
+  {
+   "sample_id": "28108",
+   "semantic_action": "hot",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "105b780d2fc8647242957cba90daf8a1dbbc3dff59d0f952d65cc19b97091b17"
+  },
+  {
+   "sample_id": "36930",
+   "semantic_action": "mother",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "4b88b54948740256e8d72ed4da6a1be52720293e734cdea0a1f7db7a07735630"
+  },
+  {
+   "sample_id": "40116",
+   "semantic_action": "orange",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4"
+  },
+  {
+   "sample_id": "63665",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "42f6730433ed3a4f85f2fd507cf227e852dfc81e23e5c27e3608ffc755c5a459"
+  },
+  {
+   "sample_id": "63666",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "26e170ec89c0ce029f3b0b26335b6ad97914df707dd1568fe39c816d4167d65f"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "no_start_contact": "FAIL",
+  "no_end_contact": "FAIL",
+  "no_palm_turn": "FAIL",
+  "start_only": "FAIL",
+  "wrong_handshape_end_5": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent that wrote this contract read every source frame of the calibration example 396 (outside B14) and wrote its reading; the query 395 was not viewed. Thresholds come from ASL-LEX, the reading, earlier contracts and the G1 body; no query frame was measured. The F hand and the placements of the controls were chosen on the kinematic model and emulator.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_sign_development_20261113/persona_absence_clip396.json",
+    "sha256": "b2f504b5ddc7b920205196f7d01f0fcec569e35b38781d0d95ff2b2df5d1ace3",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "Authoritative criterion-retention record has TASK_ONLY and no source-persona criterion; no legacy snapshot is present."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No retained source-persona criterion; new authoritative-absence record, not historical calibration."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   396
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_family_humanoid_v1.json",
+  "template_contract_sha256": "1730f104bd50a9dbd53499408ac7f1cedcf7452a399f8e4d0d566b6843b865c1",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/family_v1_clip395_calibration.json",
+  "historical_calibration_report_sha256": "fa60889b49ec6bcbcca791ebb1aa2b5dc6768cad858fbc449bcd7c761f034a37",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "criterion_id": "asl_yes_robot_semantics_v2",
+  "target_instruction": "Produce a robot gesture that approximately conveys the isolated ASL sign YES.",
+  "embodiment_instruction": "Consider that this is a robot hand. Approximate semantic correspondence is sufficient; the details do not have to exactly match a human hand. Judge whether the overall gesture conveys YES despite robot anatomy and articulation limits.",
+  "reference_description": "The human ASL YES reference uses a fist-like S hand and a nod-like bending movement at the wrist. For this robot-specific semantic approximation criterion, do not require exact human finger geometry, exact thumb placement or contact, complete finger closure, identical joint angles, or an identical movement trajectory. Minor finger openings or different robot finger proportions alone are not grounds for failure. Look for a recognizable nod-like gesture of the hand relative to the forearm and an overall configuration consistent with the intended meaning.",
+  "reference_url": "https://www.lifeprint.com/asl101/pages-signs/y/yes.htm",
+  "verdict_rules": {
+    "PASS": "The visible overall motion plausibly communicates YES under the robot-approximation instruction. Small anatomical and articulation differences do not invalidate recognizable meaning. Cite the visual and temporal evidence supporting that interpretation.",
+    "FAIL": "The visible overall gesture contradicts the intended meaning or clearly lacks the semantic motion pattern. Cite a meaning-level contradiction; mismatch of fine human hand details alone is insufficient.",
+    "UNCERTAIN": "The visual evidence does not distinguish the intended meaning from alternatives or does not reveal the relevant motion. Do not force a verdict from the target label."
+  },
+  "scope": "Exploratory VLM-only robot semantic approximation; not exact ASL form accuracy, qualified human validation, physical success or persona success.",
+  "not_required": "No exact finger matching, thumb-to-finger contact, fixed angle, repetition count, facial cue or body feature is mandatory solely because it appears in a human reference.",
+  "image_order": "24 chronological still images; overview is row-major 6 rows by4 columns, frame00top-left.",
+  "forbidden_inputs": [
+    "prior PASS/FAIL",
+    "controller code/actions",
+    "source query video",
+    "joint/checker thresholds",
+    "previous judge outputs"
+  ],
+  "source_persona_success": "N/A",
+  "human_semantic_success": "N/A"
+}

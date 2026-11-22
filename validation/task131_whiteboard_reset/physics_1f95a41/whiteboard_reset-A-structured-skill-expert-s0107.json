@@ -1,0 +1,210 @@
+{
+ "format": "persona_robot_bench.result/1",
+ "episode_id": "whiteboard_reset-A-structured-skill-s0107",
+ "task": "whiteboard_reset",
+ "persona": "A",
+ "seed": 107,
+ "split": "train",
+ "conditioning": "structured",
+ "track": "skill",
+ "policy": "expert",
+ "assisted_grasp": true,
+ "physics": true,
+ "scope": "runtime",
+ "duration_s": 44.46666666666667,
+ "time_limit_s": 240.0,
+ "timeout": false,
+ "outcome": {
+  "persona": "A",
+  "scope": "runtime",
+  "personalized_success": true,
+  "any_persona_success": true,
+  "wrong_persona_success": false,
+  "validity": true,
+  "preference_satisfaction": 1.0,
+  "satisfied_personas": [
+   "A"
+  ],
+  "cross": {
+   "A": {
+    "success": true,
+    "preference_satisfaction": 1.0
+   },
+   "B": {
+    "success": false,
+    "preference_satisfaction": 0.0
+   },
+   "C": {
+    "success": false,
+    "preference_satisfaction": 0.0
+   },
+   "D": {
+    "success": false,
+    "preference_satisfaction": 0.0
+   }
+  },
+  "failed_checks": [],
+  "checks": {
+   "valid_trace": true,
+   "complete_arrangement": true,
+   "persona_arrangement": true,
+   "objects_stationary": true
+  },
+  "tags": {
+   "valid_trace": "validity",
+   "complete_arrangement": "validity",
+   "persona_arrangement": "preference",
+   "objects_stationary": "validity"
+  },
+  "native_metrics": {
+   "progress": 1.0,
+   "arrangement_units": {
+    "A": 4,
+    "B": 3,
+    "C": 3,
+    "D": 3
+   },
+   "preserved": {
+    "action_items": true,
+    "diagram": false,
+    "schedule": false,
+    "brainstorming": false,
+    "header": true
+   }
+  },
+  "error": null
+ },
+ "process": {
+  "persona": "A",
+  "checks": {
+   "no_drops": true,
+   "no_side_effects": true
+  },
+  "tags": {
+   "no_drops": "validity",
+   "no_side_effects": "validity"
+  },
+  "details": {
+   "no_drops": {
+    "min_vertical_speed_mps": {
+     "eraser": -0.2981230616569608
+    }
+   },
+   "no_side_effects": {
+    "disturbed_m": {}
+   }
+  },
+  "metrics": {
+   "transit_speed_p95_mps": 0.23929118707280903,
+   "transit_speed_p75_mps": 0.16826307785655237,
+   "transit_speed_median_mps": 0.11977834889879574,
+   "duration_s": 44.46666666666667,
+   "objects_moved": [
+    "eraser"
+   ],
+   "object_path_length_m": {
+    "eraser": 4.545435082996612
+   },
+   "motion_segments": {
+    "eraser": 22
+   },
+   "left_palm_path_m": 6.851833343505859,
+   "left_palm_mean_abs_jerk": 134.11460876464844,
+   "right_palm_path_m": 5.4532012939453125,
+   "right_palm_mean_abs_jerk": 96.57329559326172
+  },
+  "validity": true,
+  "preference_satisfaction": null,
+  "preference_success": null,
+  "cross": {
+   "A": {
+    "preference_satisfaction": null,
+    "preference_success": null
+   },
+   "B": {
+    "preference_satisfaction": null,
+    "preference_success": null
+   },
+   "C": {
+    "preference_satisfaction": null,
+    "preference_success": null
+   },
+   "D": {
+    "preference_satisfaction": null,
+    "preference_success": null
+   }
+  }
+ },
+ "execution": {
+  "joint_tracking": {
+   "waist": {
+    "max_rad": 0.30753093957901,
+    "p95_rad": 0.00937956478446722
+   },
+   "left_arm": {
+    "max_rad": 1.1791858673095703,
+    "p95_rad": 0.0038326617795974016
+   },
+   "right_arm": {
+    "max_rad": 0.25089600682258606,
+    "p95_rad": 0.0033880218397825956
+   },
+   "legs": {
+    "max_rad": 0.015846915543079376,
+    "p95_rad": 0.0045560626313090324
+   },
+   "hands": {
+    "max_rad": 1.3395520448684692,
+    "p95_rad": 0.009981004521250725
+   }
+  },
+  "furniture_penetration": {
+   "max_m": 0.0043964762936364865,
+   "collider": "/World/Board/Shape",
+   "time_s": 6.6
+  },
+  "held_object_penetration": {
+   "max_m": 0.0,
+   "object": null,
+   "collider": null,
+   "time_s": null
+  },
+  "physics_steps": 5336,
+  "base_support": {
+   "kind": "kinematic_root_support",
+   "requested": true,
+   "applied": false,
+   "authored_world_anchors": [
+    "/World/Robot/TaskBaseAnchor"
+   ],
+   "application": "Before every PhysX substep, including reset settling: latest commanded root pose and zero root linear/angular velocity. No post-step pose correction.",
+   "scope": "Assisted floating-base control only; fixed-base and native speaker episodes unchanged.",
+   "unassisted_balance": false
+  },
+  "base_support_steps": 0,
+  "base_position_error_m": {
+   "max": 4.692661434090018e-08,
+   "p95": 3.882309569709433e-08
+  },
+  "base_yaw_error_rad": {
+   "max": 1.1103351748938412e-07,
+   "p95": 8.498074743373329e-08
+  },
+  "held_drift_m": {
+   "max": 0.004395075079690107,
+   "p95": 0.0006813204171095264
+  },
+  "checks": {
+   "waist_tracked": true,
+   "left_arm_tracked": true,
+   "right_arm_tracked": true,
+   "arm_clear_of_furniture": true,
+   "held_object_clear_of_furniture": true,
+   "base_followed": true,
+   "held_objects_followed": true
+  },
+  "faithful": true
+ },
+ "privileged_policy": true,
+ "wall_time_s": 33.311432123184204
+}

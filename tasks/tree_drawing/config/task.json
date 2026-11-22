@@ -1,0 +1,300 @@
+{
+ "task_id": 24,
+ "title": "Tree Drawing",
+ "task_type": "tree_drawing",
+ "scene_name": "tree_drawing",
+ "instruction": "Draw a tree for me.",
+ "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+ "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+ "robot_mount": {
+  "position": [
+   0,
+   -0.94,
+   0.79
+  ],
+  "orientation_wxyz": [
+   0.7071067811865476,
+   0,
+   0,
+   0.7071067811865476
+  ]
+ },
+ "preview_camera": {
+  "position": [
+   2.0,
+   -2.6,
+   2.2
+  ],
+  "target": [
+   0,
+   0.1,
+   0.8
+  ],
+  "focal_length_mm": 28
+ },
+ "physics_dt": 0.008333333333333333,
+ "objects": {
+  "pen": {
+   "prim_path": "/World/Objects/Pen",
+   "initial_position": [
+    0.55,
+    -0.15,
+    0.77
+   ],
+   "size": [
+    0.015,
+    0.18,
+    0.015
+   ],
+   "shape": "pen",
+   "color": "black",
+   "mass": 0.03,
+   "movable": true,
+   "kind": "pen"
+  }
+ },
+ "fixtures": {},
+ "regions": {
+  "worktable": {
+   "min_xy": [
+    -0.9,
+    -0.42500000000000004
+   ],
+   "max_xy": [
+    0.9,
+    0.625
+   ],
+   "surface_z": 0.76,
+   "height": 0.6
+  }
+ },
+ "landmarks": {},
+ "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+ "evidence_schema_version": 1,
+ "settling_required": true,
+ "skill_limits": {
+  "tool_shape_steps": 2
+ },
+ "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+ "behavior": {
+  "paper_z": 0.762,
+  "contact_tolerance_m": 0.008,
+  "stroke_tolerance_m": 0.0125,
+  "force_range_n": [
+   0.03,
+   3
+  ],
+  "templates": {
+   "A": [
+    [
+     [
+      0.0,
+      -0.385
+     ],
+     [
+      0.0,
+      -0.275
+     ]
+    ],
+    [
+     [
+      -0.09,
+      -0.285
+     ],
+     [
+      -0.12,
+      -0.225
+     ],
+     [
+      -0.08,
+      -0.165
+     ],
+     [
+      0.0,
+      -0.135
+     ],
+     [
+      0.08,
+      -0.165
+     ],
+     [
+      0.12,
+      -0.225
+     ],
+     [
+      0.09,
+      -0.285
+     ],
+     [
+      -0.09,
+      -0.285
+     ]
+    ]
+   ],
+   "B": [
+    [
+     [
+      0.0,
+      -0.385
+     ],
+     [
+      0.0,
+      -0.275
+     ]
+    ],
+    [
+     [
+      0.11,
+      -0.215
+     ],
+     [
+      0.1062518409,
+      -0.191706286
+     ],
+     [
+      0.0952627944,
+      -0.17
+     ],
+     [
+      0.077781746,
+      -0.1513603897
+     ],
+     [
+      0.055,
+      -0.1370577137
+     ],
+     [
+      0.028470095,
+      -0.1280666756
+     ],
+     [
+      0.0,
+      -0.125
+     ],
+     [
+      -0.028470095,
+      -0.1280666756
+     ],
+     [
+      -0.055,
+      -0.1370577137
+     ],
+     [
+      -0.077781746,
+      -0.1513603897
+     ],
+     [
+      -0.0952627944,
+      -0.17
+     ],
+     [
+      -0.1062518409,
+      -0.191706286
+     ],
+     [
+      -0.11,
+      -0.215
+     ],
+     [
+      -0.1062518409,
+      -0.238293714
+     ],
+     [
+      -0.0952627944,
+      -0.26
+     ],
+     [
+      -0.077781746,
+      -0.2786396103
+     ],
+     [
+      -0.055,
+      -0.2929422863
+     ],
+     [
+      -0.028470095,
+      -0.3019333244
+     ],
+     [
+      -0.0,
+      -0.305
+     ],
+     [
+      0.028470095,
+      -0.3019333244
+     ],
+     [
+      0.055,
+      -0.2929422863
+     ],
+     [
+      0.077781746,
+      -0.2786396103
+     ],
+     [
+      0.0952627944,
+      -0.26
+     ],
+     [
+      0.1062518409,
+      -0.238293714
+     ],
+     [
+      0.11,
+      -0.215
+     ]
+    ],
+    [
+     [
+      0.0,
+      -0.275
+     ],
+     [
+      -0.04,
+      -0.235
+     ]
+    ],
+    [
+     [
+      0.0,
+      -0.275
+     ],
+     [
+      0.04,
+      -0.235
+     ]
+    ]
+   ],
+   "C": [
+    [
+     [
+      0.0,
+      -0.385
+     ],
+     [
+      0.0,
+      -0.275
+     ]
+    ],
+    [
+     [
+      0.0,
+      -0.115
+     ],
+     [
+      -0.12,
+      -0.275
+     ],
+     [
+      0.12,
+      -0.275
+     ],
+     [
+      0.0,
+      -0.115
+     ]
+    ]
+   ]
+  }
+ }
+}

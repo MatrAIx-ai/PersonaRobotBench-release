@@ -1,0 +1,151 @@
+{
+  "A": [
+    {
+      "name": "plate_in_cabinet",
+      "check": "inside",
+      "object": "plate",
+      "region": "cabinet_interior",
+      "tolerance": 0.03
+    },
+    {
+      "name": "plate_level",
+      "check": "axis",
+      "object": "plate",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.97
+    },
+    {
+      "name": "bowl_on_plate",
+      "check": "on_object",
+      "object": "bowl",
+      "other": "plate",
+      "tolerance": 0.04
+    },
+    {
+      "name": "bowl_upright",
+      "check": "axis",
+      "object": "bowl",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "cabinet_door_closed",
+      "check": "joint",
+      "fixture": "cabinet_door",
+      "range": [
+        -6,
+        1
+      ]
+    },
+    {
+      "name": "cup_on_cup_rack",
+      "check": "on_region",
+      "object": "cup",
+      "region": "cup_rack",
+      "tolerance": 0.02
+    },
+    {
+      "name": "cup_upright",
+      "check": "axis",
+      "object": "cup",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "drawer_left_open",
+      "check": "joint",
+      "fixture": "drawer",
+      "range": [
+        -0.33,
+        -0.15
+      ]
+    }
+  ],
+  "B": [
+    {
+      "name": "plate_in_drawer",
+      "check": "inside",
+      "object": "plate",
+      "region": "drawer_interior_closed",
+      "tolerance": 0.03
+    },
+    {
+      "name": "plate_level",
+      "check": "axis",
+      "object": "plate",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.97
+    },
+    {
+      "name": "cup_in_drawer",
+      "check": "inside",
+      "object": "cup",
+      "region": "drawer_interior_closed",
+      "tolerance": 0.03
+    },
+    {
+      "name": "cup_beside_plate",
+      "check": "near",
+      "object": "cup",
+      "other": "plate",
+      "max_distance": 0.12
+    },
+    {
+      "name": "drawer_closed",
+      "check": "joint",
+      "fixture": "drawer",
+      "range": [
+        -0.015,
+        0.005
+      ]
+    },
+    {
+      "name": "bowl_in_cabinet",
+      "check": "inside",
+      "object": "bowl",
+      "region": "cabinet_interior",
+      "tolerance": 0.03
+    },
+    {
+      "name": "bowl_upright",
+      "check": "axis",
+      "object": "bowl",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    },
+    {
+      "name": "cabinet_door_closed",
+      "check": "joint",
+      "fixture": "cabinet_door",
+      "range": [
+        -6,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "version": "ASL-BOOK-DOUBLE-OPEN-7.0",
+  "language": "ASL",
+  "gloss": "book",
+  "variant": "Lifeprint flat bilateral double-opening lexical noun BOOK, both hands opening along adjacent ulnar edges; excludes single OPEN-BOOK and reversed CLOSE-BOOK",
+  "manual_terms": [
+    "Both hands required, four fingers straight, aligned and in their palm plane",
+    "Thumb distal segment extended, adjacent to index side rather than folded across fingers or open splayed",
+    "Neutral space in front of torso; fingers point forward",
+    "Initial palms face each other, closed with adjacent ulnar bases and tips",
+    "Both palms rotate upward together to open, close inward, then open upward again",
+    "Maintain ulnar-edge proximity and handshape throughout; hold final open pose",
+    "Closed palms must face the other hand, not back-to-back or crossed",
+    "No left/right hand collision hull may interpenetrate anywhere in the episode",
+    "At stationary closed phases palm collision surfaces approach within0.15 hand span; ulnar proximity is measured between actual collision surfaces, not virtual rigid origins"
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Selected lexical primary description specifies flat hands and double motion, and shows a neutral face; no mandatory lexical mouth/face instruction. No claim about discourse grammar.",
+  "segmentation": "First six measured frames with complete closed shape/location and quiescent palm translation/orientation. Count all formed-hand CLOSED/OPEN cone transitions, including pre-ready cycles. Each side also independently counts angular excursions using20-degree reversal hysteresis. Entire post-ready sequence measured; no best window/recovery exclusion.",
+  "thresholds": {
+    "finger_curvature_max_deg": 25,
+    "finger_reach_ratio_min": 0.9,
+    "finger_alignment_dot_min": 0.9,
+    "finger_abs_normal_dot_max": 0.3,
+    "thumb_distal_bend_max_deg": 25,
+    "thumb_reach_min": 0.85,
+    "thumb_tip_radial_span_range": [
+      0,
+      1
+    ],
+    "thumb_tip_distal_span_min": 0,
+    "thumb_abs_palmar_span_max": 0.4,
+    "thumb_index_axis_dot_min": 0.7,
+    "torso_local_z_m": [
+      -0.008908695541322231,
+      0.31161943078041077
+    ],
+    "palm_torso_x_m": "released mesh anterior x0.0836270824 minus0.1 shoulder widths through plus1.5 shoulder widths",
+    "palm_torso_abs_y_max_widths": 1.5,
+    "closed_left_normal_left_max": -0.85,
+    "closed_right_normal_left_min": 0.85,
+    "open_both_normal_up_min": 0.85,
+    "index_forward_min": 0.7,
+    "palm_abs_forward_max": 0.35,
+    "palm_up_and_inward_min": -0.1,
+    "bilateral_normal_angle_difference_max_deg": 20,
+    "ulnar_base_distance_max_hand_spans": 0.6,
+    "ulnar_tip_distance_max_hand_spans": 0.8,
+    "ready_frames": 6,
+    "ready_translation_speed_plus_uncertainty_max_widths_s": 0.04,
+    "translation_uncertainty_widths_s": 0.005,
+    "ready_normal_speed_plus_uncertainty_max_per_s": 0.15,
+    "normal_speed_uncertainty_per_s": 0.01,
+    "orientation_hysteresis_deg": 20,
+    "each_rotation_min_deg": 55,
+    "rotation_directions": [
+      "OPEN",
+      "CLOSE",
+      "OPEN"
+    ],
+    "rotation_duration_s": [
+      0.2,
+      2
+    ],
+    "active_normal_angle_speed_rad_s": 0.15,
+    "shape_location_fraction_min": 0.95,
+    "final_open_hold_frames": 3,
+    "closed_signed_palm_facing_min_dot": 0.5,
+    "closed_collision_core_facing_min_dot": 0.5,
+    "closed_quiescent_palm_surface_gap_max_span": 0.15,
+    "ulnar_proximity_basis": "Actual released pinky_PP and pinky_elastomer convex collision surface distances, with separate nonpenetration check",
+    "collision_rounding_uncertainty": "8*float32epsilon*max(1,maximum absolute mesh world-coordinate), about2 micrometers; no permitted physical penetration",
+    "closed_contact_phase": "Closed orientation cone plus two consecutive quiescent intervals; core contact is not required during opening transition",
+    "released_palm_core_local_mesh_bounds_m": {
+      "left_hand_C_MC": [
+        [
+          -0.024439355358481386,
+          -0.0430356226861477,
+          -1.0408326079347506e-17
+        ],
+        [
+          0.023898482322692906,
+          0.04140761494636536,
+          0.08640623092651367
+        ]
+      ],
+      "right_hand_C_MC": [
+        [
+          -0.024439355358481386,
+          -0.04140761494636539,
+          -2.4393765057905255e-16
+        ],
+        [
+          0.02115769311785701,
+          0.042819298803806284,
+          0.08640669286251046
+        ]
+      ]
+    }
+  },
+  "source_url": "https://www.lifeprint.com/asl101/pages-signs/b/book.htm",
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/asl_book.html": "d368a4ef3749f1e8d72fc301339212981194e21c90ac5513600f8657559d7505",
+    "outputs/claims/full_plan_20261022/source_review/book/book1.jpg": "fb30ec2ff69723cb0a9da4100c80fcf955a00f09ebae889c2187c79aecb5633e",
+    "outputs/claims/full_plan_20261022/source_review/book/book2.jpg": "d9112bcc09e892de01b427d30d415c49eaab644f33ea42980e54fd3fceccdfe2",
+    "outputs/claims/full_plan_20261022/source_review/book/book3.jpg": "f2182a8a9f31ab81a412db9c8c2712dfb88d6dbf180ddc103bcdcd37ae464be9",
+    "outputs/claims/full_plan_20261022/source_review/book/book4.jpg": "ba64dd6ef70d292c170599e0ddd5b8c2cb15b25a307c570a402b58b9e5b4a10d",
+    "outputs/claims/full_plan_20261022/source_review/book/book.gif": "1800bb689c2f9401ef61c3c08b3919b1c1c2d8315f8587036ec095593131c4ba",
+    "outputs/claims/full_plan_20261022/source_review/book/source_visual_review.json": "cea4047bbe61f7f8615e1fe2943b8a8d7f8201c68c857cad4d397c03584a3833",
+    "outputs/claims/full_plan_20261022/source_review/book/gif_review.json": "10ac4172f202c647aec636cdde801dac1b6e081524425b0454cc01fc74cf8fd4",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/07_robot.usda": "5e11a78284758228ddb12d53c832e7db16e79a9776f85e03f05cff0b4594604c",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/17_mujoco.usda": "603f4637fd0e933a69345fb458d50ed63a5b495998e0d499b65ec706b549ce8b",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/01_mujoco.usda": "e41baa40d811bd22782801d63b911727fa61f13b444eb5146bc63bf82c8a5522",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/25_right_sharpa_wave.usda": "3b27bb5d223cfb78383b337da8f890efba2936a69d527d41706543d27a18bad9",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/02_physics.usda": "a44b2a415077bc5eec920774309c01798b6da7c83a74544ad589d2864b4bc0b0",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/20_base.usda": "38442bbd06d51af1bb5fe2d413a6921ead14c81273ffaa7eefb2a334fd635a24",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/05_geometries.usd": "3478565558cd5e3a9fdba8df6a02d003bb0e743d0b9c5636105160658a393dd5",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/24_robot.usda": "366bde5efd7ef262fe99e4522c02e61c341dee39fea6177a6cb719b9260da27b",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/21_geometries.usd": "8fd693527663307ec0c7a99f0fcb334f93ccf506765476d8769877c17f6932d5",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/23_materials.usda": "bdde171d02b52c97ff2a62f2a659a2112d33a94779f89a3da35fc45fcd13ac2a",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/09_mujoco.usda": "49768298dd97266d208020873877a87ef663fc1fc47470675c72f8074182ece6",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/14_instances.usda": "717e0ee9037714f9c77c1b998623dfd1d4fd170441b428bae9c3ecd455fb336e",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/08_left_sharpa_wave.usda": "6449be4c2e6903a137b477f7a192c03001c4f765bddb3e325bf17840b283e919",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/03_physx.usda": "a1b1c323a0895cca69f299cdb47c4ce39450cb531f659aaa801061e28c923bc5",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/13_geometries.usd": "8757362bf045c50f2cdbb455b00d3737e24c55d34ae35b94676a67bf0558e677",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/10_physics.usda": "7cf32d1065a7d527493bae140afcc3ad9a959935858507c89040fa1a67fdf621",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/16_robot.usda": "0b6695bebe85687235cae1aecb999f8087d758c8dcfc1cd1bf183c23fc490070",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/12_base.usda": "8ff18fd69fe06969113641946d63d1e034ba1e8692e04b9e7ea2ae8100f69347",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/15_materials.usda": "5cbcf1f1176845a9048932ab3e123049f5a606804c31148ac5e0eec1ab6d5e52",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/00_g1_29dof_rev_1_0.usda": "b29daa28ecb77d18f6b0811ee4596dc2bda93944c6af601fef7406e25db763c0",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/18_physics.usda": "5b8ce04c972dae9271308898fd0687446212052dd996b839babe0bbd22d28444",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/11_physx.usda": "0e0dede02381c077aae6ced56fec282d3829b7df61a872c1262d7f1d884bb9bb",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/22_instances.usda": "f033750c2782979f7649e9209806218b43c2afc2c350ccbfb68cfe52a1ad1346",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/04_base.usda": "13165514a3a5cce5bb7b72221723f1949ba1a7abd42e29482bbcc987f933df45",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/19_physx.usda": "bd7da794c7e2aa0a776dfe78f7619fdb3c55452299c819dd9071997a0b53a20f",
+    "examples/real_human/signing_humanoid_cohort24/shared/assets/06_instances.usda": "747ffd2a79792f111e5721e7df80b1fb32b55f09660e51fec46a334fdc217d73"
+  },
+  "source_scope": "Independent primary description and numbered teaching images/GIF establish the selected variant. GIF4-frame delays do not measure human timing.",
+  "license": "Original Lifeprint rights; cached images local research only, not licensed for republication",
+  "sufficiency": "Complete declared sourced authored bilateral double-opening manual BOOK task only; general recognition, fluency, original-scene/persona fidelity unvalidated",
+  "checker_sha256": "54ae487db523ec19031e7e9f5321d1f93a473f3c42d5ece581e47e5ca17002af",
+  "driver_sha256": "384ee9220c310fa51f07d1326f81ea6f70c71e481a99ab7d2965f533fd2d9102",
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "simulation_seconds": 20
+  },
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45",
+    "outputs/claims/full_plan_20261022/tid_v5/independent_velocity_noise.json": "78ae707b30ad1a526f216ec9311340c7918a67cdd2afa69acfbf4a33afc39cd8",
+    "outputs/claims/full_plan_20261022/arm_v6/validation.json": "cc220636651ad483e8a2fad02c238bdc22bbe5f3ac9e809282c32e143aa11cff",
+    "outputs/claims/full_plan_20261022/book_v7/hand_collision_map.json": "d8aabfba48fd981633636c7aa9989c90f194dabb8e31487748fe314daf0f4b05",
+    "outputs/claims/full_plan_20261022/book_v7/calibration_scope.json": "a5c3594823396e75c2d01f795812b30bdf352360d0d838d187aa1c2feeb0b9b9",
+    "outputs/claims/full_plan_20261022/book_v7/geometry04/clearance_positive_attempt01_review_attempt01/visual_review.json": "8d557c3b0d7862d31e3962dfdf8a8d0a490af1b88bb4f35b6a0b8bfd6cfbcaca",
+    "outputs/claims/full_plan_20261022/book_v7/geometry04/crossed_hands_attempt01_review_attempt01/visual_review.json": "f46481cce5672575f2c6bca6246454bd65076c48a49f42c59c7eefd72e9b5438"
+  },
+  "thumb_validation_sha256": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+  "arm_validation_sha256": "cc220636651ad483e8a2fad02c238bdc22bbe5f3ac9e809282c32e143aa11cff",
+  "runtime": {},
+  "public_goal_builder_sha256": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+  "interface_revision": "Generic measured arm+thumb local differentials and raw hand relations; sparse bounded joints, no sign-specific IK or recipe in policy",
+  "implementation_dependencies": {
+    "scripts/signing_tid_v5.py": "a7ed4a2d94d8ff0a4566a7a8a0b965414022d9a818e9f0a57a7a6aa162957b54",
+    "scripts/signing_phases_v5.py": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+    "scripts/signing_go_v3.py": "28d29200444fe40876db9b6db96fe1e14590da291f94f60d39b5d34442644cb9",
+    "scripts/signing_tid_abdomen_v3.py": "ff101e0313566f79749f1f442efec35dd0c9354e94777009f5cb538e14f9450b",
+    "scripts/signing_measured_v2.py": "d714445d7139446878db0d4e74ac160f9a7541192f5f729ce9b2d0e1f67919b9",
+    "scripts/signing_actuator_v4.py": "ca59cb2aea04deb44944170a524f6b353f732e593bc670228bad5e50ab717a0a",
+    "scripts/signing_thumb_kinematics_v4.py": "e11cdaab84e94341e17cafa8fa6762b0440b817dcfaa72a6f05392a4b9be9ef9",
+    "scripts/signing_public_goal_v4.py": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+    "scripts/signing_arm_kinematics_v6.py": "a662366b4bb0f7017edfa03fd7fb5a4c25cc55206c663bce061b019670a60cc4",
+    "scripts/signing_hand_geometry_v6.py": "19e48ac5846a680c5c7730fd606a71b9e52aa1ebaa314ed82cf955878bf627ac",
+    "scripts/signing_book_v7.py": "54ae487db523ec19031e7e9f5321d1f93a473f3c42d5ece581e47e5ca17002af",
+    "scripts/signing_hand_contact_v7.py": "29532b63fd68c0a7785159c4bef5bdce2a52e40bc60c4152eeb1a0ee335ebd9a",
+    "scripts/signing_hand_collision_map_v7.py": "b1a31776f6c2d2ebb24dc8ffb404c9530a84056e52a22ed4e2b1598cb6dacba9",
+    "scripts/components_runtime.py": "61ac8cf157834e93b35f45b3819b481163d1a873b957b1eaea4b7f4c6ad06884",
+    "scripts/v2d_autonomous_policy.py": "ec0b07c09482fcfd753adc78fa82e0c7539fbe7221b17f75aba18e1188fc1796",
+    "scripts/full_plan_signing_run.py": "ba5077761c3e62d9046b5adbf3c5daae7c640ba2fa09453265536e2eb8e1d036",
+    "scripts/full_plan_evaluate_frozen.py": "9e8cd417719226ccf31394aed1d61b480067a0a0407623a8e370642cc35c88ae"
+  },
+  "engineering_basis": "Geometry cones and normalized proximity are declared robot task tolerances around independently observed flat/closed/open configurations, not human recognition estimates. Thumb MCP opposition is measured through actual placement and distal extension rather than total chain curvature. Timing0.2..2s per rotation is a conservative authored robot bound, not fitted query timing. Palm quiescence and direction hysteresis protect repetition/order. Original gains, speed caps and20s budget unchanged.",
+  "revision_basis": "BOOK6 unsigned virtual-origin distances admitted reversed palm order and physical overlap. BOOK7 adds signed facing, released52 convex collision meshes, surface proximity and nonpenetration. Angular/shape/location/timing/count thresholds unchanged. Earlier apparent positive retained as deep-overlap negative; no model trials existed under6.0."
+}

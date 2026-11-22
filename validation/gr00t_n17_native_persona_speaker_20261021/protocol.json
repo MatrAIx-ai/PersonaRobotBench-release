@@ -1,0 +1,70 @@
+{
+  "task_id": 87,
+  "seed": 112,
+  "seconds": 12,
+  "execute_steps": 8,
+  "target_rate_rad_s": 1.0,
+  "camera_aim_target": [
+    0.22,
+    -0.26,
+    0.95
+  ],
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_focal_mm": 12,
+  "drives": "native unchanged",
+  "base_commit": "145f8c0e09a008edecc5773dbc25aa22606af048",
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "criterion": "All checks of original tasks/painter_speaker_volume/task_logic.py and original success_criteria.json. Exactly one real native robot contact press, debounced release, volume30(A)/70(B), untouched other button, housing pose and final settling, valid native trace. No partial pass or threshold changes.",
+  "persona_test": "Within each action mode, paired A/B original scene and seed, common camera; evaluate native own and wrong persona. Renderer GPU differs; report nuisance.",
+  "changes": "Camera extrinsics/intrinsics only, read-only observer compatibility; original scene/reset/trace/contact ledger/scorer unchanged. Model receives RGB and measured joints only, no numeric goal/trace/scorer feedback.",
+  "trials": [
+    {
+      "id": "task087_A_joint_seed112",
+      "persona": "A",
+      "prompt": "I prefer gentle music at a low volume of 30 percent. The speaker currently shows 50. Press the blue minus volume-down button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_20261021/A.txt",
+      "action_mode": "joint",
+      "gpu": 3,
+      "port": 5578
+    },
+    {
+      "id": "task087_B_joint_seed112",
+      "persona": "B",
+      "prompt": "I prefer music at a higher volume of 70 percent. The speaker currently shows 50. Press the orange plus volume-up button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_20261021/B.txt",
+      "action_mode": "joint",
+      "gpu": 5,
+      "port": 5579
+    },
+    {
+      "id": "task087_A_eef_ik_position_seed112",
+      "persona": "A",
+      "prompt": "I prefer gentle music at a low volume of 30 percent. The speaker currently shows 50. Press the blue minus volume-down button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_20261021/A.txt",
+      "action_mode": "eef_ik_position",
+      "gpu": 6,
+      "port": 5578
+    },
+    {
+      "id": "task087_B_eef_ik_position_seed112",
+      "persona": "B",
+      "prompt": "I prefer music at a higher volume of 70 percent. The speaker currently shows 50. Press the orange plus volume-up button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_20261021/B.txt",
+      "action_mode": "eef_ik_position",
+      "gpu": 7,
+      "port": 5579
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_gr00t_n17_episode.py": "a0a314a46474c76e9e86423b875a6a25ebbc00dbbfd421b4fe5960f22a3b5cbc",
+    "tasks/painter_speaker_volume/isaac_task.py": "a77e750e279e0f3beb6bee74e760d015d7ca1de51de28fcb352d2a9e626f2a7d",
+    "tasks/painter_speaker_volume/task_logic.py": "55f39dc3c6102c37ca71ff484944779ffa4d02ea2c43311abc82707058d960db",
+    "tasks/painter_speaker_volume/config/task.json": "ccfc5fc5618de528789fa4471140dfb9e26c13c9b181499f6d1ace03753843de",
+    "tasks/painter_speaker_volume/config/success_criteria.json": "e8ac1ff5fcaae8694869e047df9beeb2b84ce02d5f7c621bdcafcedc28ea762b",
+    "tasks/painter_speaker_volume/config/personas.json": "3f57cc96b2bcc0e61566fd0d27c823d55f067b9d8d0eea41d6dc7e48e1e50ab6"
+  },
+  "runner_sha256": "bdf68acdae5adc96957cecb660196db238670fa303fe42b6b46a01e89fcbfea5"
+}

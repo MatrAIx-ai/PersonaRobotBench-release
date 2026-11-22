@@ -1,0 +1,92 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "_correct_selection$",
+      "^drink_side$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 180,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "chopsticks": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "spoon": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "fork": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "knife": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "drink": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 30
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {
+        "drink": 30
+      }
+    },
+    "personas": {
+      "A": {
+        "text": "Set the utensils before the drink, and carry the drink very level.",
+        "preferences": {
+          "pace": "careful",
+          "object_order": [
+            [
+              "chopsticks",
+              "spoon"
+            ],
+            [
+              "drink"
+            ]
+          ],
+          "max_carry_tilt_deg": {
+            "drink": 10
+          }
+        }
+      },
+      "B": {
+        "text": "Bring my drink first, then the utensils. Quickly is fine.",
+        "preferences": {
+          "pace": "brisk",
+          "object_order": [
+            [
+              "drink"
+            ],
+            [
+              "fork",
+              "knife"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "profile_text": {
+    "A": "I'm having ramen and soup tonight, and I hold my drink in my right hand.",
+    "B": "I'm having steak tonight, and I reach for my drink with my left hand."
+  },
+  "stance": {
+    "max_y": 0.1,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "task_id": 80,
+  "title": "Personalized Bathroom Shelf",
+  "task_type": "scent_shelf",
+  "scene_name": "scent_shelf",
+  "instruction": "Tidy the shelf.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the robot stands at -Y facing +Y; cabinet door 0 = closed (negative = open, the free edge swinging toward -Y)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.5,
+      -2.1,
+      1.85
+    ],
+    "target": [
+      0.0,
+      0.0,
+      1.05
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "scented_candle": {
+      "prim_path": "/World/Objects/ScentedCandle",
+      "initial_position": [
+        0.15,
+        -0.13,
+        0.94
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "mass": 0.35,
+      "movable": true,
+      "kind": "scented_candle",
+      "shape": "candle",
+      "color": "cream",
+      "label": "vanilla scented candle",
+      "role": "fragranced_item",
+      "usage": "decorative pillar candle that gives off a vanilla fragrance, also when it is not lit",
+      "scent": "vanilla (fragranced)"
+    },
+    "air_freshener": {
+      "prim_path": "/World/Objects/AirFreshener",
+      "initial_position": [
+        -0.13,
+        -0.13,
+        0.99
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.18
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "kind": "air_freshener",
+      "shape": "aerosol",
+      "color": "white",
+      "label": "aerosol air freshener",
+      "role": "fragranced_item",
+      "usage": "aerosol spray can that releases fragrance into the room air",
+      "scent": "fragranced"
+    },
+    "hand_lotion": {
+      "prim_path": "/World/Objects/HandLotion",
+      "initial_position": [
+        0.01,
+        -0.13,
+        0.975
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.15
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "kind": "hand_lotion",
+      "shape": "pump_bottle",
+      "color": "pink",
+      "label": "scented hand lotion",
+      "role": "fragranced_item",
+      "usage": "pump bottle of perfumed hand lotion",
+      "scent": "fragranced"
+    },
+    "soap_bar": {
+      "prim_path": "/World/Objects/SoapBar",
+      "initial_position": [
+        -0.42,
+        -0.13,
+        0.915
+      ],
+      "size": [
+        0.09,
+        0.06,
+        0.03
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "kind": "soap_bar",
+      "shape": "soap_bar",
+      "color": "white",
+      "label": "fragrance-free soap bar",
+      "role": "unscented_item",
+      "usage": "unscented bar soap for washing hands at the sink",
+      "scent": "none (fragrance-free)"
+    }
+  },
+  "fixtures": {
+    "cabinet_door": {
+      "prim_path": "/World/MirrorCabinet",
+      "link_path": "/World/MirrorCabinet/Door",
+      "joint_path": "/World/MirrorCabinet/DoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -100,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_mirror_door",
+      "link_initial_position": [
+        -0.21,
+        0.0,
+        1.21
+      ],
+      "mass": 1.0,
+      "friction": 0.6,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "cabinet_shelf": {
+      "min_xyz": [
+        -0.2,
+        0.0,
+        1.03
+      ],
+      "max_xyz": [
+        0.2,
+        0.16,
+        1.23
+      ]
+    },
+    "counter_left": {
+      "min_xy": [
+        -0.58,
+        -0.06
+      ],
+      "max_xy": [
+        -0.25,
+        0.18
+      ],
+      "surface_z": 0.9,
+      "height": 0.3
+    },
+    "counter_right": {
+      "min_xy": [
+        0.25,
+        -0.06
+      ],
+      "max_xy": [
+        0.58,
+        0.18
+      ],
+      "surface_z": 0.9,
+      "height": 0.3
+    },
+    "counter": {
+      "min_xy": [
+        -0.6,
+        -0.2
+      ],
+      "max_xy": [
+        0.6,
+        0.2
+      ],
+      "surface_z": 0.9,
+      "height": 0.6
+    }
+  }
+}

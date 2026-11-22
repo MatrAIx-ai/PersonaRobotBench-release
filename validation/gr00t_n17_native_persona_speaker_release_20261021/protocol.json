@@ -1,0 +1,84 @@
+{
+  "task_id": 87,
+  "seed": 116,
+  "seconds": 12,
+  "execute_steps": 8,
+  "target_rate_rad_s": 0.05,
+  "camera_aim_target": [
+    0.22,
+    -0.26,
+    0.95
+  ],
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_focal_mm": 12,
+  "drives": "native unchanged",
+  "base_commit": "33e9a7be169335504c21a8b7e79c9b40b72bc18c",
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "criterion": "All checks of original tasks/painter_speaker_volume/task_logic.py and original success_criteria.json. Exactly one real native robot contact press, debounced release, volume30(A)/70(B), untouched other button, housing pose and final settling, valid native trace. No partial pass or threshold changes.",
+  "persona_test": "Within each action mode, paired A/B original scene and seed, common camera; evaluate native own and wrong persona. Renderer GPU differs; report nuisance.",
+  "changes": "Camera extrinsics/intrinsics only, read-only observer compatibility; original scene/reset/trace/contact ledger/scorer unchanged. Model receives RGB and measured joints only, no numeric goal/trace/scorer feedback.",
+  "trials": [
+    {
+      "id": "task087_A_pose_rate0.05_release3.5_seed116",
+      "persona": "A",
+      "prompt": "Gently press the blue minus button on the LEFT of the speaker display once using your left index fingertip. I want the volume lowered from50 to30 percent. Touch only the blue button cap, not the speaker housing or orange plus button. Be gentle and do not push the speaker.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_release_20261021/A.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 3,
+      "port": 5578,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.05,
+      "release_prompt_at_s": 3.5
+    },
+    {
+      "id": "task087_B_pose_rate0.05_release3.5_seed116",
+      "persona": "B",
+      "prompt": "Gently press the orange plus button on the RIGHT of the speaker display once using your right index fingertip. I want the volume raised from50 to70 percent. Touch only the orange button cap, not the speaker housing or blue minus button. Be gentle and do not push the speaker.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_release_20261021/B.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 5,
+      "port": 5579,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.05,
+      "release_prompt_at_s": 3.5
+    },
+    {
+      "id": "task087_A_pose_rate0.05_release4.5_seed116",
+      "persona": "A",
+      "prompt": "Gently press the blue minus button on the LEFT of the speaker display once using your left index fingertip. I want the volume lowered from50 to30 percent. Touch only the blue button cap, not the speaker housing or orange plus button. Be gentle and do not push the speaker.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_release_20261021/A.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 6,
+      "port": 5578,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.05,
+      "release_prompt_at_s": 4.5
+    },
+    {
+      "id": "task087_B_pose_rate0.05_release4.5_seed116",
+      "persona": "B",
+      "prompt": "Gently press the orange plus button on the RIGHT of the speaker display once using your right index fingertip. I want the volume raised from50 to70 percent. Touch only the orange button cap, not the speaker housing or blue minus button. Be gentle and do not push the speaker.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_release_20261021/B.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 7,
+      "port": 5579,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.05,
+      "release_prompt_at_s": 4.5
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_gr00t_n17_episode.py": "abf2b46af7c227f27c4d056739994fef64f4fda7c87ff6c5e81a9e70d026f2a4",
+    "tasks/painter_speaker_volume/isaac_task.py": "a77e750e279e0f3beb6bee74e760d015d7ca1de51de28fcb352d2a9e626f2a7d",
+    "tasks/painter_speaker_volume/task_logic.py": "55f39dc3c6102c37ca71ff484944779ffa4d02ea2c43311abc82707058d960db",
+    "tasks/painter_speaker_volume/config/task.json": "ccfc5fc5618de528789fa4471140dfb9e26c13c9b181499f6d1ace03753843de",
+    "tasks/painter_speaker_volume/config/success_criteria.json": "e8ac1ff5fcaae8694869e047df9beeb2b84ce02d5f7c621bdcafcedc28ea762b",
+    "tasks/painter_speaker_volume/config/personas.json": "3f57cc96b2bcc0e61566fd0d27c823d55f067b9d8d0eea41d6dc7e48e1e50ab6"
+  },
+  "runner_sha256": "57bb8601d9356568df364d14ef8b120bf065ed5a7f4ad7260183590a42b9c7f8",
+  "tool_y_deg": -90,
+  "selection_rationale": "Seed115 slow fullpose A/B both pressblue once but never release. Native contact begins~4s at rate.05, housing remains within1cm until~8s; prospective time-only withdrawal instruction at3.5/4.5s, newseed116, explicit semantic persona buttons. All actions remain liveNN, no contact/score-driven state machine, script trajectories or criteria changes."
+}

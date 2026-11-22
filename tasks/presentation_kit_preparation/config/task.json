@@ -1,0 +1,277 @@
+{
+  "task_id": 89,
+  "scene_name": "presentation_kit_preparation",
+  "title": "Presentation Tool Kit",
+  "instruction": "Prepare my presentation kit.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "remote": {
+      "prim_path": "/World/Objects/Remote",
+      "initial_position": [
+        -0.68,
+        -0.3,
+        0.771
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.055,
+        0.13,
+        0.022
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "black",
+      "role": "wireless slide remote",
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.055,
+            0.13,
+            0.022
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0.025,
+            0.012
+          ],
+          "radius": 0.009,
+          "height": 0.004,
+          "color": "teal",
+          "axis": "Z"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            -0.015,
+            0.012
+          ],
+          "radius": 0.009,
+          "height": 0.004,
+          "color": "white",
+          "axis": "Z"
+        }
+      ]
+    },
+    "cue_cards": {
+      "prim_path": "/World/Objects/CueCards",
+      "initial_position": [
+        -0.45,
+        -0.3,
+        0.771
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.16,
+        0.105,
+        0.022
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "white",
+      "label": "ABC",
+      "role": "cue cards"
+    },
+    "laser_pointer": {
+      "prim_path": "/World/Objects/LaserPointer",
+      "initial_position": [
+        0.45,
+        -0.3,
+        0.771
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.15,
+        0.022,
+        0.022
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "pointer",
+      "kind": "pointer",
+      "color": "silver",
+      "role": "laser pointer",
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.15,
+            0.022,
+            0.022
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.058,
+            0,
+            0.01
+          ],
+          "size": [
+            0.022,
+            0.014,
+            0.004
+          ],
+          "color": "red"
+        }
+      ]
+    },
+    "notebook": {
+      "prim_path": "/World/Objects/Notebook",
+      "initial_position": [
+        0.68,
+        -0.28,
+        0.7725
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.25,
+        0.025
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "orange",
+      "label": "NOTES",
+      "role": "notebook"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "kit": {
+      "min_xy": [
+        -0.265,
+        -0.445
+      ],
+      "max_xy": [
+        0.265,
+        -0.13499999999999995
+      ],
+      "surface_z": 0.78,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "PresentationDesk",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.65,
+      "depth": 0.95,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "kit",
+      "kind": "tray",
+      "position": [
+        0,
+        -0.29,
+        0.78
+      ],
+      "size": [
+        0.56,
+        0.34,
+        0.04
+      ],
+      "color": "blue"
+    }
+  ],
+  "progress_regions": {
+    "remote": [
+      "kit"
+    ],
+    "cue_cards": [
+      "kit"
+    ],
+    "laser_pointer": [
+      "kit"
+    ],
+    "notebook": [
+      "kit"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 103,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1–94 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "office"
+}

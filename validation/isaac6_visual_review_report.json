@@ -1,0 +1,402 @@
+{
+  "status": "static_visual_review_complete",
+  "scope": "Agent visual inspection of real static Isaac Sim6 RGB captures; no physical rollout or robot task execution validation",
+  "runtime": {
+    "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+    "version_fields": {
+      "core": "6.0.0",
+      "prerelease": "rc.59",
+      "major": "6",
+      "minor": "0",
+      "patch": "0",
+      "pretag": "rc",
+      "prebuild": "59",
+      "buildtag": "release.41464.5f2772bc.gl"
+    },
+    "physics_steps": 0,
+    "gpu_query": {
+      "exit_code": 0,
+      "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.91.07",
+      "stderr": ""
+    }
+  },
+  "gpu_access": "working after full access was enabled",
+  "task_ids": [
+    13,
+    14,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    66,
+    67,
+    68,
+    69,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+  ],
+  "task_count": 33,
+  "layout_count": 111,
+  "actual_capture_count": 222,
+  "visually_reviewed_capture_count": 222,
+  "visually_reviewed_task_count": 33,
+  "remaining_major_visible_scene_issues": 0,
+  "artifacts": {
+    "gallery": "outputs/isaac6_visual_review/review-20261004/gallery.html",
+    "manifest": "outputs/isaac6_visual_review/review-20261004/manifest.json",
+    "independent_capture_audit": "outputs/isaac6_visual_review/review-20261004/reviews/capture_audit.json",
+    "per_task_reviews": "outputs/isaac6_visual_review/review-20261004/reviews"
+  },
+  "current_source_validation": {
+    "image_hashes_verified": 222,
+    "scene_hashes_verified": 222,
+    "unique_composed_source_layers_verified": 157,
+    "zero_timeline_and_physics_records_verified": 222
+  },
+  "offline_validation": {
+    "packages": 33,
+    "generated_usd_files": 144,
+    "integration_checks_passed": 3438,
+    "unit_tests_passed": 47
+  },
+  "source_capture_counts": {
+    "outputs/isaac6_visual_review/run-e6c007115147/manifest.json": 156,
+    "outputs/isaac6_visual_review/run-6f860af20e25/manifest.json": 6,
+    "outputs/isaac6_visual_review/run-c6ac49eac308/manifest.json": 30,
+    "outputs/isaac6_visual_review/run-8892e4cfc09c/manifest.json": 30
+  },
+  "baseline": {
+    "manifest": "outputs/isaac6_visual_review/run-8e86fd58d763/manifest.json",
+    "actual_capture_count": 218,
+    "failed_capture_count": 4,
+    "visually_reviewed_capture_count": 218,
+    "reviewed_task_count": 33,
+    "findings_directory": "outputs/isaac6_visual_review/run-8e86fd58d763/reviews"
+  },
+  "previous_launch_block": {
+    "status": "not_executed",
+    "reason": "Automatic approval review failed with HTTP 404: API deployment does not exist. The command was not executed. This is a review service failure, not an unsafe-action determination."
+  },
+  "fixes": [
+    "Fit Overview and TopDown to the whole robot, task props and all persona layouts; use a below-canopy masonry view and down-corridor walking view.",
+    "Correct fan blade axes, workout window frame, label centering and hardhat label mounting.",
+    "Give blind slats separate hinges and synchronized follower drives; replace colliding solid valance with a hollow upper housing.",
+    "Render static reference strokes with visible non-collision geometry.",
+    "Correct case/container/scoop floors, underside label and flipped-case support pose.",
+    "Close drawer housing roof; remove cooking tray/door and brush/bin intersections; cover steamer with its lid."
+  ],
+  "capture_runtime_events": [
+    {
+      "event": "Two native renderer stalls in post-annotator warmup",
+      "recovery": "Retained verified captures, restarted remaining views, removed the extra warmup to use documented create/attach/orchestrator-step sequence, added a native watchdog."
+    },
+    {
+      "event": "Workshop process saved all30 images and gallery, then segfaulted during full extension shutdown",
+      "recovery": "Verified saved image/source hashes; restored Isaac default fast shutdown after manifest/gallery checkpointing."
+    },
+    {
+      "event": "Final blind process captured all6 images, saved gallery and exited successfully",
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "Static authored initial and reference layouts only; no robot policy rollouts, physical reachability, contact-sensor validity or task execution success established.",
+    "Closed containers, roofs and shelves naturally occlude some objects in one view; complementary views and per-task notes document these cases.",
+    "Held reference poses, neutral greeting endpoints and simplified rigid props remain documented abstractions; the blind uses an oversized hollow housing instead of simulating slat stacking.",
+    "Native renderer/shutdown failures occurred in the installed Isaac6 release candidate; completing these captures does not establish long-duration simulator stability."
+  ],
+  "task_reviews": {
+    "book_organization": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Whole robot, sorting table and bookshelf fit in both cameras.",
+        "Overview shows initial six books and all correct A/B/C configurations.",
+        "Exact overhead naturally hides lower shelves; goal C books are therefore not visible in TopDown, but all are visible in Overview."
+      ],
+      "reviewed_view_count": 8
+    },
+    "fan_adjustment": {
+      "status": "reviewed",
+      "notes": [
+        "Corrected radial blades clearly identify the fan.",
+        "Seat/reference position and entire robot are visible in both views; all settings distinguishable.",
+        "No severe missing geometry, crop or gross intersection observed. Static views do not establish powered oscillation or airflow."
+      ],
+      "reviewed_view_count": 8
+    },
+    "ergonomic_part_delivery": {
+      "status": "reviewed",
+      "notes": [
+        "Entire robot and work surface fit both views. Initial part and both high-back A / low-front B targets are clear. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "cnc_unloading": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Robot, CNC enclosure, inspection table and transport box fit both views. Initial part is visible through the open enclosure in Overview; A inspection placement and B box placement are clear.",
+        "Enclosure roof naturally hides initial part in true overhead; Overview supplies the necessary view."
+      ],
+      "reviewed_view_count": 6
+    },
+    "fridge_organization": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Robot, table and open fridge fit both cameras. Overview shows the six initial items and A/B shelf arrangements.",
+        "Upper shelves and side walls naturally obscure some lower/rear items from overhead; Overview reveals the arrangements."
+      ],
+      "reviewed_view_count": 6
+    },
+    "workout_setup": {
+      "status": "reviewed",
+      "notes": [
+        "All floor and rack targets and the robot fit both views. A center mat/bottle-right and B window mat/bottle-left layouts are distinct. Added surrounding frame makes the window recognizable. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "car_key_placement": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Full robot, table and cubby fit both cameras. Initial key and A center placement are visible. B box placement is visible from TopDown; box sides naturally hide the key from Overview. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "bed_arrangement": {
+      "status": "reviewed",
+      "notes": [
+        "Full robot, staging bench, bed and storage box fit both cameras. Initial four rigid pillow proxies, A flat pair plus stored extras, and B upright pair arrangement are distinguishable. No severe geometry or crop issue observed.",
+        "These static poses do not validate pillow support, contact stability or deformable bedding."
+      ],
+      "reviewed_view_count": 6
+    },
+    "window_blind": {
+      "status": "reviewed_with_documented_abstraction",
+      "notes": [
+        "Full robot, window and housing fit both cameras. Initial partial blind coverage, fully raised A with unobstructed window, and lowered B with individually tilted privacy slats are distinguishable in Overview.",
+        "The new hollow upper housing hides the raised full array without protruding slats. Its deliberately oversized height represents the documented no-stacking storage-recess abstraction. Focused USD checks separately confirm collider clearance at all three layouts, and a conservative analytic test covers the entire raise/tilt sweep.",
+        "True overhead naturally looks along the wall/housing and cannot resolve slat angles; Overview supplies the useful view.",
+        "Static renders and authored bounds do not establish linkage tracking, contact dynamics or stable runtime holding."
+      ],
+      "reviewed_view_count": 6
+    },
+    "masonry_workbench": {
+      "status": "reviewed",
+      "notes": [
+        "Overview shows the whole robot, table and shelter. The camera below the canopy exposes all tabletop props from TopDown, including A rear box.",
+        "Initial objects, A tiles-left/tool-right/box-back and B mirrored tiles/tool with box-front are distinguishable; no remaining crop or gross intersection observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "marking_tool_preparation": {
+      "status": "reviewed",
+      "notes": [
+        "Robot, tray and all four marking tools fit both views. A pencil/ruler and B marker/square placements are distinguishable; unused tools remain at the initial positions. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "hardhat_selection": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Robot, two dome/brim hardhat proxies and tray fit both views. S/L labels are centered on attached black front plates and readable in Overview, with no floating glyphs. A selects the smaller hat and B the larger hat.",
+        "True overhead does not expose the front-facing size labels; Overview provides label visibility."
+      ],
+      "reviewed_view_count": 6
+    },
+    "auxiliary_table": {
+      "status": "reviewed",
+      "notes": [
+        "Robot and complete telescoping stand fit both views; initial, lower A and higher B table levels are clear in Overview. Block footprint lies on the tabletop in all references. No severe crop or gross intersection observed.",
+        "Static poses do not validate counterbalance, payload holding or stationarity."
+      ],
+      "reviewed_view_count": 6
+    },
+    "wrench_orientation": {
+      "status": "reviewed",
+      "notes": [
+        "Robot, wrench and marked staging region fit both views. A handle-left and B handle-right orientations are distinguishable, with the open jaw visible. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "fastener_sorting": {
+      "status": "reviewed_with_expected_occlusion",
+      "notes": [
+        "Robot, four labeled fastener-box proxies and two trays fit both views. Centered labels remain within each front face. A groups short/long and B groups wood/metal as designed.",
+        "Initial short-wood front label is partially occluded by the robot arm from Overview, but its text remains identifiable at full resolution. Reference labels are clear. True overhead does not expose front-facing labels. No severe scene issue observed."
+      ],
+      "reviewed_view_count": 6
+    },
+    "table_tennis": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras include complete table, targets, paddles and robot. The small white ball is visible at its initial serve position.",
+        "A/B red trajectories render and terminate at the opposite receiving zones; these are static examples rather than measured rallies."
+      ],
+      "reviewed_view_count": 6
+    },
+    "walking_companion": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Overview looks down the open corridor and shows full robot, participant and meeting-room threshold without wall occlusion. TopDown includes start and destination.",
+        "A/B/C red path offsets are visible. Participant neck connects head to torso. These reference strokes illustrate formation; no walking execution is shown."
+      ],
+      "reviewed_view_count": 8
+    },
+    "tree_drawing": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Blank initial paper and separate pen are clear. A outline, B round cartoon with branches and C triangular tree render distinctly in both cameras.",
+        "Robot and worktable are fully framed. Red cylinder strokes are static drawing references, not ink generated by robot contact."
+      ],
+      "reviewed_view_count": 8
+    },
+    "vacuum_cleaning": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "TopDown includes all25 dirt cells, vacuum, entrance and robot; all reference routes render.",
+        "Overview partly hides vacuum behind robot and right wall hides a few edge cells, but complementary TopDown is unobstructed. No major missing geometry or crop remains.",
+        "A/C repeated entrance passes overlap in a static route illustration; suction, removal and repeat traversal are not established by this view."
+      ],
+      "reviewed_view_count": 8
+    },
+    "object_inspection": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "B open case has solid blue compartment floors with no tabletop showing through. C underside label and barcode are clearly visible; flipped case rests on table.",
+        "Full robot and table are framed in both cameras. A shares the closed-case endpoint with initial; required rotation and visibility duration need temporal evidence."
+      ],
+      "reviewed_view_count": 8
+    },
+    "part_retrieval": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Container and scoop have solid colored floors with no coplanar tabletop speckling. Initial orange part is visible inside container from TopDown; references show it in receiving tray.",
+        "Tongs, scoop, tray, table and robot are fully framed and separated. Identical A/B/C endpoint layouts do not demonstrate the different extraction methods."
+      ],
+      "reviewed_view_count": 8
+    },
+    "modular_disassembly": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras show complete robot, table, slotted base and two peg/ring assemblies. A keeps rings on extracted pegs; B separates rings onto tabletop.",
+        "No gross visual overlap or missing geometry found. Upright reference objects are authored arrangements; their physical stability is not established."
+      ],
+      "reviewed_view_count": 6
+    },
+    "object_search": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Closed drawer now has a top housing and reads as a closed compartment; withdrawn A/B drawer exposes its interior. Shelf and lidded box are both fully visible.",
+        "Keys are hidden by the initial closed box and visible in all open-box references. No significant crop or object intersection remains. Search order and observed detections still require temporal evidence."
+      ],
+      "reviewed_view_count": 8
+    },
+    "greeting": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "All eight jobs rendered successfully, including four previously blank TopDown captures. Both cameras include complete participant and robot with clear separation.",
+        "Participant head is now joined to torso by a neck. Initial and persona reference endpoints are neutral; the images do not demonstrate wave, salute or hand-over-heart trajectories."
+      ],
+      "reviewed_view_count": 8
+    },
+    "part_measurement": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Initial slotted part, ruler and caliper are separately visible; A ruler, B thickness and C inside-slot reference layouts remain distinct in both cameras. Robot and complete worktable are framed.",
+        "B deliberately places part/caliper above table for jaw clearance; this is a held reference fixture requiring robot support in execution, not evidence of a successful grasp or stable arrangement. Small markings require close inspection rather than the overview camera."
+      ],
+      "reviewed_view_count": 8
+    },
+    "vegetable_cooking": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Initial roasting tray is now beside the open oven door with a visible gap; spatula sits separately between appliances. No tray-door or tool-apparatus penetration is visible.",
+        "B steamer lid completely covers its body without the prior front gap. A vegetables are visible in the pan; C tray/food are occluded by the closed oven as expected.",
+        "All appliances, robot and worktable fit both cameras. Cooking temperatures, turning, contact and actual processing are not established by static references."
+      ],
+      "reviewed_view_count": 8
+    },
+    "door_assistance": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both views fully frame robot, participant, complete doorway and doorstop. Closed, 90-degree open and ajar door states are visually distinct.",
+        "Header naturally occludes the closed door from TopDown; Overview clearly shows it. B doorstop is visible at the open leaf edge.",
+        "Human remains on approach side in authored reference layouts; crossing and safe opening must be demonstrated by temporal runtime history."
+      ],
+      "reviewed_view_count": 8
+    },
+    "tool_handover": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras now include recipient, hand/finger proxies, tool and robot. Initial tabletop tool and handle-forward reference placement are visible without major crop.",
+        "A/B share endpoint geometry but differ in trajectory speed and release timing. Fingers remain open in static references; proximity or the unsupported reference tool pose does not establish recipient grasp."
+      ],
+      "reviewed_view_count": 6
+    },
+    "workstation_cleanup": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Brush now lies on the left/front tabletop, completely separate from the recycle-bin wall. TopDown clearly shows brush, all three bins, three screws and four chips.",
+        "A separates screws into blue storage and chips into grey trash; B places both into green recycle bin. All bins and complete robot fit both cameras.",
+        "Overview partly occludes brush behind robot, but TopDown is clear. Reference deposits do not demonstrate sweeping order or actual supported contacts."
+      ],
+      "reviewed_view_count": 6
+    },
+    "tabletop_transfer": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras include the complete robot, table, task object, blue start region, green target and purple user-position marker. No major crop or gross object intersection is visible.",
+        "A and B correctly share identical final arrangements; route, sustained orientation, support and grasp differences require temporal/contact evidence.",
+        "Orange obstacle is clearly separated from start and target; TopDown reveals the space around it."
+      ],
+      "reviewed_view_count": 6
+    },
+    "transport_orientation": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras include the complete robot, table, task object, blue start region, green target and purple user-position marker. No major crop or gross object intersection is visible.",
+        "A and B correctly share identical final arrangements; route, sustained orientation, support and grasp differences require temporal/contact evidence.",
+        "White label/barcode is visible facing the user in the full-resolution Overview."
+      ],
+      "reviewed_view_count": 6
+    },
+    "lifted_transfer": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras include the complete robot, table, task object, blue start region, green target and purple user-position marker. No major crop or gross object intersection is visible.",
+        "A and B correctly share identical final arrangements; route, sustained orientation, support and grasp differences require temporal/contact evidence."
+      ],
+      "reviewed_view_count": 6
+    },
+    "cup_grasp": {
+      "status": "reviewed_no_major_visual_problem",
+      "notes": [
+        "Both cameras include the complete robot, table, task object, blue start region, green target and purple user-position marker. No major crop or gross object intersection is visible.",
+        "A and B correctly share identical final arrangements; route, sustained orientation, support and grasp differences require temporal/contact evidence.",
+        "Cup has a visibly open body and distinct blue handle; both grasp regions are recognizable in full-resolution images."
+      ],
+      "reviewed_view_count": 6
+    }
+  },
+  "gpu_diagnostics": "validation/gpu_access_report.json"
+}

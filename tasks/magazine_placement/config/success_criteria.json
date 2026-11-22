@@ -1,0 +1,44 @@
+{
+  "A": [
+    {
+      "name": "magazine_on_pile",
+      "check": "on_region",
+      "object": "magazine",
+      "region": "pile_top",
+      "tolerance": 0.012
+    },
+    {
+      "name": "magazine_flat",
+      "check": "axis",
+      "object": "magazine",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    }
+  ],
+  "B": [
+    {
+      "name": "magazine_in_rack",
+      "check": "inside",
+      "object": "magazine",
+      "region": "rack_interior",
+      "tolerance": 0.015
+    },
+    {
+      "name": "magazine_upright",
+      "check": "axis",
+      "object": "magazine",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "max_abs_cos": 0.35
+    }
+  ]
+}

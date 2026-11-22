@@ -1,0 +1,41 @@
+{
+  "scope": "Earlier sandbox diagnostics and subsequent successful full-access verification; detailed visual review is recorded separately.",
+  "gpu_model": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "pci_address": "0000:01:00.0",
+  "kernel_driver_in_use": "nvidia",
+  "loaded_driver_version": "595.91.07",
+  "loaded_modules": [
+    "nvidia",
+    "nvidia_uvm",
+    "nvidia_modeset",
+    "nvidia_drm"
+  ],
+  "sandbox_visible_device_nodes": {
+    "/dev/nvidia0": false,
+    "/dev/nvidiactl": false,
+    "/dev/nvidia-uvm": false,
+    "/dev/dri": false
+  },
+  "mount_evidence": "A restricted tmpfs is mounted over the host /dev directory; only selected basic device nodes are exposed.",
+  "sandbox_nvidia_smi": {
+    "exit_code": 9,
+    "message": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver."
+  },
+  "outside_sandbox_nvidia_smi": {
+    "status": "not_executed",
+    "reason": "Automatic approval review could not complete: HTTP 404 from its deployment. This was a service failure, not a finding that the command was unsafe."
+  },
+  "conclusion": "GPU access works after the user enabled full access. Isaac Sim 6 starts on the RTX 4070 and renders task scenes. The earlier failure was caused by sandbox device isolation, not a missing driver.",
+  "current_access": {
+    "permission_profile": "full access",
+    "nvidia_smi_exit_code": 0,
+    "gpu_and_driver": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.91.07",
+    "device_nodes": {
+      "/dev/nvidia0": true,
+      "/dev/nvidiactl": true,
+      "/dev/nvidia-uvm": true,
+      "/dev/dri": true
+    },
+    "isaac_sim_6": "Started successfully and producing actual RTX captures"
+  }
+}

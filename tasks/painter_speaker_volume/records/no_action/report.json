@@ -1,0 +1,458 @@
+{
+  "task": "painter_speaker_volume",
+  "task_id": 87,
+  "persona": "A",
+  "policy": "none",
+  "policy_done": false,
+  "success": false,
+  "evaluation": {
+    "success": false,
+    "persona": "A",
+    "checks": {
+      "valid_trace": true,
+      "initial_speaker_pose": true,
+      "initial_buttons_released": true,
+      "mechanical_limits": true,
+      "exactly_one_raw_press_attempt": false,
+      "exactly_one_volume_step": false,
+      "complete_debounced_press_release": false,
+      "bounded_press_duration": false,
+      "native_robot_contact_triggered_press": false,
+      "other_button_untouched": false,
+      "robot_moved": false,
+      "speaker_pose_preserved": true,
+      "buttons_released_and_settled": true,
+      "robot_disengaged": true,
+      "speaker_settled": true,
+      "persona_button": false,
+      "persona_volume": false
+    },
+    "metrics": {
+      "progress": 0.0,
+      "initial_volume_percent": 50,
+      "final_volume_percent": 50,
+      "target_volume_percent": 30,
+      "events": [],
+      "raw_press_attempts": 0,
+      "press_duration_s": null,
+      "max_speaker_displacement_m": 9.847040898402513e-08,
+      "max_speaker_rotation_deg": 7.636383641665691e-06,
+      "robot_motion_rad": 0.0
+    },
+    "evaluation_scope": "sampled_physical_button_history",
+    "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+  },
+  "wrong_persona_evaluation": {
+    "success": false,
+    "persona": "B",
+    "checks": {
+      "valid_trace": true,
+      "initial_speaker_pose": true,
+      "initial_buttons_released": true,
+      "mechanical_limits": true,
+      "exactly_one_raw_press_attempt": false,
+      "exactly_one_volume_step": false,
+      "complete_debounced_press_release": false,
+      "bounded_press_duration": false,
+      "native_robot_contact_triggered_press": false,
+      "other_button_untouched": false,
+      "robot_moved": false,
+      "speaker_pose_preserved": true,
+      "buttons_released_and_settled": true,
+      "robot_disengaged": true,
+      "speaker_settled": true,
+      "persona_button": false,
+      "persona_volume": false
+    },
+    "metrics": {
+      "progress": 0.0,
+      "initial_volume_percent": 50,
+      "final_volume_percent": 50,
+      "target_volume_percent": 70,
+      "events": [],
+      "raw_press_attempts": 0,
+      "press_duration_s": null,
+      "max_speaker_displacement_m": 9.847040898402513e-08,
+      "max_speaker_rotation_deg": 7.636383641665691e-06,
+      "robot_motion_rad": 0.0
+    },
+    "evaluation_scope": "sampled_physical_button_history",
+    "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+  },
+  "runtime_checks": {
+    "only_robot_drive_targets": true,
+    "no_unintended_robot_contacts": true,
+    "initial_home_clear_of_contacts": true,
+    "fixture_cross_axis_error_below_1mm": true,
+    "source_files_unchanged_during_run": true,
+    "fresh_render_graph_every_capture": true,
+    "rendered_motion_visible_when_robot_moves": true,
+    "exact_physics_clock": true,
+    "volume_display_matches_reconstructed_events": true
+  },
+  "initial_state": {
+    "time_s": 0.0,
+    "positions_m": {
+      "volume_down": 2.0340884911984602e-06,
+      "volume_up": 2.162767592239767e-06
+    },
+    "velocities_m_s": {
+      "volume_down": 0.0,
+      "volume_up": 0.0
+    },
+    "robot_contacts": {
+      "volume_down": false,
+      "volume_up": false
+    },
+    "cross_axis_error_m": {
+      "volume_down": 3.5889564065917753e-07,
+      "volume_up": 3.5832338933547254e-07
+    },
+    "robot_joint_positions_rad": {
+      "left_hip_pitch_joint": 2.3863083697506227e-05,
+      "right_hip_pitch_joint": 2.386318374192342e-05,
+      "waist_yaw_joint": -1.5601543736920576e-06,
+      "left_hip_roll_joint": 3.7903359952906612e-06,
+      "right_hip_roll_joint": -3.7857412280573044e-06,
+      "waist_roll_joint": 5.974653959128773e-06,
+      "left_hip_yaw_joint": 4.073342097399291e-06,
+      "right_hip_yaw_joint": -4.069833721587202e-06,
+      "waist_pitch_joint": 0.00019877082377206534,
+      "left_knee_joint": 6.232936721062288e-05,
+      "right_knee_joint": 6.232895975699648e-05,
+      "left_shoulder_pitch_joint": 0.0005769124254584312,
+      "right_shoulder_pitch_joint": 0.0006157645839266479,
+      "left_ankle_pitch_joint": 1.9445560610620305e-06,
+      "right_ankle_pitch_joint": 1.9439344214333687e-06,
+      "left_shoulder_roll_joint": -1.6583526303293183e-05,
+      "right_shoulder_roll_joint": 3.303217818029225e-05,
+      "left_ankle_roll_joint": 3.0901248226911093e-10,
+      "right_ankle_roll_joint": -3.797906433788967e-10,
+      "left_shoulder_yaw_joint": 0.0001710988872218877,
+      "right_shoulder_yaw_joint": -0.00020579875854309648,
+      "left_elbow_joint": 0.0011093831853941083,
+      "right_elbow_joint": 0.0014565654564648867,
+      "left_wrist_roll_joint": -0.00027556868735700846,
+      "right_wrist_roll_joint": 0.00036554603138938546,
+      "left_wrist_pitch_joint": 7.99436111265095e-06,
+      "right_wrist_pitch_joint": 4.657228055293672e-05,
+      "left_wrist_yaw_joint": 1.8902828742284328e-05,
+      "right_wrist_yaw_joint": -4.270773388270754e-06,
+      "left_hand_index_0_joint": -1.9291707076263265e-07,
+      "left_hand_middle_0_joint": -1.3438434507406782e-05,
+      "left_hand_thumb_0_joint": 6.372169082169421e-06,
+      "right_hand_index_0_joint": -1.0417977591714589e-06,
+      "right_hand_middle_0_joint": 2.409688022453338e-06,
+      "right_hand_thumb_0_joint": -4.88999648950994e-06,
+      "left_hand_index_1_joint": -2.2185322450241074e-05,
+      "left_hand_middle_1_joint": -1.2568103556986898e-05,
+      "left_hand_thumb_1_joint": 2.2207039364730008e-05,
+      "right_hand_index_1_joint": 2.130971734004561e-05,
+      "right_hand_middle_1_joint": 4.937977791996673e-06,
+      "right_hand_thumb_1_joint": 8.955753401096445e-06,
+      "left_hand_thumb_2_joint": -2.47966937649835e-07,
+      "right_hand_thumb_2_joint": 1.3614026572739135e-10
+    },
+    "robot_joint_velocities_rad_s": {
+      "left_hip_pitch_joint": 0.0,
+      "right_hip_pitch_joint": 0.0,
+      "waist_yaw_joint": 0.0,
+      "left_hip_roll_joint": 0.0,
+      "right_hip_roll_joint": 0.0,
+      "waist_roll_joint": 0.0,
+      "left_hip_yaw_joint": 0.0,
+      "right_hip_yaw_joint": 0.0,
+      "waist_pitch_joint": 0.0,
+      "left_knee_joint": 0.0,
+      "right_knee_joint": 0.0,
+      "left_shoulder_pitch_joint": 0.0,
+      "right_shoulder_pitch_joint": 0.0,
+      "left_ankle_pitch_joint": 0.0,
+      "right_ankle_pitch_joint": 0.0,
+      "left_shoulder_roll_joint": 0.0,
+      "right_shoulder_roll_joint": 0.0,
+      "left_ankle_roll_joint": 0.0,
+      "right_ankle_roll_joint": 0.0,
+      "left_shoulder_yaw_joint": 0.0,
+      "right_shoulder_yaw_joint": 0.0,
+      "left_elbow_joint": 0.0,
+      "right_elbow_joint": 0.0,
+      "left_wrist_roll_joint": 0.0,
+      "right_wrist_roll_joint": 0.0,
+      "left_wrist_pitch_joint": 0.0,
+      "right_wrist_pitch_joint": 0.0,
+      "left_wrist_yaw_joint": 0.0,
+      "right_wrist_yaw_joint": 0.0,
+      "left_hand_index_0_joint": 0.0,
+      "left_hand_middle_0_joint": 0.0,
+      "left_hand_thumb_0_joint": 0.0,
+      "right_hand_index_0_joint": 0.0,
+      "right_hand_middle_0_joint": 0.0,
+      "right_hand_thumb_0_joint": 0.0,
+      "left_hand_index_1_joint": 0.0,
+      "left_hand_middle_1_joint": 0.0,
+      "left_hand_thumb_1_joint": 0.0,
+      "right_hand_index_1_joint": 0.0,
+      "right_hand_middle_1_joint": 0.0,
+      "right_hand_thumb_1_joint": 0.0,
+      "left_hand_thumb_2_joint": 0.0,
+      "right_hand_thumb_2_joint": 0.0
+    },
+    "speaker_position_m": [
+      0.2199999839067459,
+      -0.12999990582466125,
+      0.5249999761581421
+    ],
+    "speaker_orientation_wxyz": [
+      1.0000001192092896,
+      -4.377216100692749e-08,
+      -4.562357602821976e-09,
+      5.083127874172533e-08
+    ],
+    "speaker_linear_velocity_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speaker_angular_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_world_states": {
+      "volume_down": {
+        "position_m": [
+          0.1200001910328865,
+          -0.2599978446960449,
+          0.9500002861022949
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -1.3081080396659672e-07,
+          1.0006009176777297e-07,
+          8.682200558496334e-08
+        ],
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "volume_up": {
+        "position_m": [
+          0.3200002610683441,
+          -0.259997695684433,
+          0.9500002264976501
+        ],
+        "orientation_wxyz": [
+          1.0,
+          -1.3056022396540357e-07,
+          9.819544288802717e-08,
+          -2.934045717495337e-08
+        ],
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "phase": "initial",
+    "volume_percent_from_physical_switch": 50
+  },
+  "initial_state_sha256": "87143c815d91875de7e1a76688a423c23a59c37d620bb89a6e30a36262a8cf74",
+  "physical_contacts": {},
+  "unintended_robot_contacts": [],
+  "volume_display_events": [],
+  "final_volume_display_percent": 50,
+  "home_settling_contacts": [],
+  "all_robot_contact_summary": {
+    "/World/Floor <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initialization": {
+          "reports": 36,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        }
+      }
+    },
+    "/World/Floor <-> /World/Robot/left_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initialization": {
+          "reports": 36,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        }
+      }
+    },
+    "/World/Robot/right_ankle_roll_link <-> /World/Robot/right_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 36,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 18,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 98,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/left_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 36,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        }
+      }
+    }
+  },
+  "physics_steps": 1440,
+  "elapsed_simulation_s": 12.0,
+  "physics_dt": 0.008333333333333333,
+  "wall_seconds": 12.219654079992324,
+  "capture_diagnostics": {
+    "captures": 291,
+    "physics_steps_added": 0,
+    "all_frames_fresh": true,
+    "maximum_rgb_mean_change": 0.8124293619791667,
+    "robot_motion_over_0p05rad": false
+  },
+  "peak_frame": {
+    "time_s": 0.008333333333333333,
+    "maximum_button_travel_m": 2.162767592239767e-06
+  },
+  "video_frames": 0,
+  "video_fps": 24.0,
+  "simulator": "6.0.0.1",
+  "render_device_index": 1,
+  "physics_device": "cpu",
+  "renderer": "Isaac Sim RTX",
+  "scene": "painter_speaker_volume/scenes/painter_speaker_volume_g1.usda",
+  "scene_sha256": "8fe05be068658229cbcca31b405fb4bbec80756e432d0f1d4dfa1dacbb732068",
+  "source_sha256": {
+    "home_backgrounds/task_scope.py": "7ff9dbebe7754953834e42e6c67fbd4a857f6f2016db46058263071d6c105ccd",
+    "painter_speaker_volume/__init__.py": "c8d7eee009e95558a4b5c1da91703f6c72e717151459691195dd4597af9b6398",
+    "painter_speaker_volume/build_scene.py": "3cb2299aee2cf0b1cb739e4a93b7fb49fa99b71041735488fe279020f7a3d6cf",
+    "painter_speaker_volume/config/fixture_metadata.json": "ec997b11ec1d4218da080b310c84c3ee3c253a9b91afac292d4c43988bc676c2",
+    "painter_speaker_volume/config/personas.json": "3f57cc96b2bcc0e61566fd0d27c823d55f067b9d8d0eea41d6dc7e48e1e50ab6",
+    "painter_speaker_volume/config/reference_goals.json": "640667efcc0ed0ef7aaa009368e24e784e587667a26c75ecd38d7e268580bfc3",
+    "painter_speaker_volume/config/robot.json": "04851166bf60082b048980d4bb5075a781c5e08a15eac1f6b824f13fc8645ab1",
+    "painter_speaker_volume/config/success_criteria.json": "e8ac1ff5fcaae8694869e047df9beeb2b84ce02d5f7c621bdcafcedc28ea762b",
+    "painter_speaker_volume/config/task.json": "ccfc5fc5618de528789fa4471140dfb9e26c13c9b181499f6d1ace03753843de",
+    "painter_speaker_volume/controller.py": "101edfda70f0ac53e1e00a4b704e075baae1269cfb08575aff92c82106806df7",
+    "painter_speaker_volume/isaac_task.py": "b8a9fb722a73d059e52991ba3cfdaaee8fbdfcb51a0df9c824274d9cca692843",
+    "painter_speaker_volume/package_evidence.py": "77770ee7d27257a456294fe993c630b649b2e6123743152aa9c6a0d86c00ecce",
+    "painter_speaker_volume/record_episode.py": "fd87644bad78aace9cf3be14697d869e0ef8558b8137c9c471601487b269502c",
+    "painter_speaker_volume/run_task.py": "d1335042009cbe42c24ef6d9a0a7f1ab8e24b0b5adaeeb90e4084521d0d47e61",
+    "painter_speaker_volume/runtime.py": "9608f985c96644ee2003d97b440da87f17fbecd824477d208de05fb7fc2ac753",
+    "painter_speaker_volume/scene.py": "4e90d1afdfcdd965977ad4458af25301d43893180e292e7a583443b83512553f",
+    "painter_speaker_volume/scenes/goal_A.usda": "7c91a973606c0a48a5a38563b17f32561710a38b945b61f901ac79bc19ff2eb1",
+    "painter_speaker_volume/scenes/goal_B.usda": "edc5df7ec3bd987400324963e30cb772e4967f195187c710fed51b22c47de974",
+    "painter_speaker_volume/scenes/painter_speaker_volume.usda": "ce94d609c153f31f0940c3e6a4f0fb64c5116b25ba66eb1f7b93a5a4231195e2",
+    "painter_speaker_volume/scenes/painter_speaker_volume_g1.usda": "8fe05be068658229cbcca31b405fb4bbec80756e432d0f1d4dfa1dacbb732068",
+    "painter_speaker_volume/task_logic.py": "55f39dc3c6102c37ca71ff484944779ffa4d02ea2c43311abc82707058d960db",
+    "painter_speaker_volume/validate.py": "c3420f69df05b62243588c0107711372ca9cc2843544b8b427b0a1fedada1ee9",
+    "painter_speaker_volume/verify_delivery.py": "b93514493c979192eaa18da43ef84b7734227fb115982fe5a14e39671368cf4d",
+    "portrait_shutter_timing/_support/contacts.py": "b1e32208e144cb14e51dabd3cbd4a5345399dfa013f440db819d4ba6504c863d",
+    "portrait_shutter_timing/_support/fixtures.py": "791fa18e410bbdb11445449736a2d0cdb2f018870a18aed297a5859070d18e43",
+    "portrait_shutter_timing/_support/global_contacts.py": "a3e236817597536481e1c873d5d199f0052dab31d567ec06436103704de015ec",
+    "portrait_shutter_timing/_support/kinematics.py": "5fe8bfc3cad394157a470f1cff2d96aace8c4c5630d58c2c55129cc484fc1008",
+    "portrait_shutter_timing/_support/motion.py": "d462754fb39450bff379f2d400cfcb9682342d74ed3c3e6bf620ba99d6494b76",
+    "portrait_shutter_timing/_support/scene_builder.py": "8b9748b3daa4d67466ca9ce83c4ebd6641e00c8093a9e5e071e659f8f3ce097e",
+    "scripts/background_paths.py": "26581fc9ead9316dd655d6ad12d2fbbcde40acbceecd40625352236367dd5bc7",
+    "scripts/persona_task_runner.py": "945e768d8db805dde8d4baf98b5059404e1a2cbc5a5d5213b206c8ec3267f42d",
+    "scripts/task_kit.py": "2321ef75479bf49b78161fcaf99ff6521042869d0ba8940cdb265cfd22852932",
+    "scripts/task_kit_scene.py": "54299c207aa69864b3c6b7672e37f4f0e387c5a14cc9f69955f1753b65558b36",
+    "scripts/task_registry.py": "254419425ebf680446300811f5632d80914532e0ad7c4ec746a7d536a0993346"
+  },
+  "trace_sha256": "6e2a631f3ee47a4b812f32bb8c749057bc37880981cafbd9cccf5efd255a9d67",
+  "contact_events_sha256": "681c7db81b3321c3d5759323ac0e47a3310f8b40f6bb22ba87f0adde67943e7a",
+  "controller_ik": [],
+  "controller_selection": null,
+  "controller_phases": [],
+  "actuation": "Named robot joint-position drives only after t=0; native fingertips press passive caps",
+  "measurement": "120 Hz cap displacement and velocity in measured speaker-body coordinates; native PhysX G1 contacts",
+  "limitations": "Scripted reference policy with explicit persona and simulator state; fixed-base G1; no perception, locomotion, or learned policy claim",
+  "artifacts": {
+    "initial.png": "e39c5216595d96ff774582f0ae2d8c938461ad19448e6b333e65b937926d159e",
+    "peak.png": "ca53f1dc8e8f8702c91d2a8facc7f851e62ef1b84ec8bdc4b0f62707fdeaea3c",
+    "final.png": "76b09110aef1eccbbde831551b6987d1df018979a9f4b8d7fbe6d8f39fe75c84"
+  }
+}

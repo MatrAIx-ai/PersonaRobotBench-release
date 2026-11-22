@@ -1,0 +1,1606 @@
+{
+  "version": "autsl_heavy_humanoid_v1",
+  "family": "two_hand_lower",
+  "hands": "mirrored",
+  "form": "agir",
+  "scope": "Scoped AGIR (heavy, Turkish Sign Language) components on the welded G1 torso and both arms with the mounted Sharpa hands, the left hand the mirror image of the right: both open hands, palms up or toward the body, held at shoulder height, then lowered together and held palms up at abdomen height, with a stable end. Not complete TID recognition, the effort of carrying a weight, nonmanual production or source-motion fidelity.",
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer0_sample434",
+    "user_id": "signer0",
+    "semantic_action": "heavy",
+    "variation_id": null
+  },
+  "source_labels": {
+    "class_id": 6,
+    "turkish_gloss": "agir",
+    "language": "Turkish Sign Language (TID)"
+  },
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "paraphrase": true,
+    "same_text_for_every_persona_condition": true,
+    "text": "AGIR (heavy) is two-handed and symmetric. Handshape: both hands open, the fingers apart, straight or loosely curved as if under a load. Both hands start in front of the shoulders with the palms up or toward the body and are lowered together to stomach height, where they end with the palms up, as if lowering a heavy object. In the independent same-sign example both hands rise in front of the shoulders with the palms toward the signer, come down together to the stomach while the palms turn up, and are held there palms up.",
+    "sources": [
+      {
+        "id": "tid_meb_dictionary_2015",
+        "citation": "T\u00fcrk \u0130\u015faret Dili S\u00f6zl\u00fc\u011f\u00fc (Turkish Sign Language Dictionary). T.C. Mill\u00ee E\u011fitim Bakanl\u0131\u011f\u0131, \u00d6zel E\u011fitim ve Rehberlik Hizmetleri Genel M\u00fcd\u00fcrl\u00fc\u011f\u00fc, Ankara, 2015.",
+        "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+        "entry": {
+          "headword": "A\u011eIR",
+          "pdf_page": 27,
+          "printed_page": 12,
+          "text_tr": "Her iki el omuz hizas\u0131nda parmaklar a\u00e7\u0131k ve avu\u00e7 i\u00e7leri yukar\u0131 bakacak \u015fekildedir. Her iki el kar\u0131n hizas\u0131nda indirilir. A\u011f\u0131r bir nesnenin ta\u015f\u0131nmas\u0131 hayal edilebilir.",
+          "text_en": "Both hands are at shoulder level with the fingers open and the palms facing up. Both hands are lowered to abdomen level. One may imagine carrying a heavy object."
+        },
+        "use": "Both hands at shoulder level with the fingers open and the palms up, lowered to abdomen level. The three AUTSL examples viewed hold the palms toward themselves at shoulder level and turn them up while lowering."
+      },
+      {
+        "id": "calibration_233_source_frames",
+        "sample_id": "signer2_sample142",
+        "clip_id": 233,
+        "signer_id": "signer2",
+        "variation_id": null,
+        "video_sha256": "6f4323a1e1840d91d64dbb411f5e3f25d75dae3ef4102927d2a576aaad4623f1",
+        "use": "Independent same-sign example by another signer. Not the held-out query."
+      }
+    ]
+  },
+  "calibration": {
+    "clip_id": 233,
+    "sample_id": "signer2_sample142",
+    "signer_id": "signer2",
+    "variation_id": null,
+    "report": "reports/v2d_blocked_repair_20261113/sign_binding_clip214.json",
+    "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the heights, the drop and how far the two hands stay level from the example's packaged retarget; palm directions and handshape from the frames (the retarget does not reproduce the turn of the forearms); the box follows the G1 trunk."
+  },
+  "criteria": {
+    "handshape": "unclosed",
+    "finger_mcp_flexion_min_rad": 1.05,
+    "finger_pip_flexion_min_rad": 1.05,
+    "palm_carry_axis": [
+      -0.70711,
+      0.0,
+      0.70711
+    ],
+    "palm_carry_min": 0.35,
+    "palm_up_min": 0.7,
+    "location_box_body_m": {
+      "x": [
+        0.12,
+        0.45
+      ],
+      "y": [
+        -0.4,
+        -0.03
+      ],
+      "z": [
+        -0.36,
+        0.1
+      ]
+    },
+    "no_contact_clearance_min_m": 0.01,
+    "start_z_min_m": -0.06,
+    "start_min_s": 0.1,
+    "end_z_max_m": -0.12,
+    "lower_drop_min_m": 0.12,
+    "lower_max_s": 5.0,
+    "together_max_m": 0.05,
+    "lower_vertical_dominance_min": 1.5,
+    "hands_gap_min_m": 0.02,
+    "penetration_max_m": 0.01,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1
+  },
+  "control_placement": {
+    "location": "shoulder_height_forward_wide",
+    "orientation": "palm_up",
+    "start_orientation": "fingers_up_palm_back_left",
+    "low_location": "abdomen_height_forward_wide",
+    "wrong_orientation": "palm_down"
+  },
+  "threshold_provenance": {
+    "handshape": "Dictionary: fingers open. The examples spread the fingers and curve them loosely at the stomach. Scored as unclosed: no finger bent 1.05 rad or more at the knuckle or the middle joint (the bounds a fist reaches); the spread of the fingers and the thumbs are not scored.",
+    "palms": "Dictionary: palms up at shoulder level. The three independent examples viewed (233, 253, 293; signers 2, 3 and 5) hold the palms toward themselves there and turn them up while lowering. Carrying is scored against the axis halfway between up and toward the body: the palm normal dotted with it at least 0.35 (up, toward the body or in between, with 25 degrees to spare; not down, forward or sideways). At the end the palm normals must have z at least 0.7 (up within 45 degrees), as the dictionary and the examples agree.",
+    "start": "Dictionary: shoulder level. Palm centres at most 6 cm below the shoulder line (the example's retarget holds them at the shoulder line, up to 3 cm above it) for at least 0.1 s (the example stays 0.2 s).",
+    "lowering": "Dictionary: lowered to abdomen level. Each palm centre at least 0.12 m below its highest point of the start (the example's retarget lowers them 0.15 to 0.20 m; more than one 8 cm step of the robot) and at or below 0.12 m under the shoulder line (the example ends 0.13 to 0.16 m under it; the G1 chest site lies 0.10 m under it); the two heights at most 5 cm apart on the way (the example: 2 cm); the sideways and forward change at most two thirds of the drop (dominance 1.5; the example: 0.2 to 0.4 of it); within 5 s (the example takes 0.3 s, the bounded robot skills take seconds). The end is held, as in the example (0.4 s).",
+    "location": "On the G1 a box 0.12 to 0.45 m forward, 0.03 to 0.40 m from the midline on the hand's own side and from 0.36 m below to 0.10 m above the shoulder line, with the 1 cm body clearance. The left hand meets the same box as its mirror image.",
+    "hands": "Contact between the hands is not simulated, so their link origins must stay at least 2 cm apart; the controller refuses motions that would bring them within 4 cm.",
+    "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+  },
+  "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only, the left hand measured as its mirror image. Both hands sign: every action moves the right hand and the controller makes the left hand its mirror image. It requires both open hands, palms up or toward the body, held at shoulder height inside the box, then lowered together by at least lower_drop_min_m to end_z_max_m or lower with the palms up, the hands level with each other on the way and clear of the body, and the episode to end there, palms up, stable. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "An exact-source frozen persona criterion exists and is retained in source_persona_applicability. It belongs to its original scene/neutral trace; this native sign adapter has no compatible persona scorer. Task-only execution may be measured, but source-persona evaluation remains pending, not N/A or PASS.",
+  "user_history": [
+    {
+      "sample_id": "signer0_sample431",
+      "semantic_action": "sister",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "6e9933952c4ea9145ebbd78fbfbd4405e54b2b9a8a4ddfa9b96edecff90e9008"
+    },
+    {
+      "sample_id": "signer0_sample515",
+      "semantic_action": "sister",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 0,
+      "video_sha256": "b50f54304f15cd4aa40f5bc170588e6472fb1f10bbf9c4d63e464ec666fa412a"
+    },
+    {
+      "sample_id": "signer0_sample25",
+      "semantic_action": "hurry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "3948bcad064f6f17951cbe6af6655605265f17a9bf06f95c1a2c8ba80f132dd3"
+    },
+    {
+      "sample_id": "signer0_sample109",
+      "semantic_action": "hurry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "3648961930cd427cfaf53e7b580109b372640f20d8d1d8e57bb6c82cd0708797"
+    },
+    {
+      "sample_id": "signer0_sample46",
+      "semantic_action": "hungry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "78edb80310703b216453d5d12f591324efe84694ee1a28f41bf5b01fde412c34"
+    },
+    {
+      "sample_id": "signer0_sample130",
+      "semantic_action": "hungry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "a0ef452f99d00dde9d2c336909268ffe627cf940641f0ccbb385d78ffaebea3c"
+    },
+    {
+      "sample_id": "signer0_sample83",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "4ad312bb545bda0b774b09b5d6ae9f6204d1f7f78034394d1f6c586afa74d056"
+    },
+    {
+      "sample_id": "signer0_sample209",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "5ac1237ba3bd8f801aa69282c7420af978b3000310120b0087c6cdba4711eb5e"
+    },
+    {
+      "sample_id": "signer0_sample465",
+      "semantic_action": "brother",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "c8c782b6fec5a3eb040890932be9e343cd2eb86c61db4ccea408e31d66e075ca"
+    },
+    {
+      "sample_id": "signer0_sample699",
+      "semantic_action": "brother",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "f0660affa598e572b387b8d2abbb78c884a2fcf566082d15d3d831d9bd04fd63"
+    },
+    {
+      "sample_id": "signer0_sample16",
+      "semantic_action": "tree",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "5d2c970ebb22dd6df274bd518c1bd14909ada9f7332681f05436c2065f605bef"
+    },
+    {
+      "sample_id": "signer0_sample29",
+      "semantic_action": "tree",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "460d4d78e71da6194d14ea95469800489e06c9424ce90bc6c4dd181e0e9b1a72"
+    },
+    {
+      "sample_id": "signer0_sample341",
+      "semantic_action": "cry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "96270946627e4d38751157d0ca8fe345ba709037d8f413519431c85022868b5f"
+    },
+    {
+      "sample_id": "signer0_sample812",
+      "semantic_action": "cry",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "c772d0903251dc5a5d98ec1846250c7f6dffcae8a0e9c2792a3968b0aa1bf65c"
+    },
+    {
+      "sample_id": "signer0_sample30",
+      "semantic_action": "family",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "1189470dab4a1a894b9009115f50979682ca925037ebc97385ede5b256f53a4d"
+    },
+    {
+      "sample_id": "signer0_sample100",
+      "semantic_action": "family",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "2bd93422b46af551694b0ccd69d3ddbac3e149fe1ae1b0b53c4024c570e566bf"
+    },
+    {
+      "sample_id": "signer0_sample193",
+      "semantic_action": "wise",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "a7d18fe11f529f27ebe80f394767f224f4ea45198fc832ff3208343f52107857"
+    },
+    {
+      "sample_id": "signer0_sample472",
+      "semantic_action": "wise",
+      "signer_id": "signer0",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "8d855e60ac6e5775bc8ef6af41c0b060221db1c9da1c441c27598121134cb5d6"
+    }
+  ],
+  "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+  "excluded_policy_inputs": [
+    "Query video",
+    "Query target trajectory",
+    "Calibration trajectory",
+    "Unreleased demographics",
+    "Recording conditions as persona",
+    "Inferred/completed fingers as ground truth",
+    "Calibration source video or frames"
+  ],
+  "source_persona_evaluation": "PENDING_SOURCE_PERSONA_ADAPTER",
+  "controls_required": {
+    "positive": "PASS",
+    "positive_palms_toward_body_first": "PASS",
+    "no_action": "FAIL",
+    "static_high": "FAIL",
+    "starts_low": "FAIL",
+    "raised_instead": "FAIL",
+    "small_drop": "FAIL",
+    "lowered_and_raised_again": "FAIL",
+    "palms_down": "FAIL",
+    "wrong_handshape_s": "FAIL",
+    "sideways_instead": "FAIL",
+    "right_hand_only": "FAIL"
+  },
+  "design_exposure": "The coding agent viewed source frames of clips 233, 253, 293 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (213, 254, 273, 274) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+  "source_persona_applicability": {
+    "status": "FROZEN_PENDING_ADAPTER",
+    "evaluation_track": "TASK_AND_SOURCE_PERSONA",
+    "retained_for_evaluation": true,
+    "retained_source_persona_criteria": [
+      {
+        "kind": "source_persona",
+        "status": "IMPLEMENTED_CANDIDATE",
+        "paths": [
+          "reports/v2d_tasks/interface_snapshots/20261106/clip_214/criteria.json"
+        ],
+        "scorer": "scripts/v2d_persona_contract.py",
+        "scope": "Consistency with independent same-user support; not proof of identity-specific style."
+      }
+    ],
+    "evidence": [
+      {
+        "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_214/criteria.json",
+        "sha256": "6e47312e66d3e5c20642839e7d71221db498ab108a1e9799c5a186c04e50e79d",
+        "status": "FROZEN",
+        "binding": {
+          "query_id": "signer0_sample434",
+          "source_dataset": "autsl",
+          "source_record_sha256": "57b43885a116eb1ed951ded450b3c6f86c3d0aff4757eb07d56c62829535ec49",
+          "source_subject_id": "signer0",
+          "user_id": "signer0"
+        },
+        "constraint_count": 1
+      }
+    ],
+    "current_native_sign_persona_scorer_available": false,
+    "frozen_criterion_dropped": false,
+    "scope": "Task binding only. Existing persona criteria retain their original scene/neutral trace and remain pending a compatible scorer."
+  },
+  "source_binding_derivation": {
+    "generator": "scripts/bind_sign_source_contracts.py",
+    "kind": "exact_source_binding_of_unchanged_native_component_contract",
+    "template_contract": "configs/tasks/autsl_heavy_humanoid_v1_clip213.json",
+    "template_contract_sha256": "a929db35125e7f7587b0fbe0ddb7d6ef12714a548b5775a2c2fb64e65a657cff",
+    "historical_calibration_report": "reports/autsl_sign/heavy_v1_clip213_calibration.json",
+    "historical_calibration_report_sha256": "dc88d1f67d61a10805543b87ee0393353d50a2dddd17a127efa08214a36f2ed8",
+    "template_design_exposure": "The coding agent viewed source frames of clips 233, 253, 293 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (213, 254, 273, 274) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+    "evidence_report": "reports/v2d_blocked_repair_20261113/sign_binding_clip214.json",
+    "note": "No new query media or motion inspected. Semantic/numeric criteria, scene and control definitions are inherited unchanged. Same-user cross-sign training support is rebuilt from the released manifest. Historical calibration/control evidence is not a new run. Source-persona applicability is separate from task availability."
+  },
+  "source_persona_candidate": {
+    "schema": "sign_history_amplitude.v1",
+    "explicit_opt_in": true,
+    "criterion_path": "configs/persona/sign_history_amplitude_v1/clip214.json",
+    "criterion_sha256": "f7bc68dc3044b104cb62989a754f7913a75c8d755813ee34c7610ba3196727a6",
+    "criterion": {
+      "schema": "sign_history_amplitude.v1",
+      "clip_id": 214,
+      "status": "FROZEN_SOURCE_CANDIDATE_PENDING_NATIVE_CONTROLS",
+      "binding": {
+        "query_id": "signer0_sample434",
+        "source_dataset": "autsl",
+        "source_record_sha256": "57b43885a116eb1ed951ded450b3c6f86c3d0aff4757eb07d56c62829535ec49",
+        "source_subject_id": "signer0",
+        "user_id": "signer0"
+      },
+      "source_condition": {
+        "dataset": "autsl",
+        "sample_id": "signer0_sample434",
+        "user_id": "signer0",
+        "semantic_action": "heavy",
+        "variation_id": null
+      },
+      "scope": "New whole-recording history-amplitude consistency criterion; not transfer of original neutral-normalized rules, identity attribution or an explicit personal preference.",
+      "source_task_contract": {
+        "path": "configs/tasks/autsl_heavy_humanoid_v1_clip214.json",
+        "sha256": "3729207c9039fcd97cdc08c40b12c0d340257260ad853579701d304ae712f89c"
+      },
+      "constraints": [
+        {
+          "feature": "active_vertical_range",
+          "minimum": 0.5871634709632675,
+          "maximum": 1.2737860041271758,
+          "units": "shoulder widths",
+          "source_calibration": [
+            {
+              "study": "reports/v2d_sign_development_20261113/history_persona_feasibility.json",
+              "support_count": 12,
+              "heldout_same_user_coverage": 0.6666666666666666,
+              "same_action_wrong_user_rejection": 0.5384615384615384,
+              "wrong_user_comparisons": 52
+            },
+            {
+              "study": "reports/v2d_sign_development_20261113/history_persona_feasibility_with_initial.json",
+              "support_count": 17,
+              "heldout_same_user_coverage": 0.6470588235294118,
+              "same_action_wrong_user_rejection": 0.4,
+              "wrong_user_comparisons": 80
+            }
+          ]
+        },
+        {
+          "feature": "active_frontal_path",
+          "minimum": 1.5523087802768998,
+          "maximum": 2.67760782906176,
+          "units": "shoulder widths",
+          "source_calibration": [
+            {
+              "study": "reports/v2d_sign_development_20261113/history_persona_feasibility.json",
+              "support_count": 12,
+              "heldout_same_user_coverage": 0.6666666666666666,
+              "same_action_wrong_user_rejection": 0.4423076923076923,
+              "wrong_user_comparisons": 52
+            },
+            {
+              "study": "reports/v2d_sign_development_20261113/history_persona_feasibility_with_initial.json",
+              "support_count": 17,
+              "heldout_same_user_coverage": 0.7058823529411765,
+              "same_action_wrong_user_rejection": 0.4875,
+              "wrong_user_comparisons": 80
+            }
+          ]
+        }
+      ],
+      "aggregation": "all_constraints",
+      "support_ids": [
+        "signer0_sample100",
+        "signer0_sample109",
+        "signer0_sample130",
+        "signer0_sample16",
+        "signer0_sample193",
+        "signer0_sample209",
+        "signer0_sample25",
+        "signer0_sample29",
+        "signer0_sample30",
+        "signer0_sample341",
+        "signer0_sample431",
+        "signer0_sample46",
+        "signer0_sample465",
+        "signer0_sample472",
+        "signer0_sample699",
+        "signer0_sample812",
+        "signer0_sample83"
+      ],
+      "support_records": [
+        {
+          "sample_id": "signer0_sample100",
+          "user_id": "signer0",
+          "action": "family",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample100/attempt01/hand/robot_hands.npz",
+          "source_sha256": "fd301a3ab653c5038438f32645f2f84e7709d6e33e417b56e2758e0adf51f32c",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36843935772665726,
+            "frames": 61,
+            "right": {
+              "frontal_path": 1.3408612756313631,
+              "vertical_range": 0.6114258895176193,
+              "lateral_range": 0.26265577258674366,
+              "peak_height": -0.4341054024520904,
+              "active_seconds": 1.0666666666666667,
+              "peak_speed": 1.9152309387119624,
+              "duration_s": 2.0
+            },
+            "left": {
+              "frontal_path": 1.5831860538451996,
+              "vertical_range": 0.7198679163075702,
+              "lateral_range": 0.2729417901228747,
+              "peak_height": -0.3323662144233811,
+              "active_seconds": 1.2,
+              "peak_speed": 2.28162953542122,
+              "duration_s": 2.0
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.2729417901228747,
+            "active_vertical_range": 0.7198679163075702,
+            "active_frontal_path": 1.5831860538451996,
+            "bilateral_path_share": 0.8469385340874596
+          }
+        },
+        {
+          "sample_id": "signer0_sample109",
+          "user_id": "signer0",
+          "action": "hurry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample109/attempt01/hand/robot_hands.npz",
+          "source_sha256": "f9a65d774189f61297e61bfc12cfd53cdb03a6f8ac9ff51be073d2c1f33ca23d",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36212221854149834,
+            "frames": 52,
+            "right": {
+              "frontal_path": 1.4050245634247174,
+              "vertical_range": 0.672527977396325,
+              "lateral_range": 0.12267588913469679,
+              "peak_height": -0.36266496409505156,
+              "active_seconds": 1.2666666666666666,
+              "peak_speed": 1.6197044643021907,
+              "duration_s": 1.6666666666666667
+            },
+            "left": {
+              "frontal_path": 1.7336462047278383,
+              "vertical_range": 0.7862070087473401,
+              "lateral_range": 0.11900170822445993,
+              "peak_height": -0.2609516444054474,
+              "active_seconds": 1.2666666666666666,
+              "peak_speed": 2.5210638535768433,
+              "duration_s": 1.6666666666666667
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.11900170822445993,
+            "active_vertical_range": 0.7862070087473401,
+            "active_frontal_path": 1.7336462047278383,
+            "bilateral_path_share": 0.8104448067852976
+          }
+        },
+        {
+          "sample_id": "signer0_sample130",
+          "user_id": "signer0",
+          "action": "hungry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample130/attempt01/hand/robot_hands.npz",
+          "source_sha256": "ea7faae427ae37f6fe884ff4eed190a417c7a25f43ebf32dc031199446b1e270",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36717601786119775,
+            "frames": 61,
+            "right": {
+              "frontal_path": 0.25334483139910613,
+              "vertical_range": 0.03689944204748974,
+              "lateral_range": 0.05932983826265964,
+              "peak_height": -1.035907206234847,
+              "active_seconds": 0.0,
+              "peak_speed": 0.23633500956294626,
+              "duration_s": 2.0
+            },
+            "left": {
+              "frontal_path": 1.3436679362202393,
+              "vertical_range": 0.38202672969354223,
+              "lateral_range": 0.24165977373120442,
+              "peak_height": -0.6927089597061831,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 1.3988096153467997,
+              "duration_s": 2.0
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.24165977373120442,
+            "active_vertical_range": 0.38202672969354223,
+            "active_frontal_path": 1.3436679362202393,
+            "bilateral_path_share": 0.18854720319647533
+          }
+        },
+        {
+          "sample_id": "signer0_sample16",
+          "user_id": "signer0",
+          "action": "tree",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample16/attempt01/hand/robot_hands.npz",
+          "source_sha256": "6c9f1f2507798852a5d8d56687908e314fa36978cca3ec73981d2b5a4ac45cdb",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.3656759790920923,
+            "frames": 75,
+            "right": {
+              "frontal_path": 1.218711249747916,
+              "vertical_range": 0.48362651245258703,
+              "lateral_range": 0.34186020763029445,
+              "peak_height": -0.5865478148867153,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 1.096908464294162,
+              "duration_s": 2.466666666666667
+            },
+            "left": {
+              "frontal_path": 2.528972691787693,
+              "vertical_range": 1.2044805134671357,
+              "lateral_range": 0.16762254050484854,
+              "peak_height": 0.12089747410997412,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 2.860092658453481,
+              "duration_s": 2.466666666666667
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.16762254050484854,
+            "active_vertical_range": 1.2044805134671357,
+            "active_frontal_path": 2.528972691787693,
+            "bilateral_path_share": 0.48189972699405753
+          }
+        },
+        {
+          "sample_id": "signer0_sample193",
+          "user_id": "signer0",
+          "action": "wise",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample193/attempt01/hand/robot_hands.npz",
+          "source_sha256": "ec7a324c7ad210b9ca2794683f0668fd212963b6f0f6dfe2838a6cd6d6f0409d",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.35746882212501985,
+            "frames": 56,
+            "right": {
+              "frontal_path": 0.35964152412800643,
+              "vertical_range": 0.039953349700809326,
+              "lateral_range": 0.13167641661641571,
+              "peak_height": -0.9785747511551919,
+              "active_seconds": 0.5333333333333333,
+              "peak_speed": 0.4549625941236233,
+              "duration_s": 1.8
+            },
+            "left": {
+              "frontal_path": 2.6506695649459155,
+              "vertical_range": 1.334169018553982,
+              "lateral_range": 0.08066224340725558,
+              "peak_height": 0.26901589680128224,
+              "active_seconds": 1.4,
+              "peak_speed": 3.5445631664916872,
+              "duration_s": 1.8
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.08066224340725558,
+            "active_vertical_range": 1.334169018553982,
+            "active_frontal_path": 2.6506695649459155,
+            "bilateral_path_share": 0.1356795010906403
+          }
+        },
+        {
+          "sample_id": "signer0_sample209",
+          "user_id": "signer0",
+          "action": "enjoy_your_meal",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample209/attempt01/hand/robot_hands.npz",
+          "source_sha256": "e074f427c7fa3bf8dd57f2934bd3f6b374be9a08248d8d864155d126de49c104",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.3565625990758788,
+            "frames": 60,
+            "right": {
+              "frontal_path": 0.19627776555992935,
+              "vertical_range": 0.0913696414572226,
+              "lateral_range": 0.038617484344757425,
+              "peak_height": -0.9352424535546887,
+              "active_seconds": 0.0,
+              "peak_speed": 0.202138425787434,
+              "duration_s": 1.9333333333333333
+            },
+            "left": {
+              "frontal_path": 1.5059928699244498,
+              "vertical_range": 0.7480568858299954,
+              "lateral_range": 0.1291854701889204,
+              "peak_height": -0.32065685758194346,
+              "active_seconds": 1.4,
+              "peak_speed": 2.1946909449937055,
+              "duration_s": 1.9333333333333333
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.1291854701889204,
+            "active_vertical_range": 0.7480568858299954,
+            "active_frontal_path": 1.5059928699244498,
+            "bilateral_path_share": 0.13033113866586626
+          }
+        },
+        {
+          "sample_id": "signer0_sample25",
+          "user_id": "signer0",
+          "action": "hurry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample25/retarget_clip_run01/robot_hands.npz",
+          "source_sha256": "9ce46673138cac5e0f92e386b416fecbfdd8dbf228f25c12810786209d4fc130",
+          "processing_cohort": "signing_first",
+          "measurement": {
+            "shoulder_width_m": 0.37015367226224216,
+            "frames": 47,
+            "right": {
+              "frontal_path": 1.4688120336172559,
+              "vertical_range": 0.7181527925081957,
+              "lateral_range": 0.1581416710206411,
+              "peak_height": -0.3132320506080314,
+              "active_seconds": 1.0666666666666667,
+              "peak_speed": 1.9363397657728842,
+              "duration_s": 1.5333333333333332
+            },
+            "left": {
+              "frontal_path": 1.6203045111593564,
+              "vertical_range": 0.7648001541081699,
+              "lateral_range": 0.09714541327535048,
+              "peak_height": -0.2607519780676611,
+              "active_seconds": 1.1333333333333333,
+              "peak_speed": 2.7388680537191714,
+              "duration_s": 1.5333333333333332
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.09714541327535048,
+            "active_vertical_range": 0.7648001541081699,
+            "active_frontal_path": 1.6203045111593564,
+            "bilateral_path_share": 0.9065036994597362
+          }
+        },
+        {
+          "sample_id": "signer0_sample29",
+          "user_id": "signer0",
+          "action": "tree",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample29/attempt01/hand/robot_hands.npz",
+          "source_sha256": "381683f94d4cc96f9d1636010e5bc8176475e9dde46c1b6f13cf8e83c1cc108a",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.3606125225596704,
+            "frames": 63,
+            "right": {
+              "frontal_path": 1.2982343433259662,
+              "vertical_range": 0.49410492616664703,
+              "lateral_range": 0.3865860340542326,
+              "peak_height": -0.5821351683061615,
+              "active_seconds": 1.3333333333333333,
+              "peak_speed": 1.3962951550322193,
+              "duration_s": 2.0666666666666664
+            },
+            "left": {
+              "frontal_path": 2.7406307387429076,
+              "vertical_range": 1.3809263040080246,
+              "lateral_range": 0.136307216232686,
+              "peak_height": 0.2457086264477766,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 3.2221874591435733,
+              "duration_s": 2.0666666666666664
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.136307216232686,
+            "active_vertical_range": 1.3809263040080246,
+            "active_frontal_path": 2.7406307387429076,
+            "bilateral_path_share": 0.4736991105636689
+          }
+        },
+        {
+          "sample_id": "signer0_sample30",
+          "user_id": "signer0",
+          "action": "family",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample30/attempt01/hand/robot_hands.npz",
+          "source_sha256": "51ced8b79d9c264eb132701c1fb197f05b04a8e02d17bab09ba4b4b49b3e093e",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.35856250326739014,
+            "frames": 55,
+            "right": {
+              "frontal_path": 1.3393607817377762,
+              "vertical_range": 0.6096234715766461,
+              "lateral_range": 0.23080153947721946,
+              "peak_height": -0.41621267316112365,
+              "active_seconds": 1.2666666666666666,
+              "peak_speed": 1.777424955991891,
+              "duration_s": 1.8
+            },
+            "left": {
+              "frontal_path": 1.6988960370148887,
+              "vertical_range": 0.7823299044019691,
+              "lateral_range": 0.2984318115530158,
+              "peak_height": -0.3145371231072635,
+              "active_seconds": 1.1333333333333333,
+              "peak_speed": 2.456115336870062,
+              "duration_s": 1.8
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.2984318115530158,
+            "active_vertical_range": 0.7823299044019691,
+            "active_frontal_path": 1.6988960370148887,
+            "bilateral_path_share": 0.7883712437702498
+          }
+        },
+        {
+          "sample_id": "signer0_sample341",
+          "user_id": "signer0",
+          "action": "cry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample341/attempt01/hand/robot_hands.npz",
+          "source_sha256": "40d42b2d3fe070da7de313b641c30fe395dfc1578f4c3cf8d835546622f73083",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36445617726837787,
+            "frames": 59,
+            "right": {
+              "frontal_path": 0.25017616871380743,
+              "vertical_range": 0.030201819606327618,
+              "lateral_range": 0.07353000865444742,
+              "peak_height": -1.0014690735634915,
+              "active_seconds": 0.2,
+              "peak_speed": 0.2591056380787223,
+              "duration_s": 1.9333333333333333
+            },
+            "left": {
+              "frontal_path": 2.067220741807457,
+              "vertical_range": 1.0376616147175184,
+              "lateral_range": 0.08467787799160792,
+              "peak_height": -0.05429019957914666,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 2.6546785797091723,
+              "duration_s": 1.9333333333333333
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.08467787799160792,
+            "active_vertical_range": 1.0376616147175184,
+            "active_frontal_path": 2.067220741807457,
+            "bilateral_path_share": 0.12102053914913219
+          }
+        },
+        {
+          "sample_id": "signer0_sample431",
+          "user_id": "signer0",
+          "action": "sister",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample431/retarget_clip_run01/robot_hands.npz",
+          "source_sha256": "676cc6ae06541029d1230e14ed156983f9a83f641c65848c903bbe311dc5fc75",
+          "processing_cohort": "signing_first",
+          "measurement": {
+            "shoulder_width_m": 0.365809220991,
+            "frames": 61,
+            "right": {
+              "frontal_path": 0.24277906847203753,
+              "vertical_range": 0.036536514324255975,
+              "lateral_range": 0.05055498129430541,
+              "peak_height": -0.9846708882295097,
+              "active_seconds": 0.13333333333333333,
+              "peak_speed": 0.2532051234909217,
+              "duration_s": 2.0
+            },
+            "left": {
+              "frontal_path": 2.096499953095136,
+              "vertical_range": 0.9190399169064735,
+              "lateral_range": 0.14553686062217858,
+              "peak_height": -0.16192381720574653,
+              "active_seconds": 1.7333333333333334,
+              "peak_speed": 2.6246450427163768,
+              "duration_s": 2.0
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.14553686062217858,
+            "active_vertical_range": 0.9190399169064735,
+            "active_frontal_path": 2.096499953095136,
+            "bilateral_path_share": 0.115802086288442
+          }
+        },
+        {
+          "sample_id": "signer0_sample46",
+          "user_id": "signer0",
+          "action": "hungry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample46/retarget_clip_run01/robot_hands.npz",
+          "source_sha256": "382f19e7728474c1835ad3d52abf5ee0afd27d449ade2870d26f8032b6bad7c2",
+          "processing_cohort": "signing_first",
+          "measurement": {
+            "shoulder_width_m": 0.36442094230197336,
+            "frames": 73,
+            "right": {
+              "frontal_path": 0.25920048853143157,
+              "vertical_range": 0.02727577119038771,
+              "lateral_range": 0.049517403242027414,
+              "peak_height": -1.0498179062587332,
+              "active_seconds": 0.0,
+              "peak_speed": 0.19843424076749833,
+              "duration_s": 2.4
+            },
+            "left": {
+              "frontal_path": 1.6052087724756499,
+              "vertical_range": 0.3881068029468133,
+              "lateral_range": 0.26476954079369464,
+              "peak_height": -0.7015748823695278,
+              "active_seconds": 2.066666666666667,
+              "peak_speed": 1.2052353200967527,
+              "duration_s": 2.4
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.26476954079369464,
+            "active_vertical_range": 0.3881068029468133,
+            "active_frontal_path": 1.6052087724756499,
+            "bilateral_path_share": 0.1614746274602505
+          }
+        },
+        {
+          "sample_id": "signer0_sample465",
+          "user_id": "signer0",
+          "action": "brother",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample465/retarget_clip_run01/robot_hands.npz",
+          "source_sha256": "00bbd70b2c397f87a88a88a81e589a97dfe3fe9905716fc36b237a70f361b8b5",
+          "processing_cohort": "signing_first",
+          "measurement": {
+            "shoulder_width_m": 0.3650955409571137,
+            "frames": 83,
+            "right": {
+              "frontal_path": 0.3011809632041107,
+              "vertical_range": 0.0425865429796668,
+              "lateral_range": 0.10687090944141353,
+              "peak_height": -0.966805655081626,
+              "active_seconds": 0.26666666666666666,
+              "peak_speed": 0.30902687265439666,
+              "duration_s": 2.7333333333333334
+            },
+            "left": {
+              "frontal_path": 2.3313399982563485,
+              "vertical_range": 0.9555781783102708,
+              "lateral_range": 0.2831724872233898,
+              "peak_height": -0.08127168794549028,
+              "active_seconds": 1.9333333333333333,
+              "peak_speed": 2.294382847599949,
+              "duration_s": 2.7333333333333334
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.2831724872233898,
+            "active_vertical_range": 0.9555781783102708,
+            "active_frontal_path": 2.3313399982563485,
+            "bilateral_path_share": 0.12918791914923153
+          }
+        },
+        {
+          "sample_id": "signer0_sample472",
+          "user_id": "signer0",
+          "action": "wise",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample472/attempt01/hand/robot_hands.npz",
+          "source_sha256": "db136dc9ee089df44815ba98b48e4d53faebc7dc2b63453b8200c1f53b65fc6d",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.366044587797426,
+            "frames": 53,
+            "right": {
+              "frontal_path": 0.20409760255675313,
+              "vertical_range": 0.029175208358342197,
+              "lateral_range": 0.0872899495251323,
+              "peak_height": -0.9941654208660612,
+              "active_seconds": 0.4,
+              "peak_speed": 0.304677901541923,
+              "duration_s": 1.7333333333333334
+            },
+            "left": {
+              "frontal_path": 2.470790402209212,
+              "vertical_range": 1.2335306611759715,
+              "lateral_range": 0.050066050601193846,
+              "peak_height": 0.21542157498191877,
+              "active_seconds": 1.4,
+              "peak_speed": 3.3493349901976712,
+              "duration_s": 1.7333333333333334
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.050066050601193846,
+            "active_vertical_range": 1.2335306611759715,
+            "active_frontal_path": 2.470790402209212,
+            "bilateral_path_share": 0.08260417491271739
+          }
+        },
+        {
+          "sample_id": "signer0_sample699",
+          "user_id": "signer0",
+          "action": "brother",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample699/attempt01/hand/robot_hands.npz",
+          "source_sha256": "4aa42a48280bdb51e61c568b863d403217bfb6682e8781da8d57b18e2880f6f8",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36649790919399783,
+            "frames": 65,
+            "right": {
+              "frontal_path": 0.26342205071295166,
+              "vertical_range": 0.023413525727865814,
+              "lateral_range": 0.06427446363537259,
+              "peak_height": -1.034275263922075,
+              "active_seconds": 0.13333333333333333,
+              "peak_speed": 0.2610454622658572,
+              "duration_s": 2.1333333333333333
+            },
+            "left": {
+              "frontal_path": 2.7180152252355274,
+              "vertical_range": 1.1042539904308166,
+              "lateral_range": 0.3446282737108608,
+              "peak_height": 0.01204493133637038,
+              "active_seconds": 1.7333333333333334,
+              "peak_speed": 2.8248506173738233,
+              "duration_s": 2.1333333333333333
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.3446282737108608,
+            "active_vertical_range": 1.1042539904308166,
+            "active_frontal_path": 2.7180152252355274,
+            "bilateral_path_share": 0.09691706222511136
+          }
+        },
+        {
+          "sample_id": "signer0_sample812",
+          "user_id": "signer0",
+          "action": "cry",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample812/attempt01/hand/robot_hands.npz",
+          "source_sha256": "4e6ca67e9236a8137f9fd6811e450a68a2f02d203e6581b10e782da1aaa1e33f",
+          "processing_cohort": "signing100",
+          "measurement": {
+            "shoulder_width_m": 0.36921856657176155,
+            "frames": 58,
+            "right": {
+              "frontal_path": 0.16222637233950896,
+              "vertical_range": 0.025078791723555982,
+              "lateral_range": 0.0455374099291771,
+              "peak_height": -0.9590800895328153,
+              "active_seconds": 0.0,
+              "peak_speed": 0.13456243908783178,
+              "duration_s": 1.8666666666666667
+            },
+            "left": {
+              "frontal_path": 2.312168794353574,
+              "vertical_range": 1.1470955471598507,
+              "lateral_range": 0.10311504651223657,
+              "peak_height": 0.10855353328382808,
+              "active_seconds": 1.6666666666666667,
+              "peak_speed": 2.669736533814819,
+              "duration_s": 1.8666666666666667
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.10311504651223657,
+            "active_vertical_range": 1.1470955471598507,
+            "active_frontal_path": 2.312168794353574,
+            "bilateral_path_share": 0.07016199368128896
+          }
+        },
+        {
+          "sample_id": "signer0_sample83",
+          "user_id": "signer0",
+          "action": "enjoy_your_meal",
+          "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample83/retarget_clip_run01/robot_hands.npz",
+          "source_sha256": "59a499e67759c62e163ef84d0f3bae2b2b714aab1f5028bdf81dfe014ee9b719",
+          "processing_cohort": "signing_first",
+          "measurement": {
+            "shoulder_width_m": 0.3655742078101357,
+            "frames": 72,
+            "right": {
+              "frontal_path": 0.24820065278559808,
+              "vertical_range": 0.10746145269657847,
+              "lateral_range": 0.047354435521477445,
+              "peak_height": -0.9225086580772481,
+              "active_seconds": 0.0,
+              "peak_speed": 0.18723544716339635,
+              "duration_s": 2.3333333333333335
+            },
+            "left": {
+              "frontal_path": 1.6513048455133807,
+              "vertical_range": 0.7639710384340791,
+              "lateral_range": 0.2541929565118002,
+              "peak_height": -0.303378250240511,
+              "active_seconds": 1.5333333333333334,
+              "peak_speed": 1.9119595211395544,
+              "duration_s": 2.3333333333333335
+            }
+          },
+          "values": {
+            "active_lateral_range": 0.2541929565118002,
+            "active_vertical_range": 0.7639710384340791,
+            "active_frontal_path": 1.6513048455133807,
+            "bilateral_path_share": 0.150305773921734
+          }
+        }
+      ],
+      "calibration": {
+        "gates": {
+          "minimum_support": 6,
+          "minimum_same_user_coverage": 0.6,
+          "minimum_other_user_rejection": 0.4,
+          "percentiles": [
+            10,
+            90
+          ]
+        },
+        "studies": [
+          {
+            "path": "reports/v2d_sign_development_20261113/history_persona_feasibility.json",
+            "sha256": "19800bc9758b51578571822f64c22a1533771bd108035d1b392ff01318af0e85"
+          },
+          {
+            "path": "reports/v2d_sign_development_20261113/history_persona_feasibility_with_initial.json",
+            "sha256": "8c9025a4456834eac1f8ab5903d47ef7ea717fa1daa434ff8ac9d21c93527663"
+          }
+        ],
+        "selection": "Amplitude features passing unchanged gates in both inventories; final intervals from the expanded support inventory. All feature failures and folds remain in the studies.",
+        "training": "Whole-gloss leave-out; wrong-user negatives restricted to the held-out gloss.",
+        "query_ids_never_loaded": [
+          "signer0_sample434",
+          "signer2_sample468",
+          "signer3_sample173",
+          "signer3_sample207",
+          "signer3_sample254",
+          "signer3_sample399",
+          "signer3_sample486",
+          "signer5_sample153",
+          "signer5_sample236",
+          "signer5_sample360",
+          "signer5_sample43",
+          "signer5_sample7"
+        ],
+        "missing_support": [
+          "signer0_sample515"
+        ],
+        "comparison_records": [
+          {
+            "sample_id": "signer0_sample100",
+            "user_id": "signer0",
+            "action": "family",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample100/attempt01/hand/robot_hands.npz",
+            "source_sha256": "fd301a3ab653c5038438f32645f2f84e7709d6e33e417b56e2758e0adf51f32c"
+          },
+          {
+            "sample_id": "signer0_sample109",
+            "user_id": "signer0",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample109/attempt01/hand/robot_hands.npz",
+            "source_sha256": "f9a65d774189f61297e61bfc12cfd53cdb03a6f8ac9ff51be073d2c1f33ca23d"
+          },
+          {
+            "sample_id": "signer0_sample130",
+            "user_id": "signer0",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample130/attempt01/hand/robot_hands.npz",
+            "source_sha256": "ea7faae427ae37f6fe884ff4eed190a417c7a25f43ebf32dc031199446b1e270"
+          },
+          {
+            "sample_id": "signer0_sample16",
+            "user_id": "signer0",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample16/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6c9f1f2507798852a5d8d56687908e314fa36978cca3ec73981d2b5a4ac45cdb"
+          },
+          {
+            "sample_id": "signer0_sample193",
+            "user_id": "signer0",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample193/attempt01/hand/robot_hands.npz",
+            "source_sha256": "ec7a324c7ad210b9ca2794683f0668fd212963b6f0f6dfe2838a6cd6d6f0409d"
+          },
+          {
+            "sample_id": "signer0_sample209",
+            "user_id": "signer0",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample209/attempt01/hand/robot_hands.npz",
+            "source_sha256": "e074f427c7fa3bf8dd57f2934bd3f6b374be9a08248d8d864155d126de49c104"
+          },
+          {
+            "sample_id": "signer0_sample25",
+            "user_id": "signer0",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample25/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "9ce46673138cac5e0f92e386b416fecbfdd8dbf228f25c12810786209d4fc130"
+          },
+          {
+            "sample_id": "signer0_sample29",
+            "user_id": "signer0",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample29/attempt01/hand/robot_hands.npz",
+            "source_sha256": "381683f94d4cc96f9d1636010e5bc8176475e9dde46c1b6f13cf8e83c1cc108a"
+          },
+          {
+            "sample_id": "signer0_sample30",
+            "user_id": "signer0",
+            "action": "family",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample30/attempt01/hand/robot_hands.npz",
+            "source_sha256": "51ced8b79d9c264eb132701c1fb197f05b04a8e02d17bab09ba4b4b49b3e093e"
+          },
+          {
+            "sample_id": "signer0_sample341",
+            "user_id": "signer0",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample341/attempt01/hand/robot_hands.npz",
+            "source_sha256": "40d42b2d3fe070da7de313b641c30fe395dfc1578f4c3cf8d835546622f73083"
+          },
+          {
+            "sample_id": "signer0_sample431",
+            "user_id": "signer0",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample431/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "676cc6ae06541029d1230e14ed156983f9a83f641c65848c903bbe311dc5fc75"
+          },
+          {
+            "sample_id": "signer0_sample46",
+            "user_id": "signer0",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample46/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "382f19e7728474c1835ad3d52abf5ee0afd27d449ade2870d26f8032b6bad7c2"
+          },
+          {
+            "sample_id": "signer0_sample465",
+            "user_id": "signer0",
+            "action": "brother",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample465/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "00bbd70b2c397f87a88a88a81e589a97dfe3fe9905716fc36b237a70f361b8b5"
+          },
+          {
+            "sample_id": "signer0_sample472",
+            "user_id": "signer0",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample472/attempt01/hand/robot_hands.npz",
+            "source_sha256": "db136dc9ee089df44815ba98b48e4d53faebc7dc2b63453b8200c1f53b65fc6d"
+          },
+          {
+            "sample_id": "signer0_sample699",
+            "user_id": "signer0",
+            "action": "brother",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample699/attempt01/hand/robot_hands.npz",
+            "source_sha256": "4aa42a48280bdb51e61c568b863d403217bfb6682e8781da8d57b18e2880f6f8"
+          },
+          {
+            "sample_id": "signer0_sample812",
+            "user_id": "signer0",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer0_sample812/attempt01/hand/robot_hands.npz",
+            "source_sha256": "4e6ca67e9236a8137f9fd6811e450a68a2f02d203e6581b10e782da1aaa1e33f"
+          },
+          {
+            "sample_id": "signer0_sample83",
+            "user_id": "signer0",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer0_sample83/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "59a499e67759c62e163ef84d0f3bae2b2b714aab1f5028bdf81dfe014ee9b719"
+          },
+          {
+            "sample_id": "signer2_sample113",
+            "user_id": "signer2",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample113/attempt01/hand/robot_hands.npz",
+            "source_sha256": "fdecb394a9a6ca690d9febb5c9f5e3287091696f1169781c9b0ea47dae99d96e"
+          },
+          {
+            "sample_id": "signer2_sample116",
+            "user_id": "signer2",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer2_sample116/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "b6ed70e983bf0ea8117a626e71de0888ae7fe6c33f39e355d97aa59a87e542f8"
+          },
+          {
+            "sample_id": "signer2_sample12",
+            "user_id": "signer2",
+            "action": "family",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample12/attempt01/hand/robot_hands.npz",
+            "source_sha256": "58947bea4597a96ce8e81a1e467ee09c50389bdaca7ecc1c4d51369f4c37be21"
+          },
+          {
+            "sample_id": "signer2_sample131",
+            "user_id": "signer2",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer2_sample131/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "2e5ca611027f8c0589141ad4bac226fe3198f07bc1ce8673476794f4273413c8"
+          },
+          {
+            "sample_id": "signer2_sample136",
+            "user_id": "signer2",
+            "action": "family",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample136/attempt01/hand/robot_hands.npz",
+            "source_sha256": "9f536479b33f4cd2bac917af9c182c1e47dba50761b38426732eb54384ae3a20"
+          },
+          {
+            "sample_id": "signer2_sample142",
+            "user_id": "signer2",
+            "action": "heavy",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample142/attempt01/hand/robot_hands.npz",
+            "source_sha256": "5fe59f4658b7543d470a8e477a0d526d67d69c1c96469f787627edc2c42b46a1"
+          },
+          {
+            "sample_id": "signer2_sample186",
+            "user_id": "signer2",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample186/attempt01/hand/robot_hands.npz",
+            "source_sha256": "c8e346a5e173feee2140ba1d836bb5f7388ea4cb219b76d27495c2cca33f1c5a"
+          },
+          {
+            "sample_id": "signer2_sample21",
+            "user_id": "signer2",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer2_sample21/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "8ce35b95d21934bc16ea95b06dbb8f353bfdbff9f2554ffb1e4c4ba5509f3eb2"
+          },
+          {
+            "sample_id": "signer2_sample242",
+            "user_id": "signer2",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample242/attempt01/hand/robot_hands.npz",
+            "source_sha256": "82cadccccba72a5dfa364f312f84e13a8182853a33ed00141b13770fda4a099a"
+          },
+          {
+            "sample_id": "signer2_sample387",
+            "user_id": "signer2",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample387/attempt01/hand/robot_hands.npz",
+            "source_sha256": "677042586a89b552a5d31fd990c96ceaeea90b4d1eadd58951aa097dd3eb8f65"
+          },
+          {
+            "sample_id": "signer2_sample469",
+            "user_id": "signer2",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample469/attempt01/hand/robot_hands.npz",
+            "source_sha256": "9fe1350c6812311dddfc69d5cd2cabefa7c0e85370888be500e48b8d7be641e3"
+          },
+          {
+            "sample_id": "signer2_sample494",
+            "user_id": "signer2",
+            "action": "heavy",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample494/attempt01/hand/robot_hands.npz",
+            "source_sha256": "1e29bd598a9ff23dd32d63b7e539f84b804a16b839c14d94f25e96228ebbfcf7"
+          },
+          {
+            "sample_id": "signer2_sample53",
+            "user_id": "signer2",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample53/attempt01/hand/robot_hands.npz",
+            "source_sha256": "bfc2c6554adf7fe48b823433b2465b74a32fedf06fe7020960795472db1a1d07"
+          },
+          {
+            "sample_id": "signer2_sample550",
+            "user_id": "signer2",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing_first/autsl/signer2_sample550/retarget_clip_run01/robot_hands.npz",
+            "source_sha256": "9a903decefeba9da4bf51d80d345973ebd03b4f68eea0dc2a12a0990b667c8c9"
+          },
+          {
+            "sample_id": "signer2_sample561",
+            "user_id": "signer2",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample561/attempt01/hand/robot_hands.npz",
+            "source_sha256": "241485a89193a0d7f276b6afb43e348dba945bcbc0158b0f3a4fb5ff1eac90a8"
+          },
+          {
+            "sample_id": "signer2_sample750",
+            "user_id": "signer2",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample750/attempt01/hand/robot_hands.npz",
+            "source_sha256": "9a9d6283eeb3992c5b7ca74586750047e2a0c791c0ac322e4523b997f03eed2f"
+          },
+          {
+            "sample_id": "signer2_sample757",
+            "user_id": "signer2",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample757/attempt01/hand/robot_hands.npz",
+            "source_sha256": "60c773644960decbda67470d6cb25a40434accf6bf9d73b2ba920a53c05dfadd"
+          },
+          {
+            "sample_id": "signer2_sample80",
+            "user_id": "signer2",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer2_sample80/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6f72e75cc9db004c3927e334f32df0b054b6be33a406b4efa75cdc980b2ffde2"
+          },
+          {
+            "sample_id": "signer3_sample128",
+            "user_id": "signer3",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample128/attempt01/hand/robot_hands.npz",
+            "source_sha256": "4812717f8e5f44ab8fc32081312bf6b3e83e91163fbbfaad592a22829a10bf3b"
+          },
+          {
+            "sample_id": "signer3_sample131",
+            "user_id": "signer3",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample131/attempt01/hand/robot_hands.npz",
+            "source_sha256": "db5672770e846aa3aebbeda946cea000c7dd03e97ba723815a2448ed0744db3b"
+          },
+          {
+            "sample_id": "signer3_sample159",
+            "user_id": "signer3",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample159/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6ac0fc6b262d14bef121d333283e40a3ba0c58ff4f25647330fe4d0c61363011"
+          },
+          {
+            "sample_id": "signer3_sample213",
+            "user_id": "signer3",
+            "action": "heavy",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample213/attempt01/hand/robot_hands.npz",
+            "source_sha256": "9fd3ad63eef3c994adfcc2d36110086cddf435a0c2e1a0e3042dc419edaa1861"
+          },
+          {
+            "sample_id": "signer3_sample23",
+            "user_id": "signer3",
+            "action": "brother",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample23/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6be1d490424e07339b9879abd378f48edfa8d0d31735210c228f0eebbafa48f3"
+          },
+          {
+            "sample_id": "signer3_sample24",
+            "user_id": "signer3",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample24/attempt01/hand/robot_hands.npz",
+            "source_sha256": "2a9e77d8dc38f132c08a38c207a70390a1c8eb9c05e8159abaf7cea362dea1f2"
+          },
+          {
+            "sample_id": "signer3_sample346",
+            "user_id": "signer3",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample346/attempt01/hand/robot_hands.npz",
+            "source_sha256": "d7613b4eeb3015d23d45ac48a851a3dd0731564e6efb0133803f4c6908c1787a"
+          },
+          {
+            "sample_id": "signer3_sample358",
+            "user_id": "signer3",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample358/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6002794339597b1a2ce3453981df01d5b1f703c7d89ca857ca6ed6f575315a95"
+          },
+          {
+            "sample_id": "signer3_sample376",
+            "user_id": "signer3",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample376/attempt01/hand/robot_hands.npz",
+            "source_sha256": "41de598e21745323ba1896c62097fb19e722f91b70e6b13ed4684ccc82e23016"
+          },
+          {
+            "sample_id": "signer3_sample398",
+            "user_id": "signer3",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample398/attempt01/hand/robot_hands.npz",
+            "source_sha256": "111c3e01690d917173f55e5a3f7b3e2d4c1f5f67e5b55bb1a78e541d1ee193e9"
+          },
+          {
+            "sample_id": "signer3_sample68",
+            "user_id": "signer3",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample68/attempt01/hand/robot_hands.npz",
+            "source_sha256": "e6e721a66f051789c25fa8515fa0a05e78fb18ecb36fdec0dc6f50fa94182c67"
+          },
+          {
+            "sample_id": "signer3_sample80",
+            "user_id": "signer3",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample80/attempt01/hand/robot_hands.npz",
+            "source_sha256": "a75a31ef25cc10766dca55e9ed9ffdae9db95a93b034e32d7d4c0b516b7206d7"
+          },
+          {
+            "sample_id": "signer3_sample82",
+            "user_id": "signer3",
+            "action": "heavy",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample82/attempt01/hand/robot_hands.npz",
+            "source_sha256": "709650ff349939cd2f061f0da3c1176417431f3fd7b8dafc40e8de5a36c5b7f3"
+          },
+          {
+            "sample_id": "signer3_sample83",
+            "user_id": "signer3",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample83/attempt01/hand/robot_hands.npz",
+            "source_sha256": "e3ee2424d7e1012870f35594331fa3f62350d31f5446e188225c0ec1ededff02"
+          },
+          {
+            "sample_id": "signer3_sample9",
+            "user_id": "signer3",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer3_sample9/attempt01/hand/robot_hands.npz",
+            "source_sha256": "add9c6ae918749eb92c1b348ef3a4023306d7ba821e43f9da7c9f29c26be0ac7"
+          },
+          {
+            "sample_id": "signer5_sample109",
+            "user_id": "signer5",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample109/attempt01/hand/robot_hands.npz",
+            "source_sha256": "b4bba65b82e968b73aa23468e5d30f9d96d27bce120b81cd605e3cff84453e35"
+          },
+          {
+            "sample_id": "signer5_sample111",
+            "user_id": "signer5",
+            "action": "heavy",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample111/attempt01/hand/robot_hands.npz",
+            "source_sha256": "882a9f3decf70ffab62ee91c4fc1289ddda6634f7defc1719439d957b562f48c"
+          },
+          {
+            "sample_id": "signer5_sample149",
+            "user_id": "signer5",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample149/attempt01/hand/robot_hands.npz",
+            "source_sha256": "dec254187d03533b3af16569ba7a5c2a2fbf82ed8a958bbdc741629f7b33dfec"
+          },
+          {
+            "sample_id": "signer5_sample169",
+            "user_id": "signer5",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample169/attempt01/hand/robot_hands.npz",
+            "source_sha256": "0f604f34065f293cadead61f51b34eb80f9c7141e095eca1ef236bbcf0c947e9"
+          },
+          {
+            "sample_id": "signer5_sample189",
+            "user_id": "signer5",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample189/attempt01/hand/robot_hands.npz",
+            "source_sha256": "23445b7a4d7ae45db9b1d118fb94ee03b2b23c229f54c1fb2e8697782c013e7c"
+          },
+          {
+            "sample_id": "signer5_sample2",
+            "user_id": "signer5",
+            "action": "hurry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample2/attempt01/hand/robot_hands.npz",
+            "source_sha256": "e8629284835bd9c787d989fec26ef3541f3c1308afc1b229d12a92123a404844"
+          },
+          {
+            "sample_id": "signer5_sample20",
+            "user_id": "signer5",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample20/attempt01/hand/robot_hands.npz",
+            "source_sha256": "5afa046cf8181e3eacd912429beacb2a0d844ccc050cc15b9eb90670a853b064"
+          },
+          {
+            "sample_id": "signer5_sample213",
+            "user_id": "signer5",
+            "action": "hungry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample213/attempt01/hand/robot_hands.npz",
+            "source_sha256": "6e6d8b1f89c06a1eeb6ee4b5394da18f20be49a2cb0fbdcfa7c98fe541a23dd6"
+          },
+          {
+            "sample_id": "signer5_sample226",
+            "user_id": "signer5",
+            "action": "brother",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample226/attempt01/hand/robot_hands.npz",
+            "source_sha256": "8965f20befe503f5149dad885b19772301141cd8ebfdff80d649b474525cb569"
+          },
+          {
+            "sample_id": "signer5_sample232",
+            "user_id": "signer5",
+            "action": "enjoy_your_meal",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample232/attempt01/hand/robot_hands.npz",
+            "source_sha256": "265b0bb8bab973a5e2118d0e31062fb52d6f9a51254fff6fad6c78650fee25a0"
+          },
+          {
+            "sample_id": "signer5_sample38",
+            "user_id": "signer5",
+            "action": "wise",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample38/attempt01/hand/robot_hands.npz",
+            "source_sha256": "c4c469b6b7639814688e068b52654ef6142ebb3caf9328cb7e64d248f63fe7bc"
+          },
+          {
+            "sample_id": "signer5_sample383",
+            "user_id": "signer5",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample383/attempt01/hand/robot_hands.npz",
+            "source_sha256": "17092a866ecb0bc6af2f204548a1b7dec7255ac3c8d1a602334558d78de23513"
+          },
+          {
+            "sample_id": "signer5_sample426",
+            "user_id": "signer5",
+            "action": "tree",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample426/attempt01/hand/robot_hands.npz",
+            "source_sha256": "9093caacf8181db99224a37e1df448e22bf423a12592d96a7a7df2e9a0a8fd93"
+          },
+          {
+            "sample_id": "signer5_sample444",
+            "user_id": "signer5",
+            "action": "sister",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample444/attempt01/hand/robot_hands.npz",
+            "source_sha256": "647735d26c42348939a7213ff98d554b6648b2a635442ad91f532cabe9afdf05"
+          },
+          {
+            "sample_id": "signer5_sample51",
+            "user_id": "signer5",
+            "action": "cry",
+            "source_path": "/home/haichao/code/persona_pilot_staging/data/v2d/signing100/autsl/signer5_sample51/attempt01/hand/robot_hands.npz",
+            "source_sha256": "47605ecdeadbabf2c5d6c30474b33fbfeaa8e3539e951753e2f34294d7ead38d"
+          }
+        ],
+        "source_extractor": {
+          "path": "scripts/v2d_source_motion_features.py",
+          "sha256": "fb664dfdb2edb39e507176ff42f600dbf97e329373a05d5896db4294727d05ca"
+        },
+        "original_validity_gates": {
+          "path": "scripts/v2d_persona_validity.py",
+          "sha256": "ef6dae57f7c20a59dfd843120065720801925f6ecc51e1c20310cb98539b995b"
+        }
+      },
+      "measurement_window": {
+        "source": "entire released recording",
+        "robot": "all measured frames after the contiguous leading initial_settle phase",
+        "initialization_exclusion": "Only leading phase=initial_settle frames; no ready-state, action, contact or result-dependent trimming.",
+        "includes": "All subsequent approach, sign, hold and finish motion, including failed actions.",
+        "minimum_post_initialization_frames": 4,
+        "resample_hz": 15.0,
+        "smooth_frames": 3,
+        "frame": "Shoulder midpoint; x toward left shoulder, z pelvis-to-shoulder orthogonal to x; frontal x,z only.",
+        "scale": "Median measured shoulder width over retained frames; no neutral normalization or fitted morphology gain.",
+        "active_wrist": "Larger frontal path, right on an exact tie; no handedness claim."
+      },
+      "morphology_limits": [
+        "Source wrists are monocular MHR predictions; robot wrists are measured G1 joint origins, not anatomical equivalence.",
+        "Only frontal-plane shoulder-width normalization is used; no neutral trace, morphology gain, offset or trajectory adjustment.",
+        "Robot approach and finish motion remain included; source clips are whole recordings with different boundaries.",
+        "Fixed pelvis, G1 proportions, mounted hands and mirrored control can constrain achievable amplitudes.",
+        "Source processing-cohort sensitivity and limited wrong-user population limit generalization."
+      ],
+      "original_persona": {
+        "status": "PENDING_SOURCE_PERSONA_ADAPTER",
+        "replaced": false,
+        "evidence": [
+          {
+            "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_214/criteria.json",
+            "sha256": "6e47312e66d3e5c20642839e7d71221db498ab108a1e9799c5a186c04e50e79d",
+            "status": "FROZEN",
+            "binding": {
+              "query_id": "signer0_sample434",
+              "source_dataset": "autsl",
+              "source_record_sha256": "57b43885a116eb1ed951ded450b3c6f86c3d0aff4757eb07d56c62829535ec49",
+              "source_subject_id": "signer0",
+              "user_id": "signer0"
+            },
+            "constraint_count": 1
+          }
+        ]
+      },
+      "native_qualification": {
+        "status": "PENDING",
+        "primary_score_enabled": false,
+        "requires": [
+          "Measured native positive with unchanged task PASS and amplitude PASS.",
+          "Measured native no-action rejected (FAIL or insufficient post-initialization measurements).",
+          "Measured native wrong-style with unchanged task PASS and amplitude FAIL.",
+          "Hash-bound source provenance and control evidence frozen before model evaluation."
+        ],
+        "controls_are_auxiliary": true,
+        "threshold_tuning_after_outputs": false
+      }
+    }
+  }
+}

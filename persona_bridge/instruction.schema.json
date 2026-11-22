@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PersonaRobotBench personalized instruction v1",
+  "type": "object",
+  "required": ["schema_version", "status", "task", "raw_instruction", "personalized_instruction", "resolved_preferences", "constraints", "evidence", "clarification_questions", "evaluation_binding", "provenance"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["ready", "needs_clarification"]},
+    "task": {
+      "type": "object", "required": ["id", "folder"],
+      "properties": {"id": {"type": "integer", "minimum": 1}, "folder": {"type": "string", "minLength": 1}}
+    },
+    "raw_instruction": {"type": "string", "minLength": 1},
+    "personalized_instruction": {"type": ["string", "null"]},
+    "resolved_preferences": {"type": "object"},
+    "constraints": {"type": "array", "items": {"type": "object", "required": ["key", "value", "evidence_ids"]}},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["id", "kind"]}},
+    "clarification_questions": {"type": "array", "items": {"type": "string"}},
+    "evaluation_binding": {
+      "type": "object", "required": ["task_id", "case_id", "compatibility"],
+      "properties": {
+        "task_id": {"type": "integer", "minimum": 1},
+        "case_id": {"type": ["string", "null"]},
+        "compatibility": {"enum": ["matched_legacy_case", "unbound"]}
+      }
+    },
+    "provenance": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "ready"}}},
+     "then": {"properties": {"personalized_instruction": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"status": {"const": "needs_clarification"}}},
+     "then": {"properties": {"personalized_instruction": {"type": "null"}, "clarification_questions": {"minItems": 1}}}}
+  ]
+}

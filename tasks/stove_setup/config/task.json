@@ -1,0 +1,167 @@
+{
+  "task_id": 93,
+  "title": "Personalized Stove Setup",
+  "task_type": "stove_setup",
+  "scene_name": "stove_setup",
+  "instruction": "Put the pots on the stove.",
+  "coordinate_convention": "meters; Z up; the robot starts facing +Y toward the counter; left=-X and right=+X; front burners at y = -0.19 (0.12 m from the counter's front edge), back burners at y = 0.04 (0.35 m); the saucepan's handle points along its local +X",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0.0,
+      -0.78,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.3,
+      -2.0,
+      2.0
+    ],
+    "target": [
+      0.0,
+      0.0,
+      0.9
+    ],
+    "focal_length_mm": 24
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.0,
+      0.0
+    ],
+    "height_m": 3.0
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses; burner positions are given as regions",
+  "objects": {
+    "stock_pot": {
+      "prim_path": "/World/Objects/StockPot",
+      "initial_position": [
+        0.58,
+        -0.02,
+        0.98
+      ],
+      "size": [
+        0.3,
+        0.226,
+        0.16
+      ],
+      "mass": 1.2,
+      "movable": true,
+      "kind": "stock_pot",
+      "shape": "stock_pot",
+      "usage": "two side handles; empty"
+    },
+    "saucepan": {
+      "prim_path": "/World/Objects/Saucepan",
+      "initial_position": [
+        -0.55,
+        -0.05,
+        0.945
+      ],
+      "initial_orientation_wxyz": [
+        0.0,
+        0,
+        0,
+        1.0
+      ],
+      "size": [
+        0.166,
+        0.166,
+        0.09
+      ],
+      "mass": 0.8,
+      "movable": true,
+      "kind": "saucepan",
+      "shape": "saucepan",
+      "usage": "one long handle along its local +X; empty; grasped by the pan body (the evaluation box covers the body, the handle has its own collider)"
+    }
+  },
+  "regions": {
+    "burner_front_left": {
+      "min_xyz": [
+        -0.22,
+        -0.23,
+        0.9
+      ],
+      "max_xyz": [
+        -0.14,
+        -0.15,
+        1.1
+      ],
+      "center_xy": [
+        -0.18,
+        -0.19
+      ]
+    },
+    "burner_front_right": {
+      "min_xyz": [
+        0.14,
+        -0.23,
+        0.9
+      ],
+      "max_xyz": [
+        0.22,
+        -0.15,
+        1.1
+      ],
+      "center_xy": [
+        0.18,
+        -0.19
+      ]
+    },
+    "burner_back_left": {
+      "min_xyz": [
+        -0.22,
+        0.0,
+        0.9
+      ],
+      "max_xyz": [
+        -0.14,
+        0.08,
+        1.1
+      ],
+      "center_xy": [
+        -0.18,
+        0.04
+      ]
+    },
+    "burner_back_right": {
+      "min_xyz": [
+        0.14,
+        0.0,
+        0.9
+      ],
+      "max_xyz": [
+        0.22,
+        0.08,
+        1.1
+      ],
+      "center_xy": [
+        0.18,
+        0.04
+      ]
+    },
+    "cooktop": {
+      "min_xy": [
+        -0.34,
+        -0.29
+      ],
+      "max_xy": [
+        0.34,
+        0.2
+      ],
+      "surface_z": 0.905,
+      "height": 0.4
+    }
+  }
+}

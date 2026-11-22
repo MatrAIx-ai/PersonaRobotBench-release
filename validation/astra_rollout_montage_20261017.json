@@ -1,0 +1,1136 @@
+{
+  "scope": "Published 4x4 presentation of the sixteen existing Astra release-task recordings. Video editing and encoded-media checks only.",
+  "assets": {
+    "video": "docs/assets/astra_rollout_montage/astra_rollouts_16.mp4",
+    "poster": "docs/assets/astra_rollout_montage/poster.jpg",
+    "manifest": "docs/assets/astra_rollout_montage/manifest.json",
+    "builder": "scripts/build_astra_rollout_montage.py"
+  },
+  "independent_qa": {
+    "schema": "persona_robot_bench.montage-independent-qa/1",
+    "status": "passed",
+    "method": "Independent encoded-video and original-source decoding; this script imports no montage-builder code. All 954 output frames decoded twice (FFmpeg null sink and sequential OpenCV); all 16 original source movies sequentially decoded to EOF; exact rational nearest-source-frame sampling independently recomputed for body 0/431/863. Source crops resize with OpenCV INTER_AREA to compare against each actual encoded tile. Lossy H264 residual is expected.",
+    "output_video_sha256": "4c5283ff62dc58ca1b62a50de87229acc2524d7047336057c989c795d06b2625",
+    "manifest_sha256": "6fd1e5ea3be1412fa1e478e7b72986b5d9fd3774e68a534be3607c69e87d16d3",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 3840,
+          "height": 2160,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "duration": "39.750000",
+          "nb_frames": "954"
+        }
+      ],
+      "format": {
+        "duration": "39.750000",
+        "size": "6869240",
+        "bit_rate": "1382488"
+      }
+    },
+    "ffmpeg_full_decode": {
+      "returncode": 0,
+      "stderr": "",
+      "decoded_with_error_log": false,
+      "stderr_empty": true
+    },
+    "opencv_output_frames_decoded": 954,
+    "output_sample_frames": [
+      0,
+      30,
+      461,
+      893,
+      953
+    ],
+    "sample_count": 48,
+    "min_sample_psnr_db": 39.1246810448162,
+    "max_sample_mean_absolute_rgb_error_8bit": 1.902589864280136,
+    "task51_historical110_AB_mapping_verified": true,
+    "faststart_atoms": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "bytes": 32
+      },
+      {
+        "type": "moov",
+        "offset": 32,
+        "bytes": 12350
+      },
+      {
+        "type": "free",
+        "offset": 12382,
+        "bytes": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 12390,
+        "bytes": 6856850
+      }
+    ],
+    "slots": [
+      {
+        "slot": 1,
+        "current_task_id": 18,
+        "recorded_task_id": 18,
+        "persona": "A",
+        "source_path": "docs/assets/astra_task_demos/beverage_selection/task18_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1454,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.7298027875692144,
+            "psnr_db": 39.861531551058874
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 726,
+            "mean_absolute_rgb_error_8bit": 1.8578466344428732,
+            "psnr_db": 39.391546947483576
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1453,
+            "mean_absolute_rgb_error_8bit": 1.8180017026545934,
+            "psnr_db": 39.56039431904567
+          }
+        ],
+        "body_low_resolution_unique_frames": 863,
+        "body_transitions_above_0_05_mean8bit": 476,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task018_A.jpg"
+      },
+      {
+        "slot": 2,
+        "current_task_id": 18,
+        "recorded_task_id": 18,
+        "persona": "B",
+        "source_path": "docs/assets/astra_task_demos/beverage_selection/task18_B_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1392,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.7409080355446735,
+            "psnr_db": 39.8514531696438
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 695,
+            "mean_absolute_rgb_error_8bit": 1.902589864280136,
+            "psnr_db": 39.1246810448162
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1391,
+            "mean_absolute_rgb_error_8bit": 1.8172235472908795,
+            "psnr_db": 39.41630011325648
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 505,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task018_B.jpg"
+      },
+      {
+        "slot": 3,
+        "current_task_id": 32,
+        "recorded_task_id": 32,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task32_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 301,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6053134080531342,
+            "psnr_db": 41.15850514978721
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 150,
+            "mean_absolute_rgb_error_8bit": 1.579497787252605,
+            "psnr_db": 41.41572763334334
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 300,
+            "mean_absolute_rgb_error_8bit": 1.5533838501101096,
+            "psnr_db": 41.554686248548656
+          }
+        ],
+        "body_low_resolution_unique_frames": 860,
+        "body_transitions_above_0_05_mean8bit": 16,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task032_A.jpg"
+      },
+      {
+        "slot": 4,
+        "current_task_id": 42,
+        "recorded_task_id": 42,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task42_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1626,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6142727483800157,
+            "psnr_db": 41.01533587963668
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 812,
+            "mean_absolute_rgb_error_8bit": 1.5985872188333299,
+            "psnr_db": 40.85196337522276
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1625,
+            "mean_absolute_rgb_error_8bit": 1.6103693071884388,
+            "psnr_db": 40.91498349088616
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 519,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task042_A.jpg"
+      },
+      {
+        "slot": 5,
+        "current_task_id": 49,
+        "recorded_task_id": 49,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task49_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 2014,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.5857596161287826,
+            "psnr_db": 41.35582524496466
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 1005,
+            "mean_absolute_rgb_error_8bit": 1.6661727561193547,
+            "psnr_db": 40.70979411166728
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 2013,
+            "mean_absolute_rgb_error_8bit": 1.582752531115661,
+            "psnr_db": 41.157495327404625
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 566,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task049_A.jpg"
+      },
+      {
+        "slot": 6,
+        "current_task_id": 51,
+        "recorded_task_id": 110,
+        "persona": "A",
+        "source_path": "docs/assets/astra_task_demos/stamp_press_operation/task110_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 270,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6186306998473239,
+            "psnr_db": 41.01908596190209
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 134,
+            "mean_absolute_rgb_error_8bit": 1.551731853008844,
+            "psnr_db": 41.29638823215536
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 269,
+            "mean_absolute_rgb_error_8bit": 1.6390372262208808,
+            "psnr_db": 40.949370369676
+          }
+        ],
+        "body_low_resolution_unique_frames": 829,
+        "body_transitions_above_0_05_mean8bit": 10,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task051_A.jpg"
+      },
+      {
+        "slot": 7,
+        "current_task_id": 51,
+        "recorded_task_id": 110,
+        "persona": "B",
+        "source_path": "docs/assets/astra_task_demos/stamp_press_operation/task110_B_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 270,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6311656148201308,
+            "psnr_db": 40.95574621868651
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 134,
+            "mean_absolute_rgb_error_8bit": 1.6075620378383322,
+            "psnr_db": 41.196924676622864
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 269,
+            "mean_absolute_rgb_error_8bit": 1.6245590335676243,
+            "psnr_db": 40.98938920741617
+          }
+        ],
+        "body_low_resolution_unique_frames": 830,
+        "body_transitions_above_0_05_mean8bit": 21,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task051_B.jpg"
+      },
+      {
+        "slot": 8,
+        "current_task_id": 53,
+        "recorded_task_id": 53,
+        "persona": "B",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task53_B_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 2320,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.5862985555579008,
+            "psnr_db": 41.33849383687463
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 1158,
+            "mean_absolute_rgb_error_8bit": 1.6100920981348192,
+            "psnr_db": 41.12253719156038
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 2319,
+            "mean_absolute_rgb_error_8bit": 1.6025736820257368,
+            "psnr_db": 41.219907848787415
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 635,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task053_B.jpg"
+      },
+      {
+        "slot": 9,
+        "current_task_id": 66,
+        "recorded_task_id": 66,
+        "persona": "B",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task66_B_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1164,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6273212740359246,
+            "psnr_db": 40.85318253221296
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 581,
+            "mean_absolute_rgb_error_8bit": 1.623427682912243,
+            "psnr_db": 40.86997327553648
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1163,
+            "mean_absolute_rgb_error_8bit": 1.6647318319015556,
+            "psnr_db": 40.72977363289711
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 294,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task066_B.jpg"
+      },
+      {
+        "slot": 10,
+        "current_task_id": 67,
+        "recorded_task_id": 67,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task67_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 846,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.631600424960072,
+            "psnr_db": 40.9728284843468
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 422,
+            "mean_absolute_rgb_error_8bit": 1.6468356656886955,
+            "psnr_db": 40.52636743441007
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 845,
+            "mean_absolute_rgb_error_8bit": 1.664077505962809,
+            "psnr_db": 40.788537233161684
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 185,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task067_A.jpg"
+      },
+      {
+        "slot": 11,
+        "current_task_id": 68,
+        "recorded_task_id": 68,
+        "persona": "A",
+        "source_path": "docs/assets/astra_task_demos/lifted_transfer/task68_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1002,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6096080376554025,
+            "psnr_db": 41.00504544551791
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 500,
+            "mean_absolute_rgb_error_8bit": 1.6339855485432453,
+            "psnr_db": 40.60617928854464
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1001,
+            "mean_absolute_rgb_error_8bit": 1.600977971026729,
+            "psnr_db": 40.93944022477568
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 280,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task068_A.jpg"
+      },
+      {
+        "slot": 12,
+        "current_task_id": 68,
+        "recorded_task_id": 68,
+        "persona": "B",
+        "source_path": "docs/assets/astra_task_demos/lifted_transfer/task68_B_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 919,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6092281064651623,
+            "psnr_db": 40.99092029693498
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 458,
+            "mean_absolute_rgb_error_8bit": 1.6438173234551223,
+            "psnr_db": 40.66024924446367
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 918,
+            "mean_absolute_rgb_error_8bit": 1.5878182803188607,
+            "psnr_db": 41.139759312481736
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 246,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task068_B.jpg"
+      },
+      {
+        "slot": 13,
+        "current_task_id": 69,
+        "recorded_task_id": 69,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch2_demos/videos/task69_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 1230,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6245702907880757,
+            "psnr_db": 41.011732580544844
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 614,
+            "mean_absolute_rgb_error_8bit": 1.6404049785057446,
+            "psnr_db": 40.76729582760623
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 1229,
+            "mean_absolute_rgb_error_8bit": 1.6332524220613378,
+            "psnr_db": 40.97170457915168
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 292,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task069_A.jpg"
+      },
+      {
+        "slot": 14,
+        "current_task_id": 95,
+        "recorded_task_id": 95,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task95_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 628,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6155645144268316,
+            "psnr_db": 41.18246237995806
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 313,
+            "mean_absolute_rgb_error_8bit": 1.659926405921298,
+            "psnr_db": 40.98816661223579
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 627,
+            "mean_absolute_rgb_error_8bit": 1.591011109469433,
+            "psnr_db": 41.31604924524758
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 262,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task095_A.jpg"
+      },
+      {
+        "slot": 15,
+        "current_task_id": 96,
+        "recorded_task_id": 96,
+        "persona": "C",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task96_C_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 740,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6557781201848998,
+            "psnr_db": 40.314187095958985
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 369,
+            "mean_absolute_rgb_error_8bit": 1.7131252154702352,
+            "psnr_db": 40.01120501994073
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 739,
+            "mean_absolute_rgb_error_8bit": 1.6553010954682652,
+            "psnr_db": 40.36552010667903
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 371,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task096_C.jpg"
+      },
+      {
+        "slot": 16,
+        "current_task_id": 100,
+        "recorded_task_id": 100,
+        "persona": "A",
+        "source_path": "docs/assets/astra_batch3_demos/videos/task100_A_full.mp4",
+        "source_sha256_verified": true,
+        "source_frames_decoded": 608,
+        "comparison_samples": [
+          {
+            "body_frame": 0,
+            "output_frame": 30,
+            "source_frame": 0,
+            "mean_absolute_rgb_error_8bit": 1.6123055491061062,
+            "psnr_db": 41.21072481905926
+          },
+          {
+            "body_frame": 431,
+            "output_frame": 461,
+            "source_frame": 303,
+            "mean_absolute_rgb_error_8bit": 1.687097114633683,
+            "psnr_db": 40.6426922186736
+          },
+          {
+            "body_frame": 863,
+            "output_frame": 893,
+            "source_frame": 607,
+            "mean_absolute_rgb_error_8bit": 1.631922662895498,
+            "psnr_db": 40.93868071709596
+          }
+        ],
+        "body_low_resolution_unique_frames": 864,
+        "body_transitions_above_0_05_mean8bit": 286,
+        "comparison_sheet": "outputs/astra_rollout_montage/compare_task100_A.jpg"
+      }
+    ],
+    "wall_seconds": 62.794053431000066,
+    "visual_review": {
+      "status": "passed",
+      "reviewed_images": [
+        "docs/assets/astra_rollout_montage/poster.jpg",
+        "outputs/astra_rollout_montage/decoded_frame_0461.jpg",
+        "outputs/astra_rollout_montage/decoded_frame_0893.jpg",
+        "outputs/astra_rollout_montage/compare_task051_B.jpg"
+      ],
+      "findings": "16 cards remain visible with readable task/persona/speed labels and no header/play-button collision. Sampled encoded middle/end frames show correct scene identities and source-matched poses; Task 51 Persona B side-by-side start/middle/end images match its historical Task 110 source. Numerical tile comparison covers every card at all three sampled body times."
+    },
+    "reviewer_script_sha256": "6ea99bdde9e582f4f93e2255d39d44e98b42c9d9071705069b35adabe61e8bb6",
+    "static_labels_30_vs893": {
+      "status": "passed",
+      "decoded_lossless_frames": [
+        30,
+        893
+      ],
+      "regions": [
+        {
+          "region": "header",
+          "bbox": [
+            0,
+            0,
+            3840,
+            150
+          ],
+          "mean_absolute_error_8bit": 0.264671875,
+          "p99_absolute_error_8bit": 5.0,
+          "max_absolute_error_8bit": 39,
+          "fraction_pixels_any_channel_change_gt16": 0.000203125
+        },
+        {
+          "region": "slot1_title",
+          "bbox": [
+            56,
+            154,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9587909237769182,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 26,
+          "fraction_pixels_any_channel_change_gt16": 0.00044462229336178917
+        },
+        {
+          "region": "slot1_preference",
+          "bbox": [
+            56,
+            575,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5676405414967507,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 25,
+          "fraction_pixels_any_channel_change_gt16": 0.00011172560192168035
+        },
+        {
+          "region": "slot2_title",
+          "bbox": [
+            992,
+            154,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9347220369629333,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 36,
+          "fraction_pixels_any_channel_change_gt16": 0.0007558578987150416
+        },
+        {
+          "region": "slot2_preference",
+          "bbox": [
+            992,
+            575,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.6138670092918459,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 23,
+          "fraction_pixels_any_channel_change_gt16": 0.0001955198033629406
+        },
+        {
+          "region": "slot3_title",
+          "bbox": [
+            1928,
+            154,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9237546870600092,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 25,
+          "fraction_pixels_any_channel_change_gt16": 0.0004223911786936997
+        },
+        {
+          "region": "slot3_preference",
+          "bbox": [
+            1928,
+            575,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.4576839282721636,
+          "p99_absolute_error_8bit": 5.0,
+          "max_absolute_error_8bit": 17,
+          "fraction_pixels_any_channel_change_gt16": 2.7931400480420088e-05
+        },
+        {
+          "region": "slot4_title",
+          "bbox": [
+            2864,
+            154,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9047322632756807,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 39,
+          "fraction_pixels_any_channel_change_gt16": 0.0004890845226979681
+        },
+        {
+          "region": "slot4_preference",
+          "bbox": [
+            2864,
+            575,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5631994488203639,
+          "p99_absolute_error_8bit": 5.0,
+          "max_absolute_error_8bit": 21,
+          "fraction_pixels_any_channel_change_gt16": 0.00011172560192168035
+        },
+        {
+          "region": "slot5_title",
+          "bbox": [
+            56,
+            632,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.1522238525039645,
+          "p99_absolute_error_8bit": 9.0,
+          "max_absolute_error_8bit": 39,
+          "fraction_pixels_any_channel_change_gt16": 0.0008447823573873994
+        },
+        {
+          "region": "slot5_preference",
+          "bbox": [
+            56,
+            1053,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.7275105673798484,
+          "p99_absolute_error_8bit": 7.0,
+          "max_absolute_error_8bit": 20,
+          "fraction_pixels_any_channel_change_gt16": 0.00013965700240210045
+        },
+        {
+          "region": "slot6_title",
+          "bbox": [
+            992,
+            632,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.2240599943681176,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 21,
+          "fraction_pixels_any_channel_change_gt16": 0.0006002400960384153
+        },
+        {
+          "region": "slot6_preference",
+          "bbox": [
+            992,
+            1053,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5933001880714299,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 20,
+          "fraction_pixels_any_channel_change_gt16": 5.5862800960840175e-05
+        },
+        {
+          "region": "slot7_title",
+          "bbox": [
+            1928,
+            632,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.0068471833177715,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 22,
+          "fraction_pixels_any_channel_change_gt16": 0.0003556978346894313
+        },
+        {
+          "region": "slot7_preference",
+          "bbox": [
+            1928,
+            1053,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.651863024412044,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 19,
+          "fraction_pixels_any_channel_change_gt16": 0.00013965700240210045
+        },
+        {
+          "region": "slot8_title",
+          "bbox": [
+            2864,
+            632,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.263912972596446,
+          "p99_absolute_error_8bit": 9.0,
+          "max_absolute_error_8bit": 26,
+          "fraction_pixels_any_channel_change_gt16": 0.0007558578987150416
+        },
+        {
+          "region": "slot8_preference",
+          "bbox": [
+            2864,
+            1053,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5680222706366497,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 21,
+          "fraction_pixels_any_channel_change_gt16": 0.00011172560192168035
+        },
+        {
+          "region": "slot9_title",
+          "bbox": [
+            56,
+            1110,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.074526106738992,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 38,
+          "fraction_pixels_any_channel_change_gt16": 0.0003779289493575208
+        },
+        {
+          "region": "slot9_preference",
+          "bbox": [
+            56,
+            1531,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5221123587136659,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 26,
+          "fraction_pixels_any_channel_change_gt16": 0.00011172560192168035
+        },
+        {
+          "region": "slot10_title",
+          "bbox": [
+            992,
+            1110,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.1207223630192817,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 27,
+          "fraction_pixels_any_channel_change_gt16": 0.0005557778667022365
+        },
+        {
+          "region": "slot10_preference",
+          "bbox": [
+            992,
+            1531,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.5329031897659349,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 20,
+          "fraction_pixels_any_channel_change_gt16": 0.00013965700240210045
+        },
+        {
+          "region": "slot11_title",
+          "bbox": [
+            1928,
+            1110,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.8775139685503831,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 35,
+          "fraction_pixels_any_channel_change_gt16": 0.0004890845226979681
+        },
+        {
+          "region": "slot11_preference",
+          "bbox": [
+            1928,
+            1531,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.4267545574735117,
+          "p99_absolute_error_8bit": 5.0,
+          "max_absolute_error_8bit": 26,
+          "fraction_pixels_any_channel_change_gt16": 5.5862800960840175e-05
+        },
+        {
+          "region": "slot12_title",
+          "bbox": [
+            2864,
+            1110,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.0553332444088748,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 32,
+          "fraction_pixels_any_channel_change_gt16": 0.0005113156373660575
+        },
+        {
+          "region": "slot12_preference",
+          "bbox": [
+            2864,
+            1531,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.39818073478204197,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 21,
+          "fraction_pixels_any_channel_change_gt16": 8.379420144126027e-05
+        },
+        {
+          "region": "slot13_title",
+          "bbox": [
+            56,
+            1588,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9442073125546515,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 29,
+          "fraction_pixels_any_channel_change_gt16": 0.00040016006402561027
+        },
+        {
+          "region": "slot13_preference",
+          "bbox": [
+            56,
+            2009,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.6194532893879299,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 19,
+          "fraction_pixels_any_channel_change_gt16": 8.379420144126027e-05
+        },
+        {
+          "region": "slot14_title",
+          "bbox": [
+            992,
+            1588,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 1.0118121322603115,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 25,
+          "fraction_pixels_any_channel_change_gt16": 0.0005113156373660575
+        },
+        {
+          "region": "slot14_preference",
+          "bbox": [
+            992,
+            2009,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.648446083086606,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 22,
+          "fraction_pixels_any_channel_change_gt16": 0.00011172560192168035
+        },
+        {
+          "region": "slot15_title",
+          "bbox": [
+            1928,
+            1588,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9428882664176782,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 31,
+          "fraction_pixels_any_channel_change_gt16": 0.0006669334400426837
+        },
+        {
+          "region": "slot15_preference",
+          "bbox": [
+            1928,
+            2009,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.7311323389754762,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 26,
+          "fraction_pixels_any_channel_change_gt16": 0.0001955198033629406
+        },
+        {
+          "region": "slot16_title",
+          "bbox": [
+            2864,
+            1588,
+            918,
+            49
+          ],
+          "mean_absolute_error_8bit": 0.9638744386643546,
+          "p99_absolute_error_8bit": 8.0,
+          "max_absolute_error_8bit": 29,
+          "fraction_pixels_any_channel_change_gt16": 0.0004890845226979681
+        },
+        {
+          "region": "slot16_preference",
+          "bbox": [
+            2864,
+            2009,
+            918,
+            39
+          ],
+          "mean_absolute_error_8bit": 0.7626017168500828,
+          "p99_absolute_error_8bit": 6.0,
+          "max_absolute_error_8bit": 31,
+          "fraction_pixels_any_channel_change_gt16": 8.379420144126027e-05
+        }
+      ],
+      "comparison_image": "outputs/astra_rollout_montage/static_label_comparison.png",
+      "interpretation": "Small static-label differences are consistent with lossy inter-frame H.264 encoding; maximum regional mean absolute difference is 1.264/255 and less than 0.085% of pixels exceed 16 in any channel. Reviewing agent previously viewed encoded middle/end full images without clipping; root independently reviewed freshly decoded lossless label crops and confirmed no truncation."
+    }
+  },
+  "build_resource_usage": {
+    "status": "finished",
+    "returncode": 0,
+    "wall_time_s": 121.38,
+    "peak_rss_bytes": 2900992000,
+    "min_host_available_bytes": 3597422592,
+    "stop_reason": null
+  },
+  "publication_checks": {
+    "video_sha256": "4c5283ff62dc58ca1b62a50de87229acc2524d7047336057c989c795d06b2625",
+    "source_movie_sha256_checks": 16,
+    "reproducer_hash_verified": true,
+    "video_and_poster_hashes_verified": true,
+    "readme_links": {
+      "documents": 2,
+      "local_links": 90,
+      "missing": [],
+      "preexisting_missing": []
+    },
+    "mp4_top_level_boxes": [
+      {
+        "type": "ftyp",
+        "offset": 0,
+        "bytes": 32
+      },
+      {
+        "type": "moov",
+        "offset": 32,
+        "bytes": 12350
+      },
+      {
+        "type": "free",
+        "offset": 12382,
+        "bytes": 8
+      },
+      {
+        "type": "mdat",
+        "offset": 12390,
+        "bytes": 6856850
+      }
+    ],
+    "faststart_moov_before_mdat": true,
+    "scope": "Media source binding and README destinations; no new simulation or inference."
+  }
+}

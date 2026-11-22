@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @magazine_placement_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Magazine"
+        {
+            quatf xformOp:orient = (0.63868, 0.76943, 0.00396, -0.00734)
+            double3 xformOp:translate = (0.261, 0.088, 0.7761)
+        }
+    }
+}
+

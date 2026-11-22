@@ -1,0 +1,15 @@
+{
+  "A": [
+    {"name": "ball_in_bin", "check": "inside", "object": "ball", "region": "bin_interior", "tolerance": 0.01},
+    {"name": "car_in_bin", "check": "inside", "object": "toy_car", "region": "bin_interior", "tolerance": 0.01},
+    {"name": "lid_closed", "check": "joint", "fixture": "bin_lid", "range": [-8, 2]},
+    {"name": "block_on_shelf", "check": "on_region", "object": "block", "region": "low_shelf", "tolerance": 0.02}
+  ],
+  "B": [
+    {"name": "block_in_bin", "check": "inside", "object": "block", "region": "bin_interior", "tolerance": 0.01},
+    {"name": "lid_open", "check": "joint", "fixture": "bin_lid", "range": [-115, -60]},
+    {"name": "ball_on_shelf", "check": "on_region", "object": "ball", "region": "low_shelf", "tolerance": 0.02},
+    {"name": "car_on_shelf", "check": "on_region", "object": "toy_car", "region": "low_shelf", "tolerance": 0.02},
+    {"name": "car_left_of_ball", "check": "left_of", "object": "toy_car", "other": "ball", "min_gap": 0.0, "max_gap": 0.15, "max_dy": 0.05}
+  ]
+}

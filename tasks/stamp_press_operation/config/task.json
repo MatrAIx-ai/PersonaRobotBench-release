@@ -1,0 +1,66 @@
+{
+  "task_id": 51,
+  "task_id_status": "Current registered public task ID.",
+  "title": "Personalized Stamp Press Operation",
+  "scene_name": "stamp_press_operation",
+  "instruction": "Use the stamp press for me.",
+  "coordinate_convention": "meters, Z up, robot faces +Y; inward fixture stroke +Y",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.8
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "physics_dt": 0.008333333333333333,
+  "seed": 0,
+  "preview_camera": {
+    "position": [
+      1.55,
+      -2.0,
+      1.65
+    ],
+    "target": [
+      0.08,
+      -0.22,
+      0.9
+    ],
+    "focal_length_mm": 37
+  },
+  "controls": [
+    {
+      "name": "press",
+      "kind": "spring",
+      "position": [
+        0.2,
+        -0.26,
+        0.95
+      ],
+      "axis": "Y",
+      "travel": 0.075,
+      "cap_width": 0.14,
+      "cap_depth": 0.018,
+      "mass": 0.1,
+      "stiffness": 200.0,
+      "damping": 3.0,
+      "cap_color": [
+        0.84,
+        0.39,
+        0.19
+      ]
+    }
+  ],
+  "scope": "Fixed-base Unitree G1, native ThreeFinger hands; passive fixture mechanics; externally supplied explicit user preferences",
+  "modeling_limits": "Operational press cycle only: measured stroke, dwell and release. Ink transfer, paper deformation and impression quality are not simulated. k*x is an elastic-load estimate, not a contact-force measurement.",
+  "episode_duration_s": 18.0,
+  "task_type": "stamp_press_operation",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "evaluation_kind": "trajectory",
+  "evaluation_note": "Success is scored from the recorded 120 Hz state history (fixture travel, velocities, native robot contact), not from a final pose alone; see task_logic.evaluate."
+}

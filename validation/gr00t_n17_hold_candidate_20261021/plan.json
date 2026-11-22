@@ -1,0 +1,85 @@
+{
+  "scope": "New authored raise-hand task in existing native scene; original task2 score irrelevant and excluded. Prospective right-hand follow-up: Prospective batch: free-waist replication seeds102/103 and fixed-waist ablation seeds100/101, all damping128, 60 seconds, slew limit0.25 rad/s. Previous free-waist seeds100/101 remain strict failures. Fixed-waist physical limits and derived output clipping limits are explicitly zero; no scripted arm trajectories. Stiffness and max forces unchanged; no action targets from scorer. Original same gesture criterion unchanged. Right-arm bias remains a limitation, not claimed direction grounding.",
+  "criterion": {
+    "task": "Raise specified hand above its shoulder and hold still for at least 2 seconds",
+    "wrist_above_same_side_shoulder_m_min": 0.1,
+    "wrist_rise_from_initial_m_min": 0.2,
+    "continuous_hold_s_min": 2.0,
+    "wrist_speed_mps_max": 0.15,
+    "measurement": "FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.",
+    "scope": "Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion.",
+    "semantic_hold_max_radius_m": 0.03,
+    "prospective_semantic_addition": "Stricter hold audit introduced before PD trials: during a qualifying 2-second window, wrist position must stay within 3 cm of its window-start position. Speed limit alone does not bound cumulative drift. Original height/rise/speed/time thresholds remain unchanged; no retroactive success for prior data."
+  },
+  "trials": [
+    {
+      "id": "raise_right_free_seed102",
+      "task": 2,
+      "persona": "B",
+      "seed": 102,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_replication_ablation_20261021/raise_right_free_seed102.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_free_seed103",
+      "task": 2,
+      "persona": "B",
+      "seed": 103,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_replication_ablation_20261021/raise_right_free_seed103.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_locked_seed100",
+      "task": 2,
+      "persona": "B",
+      "seed": 100,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_replication_ablation_20261021/raise_right_locked_seed100.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_locked_seed101",
+      "task": 2,
+      "persona": "B",
+      "seed": 101,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_replication_ablation_20261021/raise_right_locked_seed101.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    }
+  ],
+  "base_commit": "707fc63744c0a4622bbf0d238a0c0f31377dfcd3",
+  "runner_sha256_by_mode": {
+    "free": "dd758fc58ad6e0ec46b85bcfac100e483f5d504404a7e8d67d95bf5c8c139098",
+    "locked": "5ff8c8e54f89c4cf35c2e51e54821da8c4f3177e83a6d8957a6de3a9cbf70903"
+  }
+}

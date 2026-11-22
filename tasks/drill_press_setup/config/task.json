@@ -1,0 +1,395 @@
+{
+  "task_id": 33,
+  "scene_name": "drill_press_setup",
+  "title": "Personalized Drill Press Setup",
+  "instruction": "Prepare the drill press.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "flat_stock": {
+      "prim_path": "/World/Objects/FlatStock",
+      "initial_position": [
+        0.41,
+        -0.2,
+        0.78
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.17,
+        0.04
+      ],
+      "mass": 0.35,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "blue",
+      "label": "FLAT",
+      "role": "40 mm stock",
+      "release_keep_orientation": true,
+      "release_lift_m": 0.04
+    },
+    "tall_stock": {
+      "prim_path": "/World/Objects/TallStock",
+      "initial_position": [
+        0.73,
+        0.18,
+        0.855
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.14,
+        0.14,
+        0.19
+      ],
+      "mass": 0.75,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "orange",
+      "label": "TALL",
+      "role": "190 mm stock",
+      "release_keep_orientation": true,
+      "release_lift_m": 0.04
+    }
+  },
+  "fixtures": {
+    "table_height": {
+      "prim_path": "/World/Fixtures/DrillTable",
+      "link_path": "/World/Fixtures/DrillTable/Table_HeightLink",
+      "joint_path": "/World/Fixtures/DrillTable/Joints/table_height",
+      "type": "prismatic",
+      "axis": "Z",
+      "link_initial_position": [
+        -0.45,
+        0.06,
+        0.86
+      ],
+      "initial": 0.075,
+      "limits": [
+        0,
+        0.15
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 30,
+      "damping": 12,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.02
+          ],
+          "size": [
+            0.34,
+            0.3,
+            0.04
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0.18,
+            -0.045
+          ],
+          "size": [
+            0.12,
+            0.1,
+            0.05
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.26,
+            0.1125,
+            -0.02
+          ],
+          "size": [
+            0.2,
+            0.03,
+            0.04
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.35,
+            0.1125,
+            -0.15
+          ],
+          "size": [
+            0.03,
+            0.03,
+            0.26
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.61,
+            0.1125,
+            -0.28
+          ],
+          "size": [
+            0.52,
+            0.02,
+            0.02
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.065,
+            0.3,
+            -0.07
+          ],
+          "size": [
+            0.02,
+            0.15,
+            0.12
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.065,
+            0.3,
+            -0.07
+          ],
+          "size": [
+            0.02,
+            0.15,
+            0.12
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0.235,
+            -0.07
+          ],
+          "size": [
+            0.11,
+            0.02,
+            0.12
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0.365,
+            -0.07
+          ],
+          "size": [
+            0.11,
+            0.02,
+            0.12
+          ],
+          "color": "blue"
+        }
+      ],
+      "counterbalanced": true
+    }
+  },
+  "regions": {
+    "drill_table": {
+      "min_xy": [
+        -0.6,
+        -0.09
+      ],
+      "max_xy": [
+        -0.30000000000000004,
+        0.21
+      ],
+      "surface_z": 0.86,
+      "height": 0.65,
+      "marker": false,
+      "fixture_relative_to": "table_height"
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "StockCounter",
+      "position": [
+        0.56,
+        0,
+        0
+      ],
+      "width": 0.76,
+      "depth": 0.95,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "PressFoot",
+      "kind": "cube",
+      "position": [
+        -0.45,
+        0.29,
+        0.065
+      ],
+      "size": [
+        0.72,
+        0.66,
+        0.13
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "PressColumn",
+      "kind": "cylinder",
+      "position": [
+        -0.45,
+        0.36,
+        0.81
+      ],
+      "radius": 0.045,
+      "height": 1.36,
+      "color": "silver",
+      "axis": "Z"
+    },
+    {
+      "name": "PressHead",
+      "kind": "cube",
+      "position": [
+        -0.45,
+        0.25,
+        1.47
+      ],
+      "size": [
+        0.25,
+        0.47,
+        0.2
+      ],
+      "color": "blue"
+    },
+    {
+      "name": "Quill",
+      "kind": "cylinder",
+      "position": [
+        -0.45,
+        0.06,
+        1.3
+      ],
+      "radius": 0.037,
+      "height": 0.18,
+      "color": "silver",
+      "axis": "Z"
+    },
+    {
+      "name": "StationaryBit",
+      "kind": "cylinder",
+      "position": [
+        -0.45,
+        0.06,
+        1.195
+      ],
+      "radius": 0.01,
+      "height": 0.03,
+      "color": "silver",
+      "axis": "Z"
+    },
+    {
+      "name": "StationaryTip",
+      "kind": "sphere",
+      "position": [
+        -0.45,
+        0.06,
+        1.176
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.012
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "OffSwitch",
+      "kind": "cube",
+      "position": [
+        -0.319,
+        0.11,
+        1.47
+      ],
+      "size": [
+        0.012,
+        0.07,
+        0.07
+      ],
+      "color": "red"
+    }
+  ],
+  "progress_regions": {
+    "flat_stock": [
+      "drill_table"
+    ],
+    "tall_stock": [
+      "drill_table"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 105,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1–94 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "machine_state": {
+    "spindle": "off",
+    "actuation": "no spindle motor is modeled",
+    "tip_height_m": 1.17
+  }
+}

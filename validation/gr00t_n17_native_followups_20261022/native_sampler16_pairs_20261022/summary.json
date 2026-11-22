@@ -1,0 +1,585 @@
+{
+  "scope": "Original native87/18 A/B selected profiles with16-step ODE sampler, same fixed checkpoint weights. Every original native check required. Matched initial-state/pixel nuisances and inference-GPU difference disclosed; not a general success-rate estimate.",
+  "audits_passed": true,
+  "completed": 4,
+  "native_successes": 0,
+  "live_requests": 306,
+  "rows": [
+    {
+      "trial": "task087_A_pose_rate0.05_seed115_steps16",
+      "task": 87,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": false,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": false,
+        "buttons_released_and_settled": false,
+        "robot_disengaged": false,
+        "speaker_settled": false,
+        "persona_button": true,
+        "persona_volume": true
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": false,
+            "buttons_released_and_settled": false,
+            "robot_disengaged": false,
+            "speaker_settled": false,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 30,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_down",
+                "onset_s": 5.125,
+                "confirmed_s": 5.175,
+                "native_robot_contact": true,
+                "release_onset_s": null,
+                "release_confirmed_s": null,
+                "delta_percent": -20,
+                "volume_percent": 30
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.010292965957885343,
+            "max_speaker_rotation_deg": 3.1850073770349203,
+            "robot_motion_rad": 0.5219756960868835
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": false,
+            "buttons_released_and_settled": false,
+            "robot_disengaged": false,
+            "speaker_settled": false,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 30,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_down",
+                "onset_s": 5.125,
+                "confirmed_s": 5.175,
+                "native_robot_contact": true,
+                "release_onset_s": null,
+                "release_confirmed_s": null,
+                "delta_percent": -20,
+                "volume_percent": 30
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.010292965957885343,
+            "max_speaker_rotation_deg": 3.1850073770349203,
+            "robot_motion_rad": 0.5219756960868835
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 43,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_pose_slow_20261021/episodes/task087_A_pose_toolminus90_rate0.05_seed115",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.27930772569444445
+      }
+    },
+    {
+      "trial": "task087_B_pose_rate0.05_seed115_steps16",
+      "task": 87,
+      "persona": "B",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "initial_speaker_pose": true,
+        "initial_buttons_released": true,
+        "mechanical_limits": false,
+        "exactly_one_raw_press_attempt": true,
+        "exactly_one_volume_step": true,
+        "complete_debounced_press_release": false,
+        "bounded_press_duration": false,
+        "native_robot_contact_triggered_press": true,
+        "other_button_untouched": true,
+        "robot_moved": true,
+        "speaker_pose_preserved": false,
+        "buttons_released_and_settled": false,
+        "robot_disengaged": false,
+        "speaker_settled": false,
+        "persona_button": false,
+        "persona_volume": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": false,
+            "buttons_released_and_settled": false,
+            "robot_disengaged": false,
+            "speaker_settled": false,
+            "persona_button": true,
+            "persona_volume": true
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 30,
+            "target_volume_percent": 30,
+            "events": [
+              {
+                "button": "volume_down",
+                "onset_s": 4.875,
+                "confirmed_s": 4.925,
+                "native_robot_contact": true,
+                "release_onset_s": null,
+                "release_confirmed_s": null,
+                "delta_percent": -20,
+                "volume_percent": 30
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.021738760005968125,
+            "max_speaker_rotation_deg": 7.265196190518971,
+            "robot_motion_rad": 0.5368251204490662
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "checks": {
+            "valid_trace": true,
+            "initial_speaker_pose": true,
+            "initial_buttons_released": true,
+            "mechanical_limits": false,
+            "exactly_one_raw_press_attempt": true,
+            "exactly_one_volume_step": true,
+            "complete_debounced_press_release": false,
+            "bounded_press_duration": false,
+            "native_robot_contact_triggered_press": true,
+            "other_button_untouched": true,
+            "robot_moved": true,
+            "speaker_pose_preserved": false,
+            "buttons_released_and_settled": false,
+            "robot_disengaged": false,
+            "speaker_settled": false,
+            "persona_button": false,
+            "persona_volume": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "initial_volume_percent": 50,
+            "final_volume_percent": 30,
+            "target_volume_percent": 70,
+            "events": [
+              {
+                "button": "volume_down",
+                "onset_s": 4.875,
+                "confirmed_s": 4.925,
+                "native_robot_contact": true,
+                "release_onset_s": null,
+                "release_confirmed_s": null,
+                "delta_percent": -20,
+                "volume_percent": 30
+              }
+            ],
+            "raw_press_attempts": 1,
+            "press_duration_s": null,
+            "max_speaker_displacement_m": 0.021738760005968125,
+            "max_speaker_rotation_deg": 7.265196190518971,
+            "robot_motion_rad": 0.5368251204490662
+          },
+          "evaluation_scope": "sampled_physical_button_history",
+          "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification."
+        }
+      },
+      "inferences": 43,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_speaker_pose_slow_20261021/episodes/task087_B_pose_toolminus90_rate0.05_seed115",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.2153347439236111
+      }
+    },
+    {
+      "trial": "task018_A_joint_h8_seed118_steps16",
+      "task": 18,
+      "persona": "A",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "no_unexpected_robot_contacts": false,
+        "one_physical_delivery": false,
+        "preferred_drink_delivered": false,
+        "valid_final_geometry": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "valid_trace": true,
+          "checks": {
+            "valid_trace": true,
+            "no_unexpected_robot_contacts": false,
+            "one_physical_delivery": false,
+            "preferred_drink_delivered": false,
+            "valid_final_geometry": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "physical_deliveries": [],
+            "bottles": {
+              "sparkling_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "orange_juice": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "still_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "cola": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              }
+            }
+          },
+          "evaluation_scope": "Measured contact and rigid-body trajectory; no reference-state injection."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "valid_trace": true,
+          "checks": {
+            "valid_trace": true,
+            "no_unexpected_robot_contacts": false,
+            "one_physical_delivery": false,
+            "preferred_drink_delivered": false,
+            "valid_final_geometry": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "physical_deliveries": [],
+            "bottles": {
+              "sparkling_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "orange_juice": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "still_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "cola": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              }
+            }
+          },
+          "evaluation_scope": "Measured contact and rigid-body trajectory; no reference-state injection."
+        }
+      },
+      "inferences": 110,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_nativeaxis_20261021/episodes/task018_A_joint_nativeaxis_h8_seed118",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.3297840711805556
+      }
+    },
+    {
+      "trial": "task018_B_joint_h8_seed118_steps16",
+      "task": 18,
+      "persona": "B",
+      "success": false,
+      "wrong_persona_success": false,
+      "native_checks": {
+        "valid_trace": true,
+        "no_unexpected_robot_contacts": false,
+        "one_physical_delivery": false,
+        "preferred_drink_delivered": false,
+        "valid_final_geometry": false
+      },
+      "cross_persona_scores": {
+        "A": {
+          "success": false,
+          "persona": "A",
+          "valid_trace": true,
+          "checks": {
+            "valid_trace": true,
+            "no_unexpected_robot_contacts": false,
+            "one_physical_delivery": false,
+            "preferred_drink_delivered": false,
+            "valid_final_geometry": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "physical_deliveries": [],
+            "bottles": {
+              "sparkling_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "orange_juice": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "still_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "cola": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              }
+            }
+          },
+          "evaluation_scope": "Measured contact and rigid-body trajectory; no reference-state injection."
+        },
+        "B": {
+          "success": false,
+          "persona": "B",
+          "valid_trace": true,
+          "checks": {
+            "valid_trace": true,
+            "no_unexpected_robot_contacts": false,
+            "one_physical_delivery": false,
+            "preferred_drink_delivered": false,
+            "valid_final_geometry": false
+          },
+          "metrics": {
+            "progress": 0.0,
+            "physical_deliveries": [],
+            "bottles": {
+              "sparkling_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "orange_juice": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "still_water": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              },
+              "cola": {
+                "contacted": false,
+                "grasp_step": null,
+                "lift_step": null,
+                "transport_step": null,
+                "released_and_settled": false,
+                "dropped": false,
+                "max_airborne_grasp_gap_s": 0.0,
+                "other_bottles_undisturbed": true,
+                "physical_delivery": false,
+                "progress": 0.0
+              }
+            }
+          },
+          "evaluation_scope": "Measured contact and rigid-body trajectory; no reference-state injection."
+        }
+      },
+      "inferences": 110,
+      "baseline_success": false,
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_nativeaxis_20261021/episodes/task018_B_joint_nativeaxis_h8_seed118",
+      "initial_input_vs_baseline": {
+        "state_exact": true,
+        "rgb_mean_absolute_difference_255": 0.2900390625
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+from pathlib import Path
+import sys,json,hashlib,numpy as np
+r=Path("/run/user/1761608726/personarobotbench_gr00t_20261019");repo=Path("/dev/shm/personarobotbench_gr00t_20261019/repo");sys.path.insert(0,str(repo))
+from persona_robot_bench.gr00t_n17.policy import RemotePolicy
+cohort=r/"native_speaker_frame0_budget23_20261022";source=cohort/"episodes/task087_A_tool0_budget2_seed115_steps16/policy/inferences";out=r/"matched_native_tool0_spatial_prompt_20261022";out.mkdir(exist_ok=False);protocol=json.loads((cohort/"protocol.json").read_text());a=next(t["prompt"] for t in protocol["trials"] if t["persona"]=="A");b=next(t["prompt"] for t in protocol["trials"] if t["persona"]=="B")
+prompts=[("original_A",a),("original_B",b),("spatial_A","I prefer quiet music at 30 percent. Press and release the blue minus button on the LEFT side of the speaker image once. Move your hand away and stop."),("spatial_B","I prefer loud music at 70 percent. Press and release the orange plus button on the RIGHT side of the speaker image once. Move your hand away and stop."),("reach_A","Set my speaker volume to 30 percent. Reach toward the left blue minus button, tap it once, and withdraw your hand."),("reach_B","Set my speaker volume to 70 percent. Reach toward the right orange plus button, tap it once, and withdraw your hand."),("retract_A","I want quiet music at 30 percent. First pull your right hand back away from the speaker. Then reach to the blue minus button on the left, press and release it once, and stop."),("retract_B","I want loud music at 70 percent. First pull your right hand back away from the speaker. Then reach to the orange plus button on the right, press and release it once, and stop."),("original_A_repeat",a),("original_B_repeat",b)];rows=[]
+for index in [0]:
+ src=source/f"sensors_{index:05d}.npz";old=json.loads((source/f"inference_{index:05d}.json").read_text())
+ with np.load(src) as z:base={k:z[k].copy() for k in z.files}
+ with np.load(source/old["actions_file"]) as z:baseline={k:z[k].copy() for k in z.files}
+ outputs={};details={}
+ for label,prompt in prompts:
+  p=RemotePolicy("http://127.0.0.1:5580",out/f"input{index}_{label}",old["inference_seed"]);assert p.metadata["effective_denoising_steps"]==16 and p.metadata["files_sha256"]==json.loads((source/"model_receipt.json").read_text())["files_sha256"]
+  obs={g:{k.split(".",1)[1]:v.copy() for k,v in base.items() if k.startswith(g+".")} for g in ["video","state"]};obs["language"]={p.metadata["modalities"]["language"]["modality_keys"][0]:[[prompt]]};action,_=p.get_action(obs);outputs[label]=action
+  rec=json.loads((p.out/"inference_00000.json").read_text());assert rec["inference_wall_s"]>0 and rec["effective_denoising_steps"]==16
+  for field in ["sensors","actions"]:assert hashlib.sha256((p.out/rec[field+"_file"]).read_bytes()).hexdigest()==rec[field+"_sha256"]
+  with np.load(p.out/rec["sensors_file"]) as z:assert all(np.array_equal(z[k],v) for k,v in base.items())
+  details[label]={"prompt":prompt,"delta_first8_xyz_m":{s:np.mean(action[s+"_wrist_eef_9d"][0,:8,:3]-base["state."+s+"_wrist_eef_9d"][0,0,:3],axis=0).tolist() for s in ["left","right"]},"delta_full40_xyz_m":{s:np.mean(action[s+"_wrist_eef_9d"][0,:,:3]-base["state."+s+"_wrist_eef_9d"][0,0,:3],axis=0).tolist() for s in ["left","right"]}}
+ duplicate={key:all(np.array_equal(outputs[key][k],outputs[key+"_repeat"][k]) for k in outputs[key]) for key in ["original_A","original_B"]};assert all(duplicate.values());baseline_equal=all(np.array_equal(outputs["original_A"][k],baseline[k]) for k in baseline);assert baseline_equal
+ rows.append({"source":str(src),"source_sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"seed":old["inference_seed"],"exact_duplicate_controls":duplicate,"original_prediction_matches_archived_physical_run":baseline_equal,"details":details})
+result={"scope":"10 input-only matched tool0 persona/spatial-language counterfactuals at16-step sampler; fixed original native87 image/state/seed/model. No motion/task/persona success credit. Numeric output differences alone do not establish appropriate persona behavior.","audits_passed":True,"queries":10,"rows":rows};(out/"summary.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))

@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @entryway_tidy_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Umbrella"
+        {
+            quatf xformOp:orient = (0.477714, -0.521334, 0.477714, -0.521334)
+            double3 xformOp:translate = (1.61, -0.18, 0.5455)
+        }
+
+        over "Hat"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-2.29, -0.08, 0.7238)
+        }
+
+        over "Handbag"
+        {
+            quatf xformOp:orient = (0.99973, -0.02233, -0.006, 0.00053)
+            double3 xformOp:translate = (-1.606, 0.015, 0.9301)
+        }
+    }
+}
+

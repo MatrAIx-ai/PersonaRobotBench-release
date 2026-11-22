@@ -1,0 +1,261 @@
+{
+ "version": "bounce_ball_g1_v1",
+ "family": "bounce_ball_g1",
+ "semantic_action": "bounce ball",
+ "clips": {
+  "608": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P041R001A064",
+   "user_id": "P041",
+   "semantic_action": "bounce ball",
+   "variation_id": null
+  },
+  "623": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P042R001A064",
+   "user_id": "P042",
+   "semantic_action": "bounce ball",
+   "variation_id": null
+  },
+  "624": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P043R001A064",
+   "user_id": "P043",
+   "semantic_action": "bounce ball",
+   "variation_id": null
+  },
+  "625": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P044R001A064",
+   "user_id": "P044",
+   "semantic_action": "bounce ball",
+   "variation_id": null
+  },
+  "626": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P045R001A064",
+   "user_id": "P045",
+   "semantic_action": "bounce ball",
+   "variation_id": null
+  }
+ },
+ "scope": "Scoped NTU120 bounce ball on the fixed-base Unitree G1 with its physical Dex3 right hand: keep a released basketball bouncing on the floor by pushing it down at the top of each rebound, at least three controlled bounces. Scored by the unchanged authored object criteria of the task scene; not a source-motion, basketball-skill or source-persona evaluation.",
+ "embodiment": "Unitree G1 29-DOF body with Dex3 hands (43 DOF), pelvis fixed; Isaac asset supply_rack/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+ "scene": {
+  "path": "motion_player/task_models/groups/bounce_ball_g1/initial.usda",
+  "sha256": "445b589ae65615db6e802a602184a80c9ebd62775105858843a6d295db30e504",
+  "build": "motion_player/task_models/groups/bounce_ball_g1/build.json",
+  "build_sha256": "77d01c633ed88f024450d98dc7d5f24609aa2c8b52115199793c846202d61813",
+  "source_scene": "motion_player/task_models/groups/bounce_ball/initial.usda",
+  "source_scene_sha256": "aac503421eda109475fb2a7af055b78aee74636293374b8076c8171fc16d8a29",
+  "authored_changes": [
+   "The floor bound to its own copy of /World/Friction (same coefficients) with restitution combine mode max, so that the ball material's authored restitution 0.78 governs ball-floor contact (the default average gives 0.415)",
+   "The stand moved from (0.6, 0, 0.78) to [0.6, 1.5, 0.78]: the ball no longer starts on it and its tray lies in the dribble path",
+   "The ball at rest 3 mm under the right hand's fingertips at [0.4105, -0.2202, 0.8922], released at the start",
+   "The waist pitched 0.50 rad forward; the right arm palm down above the ball; the hand curled into a thumb, index and middle fingertip tripod"
+  ]
+ },
+ "criteria": {
+  "path": "motion_player/task_models/groups/bounce_ball/object_success.json",
+  "sha256": "ece061693ab665265e120cb92694db6b01867ca70800ce412ac09209c427070c",
+  "task_group": "bounce_ball",
+  "origin": "AUTHORED_REVIEWABLE_V1 of the task scene, unchanged",
+  "scorer": "scripts/sports_object_scoring.py",
+  "scorer_sha256": "85c8f9115d2e702a672c87a39c428e5e72011efc427e8e07972ef949519853d0"
+ },
+ "physical_checks": {
+  "finite_measurements": true,
+  "monotonic_time": true,
+  "welded_base_drift_max_m": 0.001,
+  "joint_limit_excess_max_rad": 0.001,
+  "hand_object_contact_depth_max_m": 0.01
+ },
+ "instruction": "Bounce the basketball on the floor with your right hand, at least three times in a row. A bounce counts when the hand has pushed the ball down, the ball has rebounded from the floor, and the hand meets it again at the top of the rebound; so after the third rebound the hand must meet the ball once more. Keep it bouncing without losing it; the ball starts just released under your open right hand.",
+ "skills": {
+  "dribble": "object=basketball, target=none. Meet the ball at the top of its bounce under the right hand (at once if it is there; otherwise wait up to 2 s for it to come back) and push it down onto the floor. speed_scale scales the push (1 = a release of up to 3.8 m/s, as far as the hand can still travel down; 0.5 to 1.5). Refused if the ball is out of the hand's reach.",
+  "hold": "object=none, target=none. Keep the current joint targets for duration_s; physics continues.",
+  "observe": "object=none, target=none. Advance one measured step and request fresh state.",
+  "done": "object=none, target=none. Finish and settle for 1 second. The checker decides success; done never grants PASS."
+ },
+ "targets": [],
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "single_dribble": "FAIL",
+  "two_dribbles": "FAIL",
+  "soft_dribbles": "FAIL"
+ },
+ "controls": {
+  "positive": [
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "no_action": [
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "single_dribble": [
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 2.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "two_dribbles": [
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 2.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "soft_dribbles": [
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 0.5,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 0.5,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 0.5,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "dribble",
+    "object": "basketball",
+    "target": "none",
+    "speed_scale": 0.5,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ]
+ },
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "NOT_EVALUATED",
+ "disclosure": [
+  "The task scene puts the ball on a stand 0.6 m in front of the pelvis, beyond the fixed-base right hand, and lets the floor (restitution 0.05) and ball (0.78) materials combine by PhysX's default average, 0.415 (measured 0.413): the ball rises to 17 % of its drop height, and even thrown down at 4.5 m/s from 0.6 m only to a centre height of 0.37 m, below the lowest the fixed-base hand reaches (ball centre 0.58 m). The derived scene gives the floor its own copy of /World/Friction with restitution combine mode max (measured 0.785), as B07's floor variant, and moves the stand out of the dribble path (build.json).",
+  "The ball starts at rest under the open right hand at the moment of release, as if handed over; it is not picked up. From the first physics step it falls unless the hand acts.",
+  "Only the right hand is offered. The push is a bounded skill: the hand meets the ball at the top of its bounce, pushes it down with a jerk-limited stroke whose release speed the model scales, and corrects its horizontal drift by a small offset of the fingertip tripod (a relation measured on this hand on 2026-11-13). The model chooses how many pushes, when, and how strong; the hand reaches palm heights of 0.72 to 1.08 m.",
+  "The trace has every physics step (240 Hz): a floor impact lasts one step and is missed at 120 Hz. The criteria allow sample gaps up to 1/60 s.",
+  "The criteria thresholds are the task scene's authored values; no human example calibrated them for the G1."
+ ],
+ "design_exposure": "The criteria file is part of the model request, as on the contact route; the control plans are not."
+}

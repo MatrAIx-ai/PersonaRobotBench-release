@@ -1,0 +1,16 @@
+{
+  "serving_tray": {
+    "kind": "procedural_fixture",
+    "prim": "/World/ServingTray",
+    "generator": "build_scene.py using USD geometric primitives",
+    "colliders": "collision-aligned tray base and rim components"
+  },
+  "serving_items": {
+    "kind": "procedural_objects",
+    "prims": ["/World/Objects/Cup", "/World/Objects/Bowl", "/World/Objects/Plate", "/World/Objects/SnackContainer"],
+    "generator": "build_scene.py using USD geometric primitives",
+    "fit": "configuration dimensions and masses",
+    "colliders": "collision-aligned simplified rigid geometry",
+    "note": "No external text-to-3D assets were used."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "task_id": 95,
+  "scene_name": "mirror_adjustment",
+  "title": "Adjustable Vanity Mirror",
+  "instruction": "Adjust the mirror for me.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "height": {
+      "prim_path": "/World/Fixtures/Mirror",
+      "link_path": "/World/Fixtures/Mirror/HeightLink",
+      "joint_path": "/World/Fixtures/Mirror/Joints/height",
+      "type": "prismatic",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        0.1,
+        1.15
+      ],
+      "initial": 0.12,
+      "limits": [
+        0,
+        0.28
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.16
+          ],
+          "size": [
+            0.04,
+            0.04,
+            0.34
+          ],
+          "color": "silver"
+        }
+      ]
+    },
+    "tilt": {
+      "prim_path": "/World/Fixtures/Mirror",
+      "link_path": "/World/Fixtures/Mirror/TiltLink",
+      "joint_path": "/World/Fixtures/Mirror/Joints/tilt",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.1,
+        1.15
+      ],
+      "initial": 8,
+      "limits": [
+        -30,
+        15
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.15,
+            0
+          ],
+          "size": [
+            0.46,
+            0.045,
+            0.38
+          ],
+          "color": "metal"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.174,
+            0
+          ],
+          "size": [
+            0.41,
+            0.003,
+            0.33
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.075,
+            0
+          ],
+          "size": [
+            0.03,
+            0.15,
+            0.03
+          ],
+          "color": "silver"
+        }
+      ],
+      "parent_fixture": "height",
+      "parent_offset": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "Vanity",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.25,
+      "depth": 0.75,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "MirrorFoot",
+      "kind": "cube",
+      "position": [
+        0,
+        0.1,
+        0.785
+      ],
+      "size": [
+        0.38,
+        0.3,
+        0.05
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "MirrorColumnX0",
+      "kind": "cube",
+      "position": [
+        -0.034,
+        0.1,
+        0.965
+      ],
+      "size": [
+        0.012,
+        0.08,
+        0.31
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "MirrorColumnY0",
+      "kind": "cube",
+      "position": [
+        0,
+        0.066,
+        0.965
+      ],
+      "size": [
+        0.056,
+        0.012,
+        0.31
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "MirrorColumnX1",
+      "kind": "cube",
+      "position": [
+        0.034,
+        0.1,
+        0.965
+      ],
+      "size": [
+        0.012,
+        0.08,
+        0.31
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "MirrorColumnY1",
+      "kind": "cube",
+      "position": [
+        0,
+        0.134,
+        0.965
+      ],
+      "size": [
+        0.056,
+        0.012,
+        0.31
+      ],
+      "color": "silver"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 95,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "home"
+}

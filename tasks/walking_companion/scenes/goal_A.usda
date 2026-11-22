@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @walking_companion_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def "ReferenceVisualization"
+    {
+        def "Trajectory0"
+        {
+            def Cylinder "Segment0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 3
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                double3 xformOp:translate = (0.65, 1.5, 0.006)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+}
+

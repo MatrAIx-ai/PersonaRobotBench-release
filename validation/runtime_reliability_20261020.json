@@ -1,0 +1,276 @@
+{
+  "schema": "persona_robot_bench.runtime_reliability_validation/1",
+  "scope": "Bounded native API, reset, contact, joint and capability acceptance; not task-solving or success-rate evidence",
+  "completed_at": "2026-10-20T09:50:12.997479+00:00",
+  "model_calls": 0,
+  "cpu_tests": {
+    "tests_run": 238,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_reason": "USD bindings unavailable in supervisor Python for transfer-task round-trip; native checks use the official SDK",
+    "command_modules": [
+      "tests.test_sim_startup_reliability",
+      "tests.test_native_capability_reliability",
+      "tests.test_behavior_participant_views",
+      "tests.test_behavior_scene_ccd",
+      "tests.test_physics_release_goal_reliability",
+      "tests.test_physics_release_goal_array_compat",
+      "tests.test_runtime_doctor",
+      "tests.test_runtime_smoke",
+      "tests.test_astra_reliability",
+      "tests.test_astra_pilot_broker",
+      "tests.test_astra_coverage_pilot",
+      "tests.test_setup_tasks",
+      "tests.test_model_rollouts",
+      "tests.test_model_evaluation",
+      "tests.test_model_providers",
+      "tests.test_behavior_tasks",
+      "tests.test_process_tasks",
+      "tests.test_transfer_tasks",
+      "tests.test_unified_manipulation_scoring",
+      "tests.test_manipulation_evidence"
+    ],
+    "log_sha256": "e2e64dce0f626e933c1913dd727fff09057e798baa71ee4ae3b3ca0dda24a26d"
+  },
+  "schema_preflight": {
+    "tasks": 100,
+    "personas": 217,
+    "generic_fold_task_ids": [
+      8
+    ],
+    "model_calls": 0,
+    "sdk_imported": false
+  },
+  "native": {
+    "status": "passed",
+    "sdk_version": [
+      "6.0.0",
+      "rc.59",
+      "6",
+      "0",
+      "0",
+      "rc",
+      "59",
+      "release.41464.5f2772bc.gl"
+    ],
+    "physics_device": "cpu",
+    "cpu_threads": 2,
+    "seed": 100,
+    "cases": [
+      {
+        "task_id": 8,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 4,
+        "checks": {
+          "supported_garment_fold": true,
+          "supported_garment_unfold": true,
+          "actual_articulation_writes": true
+        },
+        "worker_receipt_sha256": "6cb30ea5e93e31e12d74ba6c20b62aff65429e7a1cef053e8bd2ac498a471ac7",
+        "guard_receipt_sha256": "55d0aff4458fba16854b161a0e67439a71a57675a43b4cd4a42fea73b8c3d2a1"
+      },
+      {
+        "task_id": 8,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 4,
+        "checks": {
+          "supported_garment_fold": true,
+          "supported_garment_unfold": true,
+          "actual_articulation_writes": true
+        },
+        "worker_receipt_sha256": "65e4a99597454be716e6fe96b84a1cf6ab05f4f0fa84ae70fa30610b72390646",
+        "guard_receipt_sha256": "56619cc1fd453b636f95eaf2cc80c0c0521b0267e4509bd023c6b0e195919023"
+      },
+      {
+        "task_id": 20,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 2,
+        "checks": {
+          "optional_pre_step": true,
+          "native_contact_filters": true,
+          "native_post_step_clock": true
+        },
+        "worker_receipt_sha256": "658203832e84f079a414e890551ab55a6bd3ef3acfeeede6965819b8a0df9d97",
+        "guard_receipt_sha256": "77e46fd0dbcdc68c58392fc2c961ba5d4bb15a7cab752119d04d5633311d8c62"
+      },
+      {
+        "task_id": 20,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 2,
+        "checks": {
+          "optional_pre_step": true,
+          "native_contact_filters": true,
+          "native_post_step_clock": true
+        },
+        "worker_receipt_sha256": "3007ed9216db6f91281a7e909202feaf4ad1ce12eaef0a8691023d566fbc91a8",
+        "guard_receipt_sha256": "88d4895c7bf673012c89c969655d87d771d28d02cb7d55e89bdf1ffa1dd7183b"
+      },
+      {
+        "task_id": 23,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 3,
+        "checks": {
+          "participant_target_api": true,
+          "manager_view_reused": true,
+          "reset_cleared_view_cache": true,
+          "reset_rebuilt_body_view": true
+        },
+        "worker_receipt_sha256": "d7ea9c5b78bef88ee04bef4c9c84cc21e147597221ddfc1664066d46e01bffd7",
+        "guard_receipt_sha256": "38c8d04cecfe609cbd4124049b9324c8dc0d43898094cd9d907b67cfe6e56021"
+      },
+      {
+        "task_id": 23,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 3,
+        "checks": {
+          "participant_target_api": true,
+          "manager_view_reused": true,
+          "reset_cleared_view_cache": true,
+          "reset_rebuilt_body_view": true
+        },
+        "worker_receipt_sha256": "8c0d8f1bbd208dc2ad9c9e1d9659c65cc7f9edcf13773aaf6be14381d6627d45",
+        "guard_receipt_sha256": "0f948675ce879c52d126a101db56f7fac87135a80ecc17a1b7d7e9bbc09a9ba4"
+      },
+      {
+        "task_id": 23,
+        "persona": "C",
+        "passed": true,
+        "physics_steps": 3,
+        "checks": {
+          "participant_target_api": true,
+          "manager_view_reused": true,
+          "reset_cleared_view_cache": true,
+          "reset_rebuilt_body_view": true
+        },
+        "worker_receipt_sha256": "49be66340e63e738fbc01ce8461d48bc62721428d0bee955b289653db8371318",
+        "guard_receipt_sha256": "97e7f4dd48ad10f5dd1075053382748d8caebe5f8eb161e851b553c3ea994f8b"
+      },
+      {
+        "task_id": 27,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 0,
+        "checks": {
+          "unsupported_fold_structured_failure": true,
+          "unsupported_unfold_structured_failure": true,
+          "no_state_time_or_audit_mutation": true
+        },
+        "worker_receipt_sha256": "5e94ecdde8fc933a5b8cdfc0d1afae0c7f2cc54a3792923c23205297481c2464",
+        "guard_receipt_sha256": "c312a868a65a0a543c0a99a90f5edc06951b6284159098e82000a262f2d8382e"
+      },
+      {
+        "task_id": 27,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 0,
+        "checks": {
+          "unsupported_fold_structured_failure": true,
+          "unsupported_unfold_structured_failure": true,
+          "no_state_time_or_audit_mutation": true
+        },
+        "worker_receipt_sha256": "d4da2b53a7f5401572daa356a68684d1bdd6b3dbc000f1a9850d06a6d039485d",
+        "guard_receipt_sha256": "605bf6831f606e5c560f51c35a8896f3d4fe237fb1c970ad37b148be1ef2d1a6"
+      },
+      {
+        "task_id": 27,
+        "persona": "C",
+        "passed": true,
+        "physics_steps": 0,
+        "checks": {
+          "unsupported_fold_structured_failure": true,
+          "unsupported_unfold_structured_failure": true,
+          "no_state_time_or_audit_mutation": true
+        },
+        "worker_receipt_sha256": "6c223e841948de7bf81fa5ccf47073ce86b36c553c6e5a6aff6468058a6ce304",
+        "guard_receipt_sha256": "748438269aa9f3b22750dddd6d6c96a5c44ce75465899217de5d09d5f938aac5"
+      },
+      {
+        "task_id": 44,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 1,
+        "checks": {
+          "reset_without_world_root_dof": true,
+          "actual13_dofs": true,
+          "measured_follower_target_law": true
+        },
+        "worker_receipt_sha256": "ab3b53e3cb4f873b396eac7e044d0a590d4bc044d219bab9ba657468027c98ea",
+        "guard_receipt_sha256": "beb3fe0fda42130545c23a5156a9ca6435ef9a78695ed1f12495deae71eb3eb6"
+      },
+      {
+        "task_id": 44,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 1,
+        "checks": {
+          "reset_without_world_root_dof": true,
+          "actual13_dofs": true,
+          "measured_follower_target_law": true
+        },
+        "worker_receipt_sha256": "273219c0b3e63f8b7031e784125d4e72f407f3c9549e458822a19cceb39e8534",
+        "guard_receipt_sha256": "7c6a7ff66ded9e785d17cd9a699ad79cf0f809e475662ccbb1685c9a20d460f9"
+      },
+      {
+        "task_id": 56,
+        "persona": "A",
+        "passed": true,
+        "physics_steps": 0,
+        "checks": {
+          "unsupported_fold_structured_failure": true,
+          "unsupported_unfold_structured_failure": true,
+          "no_state_time_or_audit_mutation": true
+        },
+        "worker_receipt_sha256": "169c25b667fbc08ef240ba722f6366521562fee982f0d0cf40ec1688ad8d1afc",
+        "guard_receipt_sha256": "c34ba20959746038ad8ec124c5e5a1fa595c32f485b0fd2e3fa3b103b187fe0e"
+      },
+      {
+        "task_id": 56,
+        "persona": "B",
+        "passed": true,
+        "physics_steps": 0,
+        "checks": {
+          "unsupported_fold_structured_failure": true,
+          "unsupported_unfold_structured_failure": true,
+          "no_state_time_or_audit_mutation": true
+        },
+        "worker_receipt_sha256": "7468293bc4bd26b234f09734f26e168f6fef05c68eab97ef6657a092d711bf86",
+        "guard_receipt_sha256": "49fdfcc0aee668d1b07752648bb493cd7e3c2227184122147d1c8acf4b1f855b"
+      }
+    ],
+    "official_launcher_sha256": "2bebd6f6e1ac3addb51955108e4ca401806cefc4f9697b4e73e238a6fbd62957",
+    "source_manifest_sha256": "ad504eb1843909b941954f85c6c9f9f614cf85d3741c159df3062d009c77eac8",
+    "aggregate_receipt_sha256": "8c24e72d47dc60044f733ad637bdfb62dacb99d7141398e9d93675d8382ddd22",
+    "peak_process_tree_rss_bytes": 2136010752,
+    "minimum_host_available_bytes": 7114153984
+  },
+  "source_sha256": {
+    "persona_robot_bench/control/skills.py": "067392ee1d212b5f739ac14e4b3ef4c6b0fcc6cc2ae35a06613bc7aca08258fe",
+    "persona_robot_bench/external_controller.py": "d7473c4e2e01f1b2042cadd29cf1cc4088554104441fc52d47e8139d9ad0826e",
+    "persona_robot_bench/physics_report.py": "e772c4052f858f02e3d4e8df798ad110f85d9df9cf05154d2fd0b8e2885607f5",
+    "persona_robot_bench/sim/isaac_backend.py": "145f955ebc4006bd05572e0a6a3c3bf516636aea90c2330c2e34651c0e45ee9d",
+    "persona_robot_bench/sim/rollout.py": "55c4bb4eed19fd3e6c7bc2399f2388f141543136598c9b30919d5e5d5c2bf60c",
+    "persona_robot_bench/sim/startup.py": "f0cbb82276652e774e5ccf08dade3eb92b17c412192f0e04e00bde8f0a14bd97",
+    "scripts/behavior_task_isaac.py": "4c9ff83e8c8218272bf2c086a0b2f82446768dc6eb31405b4c3451254306b1f0",
+    "scripts/behavior_task_scene.py": "eaaca49d810022e858a0ea5eafefff631d7eb4858990f31912d8e98e0fe52c23",
+    "scripts/model_rollouts.py": "8949f828bc22b622c8146440a602700c26aa2e540bfebb3900f62baf9904d0d0",
+    "scripts/setup_task_isaac.py": "7b0d161063f75d5c8dbf13bf9f507657a03bbdf9c29f18c8d551e8dc189a8500",
+    "tasks/laundry_organization/task_logic.py": "d2682d4b27f268521734b28f162d7eaa0308b7903f76a6d054d06f4edb9faac3",
+    "scripts/astra_coverage_pilot.py": "8b7b8e084ba16df0ffa779e2c67031b8410ee48b74e77308a02fe7cc5d1e39e9",
+    "scripts/astra_pilot_broker.py": "0287cffbbc361325f08a0eaf33e5ffe252ae36f94bb4157b632179b2f4fda21b",
+    "scripts/runtime_doctor.py": "f330373738ae2e7423d6e059a108492991f15d9e859cf168d739e1861c56c11d",
+    "scripts/runtime_smoke.py": "490da185aa95035358d5fa5bef42a8480fd1b9cc66f3c91364b63578f6e3f069"
+  },
+  "limits": [
+    "Short probes do not establish complete trajectory or all-task native coverage.",
+    "Unsupported fold probes deliberately require zero simulation steps and no native mutation.",
+    "Existing authored scenes may retain nonfatal kinematic CCD warnings; the authoring fix applies to future scene generation.",
+    "Host memory pressure, renderer dependencies and provider availability remain separately diagnosed."
+  ]
+}

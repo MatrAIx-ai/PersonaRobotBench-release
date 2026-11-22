@@ -1,0 +1,59 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @figurine_display_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Dragon"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0.175, 0.915)
+        }
+
+        over "Knight"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.2525, -0.06, 0.907)
+        }
+
+        over "Wizard"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.32, -0.06, 0.912)
+        }
+
+        over "Castle"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.3975, -0.06, 0.902)
+        }
+    }
+
+    over "StorageBox"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

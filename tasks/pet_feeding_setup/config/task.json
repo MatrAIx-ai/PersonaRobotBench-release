@@ -1,0 +1,262 @@
+{
+  "task_id": 97,
+  "scene_name": "pet_feeding_setup",
+  "title": "Pet Feeding Station",
+  "instruction": "Set up the feeding station.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "food": {
+      "prim_path": "/World/Objects/Food",
+      "initial_position": [
+        -0.35,
+        -0.63,
+        0.0325
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.065
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "shape": "bowl",
+      "kind": "bowl",
+      "color": "orange",
+      "role": "food bowl",
+      "grasp_tcp_target_local": [
+        0,
+        0,
+        0.05
+      ],
+      "grasp_max_closure": 0.3,
+      "geometry": [
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            -0.0275
+          ],
+          "radius": 0.1,
+          "height": 0.01,
+          "color": "orange",
+          "axis": "Z"
+        },
+        {
+          "kind": "ring",
+          "position": [
+            0,
+            0,
+            0.005
+          ],
+          "radius": 0.092,
+          "height": 0.055,
+          "thickness": 0.012,
+          "color": "orange"
+        }
+      ],
+      "floor_grasp_closure": 0.8
+    },
+    "water": {
+      "prim_path": "/World/Objects/Water",
+      "initial_position": [
+        0.35,
+        -0.63,
+        0.0325
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.065
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "shape": "bowl",
+      "kind": "bowl",
+      "color": "blue",
+      "role": "water bowl",
+      "grasp_tcp_target_local": [
+        0,
+        0,
+        0.05
+      ],
+      "grasp_max_closure": 0.3,
+      "geometry": [
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            -0.0275
+          ],
+          "radius": 0.1,
+          "height": 0.01,
+          "color": "blue",
+          "axis": "Z"
+        },
+        {
+          "kind": "ring",
+          "position": [
+            0,
+            0,
+            0.005
+          ],
+          "radius": 0.092,
+          "height": 0.055,
+          "thickness": 0.012,
+          "color": "blue"
+        }
+      ],
+      "floor_grasp_closure": 0.8
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "mat": {
+      "min_xy": [
+        -0.44,
+        -0.27
+      ],
+      "max_xy": [
+        0.44,
+        0.07
+      ],
+      "surface_z": 0.012,
+      "height": 0.65,
+      "marker": false
+    },
+    "raised": {
+      "min_xy": [
+        -0.42,
+        0.31999999999999995
+      ],
+      "max_xy": [
+        0.42,
+        0.64
+      ],
+      "surface_z": 0.32,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "name": "FloorMat",
+      "kind": "cube",
+      "position": [
+        0,
+        -0.1,
+        0.006
+      ],
+      "size": [
+        0.95,
+        0.4,
+        0.012
+      ],
+      "color": "darkgreen"
+    },
+    {
+      "name": "RaisedFeederTop",
+      "kind": "cube",
+      "position": [
+        0,
+        0.48,
+        0.3
+      ],
+      "size": [
+        0.9,
+        0.38,
+        0.04
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "FeederLeg0",
+      "kind": "cube",
+      "position": [
+        -0.36,
+        0.48,
+        0.14
+      ],
+      "size": [
+        0.06,
+        0.3,
+        0.28
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "FeederLeg1",
+      "kind": "cube",
+      "position": [
+        0.36,
+        0.48,
+        0.14
+      ],
+      "size": [
+        0.06,
+        0.3,
+        0.28
+      ],
+      "color": "wood"
+    }
+  ],
+  "progress_regions": {
+    "food": [
+      "mat",
+      "raised"
+    ],
+    "water": [
+      "mat",
+      "raised"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 97,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "home"
+}

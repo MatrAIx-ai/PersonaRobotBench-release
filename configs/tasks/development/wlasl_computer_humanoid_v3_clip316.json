@@ -1,0 +1,267 @@
+{
+ "version": "wlasl_computer_humanoid_v3",
+ "family": "two_hand_circle",
+ "hands": "mirrored",
+ "form": "computer",
+ "scope": "Scoped COMPUTER (two-handed variation 1) components on the welded G1 torso and both arms with the mounted Sharpa hands, the left side mirroring the right: both open, spread hands held up palm forward in front of the shoulders, circling in the frontal plane at the same time at least twice, clear of the body and of each other, with a stable end. Not complete ASL recognition, the open-8 handshape (the middle finger is free), mirror-image versus same-direction circling, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "12313",
+  "user_id": "38",
+  "semantic_action": "computer",
+  "variation_id": 1
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "COMPUTER, in the released variation-1 form, is made with both hands. Both hands are open with the fingers spread and pointing up, palms forward, each in front of its own shoulder between the upper chest and the chin, and both make small circles in the frontal plane at the same time, at least twice. In the independent same-gloss example two spread hands beside the chin circle twice together.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "computer",
+     "Code": "A_01_054",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "open_8",
+     "NonDominantHandshape.2.0": "open_8",
+     "SelectedFingers.2.0": "m",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Circular",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Two hands, symmetrical, neutral space without contact, circular movement, repeated. The open-8 handshape and the mirror-image phase are not scored: the independent example circles 5 hands in the same direction."
+   },
+   {
+    "id": "calibration_316_source_frames",
+    "sample_id": "12313",
+    "clip_id": 316,
+    "signer_id": "38",
+    "variation_id": 1,
+    "video_sha256": "61cedf2ca7629d6a46390871ce85432a1cf0946259b4b4d60bd5fb91a13a6de5",
+    "use": "Independent same-gloss, same-variation example. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 316,
+  "sample_id": "12313",
+  "signer_id": "38",
+  "variation_id": 1,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip316.json",
+  "interpretation": "Both hands of the calibration example measured on its packaged retarget (the left as its mirror image) where usable, otherwise its source frames: open handshape, palms forward, fingers up, the place and the loops of each hand; the location box follows the G1 body."
+ },
+ "criteria": {
+  "handshape": "open",
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "palm_forward_min": 0.5,
+  "fingers_up_min": 0.5,
+  "location_box_body_m": {
+   "x": [
+    0.1,
+    0.45
+   ],
+   "y": [
+    -0.35,
+    -0.06
+   ],
+   "z": [
+    -0.12,
+    0.14
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "circle_plane": "yz",
+  "circle_radius_min_m": 0.02,
+  "circles_min": 2,
+  "circle_run_min_s": 0.5,
+  "circle_start_speed_max_m_s": 0.03,
+  "circle_start_still_s": 0.2,
+  "hands_gap_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "neutral_space_shoulder_height_wide",
+  "orientation": "palm_forward",
+  "wrong_location": "beside_head_eye"
+ },
+ "threshold_provenance": {
+  "handshape": "ASL-LEX and 317 show open-8 (the middle finger bent forward), 316 shows 5: the index, ring and little fingers straight (at most 0.35 rad) with the fingers fanned (index-to-little spread at least 0.2 rad) and the thumb out (at least 0.07 m) as for the 5 hand of MOTHER and WHAT; the middle finger is not scored.",
+  "palm_and_fingers": "Both examples hold the palms toward the viewer with the fingers up: palm normal x at least 0.5 and metacarpal z at least 0.5.",
+  "location": "317 circles in front of each shoulder from the upper chest to the chin, about 27 cm apart; 316 beside the chin, about 20 cm apart, the palms at mouth height at the top of the loops. On the G1 a box 0.10 to 0.45 m forward, 0.06 to 0.35 m from the midline on the hand's own side and 0.12 m below to 0.14 m above the shoulder line (upper chest to mouth on the G1), with the 1 cm body clearance; the left hand meets the same box as its mirror image. The hands must stay 2 cm apart (link origins); the controller refuses motions bringing them within 4 cm.",
+  "circle": "ASL-LEX Movement Circular, repeated; 317 makes three loops with each hand, 316 two. Two loops per hand, measured as in COMPUTER variation 2 (version 2: enclosed area in the frontal plane over a 2 cm circle, counted from the first standstill of 0.2 s at most 0.03 m/s inside the box). The two hands' runs must overlap in time: both examples circle both hands together. Mirror-image (317) and same-direction (316) circling both count.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign: every action moves the right hand and the controller makes the left hand its mirror image. The independent checker reads measured rigid-body poses only, the left hand measured as its mirror image. It requires both open hands, palms forward and fingers up, inside the box in front of the shoulders, each tracing at least circles_min loops in the frontal plane at the same time, counted from a brief standstill after placing them, clear of the body and of each other, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "09849",
+   "semantic_action": "chair",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "5b75717bea83f2fa15935a8043aa8f12bd38e48a7f225a7daafa319b09a6bb18"
+  },
+  {
+   "sample_id": "21870",
+   "semantic_action": "fine",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "1013fda029102348eea42f892b1680cd6d564f7d422ebb7e41b4abb03d4d2684"
+  },
+  {
+   "sample_id": "57935",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e"
+  },
+  {
+   "sample_id": "57934",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "22405d1ab4e1566af4101cc7e3a2f4ca4a2d32a1190e2bc82a50aec5750d8579"
+  },
+  {
+   "sample_id": "34824",
+   "semantic_action": "many",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "e67f210d5b575bcc45653977583199c121eae745eed64a49bd9d151467b5e694"
+  },
+  {
+   "sample_id": "56556",
+   "semantic_action": "table",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e"
+  },
+  {
+   "sample_id": "57630",
+   "semantic_action": "thanksgiving",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c"
+  },
+  {
+   "sample_id": "05630",
+   "semantic_action": "bed",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "bc9062038dbd0e74b9fcc50e16efc69388de9711f0a379f096669b6706989dbe"
+  },
+  {
+   "sample_id": "07389",
+   "semantic_action": "bowling",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1"
+  },
+  {
+   "sample_id": "25322",
+   "semantic_action": "graduate",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fe87414601fd85fa1814fc036abb1ebe9ff4f0c6cbd1e2f9fef6f97c08e09e66"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_in_place": "FAIL",
+  "half_loop": "FAIL",
+  "line_only": "FAIL",
+  "wrong_plane": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_location": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "A coding agent read every source frame of the released COMPUTER clips (313 to 317) and wrote the readings; the coding agent that wrote this contract checked the frame sheets of 316 and 317. Thresholds come from ASL-LEX, the two variation-1 readings, the COMPUTER variation-2 contract and the G1 body; no query frame was measured for a threshold.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_316/criteria.json",
+    "sha256": "fe7cec403724ffeb5bae27d661a3e8403aed3303fcb0534b8967e4fe1013077b",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "No admissible criterion for this user and sign."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   313,
+   314,
+   315,
+   316,
+   317
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_computer_humanoid_v3.json",
+  "template_contract_sha256": "f2050b162cbac91c67d9820e5603373895256e913841d18748aeb623230bb302",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/computer_v3_clip317_calibration.json",
+  "historical_calibration_report_sha256": "e14ccef7db3f11e49223a0301745a4f86d02cfc6fc73ceb15d7068d0f622af18",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

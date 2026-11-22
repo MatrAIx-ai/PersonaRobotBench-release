@@ -1,0 +1,187 @@
+{
+  "task_id": 64,
+  "title": "Personalized Cleaning Supplies Storage",
+  "task_type": "cleaning_supplies",
+  "scene_name": "cleaning_supplies",
+  "instruction": "Put away the cleaning supplies.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; cabinet door 0 = closed (negative = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.95,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.9,
+      -2.5,
+      2.0
+    ],
+    "target": [
+      0.0,
+      -0.1,
+      0.8
+    ],
+    "focal_length_mm": 24
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "spray_bottle": {
+      "prim_path": "/World/Objects/SprayBottle",
+      "initial_position": [
+        0.15,
+        -0.14,
+        1.005
+      ],
+      "size": [
+        0.07,
+        0.1,
+        0.25
+      ],
+      "bounds_offset": [
+        0,
+        -0.015,
+        0
+      ],
+      "mass": 0.5,
+      "movable": true,
+      "kind": "spray_bottle",
+      "shape": "spray_bottle"
+    },
+    "brush": {
+      "prim_path": "/World/Objects/Brush",
+      "initial_position": [
+        -0.1,
+        -0.16,
+        0.905
+      ],
+      "size": [
+        0.06,
+        0.22,
+        0.05
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "kind": "scrub_brush",
+      "shape": "brush"
+    },
+    "sponge": {
+      "prim_path": "/World/Objects/Sponge",
+      "initial_position": [
+        -0.32,
+        -0.15,
+        0.895
+      ],
+      "size": [
+        0.1,
+        0.07,
+        0.03
+      ],
+      "mass": 0.02,
+      "movable": true,
+      "kind": "sponge",
+      "shape": "sponge"
+    },
+    "caddy": {
+      "prim_path": "/World/Objects/Caddy",
+      "initial_position": [
+        0.45,
+        0.05,
+        0.93
+      ],
+      "size": [
+        0.32,
+        0.2,
+        0.1
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "kind": "cleaning_caddy",
+      "shape": "caddy"
+    }
+  },
+  "fixtures": {
+    "cabinet_door": {
+      "prim_path": "/World/SinkCabinet",
+      "link_path": "/World/SinkCabinet/Door",
+      "joint_path": "/World/SinkCabinet/DoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -100,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        -0.225,
+        -0.29,
+        0.66
+      ],
+      "mass": 1.5,
+      "friction": 0.6,
+      "damping": 1.0,
+      "note": "hinge on the left edge; the door swings toward -Y when opening"
+    }
+  },
+  "regions": {
+    "cabinet_shelf": {
+      "min_xy": [
+        -0.2,
+        -0.26
+      ],
+      "max_xy": [
+        0.2,
+        0.26
+      ],
+      "surface_z": 0.8338,
+      "height": 0.34
+    },
+    "counter_left": {
+      "min_xy": [
+        -0.68,
+        -0.28
+      ],
+      "max_xy": [
+        -0.22,
+        0.28
+      ],
+      "surface_z": 0.6376,
+      "height": 0.4
+    },
+    "counter_right": {
+      "min_xy": [
+        0.22,
+        -0.28
+      ],
+      "max_xy": [
+        0.68,
+        0.28
+      ],
+      "surface_z": 0.6403,
+      "height": 0.4
+    },
+    "counter": {
+      "min_xy": [
+        -0.7,
+        -0.3
+      ],
+      "max_xy": [
+        0.7,
+        0.3
+      ],
+      "surface_z": 0.8299,
+      "height": 0.6
+    }
+  }
+}

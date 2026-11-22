@@ -1,0 +1,240 @@
+{
+  "task_id": 38,
+  "title": "Workstation Cleanup",
+  "task_type": "workstation_cleanup",
+  "scene_name": "workstation_cleanup",
+  "instruction": "Clean the table.",
+  "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.94,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.0,
+      -2.6,
+      2.2
+    ],
+    "target": [
+      0,
+      0.1,
+      0.8
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "screw_0": {
+      "prim_path": "/World/Objects/Screw0",
+      "initial_position": [
+        -0.3,
+        -0.06,
+        0.767
+      ],
+      "size": [
+        0.055,
+        0.016,
+        0.014
+      ],
+      "shape": "screw",
+      "color": "silver",
+      "mass": 0.008,
+      "movable": true,
+      "kind": "screw_0"
+    },
+    "screw_1": {
+      "prim_path": "/World/Objects/Screw1",
+      "initial_position": [
+        -0.12,
+        -0.06,
+        0.767
+      ],
+      "size": [
+        0.055,
+        0.016,
+        0.014
+      ],
+      "shape": "screw",
+      "color": "silver",
+      "mass": 0.008,
+      "movable": true,
+      "kind": "screw_1"
+    },
+    "screw_2": {
+      "prim_path": "/World/Objects/Screw2",
+      "initial_position": [
+        0.06,
+        -0.06,
+        0.767
+      ],
+      "size": [
+        0.055,
+        0.016,
+        0.014
+      ],
+      "shape": "screw",
+      "color": "silver",
+      "mass": 0.008,
+      "movable": true,
+      "kind": "screw_2"
+    },
+    "chip_0": {
+      "prim_path": "/World/Objects/Chip0",
+      "initial_position": [
+        -0.36,
+        0.13,
+        0.764
+      ],
+      "size": [
+        0.025,
+        0.018,
+        0.008
+      ],
+      "shape": "chip",
+      "color": "metal",
+      "mass": 0.002,
+      "movable": true,
+      "kind": "chip_0"
+    },
+    "chip_1": {
+      "prim_path": "/World/Objects/Chip1",
+      "initial_position": [
+        -0.15999999999999998,
+        0.13,
+        0.764
+      ],
+      "size": [
+        0.025,
+        0.018,
+        0.008
+      ],
+      "shape": "chip",
+      "color": "metal",
+      "mass": 0.002,
+      "movable": true,
+      "kind": "chip_1"
+    },
+    "chip_2": {
+      "prim_path": "/World/Objects/Chip2",
+      "initial_position": [
+        0.040000000000000036,
+        0.13,
+        0.764
+      ],
+      "size": [
+        0.025,
+        0.018,
+        0.008
+      ],
+      "shape": "chip",
+      "color": "metal",
+      "mass": 0.002,
+      "movable": true,
+      "kind": "chip_2"
+    },
+    "chip_3": {
+      "prim_path": "/World/Objects/Chip3",
+      "initial_position": [
+        0.2400000000000001,
+        0.13,
+        0.764
+      ],
+      "size": [
+        0.025,
+        0.018,
+        0.008
+      ],
+      "shape": "chip",
+      "color": "metal",
+      "mass": 0.002,
+      "movable": true,
+      "kind": "chip_3"
+    },
+    "brush": {
+      "prim_path": "/World/Objects/Brush",
+      "initial_position": [
+        -0.6,
+        -0.2,
+        0.791
+      ],
+      "size": [
+        0.16,
+        0.27,
+        0.06
+      ],
+      "shape": "brush",
+      "color": "wood",
+      "mass": 0.18,
+      "movable": true,
+      "kind": "brush"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "storage": {
+      "min_xy": [
+        -0.73,
+        0.27
+      ],
+      "max_xy": [
+        -0.37000000000000005,
+        0.53
+      ],
+      "surface_z": 0.78,
+      "height": 0.6
+    },
+    "trash": {
+      "min_xy": [
+        0.34,
+        0.29
+      ],
+      "max_xy": [
+        0.7,
+        0.55
+      ],
+      "surface_z": 0.78,
+      "height": 0.6
+    },
+    "recycle": {
+      "min_xy": [
+        0.35000000000000003,
+        -0.42
+      ],
+      "max_xy": [
+        0.75,
+        -0.18
+      ],
+      "surface_z": 0.78,
+      "height": 0.6
+    }
+  },
+  "landmarks": {},
+  "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+  "evidence_schema_version": 1,
+  "settling_required": true,
+  "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+  "behavior": {
+    "screws": [
+      "screw_0",
+      "screw_1",
+      "screw_2"
+    ],
+    "chips": [
+      "chip_0",
+      "chip_1",
+      "chip_2",
+      "chip_3"
+    ],
+    "minimum_contact_force_n": 0.01
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "task_id": 90,
+  "title": "Personalized Approach Side",
+  "task_type": "approach_side",
+  "scene_name": "approach_side",
+  "instruction": "Put my water bottle on the side table.",
+  "same_final_state": true,
+  "coordinate_convention": "meters; Z up; the seated user faces +Y toward the desk; left=-X and right=+X; the side table is on the user's right; the robot starts at a cabinet about 2.5 m behind the chair, facing it (-Y)",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0.4,
+      -1.62,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      -0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.45,
+      -1.15,
+      2.6
+    ],
+    "target": [
+      0.2,
+      -0.55,
+      0.6
+    ],
+    "focal_length_mm": 14
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.35,
+      -0.55
+    ],
+    "height_m": 5.3
+  },
+  "floor": {
+    "center_xy": [
+      0.3,
+      -0.45
+    ],
+    "size_xy": [
+      4.4,
+      4.3
+    ]
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states and base pose, exact object poses, the seated user's position and facing direction; the persona check also needs the trajectory recorded by the Isaac Sim harness",
+  "user": {
+    "seated_at_xy": [
+      0.0,
+      0.2
+    ],
+    "facing_xy": [
+      0.0,
+      1.0
+    ],
+    "note": "static seated mannequin with colliders; shoulder line at y = 0.20"
+  },
+  "objects": {
+    "water_bottle": {
+      "prim_path": "/World/Objects/WaterBottle",
+      "initial_position": [
+        0.4,
+        -2.15,
+        1.01
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.22
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "kind": "water_bottle",
+      "shape": "bottle"
+    }
+  },
+  "regions": {
+    "coaster": {
+      "min_xyz": [
+        0.6,
+        0.26,
+        0.88
+      ],
+      "max_xyz": [
+        0.68,
+        0.34,
+        0.91
+      ],
+      "note": "bottle centre within 4 cm of the coaster centre, resting on it"
+    },
+    "side_table": {
+      "min_xy": [
+        0.46,
+        0.12
+      ],
+      "max_xy": [
+        0.82,
+        0.48
+      ],
+      "surface_z": 0.785,
+      "height": 0.4
+    },
+    "cabinet": {
+      "min_xy": [
+        0.0,
+        -2.45
+      ],
+      "max_xy": [
+        0.8,
+        -2.05
+      ],
+      "surface_z": 0.9,
+      "height": 0.5
+    }
+  },
+  "trajectory": {
+    "record_hz": 30.0,
+    "max_sample_gap_s": 0.25,
+    "note": "recorded by scripts/process_task_isaac.py; limits in scripts/process_task_logic.py"
+  },
+  "fixed_base": false
+}

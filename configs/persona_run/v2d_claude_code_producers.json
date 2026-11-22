@@ -1,0 +1,30 @@
+{
+  "schema": "v2d.claude_code_producers/1",
+  "scope": "Producers accepted only with --backend claude_code. Each descends from a frozen official producer and differs from it in exactly the listed files; codex and api keep the frozen commit.",
+  "producers": {
+    "79a51979912287f4d30ce2cd5276bce867962c1d": {
+      "commit": "df873f4ea394e9b1fd9727a1b4605423a37c66f7",
+      "branch": "lixin/v2d-opus-producer",
+      "datasets": [
+        "wlasl"
+      ],
+      "changed_files": [
+        "persona_bridge/run.py",
+        "persona_bridge/v2d_backend.py",
+        "scripts/actor_identity.py",
+        "scripts/astra_broker.py",
+        "scripts/astra_provider.py",
+        "scripts/audit_component_inference.py",
+        "scripts/components_sign_humanoid_run.py",
+        "scripts/persona_run/batch.py",
+        "scripts/v2d_contact_astra_policy.py",
+        "tests/test_claude_code_transport.py"
+      ],
+      "actor": {
+        "model": "claude-opus-5-5",
+        "reasoning_effort": "medium",
+        "transport": "Claude Code CLI (claude -p), the operator's own subscription login"
+      }
+    }
+  }
+}

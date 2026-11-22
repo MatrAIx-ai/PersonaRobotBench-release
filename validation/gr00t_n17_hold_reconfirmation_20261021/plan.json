@@ -1,0 +1,89 @@
+{
+  "scope": "New authored raise-hand task in existing native scene; original task2 score irrelevant and excluded. Prospective right-hand follow-up: Prospective confirmation after two fresh-seed strict geometric candidates: repeat seeds104/105 with the identical front-observer configuration and GPU slots, fresh seeds107/108, all front observer only. All free waist, damping128,60 seconds,slew0.25. Same strict criterion; head proximity/collision validity must be visually reviewed. No scripted trajectory. Stiffness and max forces unchanged; no action targets from scorer. Original same gesture criterion unchanged. Right-arm bias remains a limitation, not claimed direction grounding.",
+  "criterion": {
+    "task": "Raise specified hand above its shoulder and hold still for at least 2 seconds",
+    "wrist_above_same_side_shoulder_m_min": 0.1,
+    "wrist_rise_from_initial_m_min": 0.2,
+    "continuous_hold_s_min": 2.0,
+    "wrist_speed_mps_max": 0.15,
+    "measurement": "FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.",
+    "scope": "Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion.",
+    "semantic_hold_max_radius_m": 0.03,
+    "prospective_semantic_addition": "Stricter hold audit introduced before PD trials: during a qualifying 2-second window, wrist position must stay within 3 cm of its window-start position. Speed limit alone does not bound cumulative drift. Original height/rise/speed/time thresholds remain unchanged; no retroactive success for prior data."
+  },
+  "trials": [
+    {
+      "id": "confirm_right_seed107_front",
+      "task": 2,
+      "persona": "B",
+      "seed": 107,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "extra_front_observer": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_reconfirmation_20261021/confirm_right_seed107_front.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "confirm_right_seed104_front",
+      "task": 2,
+      "persona": "B",
+      "seed": 104,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "extra_front_observer": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_reconfirmation_20261021/confirm_right_seed104_front.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "confirm_right_seed105_front",
+      "task": 2,
+      "persona": "B",
+      "seed": 105,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "extra_front_observer": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_reconfirmation_20261021/confirm_right_seed105_front.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "confirm_right_seed108_front",
+      "task": 2,
+      "persona": "B",
+      "seed": 108,
+      "seconds": 60.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 0.25,
+      "drive_damping_multiplier": 128.0,
+      "waist_locked": false,
+      "extra_front_observer": true,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_reconfirmation_20261021/confirm_right_seed108_front.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    }
+  ],
+  "base_commit": "fffd0c4e3dcb084deec695c279abe8d632c7f073",
+  "runner_sha256_by_mode": {
+    "original": "dd758fc58ad6e0ec46b85bcfac100e483f5d504404a7e8d67d95bf5c8c139098",
+    "front": "3eb2e0440754a7546f3c86431df3280bb18d38af9446fd79daff80efd6efa284"
+  }
+}

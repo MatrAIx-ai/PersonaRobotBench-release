@@ -1,0 +1,1827 @@
+{
+  "schema": "persona_robot_bench.simulator_error_ledger/1",
+  "recorded_at": "2026-10-20T09:51:15.732886+00:00",
+  "scope": "Observed local simulator, capture, environment and resource incidents through this audit; related inference and intentional-stop events are classified separately. Historical development reports are not current cohort outcomes.",
+  "source_head": "dc0f005f18cd572a25a6d1d2ae86de47d3921725",
+  "checkout_has_uncommitted_changes": true,
+  "current_plan": {
+    "path": "outputs/astra_coverage_pilot_20261019_medium3/plan.json",
+    "sha256": "a8f410c2ad683e8bc5b8212c9bfeea8af6c3ffbe83048adb8263db6f7cf6db1e",
+    "plan_id": "0977657413ecc070387112a3423f7d8ec80aaa495644b87efe5526bc51540549",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "task_count": 100,
+    "episode_count": 217,
+    "seed": 100,
+    "max_cli_invocations_per_persona": 3,
+    "explicit_budget_exception": {
+      "attempt_id": "astra_task096_B_s0100",
+      "maximum_total_cli_invocations": 4,
+      "additional_cli_invocations_authorized": 1,
+      "theoretical_cohort_maximum": 652,
+      "original_plan_maximum": 651,
+      "original_plan_unchanged": true,
+      "authorization": "User explicitly authorized exactly one additional Task96B invocation after the routing failure and local RAM-guard interruption; all other personas retain cap3."
+    }
+  },
+  "evidence_policy": "Paths are relative to the repository. SHA256 and verbatim excerpts make ignored local output evidence identifiable in this portable file. Raw receipts, prompts and recordings remain in the original runs; they are not republished here.",
+  "audit_inputs": [
+    {
+      "path": "outputs/simulator_error_audit_20261019/medium.json",
+      "sha256": "3c76a0fbf98c9fb697f01eb78fc8b8bfaa0604a210160b4c3ac2fa74dbc12da5"
+    },
+    {
+      "path": "outputs/simulator_error_audit_20261019/historical.json",
+      "sha256": "4544de1bf3a8f96c268c2103f2f9164968ee70036725954eb7348c478892e96b"
+    }
+  ],
+  "status_policy": "A temporary runtime workaround, a successful smoke probe or an environment repair does not establish a permanent fix in the public benchmark.",
+  "incidents": [
+    {
+      "id": "SIM001",
+      "title": "SupplyRackTask optional before_step hook missing",
+      "category": "native_adapter_contract",
+      "severity": "blocking_infrastructure_error",
+      "scope": "Frozen medium plan 09776574; Task 20 A failed prefix; Task 20 B shares this adapter.",
+      "status": "Task 20 A/B reconstruction passed native and retained-budget verification; permanent source repair remains open.",
+      "signature": "AttributeError: 'SupplyRackTask' object has no attribute 'before_step'",
+      "trigger": "First pick(exam_gloves) enters IsaacBackend.step, which requires before_step whenever native recording exists.",
+      "root_cause": "Verified backend/adapter contract mismatch: SupplyRackTask supplies record_step but no before_step; backend assumes this optional pre-step hook exists.",
+      "calls_impact": "1 genuine completed medium CLI decision consumed. Original raw request/response/receipt/reservation retained; prepared A replay adds 0 calls, fresh<=2 and cumulative<=3. B fresh<=3.",
+      "physics_impact": "partial_episode.npz contains only time[0.0], no completed policy physics step/native trajectory. Do not assume commanded state was untouched; recovery must rebuild initial scene and compare full request semantics.",
+      "workaround": "Actually executed for Task 20 A: the pinned output-only adapter adds its missing no-op hook and replays the original first decision after strict initial-state comparison. Original 1 plus2 fresh invocations total3. Task 20 B uses the same adapter under its own three-call cap. Frozen native post-step contacts and scoring are unchanged.",
+      "permanent_fix": "PROPOSED: central optional-callback contract or explicit native no-op hook; retain post-step contact evidence. A permanent source repair requires a new frozen plan.",
+      "acceptance": [
+        "Recorder adapter lacking before_step must work; a real pre-step hook still executes exactly once before each physics step.",
+        "Run native Task 20 A/B controls and verify contact arrays, timing, goals and process criteria.",
+        "Frozen recovery must verify archive bytes, original CLI evidence, initial semantic equality, native amendment and cumulative 3-call cap."
+      ],
+      "code_locations": [
+        "persona_robot_bench/sim/isaac_backend.py:200",
+        "tasks/supply_rack/benchmark_adapter.py:108",
+        "outputs/astra_task20_recovery_20261019/recovery_adapter.py:136"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task020_A_s0100/worker.json",
+          "sha256": "630650efa775c5458b00dbe025f2f5824eb48d3fa358d218ebea2375d5bb4e10",
+          "excerpt": "{\n  \"status\": \"infra_error\",\n  \"error_type\": \"AttributeError\",\n  \"error\": \"'SupplyRackTask' object has no attribute 'before_step'\"\n}",
+          "line_start": 1,
+          "line_end": 5,
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task20_recovery_20261019/archives/original_A_manifest.json",
+              "sha256": "25f65dfd58cd475d8c36e0408d2fb9f3478df2ea94b695fbeae5104c47974b3d"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task20_recovery_20261019/archives/original_A.tar.gz",
+              "sha256": "f739dc35c415e4f4ad52c76812f3607bdf00e3ae41cbf4f2360b8c346d18eac2"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "persona_robot_bench/sim/isaac_backend.py",
+          "sha256": "d562b46624cc1e2743aa3c44a2e80dc9f2ddff1830d7cd3cbf7ec6b6f050db54",
+          "excerpt": "    def step(self):\n        native_recording = hasattr(self.task.native, \"record_episode_evidence\")\n        if native_recording:\n            self.adapter.before_step(self.dt)\n        self._physics_step()\n        self.steps += 1\n        if native_recording:\n            self.adapter.record_step(self.dt, targets=self._last_joint_targets)",
+          "line_start": 200,
+          "line_end": 207
+        },
+        {
+          "path": "outputs/astra_task20_recovery_20261019/recovery_adapter.py",
+          "sha256": "f6e943a54b2cf69aa4e31b67584a752880876e5f063b5ec9c5ea238908fc98be",
+          "excerpt": "\ndef add_missing_hook(adapter):\n    if adapter.__class__.__name__!=\"SupplyRackTask\" or hasattr(adapter,\"before_step\"):\n        raise ValueError(\"Task20 amendment only covers the known missing hook\")\n    def before_step(_dt):\n        return None\n    adapter.before_step=before_step",
+          "line_start": 136,
+          "line_end": 142
+        },
+        {
+          "path": "outputs/astra_task20_recovery_20261019/archives/original_A_manifest.json",
+          "sha256": "25f65dfd58cd475d8c36e0408d2fb9f3478df2ea94b695fbeae5104c47974b3d",
+          "excerpt": "\"original_cli_invocations\": 1, \"original_policy_physics_steps\": 0"
+        },
+        {
+          "path": "outputs/astra_task20_recovery_20261019/orchestration.json",
+          "sha256": "a60abddeb98851898309331b9f347ca4ef37a6228611d64d5104003ae78080ca",
+          "excerpt": "\"state\": \"done\""
+        }
+      ],
+      "summary_scope": "Task 20 A",
+      "summary_status": "A/B recovery verified; permanent fix open"
+    },
+    {
+      "id": "SIM002",
+      "title": "Kit dictionary/settings parallel startup lock stall",
+      "category": "native_startup_order",
+      "severity": "blocking_zero_call_startup",
+      "scope": "Task 22 B two archived original startup prefixes; direct no-debugger reproduction; later Task 22 B scored under compatibility wrapper.",
+      "status": "Temporary startup-order workaround actually validated/applied; permanent launcher/upstream fix unresolved.",
+      "signature": "Startup hangs before Simulation App Startup Complete; dictionary pre-startup and parallel AppSettings/settings startup wait inside libcarb.",
+      "trigger": "Original minimal Kit launch stalls; one unchanged restart reproduces it.",
+      "root_cause": "Native backtrace supports dictionary/settings startup-order lock contention. Exact upstream mutex cycle is not established from stripped frames. This was neither model wait nor demonstrated OOM.",
+      "calls_impact": "Both archived prefixes had 0 model invocations/controller requests; startup diagnostics also 0. No quota reset or extra decisions. Later scored 22 B consumed normal 3 calls.",
+      "physics_impact": "Original prefixes and direct diagnostic loaded no task and had 0 policy physics steps. Guards were explicitly interrupted after 436.69 s / 57.3 s, peak RSS about 65 MB; not a 3 GiB reserve violation.",
+      "workaround": "ACTUALLY TESTED/APPLIED: main-thread dictionary then settings load+acquire, hold both interfaces, no explicit setting writes; preserve original worker __main__/argv and experience. No-debugger marker reported startup elapsed2.854s; the enclosing diagnostic receipt elapsed3.538s total; actual 22 B then started/scored. gdb capture01/02 successes are perturbed diagnostics, not validation of original no-debugger startup.",
+      "permanent_fix": "PROPOSED: permanent supported SDK startup ordering or upstream Kit fix; retain bounded startup deadline/process cleanup instead of blind retries.",
+      "acceptance": [
+        "Repeat fresh no-debugger launches of the pinned experience under a bounded startup deadline, with no orphan process.",
+        "Verify unchanged settings/experience hashes and0 task/model/policy work in startup probes.",
+        "Keep both zero-call prefixes and original46 scored evidence immutable; verify new startup sidecars and native scores."
+      ],
+      "code_locations": [
+        "outputs/astra_startup_compat_20261019/bootstrap.py:102",
+        "outputs/astra_startup_compat_20261019/isaac-python.sh",
+        "scripts/model_physics_minimal.kit"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_startup_diagnostic_20261019/direct_01/gdb_backtrace.log",
+          "sha256": "50f3a0cb07ddc46c0b7bed9bfbead3fd1bcb11fa1bf2bb738338595c815a8e36",
+          "excerpt": "#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38\n#1  0x000072ed8033d043 in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#2  0x000072ed8033cb9b in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#3  0x000072ed8036b38e in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#4  0x000072ed8035173d in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#5  0x000072ed78c4d72f in carbOnPluginStartup () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/kernel/plugins/libcarb.settings.plugin.so\n#6  0x000072ed80396800 in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so",
+          "line_start": 9,
+          "line_end": 15
+        },
+        {
+          "path": "outputs/astra_startup_diagnostic_20261019/direct_01/gdb_backtrace.log",
+          "sha256": "50f3a0cb07ddc46c0b7bed9bfbead3fd1bcb11fa1bf2bb738338595c815a8e36",
+          "excerpt": "#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38\n#1  0x000072ed8033d043 in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#2  0x000072ed8033cb9b in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#3  0x000072ed8036b38e in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#4  0x000072ed8035173d in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/libcarb.so\n#5  0x000072ed7c0bb271 in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/kernel/plugins/libcarb.dictionary.plugin.so\n#6  0x000072ed7c0d927f in ?? () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/kernel/plugins/libcarb.dictionary.plugin.so\n#7  0x000072ed7c0c5a26 in carbOnPluginPreStartup () from /home/haodi-hu/Desktop/isaacsim-6.0.0/kit/kernel/plugins/libcarb.dictionary.plugin.so",
+          "line_start": 31,
+          "line_end": 38
+        },
+        {
+          "path": "outputs/astra_medium_resume_20261019/startup_recovery_22B/manifest.json",
+          "sha256": "b65bcaa7f2158efba883a43f87bec230ed96612f253fb953dd9087a1f12b59e0",
+          "excerpt": "  \"schema\": \"persona_robot_bench.unstarted_slot_archive/1\",\n  \"plan_id\": \"0977657413ecc070387112a3423f7d8ec80aaa495644b87efe5526bc51540549\",\n  \"attempt_id\": \"astra_task022_B_s0100\",\n  \"model_calls\": 0,\n  \"controller_requests\": 0,\n  \"policy_physics_steps\": 0,\n  \"archive_sha256\": \"b665bb9dcd2b36900a877d813df2a627017178ebea96ae3a7c1d0648d2f94036\",\n  \"files\": {",
+          "line_start": 2,
+          "line_end": 9
+        },
+        {
+          "path": "outputs/astra_startup_diagnostic_20261019/preacquire_01/diagnostic_receipt.json",
+          "sha256": "6c04ddc42969c26762a744ee7565e0113bb0acbf5b63ae6536d002ee58bd701c",
+          "excerpt": "  \"inferior_returncode\": 0,\n  \"elapsed_seconds\": 3.538,\n  \"startup_completed\": true,",
+          "line_start": 17,
+          "line_end": 19
+        },
+        {
+          "path": "outputs/astra_startup_compat_20261019/bootstrap.py",
+          "sha256": "c6e95a33d7e8e618dc5ec8ccf8d68d24b5a5e6c4871e64cb368e6c5954effc07",
+          "excerpt": "    framework.load_plugins(loaded_file_wildcards=[\"carb.dictionary.plugin\"],search_paths=[plugins])\n    dictionary=carb.dictionary.get_dictionary()\n    if dictionary is None: raise RuntimeError(\"Dictionary interface preacquisition failed\")\n    framework.load_plugins(loaded_file_wildcards=[\"carb.settings.plugin\"],search_paths=[plugins])\n    settings=carb.settings.get_settings()\n    if settings is None: raise RuntimeError(\"Settings interface preacquisition failed\")\n    return dictionary,settings",
+          "line_start": 109,
+          "line_end": 115
+        }
+      ],
+      "summary_scope": "Task 22 B and SDK startup",
+      "summary_status": "Local startup workaround validated"
+    },
+    {
+      "id": "SIM003",
+      "title": "BehaviorTask creates a new PhysX tensor view without attached USD stage",
+      "category": "native_physics_view_api",
+      "severity": "blocking_infrastructure_error",
+      "scope": "Task 23 A walking_companion original prefix; shared participant-motion path; all Task 23 A/B/C recoveries now scored.",
+      "status": "Output-only shared view workaround validated by the model-free scene probe and all three actual persona episodes; permanent source repair remains open.",
+      "signature": "Failed to get a valid attached USD stage id from PhysX simulation; Failed to create simulation view with backend 'physx'",
+      "trigger": "First accompany(beside) invokes before_step participant motion and tensors.create_simulation_view(\"numpy\") after the native scene is initialized.",
+      "root_cause": "Failing path creates a separate simulation view; tested compatibility reuses SimulationManager.get_physics_sim_view(), as the existing native_door_assistance path does.",
+      "calls_impact": "A reused the one original decision and made two fresh calls; B/C each made three calls. Every persona stayed within the cumulative three-call cap.",
+      "physics_impact": "Only time[0.0]/0 completed policy physics steps, but commanded base y already moved-1.0→-0.9833333333333333 (1/60m). Archive explicitly preserves this partial command; fresh initial scene reconstruction is required, never continuation of this prefix.",
+      "workaround": "ACTUALLY EXECUTED: reuse the current manager-owned NumPy physics view on the affected participant-motion path. Task 23 A passed strict reconstructed initial-request comparison and replayed the original response; A/B/C passed native amendment and retained-budget verification. Original participant targets, motion, contacts and scoring code remain frozen.",
+      "permanent_fix": "PROPOSED: permanent manager-owned view API with explicit backend/stage lifecycle and cache invalidation on reset, preserving original motion/targets/contacts/scorer.",
+      "acceptance": [
+        "Exercise Task 23 A/B/C and representative dynamic participants: first/subsequent NumPy moves must work without unattached duplicate view.",
+        "Reset/stage replacement must not reuse stale views; motion rates, targets and contacts remain unchanged.",
+        "Frozen recovery must verify original archive/model bytes, partial-command disclosure, reconstructed-initial semantic proof and cumulative 3-call budget."
+      ],
+      "code_locations": [
+        "scripts/behavior_task_isaac.py:52",
+        "persona_robot_bench/native_door_assistance.py:284",
+        "outputs/astra_behavior_view_compat_20261019/bootstrap.py",
+        "outputs/astra_task23_recovery_20261019/recovery_adapter.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task023_A_s0100/worker.json",
+          "sha256": "605c25932a84eac9b7fd261aac2c892e79b8f1b55af43d827db8b760e1dc6319",
+          "excerpt": "{\n  \"status\": \"infra_error\",\n  \"error_type\": \"Exception\",\n  \"error\": \"Failed to create simulation view with backend 'physx'\"\n}",
+          "line_start": 1,
+          "line_end": 5,
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task23_recovery_20261019/archives/original_A_manifest.json",
+              "sha256": "943a676a6aeff779b5cbbb00d07077a0cc13c3b4dad45ed64c36a1bf2256f7b9"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task23_recovery_20261019/archives/original_A.tar.gz",
+              "sha256": "20fd18776282c972472ac8f3dda607cf1204969f7f171c663f4fef142044a1f5"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task023_A_s0100/resources/physics.log",
+          "sha256": "f5adf7ea479091db78d009daa14d4fe40dbd041f7cfa7516944952a67426d2d8",
+          "excerpt": "2026-10-19T21:05:54Z [10,180ms] [Error] [omni.physx.tensors.plugin] Failed to get a valid attached USD stage id from PhysX simulation\n2026-10-19T21:05:54Z [10,182ms] [Error] [omni.physx.tensors.plugin] Failed to get a valid attached USD stage id from PhysX simulation",
+          "line_start": 103,
+          "line_end": 104
+        },
+        {
+          "path": "scripts/behavior_task_isaac.py",
+          "sha256": "41f11a3ffb0d1e5101dee84ce1e9a2fdf1dd0c75bf4dd39181845e25f72f8803",
+          "excerpt": "    def _move_participant(self,name,position):\n        if not self.config[\"objects\"][name].get(\"kinematic\"):\n            raise ValueError(\"Only benchmark participants may receive kinematic targets\")\n        if self._kinematic_sim_view is None:\n            import omni.physics.tensors as tensors\n            self._kinematic_sim_view=tensors.create_simulation_view(\"numpy\")\n            self._kinematic_sim_view.set_subspace_roots(\"/\")",
+          "line_start": 52,
+          "line_end": 58
+        },
+        {
+          "path": "outputs/astra_behavior_view_compat_20261019/probe_01/probe_receipt.json",
+          "sha256": "a004ac7ba4737c8d19300bdeefbabfad88d8e4b74f3a60df15493f0bd78d82b8",
+          "excerpt": "{\"adapter_class\": \"persona_robot_bench.native_behavior_catalog.BenchmarkBehaviorTask\", \"api\": {\"path\": \"/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_behavior_view_compat_20261019/bootstrap.py\", \"sha256\": \"7a8f66790c4340d174e818a86324177b8ca3eeabaea9ad4716d0cd5d8fdc092c\"}, \"applicable\": true, \"binding_events\": [{\"at\": \"2026-10-19T21:14:36.840376+00:00\", \"backend\": \"numpy\", \"manager_view_reused\": true, \"participant\": \"human\"}], \"controller_created\": false, \"manager_backend\": \"numpy\", \"model_calls\": 0, \"open_task_returned\": true, \"participant_target\": \"current measured position; no policy advance\", \"plan_id\": \"0977657413ecc070387112a3423f7d8ec80aaa495644b87efe5526bc51540549\", \"policy_steps\": 0, \"scene\": \"/home/haodi-hu/Desktop/PersonaRobotBench/tasks/walking_companion/scenes/walking_companion_g1.usda\", \"scene_loaded\": true, \"schema\": \"persona_robot_bench.behavior_view_probe/1\", \"scoring_performed\": false, \"setup_warmup_only\": true, \"startup_manifest\": {\"path\": \"/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_startup_compat_20261019/manifest.json\", \"sha256\": \"4d4cf4d8101a5ffa09082047c4a34a6ba9503b23ecde09d08e7ed3c0d941f5f4\"}, \"success\": true, \"used\": true}",
+          "line_start": 1,
+          "line_end": 1
+        },
+        {
+          "path": "outputs/astra_task23_recovery_20261019/archives/original_A_manifest.json",
+          "sha256": "943a676a6aeff779b5cbbb00d07077a0cc13c3b4dad45ed64c36a1bf2256f7b9",
+          "excerpt": "\"original_cli_invocations\": 1, \"original_initial_commanded_base\": {\"pelvis_z\": 0.79, \"pitch\": 0.0, \"x\": 0.65, \"y\": -1, \"yaw\": 1.5707963267948966}, \"original_partial_commanded_base\": {\"pelvis_z\": 0.79, \"pitch\": 0.0, \"x\": 0.65, \"y\": -0.9833333333333333, \"yaw\": 1.5707963267948966}, \"original_policy_physics_steps\": 0, \"original_target\": \"/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_coverage_pilot_20261019_medium3/astra_task023_A_s0100\", \"partial_base_delta_y_m\": 0.016666666666666666"
+        },
+        {
+          "path": "outputs/astra_task23_recovery_20261019/orchestration.json",
+          "sha256": "83206d82b6128d06efe137fa5686f9bdc59b18c1162413e28fce3873362754b0",
+          "excerpt": "\"state\": \"done\""
+        }
+      ],
+      "summary_scope": "Task 23 A and participant motion",
+      "summary_status": "A/B/C recovery verified; permanent fix open"
+    },
+    {
+      "id": "SIM004",
+      "title": "Advertised fold/unfold expects garments on nongarment articulated adapters",
+      "category": "skill_adapter_capability_contract",
+      "severity": "blocking_after_real_physics_with_preserved_call_budget",
+      "scope": "Task 27 B object_inspection and Task 56 B laptop_lid; advertised lid/fold joints reach generic unfold.",
+      "status": "Task 27 B reconstruction actually scored using three cached decisions and zero fresh calls. Newly observed Task 56 B has two valid original calls and an unexecuted reviewed recovery candidate; it remains quarantined until the fresh tail drains.",
+      "signature": "AttributeError: 'MeasuredInspection' object has no attribute 'garments'; AttributeError: 'PersonalizedTask' object has no attribute 'garments'",
+      "trigger": "After failed inspect_case stance attempts and successful move_base, generic unfold(case) calls IsaacBackend.set_fold. Task 56 B successfully picked the laptop, had one failed place then a successful place, and requested unfold(laptop) at 33.333333333333336 seconds.",
+      "root_cause": "Verified advertised-capability mismatch: controller allows fold/unfold if config has fold_joints; inspection case has a lid joint, but MeasuredInspection stores articulated objects, not garments. set_fold assumes garments without validation and records mutation first. This is not merely an invalid LM action. The laptop PersonalizedTask exposes an articulated lid but also lacks garments, confirming the same executor capability mismatch on another adapter class.",
+      "calls_impact": "All 3 genuine completed medium CLI invocations consumed; no fresh quota remains. Preserve all original exchanges; do not invent zero-call/zero-step replay or a new episode allowance. Task 56 B consumed exactly two completed medium calls; at most one fresh call remains across any reconstruction.",
+      "physics_impact": "episode.npz has 147 samples, time 0→4.866666666666666s, native arrays and 4 events. Prior control/physics genuinely occurred. fold event/native mutation note precedes missing-attribute exception. The zero-completed-step Task 20/23 recovery rationale does not apply. Task 56 B records 34.333333333333336 seconds and 4120 native substeps; reconstruction must verify both full request contexts, all three preceding completed skill boundaries and the pre-fold action boundary. It is not a zero-step restart.",
+      "workaround": "ACTUALLY EXECUTED: reconstruct the original initial scene and strictly compare the full request semantics for all three saved decisions. All three comparisons passed; no fresh broker was created and no new model call was made. An instance-scoped guard rejects only generic case fold on MeasuredInspection as the normal structured SkillFailed before native mutation. No garments alias, direct lid assist, tolerance or state forcing was introduced. The scored outcome retains the exhausted three-call budget. Task 56 B: a separate instance-scoped laptop rejection candidate passed 18 offline tests; no Task 56 recovery simulation or fresh call has yet run. Original case bytes remain unchanged while the current tail owns the queue.",
+      "permanent_fix": "PROPOSED: explicit per-object articulated fold/lid capability validated before mutation/physics. Route supported case-lid actions through the correct rate-limited native API or consistently omit unsupported schema/executor actions. Unsupported action must become a bounded structured skill failure.",
+      "acceptance": [
+        "Run exactly unfold(case) through the inspection controller: documented supported behavior or structured rejection before mutation/physics.",
+        "Supported laundry garment fold/unfold joints, limits and native scoring must still work.",
+        "Preserve Task 27 lid speed, visibility/presentation, grasp/contact and geometry; do not silently bypass inspect_case.",
+        "Any future recovery must account for all 3 original calls and already-executed trajectory; no zero-step replay assumption or relaxed semantic matching.",
+        "Exercise fold/unfold on the laptop articulated lid: supported declared executor or structured rejection before mutation; verify the two cached contexts and three real completed skill boundaries before any remaining call."
+      ],
+      "code_locations": [
+        "persona_robot_bench/external_controller.py:305",
+        "persona_robot_bench/control/skills.py:1748",
+        "persona_robot_bench/sim/isaac_backend.py:337",
+        "scripts/planner_inspection_skill.py:361",
+        "scripts/planner_inspection_skill.py:396"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task027_B_s0100/worker.json",
+          "sha256": "0d4892e9cdf523d7d2208b2a24a1844bbd0f7cc5066bb99e0fb96523a3d7eb39",
+          "excerpt": "{\n  \"status\": \"completed\",\n  \"controller_error\": \"AttributeError: 'MeasuredInspection' object has no attribute 'garments'\",\n  \"termination\": \"execution_error\"\n}",
+          "line_start": 1,
+          "line_end": 5,
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task27_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "8c883b774db6b2d3668aaadd0f57ac87af87b091fe3d4be3429593315a16f5ca"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task27_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "0af98f7005ff7b98e2c61932bd8751ba0748d1965e91c83ed39cd6d50fe55b5a"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "persona_robot_bench/external_controller.py",
+          "sha256": "0b2f89bf90009652e02846e479c732efad0f246a6c469075f8a6abbdcbb463d3",
+          "excerpt": "        objects = task.config.get(\"objects\", {}).values()\n        if not any(cfg.get(\"fold_joints\") for cfg in objects):\n            self.allowed_skills = [name for name in self.allowed_skills if name not in (\"fold\", \"unfold\")]",
+          "line_start": 305,
+          "line_end": 307
+        },
+        {
+          "path": "persona_robot_bench/sim/isaac_backend.py",
+          "sha256": "d562b46624cc1e2743aa3c44a2e80dc9f2ddff1830d7cd3cbf7ec6b6f050db54",
+          "excerpt": "    def set_fold(self, name, folded):\n        self._note_native_mutation(\"fold\", object=name)\n        garment = self.adapter.garments[name]\n        goals = json.loads((self.task.root / \"config\" / \"reference_goals.json\").read_text())",
+          "line_start": 337,
+          "line_end": 340
+        },
+        {
+          "path": "persona_robot_bench/control/skills.py",
+          "sha256": "d8576a58448b191a04d00cf07a68ce33d62d697fef23216547ec267210aa2c1c",
+          "excerpt": "def fold(env, object, folded=True, duration_s=1.5):\n    env.recorder.event(env.elapsed, \"fold_command\", object=object, folded=bool(folded))\n    env.backend.set_fold(object, folded)\n    for _ in range(int(duration_s * 30)):\n        _tick(env)\n",
+          "line_start": 1748,
+          "line_end": 1753
+        },
+        {
+          "path": "scripts/planner_inspection_skill.py",
+          "sha256": "b75591b1494df727e6b788f5cf71f08846526fd8b8ad4c115b599a57d78ae55c",
+          "excerpt": "            def before_step(self, step_dt):\n                super().before_step(step_dt)\n                if self.lid_target is None:\n                    return\n                art = self.articulated[\"case\"]\n                values = as_numpy(art.get_dof_positions()).copy()\n                if values.shape != (1, 1):\n                    raise RuntimeError(\"Expected the current case's one authored lid joint\")\n                before = float(values[0, 0])",
+          "line_start": 396,
+          "line_end": 404
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task027_B_s0100/runtime_amendment.json",
+          "sha256": "f58c259aa4f196793df4f333030eb198ff08e5468b0f7a6c5211db1f79d44a06",
+          "excerpt": "\"fresh_cli_invocations\": 0"
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task056_B_s0100/worker.json",
+          "sha256": "26e974caeb4eaac035015799e8c31b5f886b2e58dcd11943ebcaabd47098f1ca",
+          "excerpt": "{\n  \"status\": \"completed\",\n  \"controller_error\": \"AttributeError: 'PersonalizedTask' object has no attribute 'garments'\",\n  \"termination\": \"execution_error\"\n}",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task56_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "ef7cd7f16c8bf8e2628cca09dd853fb0a67097cb862c604e9d96458b056fd01f"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task56_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "4325be4d7dd1713f74bb0fdafbcedda983d7673adec0704a98e729403cc7c026"
+            },
+            "member": "worker.json"
+          }
+        }
+      ],
+      "summary_scope": "Task 27 B and Task 56 B",
+      "summary_status": "27 B recovered; 56 B recorded and recovery reviewed"
+    },
+    {
+      "id": "SIM005",
+      "title": "PhysX ignores unsupported CCD on kinematic bodies",
+      "category": "native_asset_physics_configuration",
+      "severity": "nonfatal_native_engine_error",
+      "scope": "Observed twice during Task 23 A scene/participant initialization; distinct from later fatal attached-stage view error.",
+      "status": "Unresolved frozen asset/runtime configuration; no dedicated CCD repair tested.",
+      "signature": "PxRigidBody::setRigidBodyFlag(): kinematic bodies with CCD enabled are not supported! CCD will be ignored.",
+      "trigger": "A CCD-enabled body is made kinematic during scene/participant setup.",
+      "root_cause": "SDK explicitly reports incompatible kinematic+CCD flags and ignores CCD. This message does not name the prim; exact authoring site still requires targeted inspection, so Human/head attribution is unproven.",
+      "calls_impact": "No separate inference caused by this message; co-occurs in23A1-call prefix, not an additional quota debit.",
+      "physics_impact": "CCD ignored for affected kinematic body during setup; Task 23 A later had 0 completed policy physics steps, but setup warmup existed. Available evidence does not establish contact-equivalence to intended authoring.",
+      "workaround": "No dedicated workaround. Shared manager-view repair addresses SIM003 and must not be claimed to resolve this CCD incompatibility.",
+      "permanent_fix": "PROPOSED: identify affected prims and author supported kinematic/CCD flag combinations; preserve intended dynamics/motion/contacts and avoid global CCD disabling.",
+      "acceptance": [
+        "Scene initialization emits no kinematic+CCD error and relevant flags are asserted.",
+        "Validate participant trajectories/contact evidence plus high-speed tunneling controls and unchanged native scoring.",
+        "Verify CCD and attached-stage-view repairs separately."
+      ],
+      "code_locations": [
+        "tasks/walking_companion/scenes/walking_companion_g1.usda",
+        "scripts/behavior_task_isaac.py:52",
+        "scripts/behavior_task_scene.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task023_A_s0100/resources/physics.log",
+          "sha256": "f5adf7ea479091db78d009daa14d4fe40dbd041f7cfa7516944952a67426d2d8",
+          "excerpt": "2026-10-19T21:05:47Z [3,112ms] [Error] [omni.physx.plugin] PhysX error: PxRigidBody::setRigidBodyFlag(): kinematic bodies with CCD enabled are not supported! CCD will be ignored., FILE /builds/omniverse/physics/physx/source/physx/src/NpRigidBodyTemplate.h, LINE 646\n2026-10-19T21:05:47Z [3,127ms] [Warning] [omni.physicsschema.plugin] Non-uniform scale may result in a non matching collision representation on prim: /World/Objects/Human/Head\n2026-10-19T21:05:47Z [3,185ms] [Error] [omni.physx.plugin] PhysX error: PxRigidBody::setRigidBodyFlag(): kinematic bodies with CCD enabled are not supported! CCD will be ignored., FILE /builds/omniverse/physics/physx/source/physx/src/NpRigidBodyTemplate.h, LINE 646",
+          "line_start": 100,
+          "line_end": 102
+        }
+      ],
+      "summary_scope": "Walking companion scene",
+      "summary_status": "Nonfatal compatibility error; repair open"
+    },
+    {
+      "id": "SIM006",
+      "title": "Legacy Isaac Sim 5.1 camera capture unavailable after physics smoke",
+      "category": "render_capture_failure",
+      "severity": "blocking_smoke_check",
+      "scope": "Historical RealHand01 Isaac Sim 5.1 smoke tasks named beverage/breakfast/photography/xylophone; aliases are not current 217-cohort attempts. JSONs do not record incident date.",
+      "status": "historical_workaround_reported_and_four_RGBA_captures_verified",
+      "signature": "RuntimeError: Camera did not produce a640x480 image",
+      "trigger": "Camera capture after 240 requested physics steps in run_persona_isaac51.py",
+      "root_cause": "Exact lower-level renderer failure is not preserved in these summaries. All four reports failed in camera_capture; the environment report records isolated libglu1-mesa as the successful renderer workaround. Do not infer a physics-engine failure.",
+      "calls_impact": "Smoke-policy validation; no Astra calls are recorded. Not part of the current Astra 217 cohort.",
+      "physics_impact": "Each original failure completed 240/240 physics steps, but task_execution_verified=false because capture failed. Subsequent *-glu.json reports contain240 steps and camera_shape[480,640,4]; task-solving success remains false.",
+      "workaround": "Historical report records isolated official libglu1-mesa instead of a system package change.",
+      "permanent_fix": "Proposed: renderer-dependency preflight plus a real nonempty camera frame check before declaring smoke completion.",
+      "acceptance": [
+        "Four original camera failures retained.",
+        "Corresponding four *-glu.json files show 240 steps and RGBA 480×640.",
+        "Do not count these camera smoke checks as task-solving successes."
+      ],
+      "code_locations": [
+        "scripts/run_persona_isaac51.py:94 (traceback-recorded historical callsite)"
+      ],
+      "evidence": [
+        {
+          "path": "validation/isaac51/beverage-runtime.json",
+          "sha256": "a6cdf17c814e1df34c02237ddf9ac64d3ceefac52effae4861d224fa46752af4",
+          "excerpt": "  \"error\": \"Camera did not produce a 640x480 image\",",
+          "line_numbers": [
+            491
+          ]
+        },
+        {
+          "path": "validation/isaac51/breakfast-runtime.json",
+          "sha256": "624a2911f8ab6e153208be7c15fde20d00d53b0c57db78e25fc749c69d8a68ca",
+          "excerpt": "  \"error\": \"Camera did not produce a 640x480 image\",",
+          "line_numbers": [
+            513
+          ]
+        },
+        {
+          "path": "validation/isaac51/photography-runtime.json",
+          "sha256": "91d9b08403acaaae31fbdf00b5cf3aa34fea6fdb8adf212b78cc2f9731cf36f4",
+          "excerpt": "  \"error\": \"Camera did not produce a 640x480 image\",",
+          "line_numbers": [
+            552
+          ]
+        },
+        {
+          "path": "validation/isaac51/xylophone-runtime.json",
+          "sha256": "f8257697ca8ae7e11f13cca05056bee907f00a4bc693933afade320604b54cf7",
+          "excerpt": "  \"error\": \"Camera did not produce a 640x480 image\",",
+          "line_numbers": [
+            355
+          ]
+        },
+        {
+          "path": "validation/isaac51/beverage-glu.json",
+          "sha256": "5a22ac7de7f25d6491ba745ac2787c35edbf3a4e5016bab6a78dbfb492268f4c",
+          "excerpt": "  \"physics_duration_s\": 2.0,\n  \"policy\": \"smoke_policy:create_policy\",\n  \"policy_done\": true,\n  \"robot_joint_count\": 43,\n  \"camera_shape\": [\n    480,\n    640,\n    4\n  ],",
+          "line_numbers": [
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98
+          ]
+        },
+        {
+          "path": "validation/isaac51/breakfast-glu.json",
+          "sha256": "d8d3248c39eb32fa6d6a338bd064ce973c17f27320132fd2a1228910ea1377a5",
+          "excerpt": "  \"physics_duration_s\": 2.0,\n  \"policy\": \"smoke_policy:create_policy\",\n  \"policy_done\": true,\n  \"robot_joint_count\": 43,\n  \"camera_shape\": [\n    480,\n    640,\n    4\n  ],",
+          "line_numbers": [
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94
+          ]
+        },
+        {
+          "path": "validation/isaac51/photography-glu.json",
+          "sha256": "9ce4921263d9a2334e195d8bdb8f92947624cd5ffce4ff14014538c1d893b34a",
+          "excerpt": "  \"physics_duration_s\": 2.0,\n  \"policy\": \"smoke_policy:create_policy\",\n  \"policy_done\": true,\n  \"robot_joint_count\": 43,\n  \"camera_shape\": [\n    480,\n    640,\n    4\n  ],",
+          "line_numbers": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ]
+        },
+        {
+          "path": "validation/isaac51/xylophone-glu.json",
+          "sha256": "60b20b3bf11247d1326ecf0d5632ddbe3e4b420ab115371ccbcdf9404d23583f",
+          "excerpt": "  \"physics_duration_s\": 2.0,\n  \"policy\": \"smoke_policy:create_policy\",\n  \"policy_done\": true,\n  \"robot_joint_count\": 43,\n  \"camera_shape\": [\n    480,\n    640,\n    4\n  ],",
+          "line_numbers": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "path": "validation/realhand01_environment.json",
+          "sha256": "bcacad216baae7314d451a77e3f2ef63a33e3b136547c0dfc8b5a9e4ecbb9b23",
+          "excerpt": "    \"reason\": \"Isolated official libglu1-mesa enabled RTX. Fixed table clearance and photography camera occlusion; all four completed 240 physics steps, RGB and scoring.\",",
+          "line_numbers": [
+            12
+          ]
+        }
+      ],
+      "summary_scope": "Legacy Isaac Sim 5.1 cameras",
+      "summary_status": "Legacy capture workaround verified"
+    },
+    {
+      "id": "SIM007",
+      "title": "Historical expert Task 81 B at seed 100 stopped by host-memory reserve",
+      "category": "simulator_resource_guard",
+      "severity": "unscored_infrastructure_stop",
+      "scope": "Scripted expert supplement_v1 execution, Task 81 figurine_display B seed 100; source_iddccb4ef...;2026-10-18T04:13:19Z to06:05:58Z. This is one seed 100 attempt, not 100 failed attempts.",
+      "status": "retained_infra_error_no_recovery_proven",
+      "signature": "host_available_memory_limit; guard return 75; worker return -15",
+      "trigger": "One long CPU-PhysX expert rollout ran 6757.82 seconds until total host MemAvailable fell below the 3 GiB reserve.",
+      "root_cause": "Resource receipt records min_host_available_bytes 3123056640 below 3221225472, with worker peak RSS 2151624704 below the 6.5 GiB process ceiling. No evidence of an Isaac API exception.",
+      "calls_impact": "0 Astra/model calls: this path runs scripts/planner_100_execute.py scripted expert, not an external model.",
+      "physics_impact": "Terminated physical rollout; no completed score imported for this attempt. State/checkpoint completeness is not established by this record.",
+      "workaround": "None proven; preserve infra artifacts and only run an explicitly reviewed fresh expert diagnostic with sufficient host reserve.",
+      "permanent_fix": "Proposed: bound long-run recorder memory and retain fresh preflight/runtime host checks; do not lower the 3 GiB reserve.",
+      "acceptance": [
+        "Keep original guard receipt and unscored status.",
+        "Any later diagnostic must use the same source/protocol or clearly separate cohort.",
+        "No replacement of this expert result with a model score."
+      ],
+      "code_locations": [
+        "validation/repository_triage_20261017/memory_guard.py",
+        "scripts/planner_100_execute.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/planner_100_batch/supplement_v1_records/task081_B_s0100.json",
+          "sha256": "afff0c1555c5406ab27b576c4953dddb2bc7b3b6024a8f5fe85120570d233bf5",
+          "excerpt": "  \"error\": \"Guard/worker stopped: returncode=75, interrupted=False\",",
+          "line_numbers": [
+            64
+          ]
+        },
+        {
+          "path": "outputs/planner_100_batch/supplement_v1_records/task081_B_s0100.json",
+          "sha256": "afff0c1555c5406ab27b576c4953dddb2bc7b3b6024a8f5fe85120570d233bf5",
+          "excerpt": "      \"started_at\": \"2026-10-18T04:13:19.092000+00:00\",",
+          "line_numbers": [
+            110
+          ]
+        },
+        {
+          "path": "outputs/planner_100_batch/supplement_v1_execution/trials/task081_B_s0100/task081_B_s0100_b143843cec/task081_B_s0100_b143843cec.resources.json",
+          "sha256": "455dee5711c76c1607b66888bfbdbc9c334b36bd6f9136f0a90a1f8bb0b638e1",
+          "excerpt": "  \"min_host_available_bytes\": 3123056640,",
+          "line_numbers": [
+            26
+          ]
+        },
+        {
+          "path": "outputs/planner_100_batch/supplement_v1_execution/trials/task081_B_s0100/task081_B_s0100_b143843cec/task081_B_s0100_b143843cec.resources.json",
+          "sha256": "455dee5711c76c1607b66888bfbdbc9c334b36bd6f9136f0a90a1f8bb0b638e1",
+          "excerpt": "  \"peak_rss_bytes\": 2151624704,\n  \"min_host_available_bytes\": 3123056640,\n  \"stop_reason\": \"host_available_memory_limit\",\n  \"pid\": 138499,\n  \"wall_time_s\": 6757.82,",
+          "line_numbers": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ],
+      "summary_scope": "Historical expert Task 81 B",
+      "summary_status": "Host resource stop retained"
+    },
+    {
+      "id": "SIM008",
+      "title": "Legacy asset-converter/importer libxml2 dependency warning",
+      "category": "environment_dependency",
+      "severity": "historical_warning_not_confirmed_blocker",
+      "scope": "RealHand01 Isaac Sim 5.1 environment report; historical SDK/host, outside current 217 cohort; incident date not recorded.",
+      "status": "reported_no_specific_resolution_proof",
+      "signature": "Missing libxml2.so.2 for asset converter/importers",
+      "trigger": "Historical importer/asset-converter initialization on that host.",
+      "root_cause": "The environment report explicitly names an unavailable shared library. No traceback or task-level causal link is preserved; do not attribute the camera failure to this warning.",
+      "calls_impact": "No model-call impact recorded.",
+      "physics_impact": "The same environment report says four 240-step smoke runs subsequently completed.",
+      "workaround": "No specific libxml2 workaround documented in the inspected report.",
+      "permanent_fix": "Proposed: package/ABI dependency preflight for converter/importer components actually used by the release.",
+      "acceptance": [
+        "Reproduce an importer operation if this component is required.",
+        "Verify the intended ABI/library without relying only on a startup log."
+      ],
+      "code_locations": [],
+      "evidence": [
+        {
+          "path": "validation/realhand01_environment.json",
+          "sha256": "bcacad216baae7314d451a77e3f2ef63a33e3b136547c0dfc8b5a9e4ecbb9b23",
+          "excerpt": "    \"Missing libxml2.so.2 for asset converter/importers\",",
+          "line_numbers": [
+            20
+          ]
+        }
+      ],
+      "summary_scope": "Legacy SDK asset importers",
+      "summary_status": "Dependency warning unresolved"
+    },
+    {
+      "id": "SIM009",
+      "title": "Legacy inotify watch creation ENOSPC report",
+      "category": "environment_watch_capacity",
+      "severity": "historical_warning_not_confirmed_blocker",
+      "scope": "RealHand01 Isaac Sim 5.1 environment report, outside current 217 cohort; incident date not recorded.",
+      "status": "reported_no_specific_resolution_proof",
+      "signature": "inotify watch creation ENOSPC; disk and inode capacity available",
+      "trigger": "Historical file-watch creation on a host with available disk space and inodes.",
+      "root_cause": "Only the reported OS watch failure is established. The report distinguishes it from disk/inode exhaustion; the exact watch quota and blocking effect are not recorded.",
+      "calls_impact": "No model-call impact recorded.",
+      "physics_impact": "Four240-step smoke runs are separately reported as completed; this warning is not proof of a failed physical rollout.",
+      "workaround": "No specific watch-quota workaround recorded.",
+      "permanent_fix": "Proposed: inspect current watch usage/limits if reproduction is needed; reduce unused watchers before considering a documented host configuration change.",
+      "acceptance": [
+        "Record actual watch limit/usage when reproduced.",
+        "Do not treat this as a disk-full incident without disk evidence."
+      ],
+      "code_locations": [],
+      "evidence": [
+        {
+          "path": "validation/realhand01_environment.json",
+          "sha256": "bcacad216baae7314d451a77e3f2ef63a33e3b136547c0dfc8b5a9e4ecbb9b23",
+          "excerpt": "    \"inotify watch creation ENOSPC; disk and inode capacity available\"",
+          "line_numbers": [
+            21
+          ]
+        }
+      ],
+      "summary_scope": "Legacy SDK file watches",
+      "summary_status": "Watch allocation warning unresolved"
+    },
+    {
+      "id": "SIM010",
+      "title": "Earlier sandbox hid GPU device nodes",
+      "category": "environment_gpu_access",
+      "severity": "startup_prerequisite_blocker",
+      "scope": "Historical local RTX 4070 environment diagnosis, not a scored episode; date not recorded in report.",
+      "status": "resolved_by_user_full_access",
+      "signature": "nvidia-smi exit 9: cannot communicate with NVIDIA driver; /dev/nvidia* absent",
+      "trigger": "GPU availability check inside a restricted sandbox.",
+      "root_cause": "The report records a restricted tmpfs over /dev and missing NVIDIA/DRI device nodes while the host driver was loaded. Later full access restored devices and actualIsaac Sim 6 RTX startup.",
+      "calls_impact": "No model-call impact recorded.",
+      "physics_impact": "Earlier GPU-dependent launch/capture could not be validated in that sandbox; later Isaac Sim 6 scene rendering was verified.",
+      "workaround": "User enabled full access; no driver replacement was required by this evidence.",
+      "permanent_fix": "Proposed: fail preflight on missing device nodes or unsuccessful nvidia-smi, and distinguish permission isolation from missing-driver diagnoses.",
+      "acceptance": [
+        "Verify actual /dev/nvidia0,/dev/nvidiactl,/dev/nvidia-uvm,/dev/dri visibility.",
+        "Require successful nvidia-smi and real Isaac rendering before declaring GPU access fixed."
+      ],
+      "code_locations": [],
+      "evidence": [
+        {
+          "path": "validation/gpu_access_report.json",
+          "sha256": "f0619903f43b5c74eb32b04c664478ab178cc8c47cbe442eed98130ba80036c4",
+          "excerpt": "    \"/dev/dri\": false\n  },\n  \"mount_evidence\": \"A restricted tmpfs is mounted over the host /dev directory; only selected basic device nodes are exposed.\",\n  \"sandbox_nvidia_smi\": {\n    \"exit_code\": 9,\n    \"message\": \"NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver.\"\n  },",
+          "line_numbers": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "path": "validation/gpu_access_report.json",
+          "sha256": "f0619903f43b5c74eb32b04c664478ab178cc8c47cbe442eed98130ba80036c4",
+          "excerpt": "  \"conclusion\": \"GPU access works after the user enabled full access. Isaac Sim 6 starts on the RTX 4070 and renders task scenes. The earlier failure was caused by sandbox device isolation, not a missing driver.\",",
+          "line_numbers": [
+            28
+          ]
+        }
+      ],
+      "summary_scope": "Earlier GPU sandbox",
+      "summary_status": "Device access restored"
+    },
+    {
+      "id": "SIM011",
+      "title": "Headless minimal experience logs missing optional viewport import",
+      "category": "headless_optional_extension",
+      "severity": "nonfatal_sdk_error_message",
+      "scope": "Observed in all59 started medium worker logs inspected during this audit, and the no-model preacquire startup diagnostic; this is not an additional infrastructure-failure slot.",
+      "status": "Observed nonfatal; no dedicated permanent source/SDK cleanup validated.",
+      "signature": "Error disabling default viewport: No module named 'omni.kit.viewport'",
+      "trigger": "SimulationApp initializes the minimal no-RGB/headless experience and attempts to disable its default viewport.",
+      "root_cause": "Consistent with optional viewport code being absent from the deliberately minimal experience while SimulationApp still tries to import it. Exact SDK internal call site was not traced; the message alone does not prove a physics or rendering failure.",
+      "calls_impact": "No distinct model call or new quota debit; successful worker/model execution follows this startup message.",
+      "physics_impact": "Simulation App Startup Complete follows immediately in inspected logs; policy physics and native evidence proceed in completed slots. No separate physics failure attributed to this message.",
+      "workaround": "CURRENT OBSERVED BEHAVIOR: headless workers continue after the logged import error with no RGB requested. No added viewport/RTX extension, renderer fallback or settings change was introduced to suppress it.",
+      "permanent_fix": "PROPOSED: permanent launcher/SDK integration should avoid an unconditional optional-viewport import in the no-RGB experience, while explicitly enabling and validating viewport/camera dependencies when rendering is requested.",
+      "acceptance": [
+        "Minimal headless/no-RGB launch emits no optional-viewport import error and reaches startup under the same memory budget.",
+        "RGB/camera path either loads its declared extensions and produces verified frames or reports a clear capability failure.",
+        "Physics device, experience/scoring conditions and no-unused-viewport resource behavior remain unchanged."
+      ],
+      "code_locations": [
+        "scripts/model_physics_minimal.kit",
+        "persona_robot_bench/sim/rollout.py:54"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task001_A_s0100/resources/physics.log",
+          "sha256": "62107952d09b685e754669b1ca83166c209da6ca1b4ce1e4de4943f8c4dbd6d3",
+          "excerpt": "[2.430s] Error disabling default viewport: No module named 'omni.kit.viewport'\n[2.430s] Simulation App Startup Complete",
+          "line_start": 88,
+          "line_end": 89
+        },
+        {
+          "path": "outputs/astra_startup_diagnostic_20261019/preacquire_01/startup.log",
+          "sha256": "94d5d693f3a2d24f2c408377f002f5ca24729910691e0503df2bb90eac47ac07",
+          "excerpt": "[2.779s] Error disabling default viewport: No module named 'omni.kit.viewport'\n[2.779s] Simulation App Startup Complete",
+          "line_start": 91,
+          "line_end": 92
+        }
+      ],
+      "summary_scope": "Current minimal physics experience",
+      "summary_status": "Nonfatal viewport import diagnostic"
+    },
+    {
+      "id": "SIM012",
+      "title": "Window blind reset queries a root fixture absent from articulation DOFs",
+      "category": "adapter_fixture_dof_schema",
+      "severity": "blocking_before_model_inference",
+      "scope": "Task 44 A/B window_blind setup; both actual reset failures occurred before controller/model creation.",
+      "status": "Actual model-free A/B reset and one-step API probes verified; both zero-call original failures archived. One-use persona recoveries are queued after the remaining main run; permanent source repair remains open.",
+      "signature": "ValueError: 'raise' is not in list",
+      "trigger": "The worker calls adapter.reset before creating the external controller; _sync_fixture_followers queries every fixture on the blind articulation.",
+      "root_cause": "The original comprehension reads the world-root raise fixture although the coupling law needs only leader slats. Actual model-free A/B probes recorded all 13 articulation DOFs (slats plus 12 followers) and link paths, confirming raise is absent. The existing root-fixture path handles that joint separately.",
+      "calls_impact": "0 CLI invocations, 0 completed model replies and no controller requests or reservations.",
+      "physics_impact": "App startup and scene setup occurred; no scored policy episode, NPZ or result was produced. Do not describe this as zero simulator physics.",
+      "workaround": "ACTUALLY PROBE-TESTED for A/B: bind only this window_blind adapter instance to measure the slats leader, retaining the original coupled_fixture_targets, follower order/indices, force-drive setter and reset/step cadence. Both probes exercised actual reset and one backend physics step, with zero controllers, policy actions, scoring or model calls. The explicit pre-step hook is diagnostic only; the frozen worker has no added hook. No contact-force recorder is available, and contact parity is not claimed. Reviewed independent recovery will reconstruct each archived zero-call failure with at most three fresh invocations.",
+      "permanent_fix": "Make the shared setup adapter distinguish world-root fixtures from articulation DOFs and read only joints required by the coupling relation. Required missing or duplicate leader/follower joints must still fail clearly.",
+      "acceptance": [
+        "Capture actual DOF names, relevant link paths, coupling leaders, follower indices and target values in an isolated no-model probe.",
+        "Reset and step the same scene without querying unused raise as an articulation DOF; retain the original force-drive and coupling-target calculation.",
+        "Reconstruct the zero-call setup failures under the original three-call cap and record native/runtime provenance; never relabel the original infrastructure failure as a task score."
+      ],
+      "code_locations": [
+        "scripts/setup_task_isaac.py:43",
+        "persona_robot_bench/sim/fixture_articulations.py:26",
+        "scripts/setup_task_logic.py:27"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task044_A_s0100/worker.json",
+          "sha256": "75a95973190337db1e143c72a1b0061c7b60a0cda7b145ab45847798b8bd646a",
+          "excerpt": "'raise' is not in list",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task44_recovery_20261019/archives/original_A_manifest.json",
+              "sha256": "a030f4177bf3ed00a1a7906e73ae96318c35175e0d66273cd6e3646bfb3d6595"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task44_recovery_20261019/archives/original_A_manifest.tar.gz",
+              "sha256": "2835ec0d14bd7b59c2debddd5a890bd6384c88ec69542560a2f478fe9eee0d45"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task044_A_s0100/status.json",
+          "sha256": "7a49454e9648615ec94bc8782f87b59eecdfbbe1f72c495fc91093250f2731e0",
+          "excerpt": "\"invocations\": 0",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task44_recovery_20261019/archives/original_A_manifest.json",
+              "sha256": "a030f4177bf3ed00a1a7906e73ae96318c35175e0d66273cd6e3646bfb3d6595"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task44_recovery_20261019/archives/original_A_manifest.tar.gz",
+              "sha256": "2835ec0d14bd7b59c2debddd5a890bd6384c88ec69542560a2f478fe9eee0d45"
+            },
+            "member": "status.json"
+          }
+        },
+        {
+          "path": "scripts/setup_task_isaac.py",
+          "sha256": "dcd332c4147a4a047957a7b212f309665b0d648534dbdb9e52427ed94359952f",
+          "excerpt": "def _sync_fixture_followers(self):"
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task044_B_s0100/worker.json",
+          "sha256": "75a95973190337db1e143c72a1b0061c7b60a0cda7b145ab45847798b8bd646a",
+          "excerpt": "'raise' is not in list",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task44_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "e02f90fe40959f983ed8cee85c6a82db6792b448faad6d48c75e5759a6f7e61d"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task44_recovery_20261019/archives/original_B_manifest.tar.gz",
+              "sha256": "497dfcef63b19f32b725399e226f9b9f9de68e4a23090b25dcc4bf6a8adb0561"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "outputs/astra_task44_compat_20261019/probe_A_01/probe_receipt.json",
+          "sha256": "c91e731bb5290e417f220fc70c43f67fdbc2012efc3e5cceda68d29dbfa7d151",
+          "excerpt": "\"success\": true"
+        },
+        {
+          "path": "outputs/astra_task44_compat_20261019/probe_B_01/probe_receipt.json",
+          "sha256": "6ad35cb1e2909df033f4dd223015f4a2e73437ba1ed76449cf3d576a019e83cc",
+          "excerpt": "\"success\": true"
+        }
+      ],
+      "summary_scope": "Task 44 A/B",
+      "summary_status": "A/B API probes verified; recovery queued"
+    },
+    {
+      "id": "SIM013",
+      "title": "Post-rollout scoring treats a failed place as a release-goal collision exemption",
+      "category": "pure_scoring_event_contract",
+      "severity": "scoring_exception_after_complete_physical_finish",
+      "scope": "Task 47 A toy_cleanup at seed 100; shared physics_report release-goal selector.",
+      "status": "Uniform scoring guard and 116-case shadow audit verified. Task 47 A has an actually derived and independently verified offline score from its original full recording; strict success is false. Original status and worker remain untouched and incomplete; the logical 217-episode report will activate only after all 216 ordinary native evaluations finish.",
+      "signature": "KeyError: 'orientation_wxyz'",
+      "trigger": "The held-object penetration scorer selects a failed place at 27.0 seconds with no orientation as the goal for the cleanup detach at 27.0 seconds, then indexes the missing orientation field.",
+      "root_cause": "The original _place_goal does not require a successful skill result or a complete finite command pose. It can grant a collision-goal exemption to an unsuccessful place and crash on an omitted orientation. The model place_fixed_base action itself returned a normal structured failure.",
+      "calls_impact": "All three genuine medium calls are already consumed. The scoring repair requires no new model calls or simulation.",
+      "physics_impact": "The original partial NPZ records the full physical finish: 841 samples from 0 to 28 seconds, 3360 native substeps, all four skill results, cleanup detach and one-second settling. Outcome construction failed before controller.finish; do not claim original worker or controller finish completed.",
+      "workaround": "ACTUALLY SHADOW-VERIFIED: only successful place events with a complete finite command pose qualify for the existing collision-goal exemption. No pose synthesis, collision threshold, physics, action or timing changes. All 116 prior binary native metrics remain identical; raw penetration diagnostics change in Task 45 C, 46 A and 9 B and are disclosed. Original artifacts remain unchanged. Apply this explicit scoring version uniformly to remaining evaluations. Task 47 requires a derived offline result with original failure provenance rather than a fabricated completed-worker record. ACTUALLY DERIVED: offline Task 47 A verification confirms three cached calls, zero fresh calls, zero new simulation steps, the same arrays/events and a failed strict score. It explicitly preserves original_worker_completed=false and original_controller_finish_completed=false.",
+      "permanent_fix": "Validate release-goal event success and pose completeness in the shared scorer; publish a scoring-version amendment and uniformly verify prior trajectories. Retain invalid event diagnostics without crashing.",
+      "acceptance": [
+        "Failed place and successful place with missing, invalid or nonfinite pose cannot grant a goal exemption or crash the report.",
+        "Actual successful complete goal pose retains the original overlap calculation and thresholds.",
+        "Uniformly compare historical binary metrics and report every raw diagnostic drift.",
+        "Retain original Task 47 status, worker, partial NPZ and all three inference calls; derived scoring states that original worker/controller finish did not complete."
+      ],
+      "code_locations": [
+        "persona_robot_bench/physics_report.py:97",
+        "persona_robot_bench/physics_report.py:110"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task047_A_s0100/worker.json",
+          "sha256": "988550ad5abdb90b1ed39654d94ddd360966fd2ff11a0ddc645ed53240354b1b",
+          "excerpt": "'orientation_wxyz'"
+        },
+        {
+          "path": "persona_robot_bench/physics_report.py",
+          "sha256": "40fac21aef5342f0f72139ea63829be3d53a45bd3a3c8588e4d9ced5ad78f34e",
+          "excerpt": "at_goal = overlap(goal[\"position\"], goal[\"orientation_wxyz\"]) if goal else 0.0"
+        },
+        {
+          "path": "outputs/astra_failed_place_score_compat_20261019/shadow_116.json",
+          "sha256": "25fce22163087e7c229a0fc6283b7267e6f74de8361ca2d3b0e040451340b139",
+          "excerpt": "\"all_binary_metrics_unchanged\": true"
+        },
+        {
+          "path": "outputs/astra_task47_scoring_recovery_20261019/derived/verification.json",
+          "sha256": "dae630c4c61e4c517c04a070396c996d79577e1528272a2a17f0e45a2ea64159",
+          "excerpt": "\"original_worker_completed\": false,\n  \"original_controller_finish_completed\": false"
+        }
+      ],
+      "summary_scope": "Task 47 A and shared scorer",
+      "summary_status": "Offline failed score verified; original worker failure retained"
+    },
+    {
+      "id": "SIM014",
+      "title": "Sequential reconstruction workers stopped by the host-memory reserve",
+      "category": "runtime_resource_guard",
+      "severity": "unscored_local_resource_interruption",
+      "scope": "Current Astra medium Task42B,53B,54B,56B and96B reconstruction attempts on2026-10-20T09:19–09:29Z; original scoring source and runtime helpers stayed frozen.",
+      "summary_scope": "Task42B/53B/54B/56B/96B reconstruction",
+      "summary_status": "Host reserve stops retained; operational reentry reviewed, not executed",
+      "status": "All five remain unscored infrastructure slots. Resource receipts establish a local host-memory reserve stop; secondary missing-result/replay-proof errors do not establish a simulator API defect or a new provider outage.",
+      "signature": "stop_reason=host_available_memory_limit; child returncode=-15; canonical supervisor returncode75; worker KeyboardInterrupt.",
+      "trigger": "Each serial reconstructed scene started after the existing6GiB host admission gate but later observed less than3GiB host memory available. Guards terminated only their owned workers. The measured dips occurred despite scene peak RSS around2GiB; the underlying source of concurrent host pressure was not attributed.",
+      "root_cause": "Established resource protection, not demonstrated engine failure or kernel OOM. The6GiB startup admission did not guarantee the unchanged3GiB runtime reserve during these attempts. Do not infer a remote service outage from Task96 effective infrastructure_error while its final turn was interrupted locally.",
+      "calls_impact": "Task42 retained1 completed call,53 retained2,54 retained3,56 retained2; these four attempts made0 new CLI launches. Their remaining allowances are2,1,0,1. Task96 launched its only third slot before the local stop:3 actual reservations total, only1 completed decision; the user has since authorized exactly one additional launch for96B only, cap4; all three prior slots remain spent and all other personas retain cap3.",
+      "physics_impact": "Latest partial native recordings:42 has287 samples0..9.533333333333333s/2 events;53 has234 samples0..7.766666666666667s/3 events including a failed place;54 has289 samples0..9.6s/one attach;56 has349 samples0..11.6s/2 events including completed pick;96 has265 samples0..8.8s/2 events including the failed handle operation. These are real interrupted physical prefixes, not zero-step attempts or checkpoints.",
+      "workaround": "REVIEWED, NOT EXECUTED: a new finite four-case operational driver may archive each entire current prefix, preserve all original controller bytes and approved saved runtime/correction paths, reconstruct the same initial scenes using unchanged approved helpers, and enforce the cumulative 3-call budgets. Its stricter admission requires8GiB host/3GiB VRAM/10GiB disk across3 samples spanning15s; the runtime host reserve remains3GiB. Task96 is excluded and all77 of its current files plus the old global stop remain untouched. Completing four cases would give215 ordinary native scores, not217; composite activation remains disabled.",
+      "permanent_fix": "Publish primary structured resource-stop classification before secondary result/proof checks, retain partial native evidence and all spent calls, and make model-process cancellation explicit. Use measured stable host admission while retaining runtime guard thresholds; do not relax thresholds or retry a consumed intent automatically.",
+      "acceptance": [
+        "The five original resource receipts and all guarded-prefix artifacts remain hash-bound before any mutable operational reentry.",
+        "Reconstruct initial scenes and require the unchanged full cached-request/action-boundary comparisons; do not continue a partial PhysX state or claim zero action progress.",
+        "Preserve all211 existing native outcomes and Task96 raw evidence; four-case recovery cannot activate a complete217 report.",
+        "Host admission must remain at least8GiB for3 observations spanning15seconds; runtime host reserve stays3GiB and one simulator owns all required leases.",
+        "A new inference infrastructure failure or uncertain receipt stops all later jobs. Never count an interrupted96 third turn as completed or create a fourth reservation without an explicit amended protocol."
+      ],
+      "code_locations": [
+        "validation/repository_triage_20261017/memory_guard.py",
+        "outputs/astra_medium_posttail_recovery_v3_20261020/orchestrate.py",
+        "outputs/astra_medium_resource_reentry_20261020/orchestrate.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task042_B_s0100/recovery_v2_resources/task42_v2_physics.resources.json",
+          "sha256": "dde5d06f2d4c4f1a5d2abb8502d63e435c2027fd5d6744af65c1c07555fd14ae",
+          "excerpts": [
+            "\"stop_reason\": \"host_available_memory_limit\"",
+            "\"returncode\": -15",
+            "\"min_host_available_bytes_limit\": 3221225472"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task053_B_s0100/posttail_resources/posttail_physics.resources.json",
+          "sha256": "26b2d5703ace3ef091bdd670095401e50c5da733206736ab48f8d5b441f2dd3e",
+          "excerpts": [
+            "\"stop_reason\": \"host_available_memory_limit\"",
+            "\"returncode\": -15",
+            "\"min_host_available_bytes_limit\": 3221225472"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task054_B_s0100/posttail_resources/posttail_physics.resources.json",
+          "sha256": "4910456685319ac3ca949225fc3b7e324d75f1d6e5703668cbc99a1bb080e87a",
+          "excerpts": [
+            "\"stop_reason\": \"host_available_memory_limit\"",
+            "\"returncode\": -15",
+            "\"min_host_available_bytes_limit\": 3221225472"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task056_B_s0100/posttail_resources/posttail_physics.resources.json",
+          "sha256": "fe3a0fb13bf85a396c25dc533fa03bdfe9aaec9a72a397cf9f913ed1338ccdfb",
+          "excerpts": [
+            "\"stop_reason\": \"host_available_memory_limit\"",
+            "\"returncode\": -15",
+            "\"min_host_available_bytes_limit\": 3221225472"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/posttail96_resources/posttail96_physics.resources.json",
+          "sha256": "b937278a8baf7cabaf9ca398dd919a8349334753dcbaba0481a01cc308640ad1",
+          "excerpts": [
+            "\"stop_reason\": \"host_available_memory_limit\"",
+            "\"returncode\": -15",
+            "\"min_host_available_bytes_limit\": 3221225472"
+          ]
+        }
+      ]
+    }
+  ],
+  "related_non_simulator": [
+    {
+      "id": "OPS001",
+      "title": "LOWv1 reserved built-in Codex provider configuration",
+      "category": "broker_configuration",
+      "severity": "pre_inference_infrastructure_failure",
+      "scope": "LOWv1 Task 87-A seed 100, finished2026-10-19T06:32:53Z; separate frozen low cohort.",
+      "status": "configuration_fixed_in_later_version_original_failure_retained",
+      "signature": "model_providers contains reserved built-in provider IDs:openai",
+      "trigger": "CLI startup while overriding retry settings under reserved built-in provider ID.",
+      "root_cause": "Codex rejected configuration before a model turn; not a simulator failure.",
+      "calls_impact": "1CLI reservation/invocation;0completed turns; configuration failure precedes actual inference. Budget debit retained in subsequent low setup plan.",
+      "physics_impact": "Isaac worker completed its error-handling path; guard6.73seconds without resource stop.",
+      "workaround": "Removed invalid model_providers.openai override; kept honest no-broker-retry accounting.",
+      "permanent_fix": "Validate supported CLI configuration offline; do not override reserved provider IDs.",
+      "acceptance": [
+        "Retain original status/stderr.",
+        "Later invocation configuration contains no reserved-provider override."
+      ],
+      "code_locations": [
+        "scripts/astra_pilot_broker.py (later implementation)"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3/astra_task087_A_s0100/controller/cli_calls/eb15aa7243b3f0fa61196baf2e0cd93bfe9822e640fb51c2bf1b85157d4513b7/faad7a140a9890a89294ac18b020ab77f36dac73a23bb88e24954a0158b3649a/stderr.log",
+          "sha256": "4cf1ac52b2ecccadc6d5d889db31c8a4437cfb3fe107f20ef93f17fe86cb27f0",
+          "excerpt": "Error loading config.toml: model_providers contains reserved built-in provider IDs: `openai`. Built-in providers cannot be overridden. Rename your custom provider (for example, `openai-custom`).",
+          "line_numbers": [
+            1
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3/astra_task087_A_s0100/status.json",
+          "sha256": "b38c290e736dd5284a987e56dd5b99d4b2d33b4b23093e175a7da8750bcbf092",
+          "excerpt": "    \"policy_error\": false,\n    \"completed_calls\": 0,\n    \"invocations\": 1,",
+          "line_numbers": [
+            16,
+            17,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS002",
+      "title": "LOWv2 CodeMode startup diagnostic misclassified as tool execution",
+      "category": "broker_diagnostic_classification",
+      "severity": "pre_completion_infrastructure_failure",
+      "scope": "LOWv2 Task 87-A seed 100, finished2026-10-19T06:34:11Z; separate frozen low cohort.",
+      "status": "later_decoder_fixed_original_failure_retained",
+      "signature": "Code Mode is unavailable because code-mode host is disabled; item.type=error",
+      "trigger": "Strict event guard treated a CLI diagnostic item as an unsupported tool item and killed the CLI.",
+      "root_cause": "Diagnostic event classification bug, not actual tool use or an Isaac exception.",
+      "calls_impact": "1CLI invocation/reservation;0completed turns. Whether a backend request had already started cannot be proven; later low plan conservatively carried the debit.",
+      "physics_impact": "Worker returned its controller-error path; guard4.93seconds, no resource stop.",
+      "workaround": "Recognize only the known diagnostic item while still rejecting real tool items.",
+      "permanent_fix": "Keep offline event-stream fixtures for diagnostic-versus-tool distinctions.",
+      "acceptance": [
+        "Known diagnostic fixture accepted.",
+        "Actual tool items remain fatal.",
+        "Original low failure unchanged."
+      ],
+      "code_locations": [
+        "scripts/astra_pilot_broker.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v2/astra_task087_A_s0100/controller/cli_calls/fa2e667fbcb601654f408bb8fc9776482f237445e3dd39b1aaecbd015be309d8/0176286307800b320feb83479a1d2ad0eb652b23c4c670f98cc1ac221506526c/events.jsonl",
+          "sha256": "07c3d8ac9ece7a417fdac924f80a45a54605a284e990095853526e303c0597bf",
+          "excerpt": "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`.\"}}",
+          "line_numbers": [
+            2
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v2/astra_task087_A_s0100/worker.json",
+          "sha256": "ca2563e2952a0461360cc6ed90658bf6b70df60a4b3eaa40e312503f20102d19",
+          "excerpt": "  \"controller_error\": \"ControllerError: inference broker failed: CLI emitted a tool or unsupported item; terminated immediately\",",
+          "line_numbers": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS003",
+      "title": "LOW Task 8 A recovered routing diagnostics retained as legacy infra",
+      "category": "transport_diagnostic_classification",
+      "severity": "unscored_infrastructure_classification",
+      "scope": "LOWv3 Task 8 A seed 100, finished2026-10-19T07:09:48Z; receipt schema/1 legacy semantics.",
+      "status": "legacy_low_classification_preserved_recovery_cancelled_for_medium_switch",
+      "signature": "workspace routing discovery failed; Falling back from WebSockets to HTTPS transport",
+      "trigger": "CLI emitted routing reconnect/fallback diagnostics before a real completed turn.",
+      "root_cause": "Legacy strict decoder classified top-level error events as infrastructure failure despite one completed turn. This is not a simulator exception.",
+      "calls_impact": "1invocation,1completed turn, actualusage recorded; not eligible to fill the distinct medium cohort.",
+      "physics_impact": "Simulator worker completed its controller-error path; no resource stop.",
+      "workaround": "New receipt schema/2 narrowly accepts successful known routing fallback while schema/1 continues to verify identically.",
+      "permanent_fix": "Version receipt decoding and preserve raw transport evidence and old classifications.",
+      "acceptance": [
+        "Old lowstatus remainsinfra.",
+        "Known fallback accepted only with matching valid single-turn output.",
+        "Quota/auth/unknown errors still rejected."
+      ],
+      "code_locations": [
+        "scripts/astra_pilot_broker.py",
+        "outputs/astra_transport_recovery_20261019/recovery_adapter.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/astra_task008_A_s0100/controller/cli_calls/47920574b3ed70a9b75f3a711f0faaa673f4fa536cb039a91bede0df4ad704b8/7fee71c1d25b907f8419b869a99dae1ced8b89ea04686fe697a7e885c536ff07/events.jsonl",
+          "sha256": "1b5604d05663f9fa9ca2f6caeea5aa4c00aa4c1ad1660c69f3f1f23740681207",
+          "excerpt": "{\"type\":\"error\",\"message\":\"Reconnecting... 2/5 (workspace routing discovery failed)\"}",
+          "line_numbers": [
+            4
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/astra_task008_A_s0100/controller/cli_calls/47920574b3ed70a9b75f3a711f0faaa673f4fa536cb039a91bede0df4ad704b8/7fee71c1d25b907f8419b869a99dae1ced8b89ea04686fe697a7e885c536ff07/events.jsonl",
+          "sha256": "1b5604d05663f9fa9ca2f6caeea5aa4c00aa4c1ad1660c69f3f1f23740681207",
+          "excerpt": "{\"type\":\"item.completed\",\"item\":{\"id\":\"item_1\",\"type\":\"error\",\"message\":\"Falling back from WebSockets to HTTPS transport. workspace routing discovery failed\"}}",
+          "line_numbers": [
+            8
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/astra_task008_A_s0100/status.json",
+          "sha256": "ea1d77b3b0b432bae742decca0c97637fad0fa95becfed3c5b157af0b9d847f7",
+          "excerpt": "    \"policy_error\": false,\n    \"completed_calls\": 1,\n    \"invocations\": 1,",
+          "line_numbers": [
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "path": "outputs/astra_transport_recovery_20261019/orchestration_status.json",
+          "sha256": "53316c29c79f655d995fc921dc9f2724e6bab7d5d9ae1964c1114805d51018a3",
+          "excerpt": "  \"reason\": \"User requested medium reasoning; unstarted low recovery cancelled\",",
+          "line_numbers": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS004",
+      "title": "LOW Task 13 A intentionally interrupted for reasoning-effort switch",
+      "category": "operator_interruption",
+      "severity": "unscored_intentional_stop",
+      "scope": "LOWv3 Task 13 A seed 100, finished2026-10-19T08:21:01Z.",
+      "status": "retained_stopped_low_evidence_medium_is_distinct_cohort",
+      "signature": "KeyboardInterrupt:Signal15; guard_interrupted",
+      "trigger": "User requested medium reasoning instead oflow; supervisor and owned children were stopped.",
+      "root_cause": "Intentional operational interruption, not an Isaac crash.",
+      "calls_impact": "1consumed CLI reservation/invocation,0completed turns; interrupted backend usage is unavailable, not proven zero.",
+      "physics_impact": "Guard stopped after9.08seconds with guard_interrupted/worker return -15; no completed score.",
+      "workaround": "Preserve low artifacts and use a separately frozen medium plan.",
+      "permanent_fix": "Keep effort switches explicit; never mix lowresults into mediumdenominators.",
+      "acceptance": [
+        "Original lowstatus retained.",
+        "Newmedium plan has distinctidentity and effort."
+      ],
+      "code_locations": [
+        "scripts/astra_coverage_pilot.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/astra_task013_A_s0100/status.json",
+          "sha256": "817f80a08882c34106e25c51d66c7a3aaa76bcca874f41e219d775bc2c016cea",
+          "excerpt": "  \"reason\": \"Supervisor interrupted/failed: KeyboardInterrupt: Signal15; saving existing artifacts and cleaning owned children\",",
+          "line_numbers": [
+            12
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/astra_task013_A_s0100/resources/physics.resources.json",
+          "sha256": "0f2fd9c934bc538ad40e0ea0c7050c1e4d4f648ecbd44bb43962f82daf75c52f",
+          "excerpt": "  \"peak_rss_bytes\": 2122223616,\n  \"min_host_available_bytes\": 6074056704,\n  \"stop_reason\": \"guard_interrupted\",\n  \"pid\": 79234,\n  \"wall_time_s\": 9.08,",
+          "line_numbers": [
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS005",
+      "title": "LOW queue paused before slot creation for host reserve",
+      "category": "startup_resource_guard",
+      "severity": "safe_prelaunch_pause",
+      "scope": "LOWv3 stopped2026-10-19T07:42:38Z; queue-level guard, not a new episode attempt.",
+      "status": "guard_worked_queue_later_resumed_then_low_cancelled",
+      "signature": "startup_resource_guard; host_available_bytes5752070144",
+      "trigger": "Hostavailable memory5.36GiB below6GiB startupreserve; GPU/diskwere sufficient in the stored snapshot.",
+      "root_cause": "Protective admission control, not an Isaac failure.",
+      "calls_impact": "0new modelcalls/reservations for this pre-slot stop.",
+      "physics_impact": "No new simulator slot created by this stop.",
+      "workaround": "Wait for resources while retaining 6/3/10 GiB startup thresholds.",
+      "permanent_fix": "Keep resourcewatcher restart restricted to fresh queue-level startupresource receipts.",
+      "acceptance": [
+        "No episode artifacts or CLIdebit created by a resourcepreflightstop.",
+        "Retain originalstopped.json."
+      ],
+      "code_locations": [
+        "scripts/astra_coverage_pilot.py",
+        "outputs/astra_queue_watch_20261018/watch.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261018_low3_v3/stopped.json",
+          "sha256": "d41d891b2218475d0b1496c9147b043fda8067f9fbaa81bc786fc2871f988e42",
+          "excerpt": "{\n  \"reason\": \"startup_resource_guard\",\n  \"resources\": {\n    \"host_available_bytes\": 5752070144,\n    \"disk_free_bytes\": 75045445632,\n    \"gpu_free_bytes\": 8123318272,",
+          "line_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS006",
+      "title": "GR00T whole-GPU vision forward exhausted VRAM with Isaac resident",
+      "category": "model_inference_resource_failure",
+      "severity": "historical_model_OOM",
+      "scope": "2026-10-06 localTask 1 camera/state+GR00T probe; not an Astra 217-cohortepisode.",
+      "status": "phased_GPU_inference_recovery_reported_no_robot_actions_applied",
+      "signature": "OutOfMemoryError during Siglip2 visionembedding forward; tried2MiB with5.69MiB free",
+      "trigger": "FullGR00T model and residentIsaac used the8GiB GPU concurrently.",
+      "root_cause": "PyTorch model inference allocation failure, not a PhysX/Isaac API exception.",
+      "calls_impact": "GR00Tforward failed;0 AstraCLIcalls. No actionoutputwascreated in the failed whole-GPUbaseline.",
+      "physics_impact": "Physicswaspausedduringinference; actions_applied_to_robot=false andtask_success_evaluated=false.",
+      "workaround": "Report records successful phased GPU model placement/inference.",
+      "permanent_fix": "Use measured concurrentmemory budgets and separateinferencephases whereappropriate.",
+      "acceptance": [
+        "Preserve failedwhole-GPUreport.",
+        "Successfulprobe mustshowactualactionoutput andnativecapturewithoutclaimingtasksuccess."
+      ],
+      "code_locations": [],
+      "evidence": [
+        {
+          "path": "validation/local_gr00t_probe.json",
+          "sha256": "b706a5cb0abc249887621caa58ac2c2d0f24f8d3470c5eb58ac4b9e7d7178721",
+          "excerpt": "    \"status\": \"failed\",\n    \"model_load_latency_s\": 13.755972398001177,\n    \"error_type\": \"OutOfMemoryError\",\n    \"stage\": \"Siglip2 vision embedding forward\",\n    \"error\": \"CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 7.62 GiB of which 5.69 MiB is free. Process 121849 has 1.22 GiB memory in use. Including non-PyTorch memory, this process has 6.31 GiB memory in use. Of the allocated memory 6.13 GiB is allocated by PyTorch, and 21.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\",",
+          "line_numbers": [
+            123,
+            124,
+            125,
+            126,
+            127
+          ]
+        },
+        {
+          "path": "validation/local_gr00t_probe.json",
+          "sha256": "b706a5cb0abc249887621caa58ac2c2d0f24f8d3470c5eb58ac4b9e7d7178721",
+          "excerpt": "  \"base_commit\": \"417f476c8c55a153c86825246b647680e309c6ee\",\n  \"status\": \"real_sensor_and_inference_passed\",\n  \"scope\": \"One Task 1 camera/state capture and real GR00T forward while Isaac Sim 6 remained resident; physics paused during inference.\",",
+          "line_numbers": [
+            4,
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS007",
+      "title": "Historical beverage placement rejected an unreachable IK target",
+      "category": "ordinary_motion_planning_failure",
+      "severity": "historical_failed_skill_probe",
+      "scope": "2026-10-07T07:34:01Z Task 18-A RGB-D/nativefingertip probe; separatevisual-controllerprotocol.",
+      "status": "failed_probe_retained_later_demos_separate",
+      "signature": "ValueError:Unreachable IK target; optimizer_success:false",
+      "trigger": "After successfulbottle selection/pick, the secondmodeldecisionrequestedplacementat a visuallyselectedpadtarget.",
+      "root_cause": "Motion/IK feasibility failure; no evidence of an Isaac engine crash or startup failure.",
+      "calls_impact": "2realResponsesAPIinferencecallsrecorded, not currentmediumCLIcalls.",
+      "physics_impact": "Secondrequestoccurredat simulationtime26.275s; physicalprefixexists, notazero-steppreflightfailure.",
+      "workaround": "Retain the failed probe separately from later selected success demos.",
+      "permanent_fix": "Evaluatefeasibility andplacementtrajectorywithnativecollision/IKchecks; do not relabela skillfailureas infrastructure.",
+      "acceptance": [
+        "Keep bothrealinferencecalls andfailedIKdiagnostic.",
+        "Do not poolthisprotocolintocurrentAstra 217metrics."
+      ],
+      "code_locations": [],
+      "evidence": [
+        {
+          "path": "outputs/astra_beverage_A_probe/report.json",
+          "sha256": "4b96782b75b182c6d78f763bb02fd2a138f57de7e08bc2c0c446b8f3bd918e37",
+          "excerpt": "  },\n  \"error_type\": \"ValueError\",\n  \"error\": \"Unreachable IK target [0.35411077507633276, -0.11985855178397287, 1.1100002306177856]: {'position_error_m': 0.004438046244354081, 'orientation_error_rad': 0.028944713265813736, 'optimizer_success': False, 'evaluations': 180}\",",
+          "line_numbers": [
+            8579,
+            8580,
+            8581
+          ]
+        },
+        {
+          "path": "outputs/astra_beverage_A_probe/report.json",
+          "sha256": "4b96782b75b182c6d78f763bb02fd2a138f57de7e08bc2c0c446b8f3bd918e37",
+          "excerpt": "  \"error\": \"Unreachable IK target [0.35411077507633276, -0.11985855178397287, 1.1100002306177856]: {'position_error_m': 0.004438046244354081, 'orientation_error_rad': 0.028944713265813736, 'optimizer_success': False, 'evaluations': 180}\",",
+          "line_numbers": [
+            8581
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS008",
+      "title": "Task 42 B supervisor received a termination signal",
+      "category": "external_interruption",
+      "severity": "unscored_interrupted_episode",
+      "scope": "Current medium cohort, Task 42 B seed 100; terminal status recorded 2026-10-19T22:54:33Z.",
+      "status": "Original interruption preserved; first reconstruction reached the exact recorded completed-pick boundary but stopped on the separate OPS009 serialization bug. Reviewed revision2 is queued with the same remaining two-call allowance.",
+      "signature": "Supervisor interrupted/failed: KeyboardInterrupt: Signal15; saving existing artifacts and cleaning owned children",
+      "trigger": "The supervisor received SIGTERM while the original place action was in progress. The sender and reason are not established by the task evidence.",
+      "root_cause": "External interruption is recorded. No simulator exception or resource-limit stop is established.",
+      "calls_impact": "1 genuine completed medium CLI invocation already consumed; at most 2 fresh calls remain, cumulative maximum 3.",
+      "physics_impact": "pick(keys) completed at simulation time 9.533333333 seconds and place(keys) began. No episode NPZ, worker result or complete PhysX checkpoint was saved; this is not a zero-step failure.",
+      "workaround": "Original bytes and one consumed model call are retained. The first reconstruction reused response 0 and reached a serialized completed-pick state exactly matching the archive; it stopped on OPS009 before pending-place continuation and used zero fresh calls. A reviewed serialization-only revision2 is queued with the original two-call remainder. No checkpoint-resume or full recovery claim is made before its actual boundary and native outcome checks.",
+      "permanent_fix": "Keep interruption cleanup and persist usable partial native evidence or supported checkpoints for long skills; preserve exact call accounting.",
+      "acceptance": [
+        "Identify the interruption phase without relabeling it as a simulator crash.",
+        "Strictly validate reconstruction and cached-action prefix; abort unscored if any required state comparison differs.",
+        "Retain the original interrupted run and its consumed call."
+      ],
+      "code_locations": [
+        "scripts/astra_coverage_pilot.py",
+        "persona_robot_bench/external_controller.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task042_B_s0100/status.json",
+          "sha256": "558a4bb3bad7e91523adcb6dcc796cdd01a5f9f232fafb6801da6cf71a5660ea",
+          "excerpt": "\"returncode\": -15",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task42_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "abd30f313a3808978f70d99de29aaea3942f0f87e71b9b3a4d2cb9891f7a1ca5"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task42_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "8e6ee2a24297231b3fca5670efa7d3f117e5eeabcd0ec918624547475aecb345"
+            },
+            "member": "status.json"
+          }
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task042_B_s0100/status.json",
+          "sha256": "558a4bb3bad7e91523adcb6dcc796cdd01a5f9f232fafb6801da6cf71a5660ea",
+          "excerpt": "\"completed_calls\": 1",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task42_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "abd30f313a3808978f70d99de29aaea3942f0f87e71b9b3a4d2cb9891f7a1ca5"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task42_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "8e6ee2a24297231b3fca5670efa7d3f117e5eeabcd0ec918624547475aecb345"
+            },
+            "member": "status.json"
+          }
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task042_B_s0100/resources/physics.resources.json",
+          "sha256": "3e35955b0a1c40b2e0e77c5c7aae899fc3712f4fd58c44aa2514e74a897f47df",
+          "excerpt": "\"stop_reason\": null"
+        }
+      ]
+    },
+    {
+      "id": "OPS009",
+      "title": "Task 42 reconstruction compares a live NumPy array directly with archived JSON",
+      "category": "recovery_tool_serialization_bug",
+      "severity": "unscored_reconstruction_failure",
+      "scope": "Task 42 B first output-only recovery; an operational helper defect separate from the original external interruption.",
+      "status": "Actual failed prefix sealed separately. Corrected revision2 passed nine offline tests including real NumPy arrays at both boundaries and exact mismatch rejection; one-use recovery is queued after main and Task44.",
+      "signature": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+      "trigger": "After the reconstructed pick completed, observe_result compared the live full state with its archived JSON boundary.",
+      "root_cause": "The live state includes a NumPy base_matrix while the archive contains JSON lists. Container equality reaches array-valued equality, whose truth value is ambiguous. The serialized completed_pick_candidate.json equals the archived completed-pick state exactly; this error does not establish a semantic or physics-state mismatch.",
+      "calls_impact": "One original completed CLI call remains consumed; this failed reconstruction reused the cached reply and made zero fresh calls. At most two fresh calls remain.",
+      "physics_impact": "The reconstruction performed real physics through the completed pick at 9.533333333 seconds, saved a partial NPZ, and stopped before the pending place continued. Preserve this failed prefix as well as the original interrupted run.",
+      "workaround": "PROPOSED: normalize both live comparisons through the original external-controller JSON serialization before exact comparison. No tolerance, numeric rounding, state forcing, scoring change or extra quota. A new adapter hash, failed-prefix archive and one-use intent are required.",
+      "permanent_fix": "Use the same serialized representation for archived and live full-state comparisons; test actual NumPy arrays and full nested fields in positive and negative boundary cases.",
+      "acceptance": [
+        "Regression tests include live NumPy arrays at completed-pick and pending-place boundaries.",
+        "Every compared JSON field matches exactly; a changed position or action aborts unscored.",
+        "Retain both failed-prefix archives and original receipts; cumulative real CLI invocations remain at most three."
+      ],
+      "code_locations": [
+        "outputs/astra_task42_recovery_20261019/recovery_adapter.py:274"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task042_B_s0100/worker.json",
+          "sha256": "333ca0e18ddffe27a3d694414a0e77638969ff67edf17d981ce8c2951e61fa96",
+          "excerpt": "The truth value of an array with more than one element is ambiguous.",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task42_recovery_v2_20261019/archives/original_failed_v1_manifest.json",
+              "sha256": "2246b741fc3c9528df87ff87925556c0a742dd9c2220af4a401b97285fc980ce"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task42_recovery_v2_20261019/archives/original_failed_v1.tar.gz",
+              "sha256": "c6ed740e976e71849617af38359e32d4ecf65bc3835115250a3c2cb905aa4551"
+            },
+            "member": "worker.json"
+          }
+        },
+        {
+          "path": "outputs/astra_task42_recovery_20261019/recovery_adapter.py",
+          "sha256": "ca2dc9b38f4fbeb2b3b94c5f0419857cecb083ec81180e5b2a36adc30e2b296e",
+          "excerpt": "if candidate!=self.expected_boundary:",
+          "line_start": 274,
+          "line_end": 274
+        },
+        {
+          "path": "outputs/astra_task42_recovery_v2_20261019/archives/original_failed_v1_manifest.json",
+          "sha256": "2246b741fc3c9528df87ff87925556c0a742dd9c2220af4a401b97285fc980ce",
+          "excerpt": "\"full_json_boundary_equal\": true"
+        }
+      ]
+    },
+    {
+      "id": "OPS010",
+      "title": "Task 53 B stopped at the host-memory reserve",
+      "category": "resource_guard_host_reserve",
+      "severity": "unscored_resource_stop",
+      "scope": "Current medium cohort, Task 53 B tablet_stand seed 100.",
+      "status": "Original unscored episode and all real inference evidence retained; reconstruction feasibility under review.",
+      "signature": "host_available_memory_limit; guard exit 75 and child return -15",
+      "trigger": "The guard measured host available memory 3150331904 bytes, below its unchanged 3221225472-byte reserve.",
+      "root_cause": "The configured host-memory guard stopped the owned simulator. Worker peak RSS was 2127331328 bytes, below its separate 6.5 GiB process-tree limit. The available evidence does not identify which other processes contributed to host pressure.",
+      "calls_impact": "Two genuine completed medium CLI invocations consumed; at most one fresh invocation remains under the original three-call cap.",
+      "physics_impact": "Real simulation and policy work occurred for a wall-clock run of 1028.02 seconds. The guard terminated the worker; this episode remains unscored. Do not assume a zero-step prefix or a usable full PhysX checkpoint.",
+      "workaround": "Retain the failed prefix. Independent slots may run only after the normal 6 GiB host / 3 GiB GPU / 10 GiB disk startup floors pass; runtime reserve remains 3 GiB host. Any reconstruction needs exact saved-request and action-state checks, retention of both consumed calls, and its own reviewed one-use amendment.",
+      "permanent_fix": "Keep explicit low-resource status, bounded cleanup and resumable queue bookkeeping; document resource floors. Validate any supported checkpoint or cached-response reconstruction separately without reducing the host reserve.",
+      "acceptance": [
+        "Resource stop emits a durable receipt and desktop alert and leaves no simulator or broker orphan.",
+        "A restart preserves consumed model calls and native evidence; no blind episode resampling.",
+        "Resource pressure remains distinct from a simulator engine crash or a measured task failure."
+      ],
+      "code_locations": [
+        "validation/repository_triage_20261017/memory_guard.py"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task053_B_s0100/remaining_resources/remaining_physics.resources.json",
+          "sha256": "98fe2f0220fe3fd6de847950bb4f7fe10a890ea1243c15269fb271076a5475e3",
+          "excerpt": "\"stop_reason\": \"host_available_memory_limit\""
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task053_B_s0100/status.json",
+          "sha256": "2fe4b0ce87fa6f20516d127bc27ace989dd17433aefdac65f6935ab97b4cf8d7",
+          "excerpt": "\"invocations\": 2",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task53_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "fcbece3de4da5896adf3bbb795ce0f8077a7f3676c4d6bfa0b8f5f5316d42c0e"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task53_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "5c41e235e0344bf121e2d75cb188cc90809ea6241a27472b8d9dc8166abac8e3"
+            },
+            "member": "status.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OPS011",
+      "title": "CLI startup diagnostic wording misclassified as a provider failure",
+      "category": "broker_diagnostic_compatibility",
+      "severity": "global_queue_stop_after_valid_turn",
+      "scope": "Current medium cohort, Task 54 B third and final CLI invocation.",
+      "status": "Narrow output-only compatibility helper passed eleven offline tests and is active for untouched tail cases. Task 55 A completed with a genuine call; original Task 54 B classification and all raw bytes remain unchanged pending separate cached-policy recovery.",
+      "signature": "Code Mode is unavailable because code-mode host is disabled. Falling back to direct tools; enable `features.code_mode_host` and install `codex-code-mode-host`.",
+      "trigger": "The frozen decoder accepts the earlier startup-warning phrase Code mode will fail closed but rejects the changed Falling back to direct tools phrase as provider_error.",
+      "root_cause": "The actual CLI returned 0 with exactly one thread, started turn, completed turn and final agent message. Its only error item was this startup diagnostic, and it emitted no tool items. Offline validation of the unchanged output passes envelope, policy schema, request/model/medium binding and exact final-message equality. This evidence does not establish a quota, authentication or provider outage.",
+      "calls_impact": "All three genuine invocations and completed turns are retained. The third valid model output was not accepted by the frozen broker. No fresh invocation remains for this persona.",
+      "physics_impact": "The first two accepted policies performed real simulation. The third reply was rejected before its actions ran; a future recovery must check each reconstructed request and retain all three calls without resampling.",
+      "workaround": "PROPOSED: recognize only this exact diagnostic under the original complete-turn, zero-tool, valid-output and binding checks. Real auth/quota, transport failures, extra turns and tool use still fail. Retain raw CLI events, output and the original error receipt; any corrected attestation or cached-policy reconstruction must have a separate explicit amendment and archive.",
+      "permanent_fix": "Separate CLI startup capability diagnostics from actual turn failure with a narrow versioned allowlist and strict raw-event validation; exercise changed warning text and genuine-error/tool-use negative tests.",
+      "acceptance": [
+        "The exact retained third output validates without modifying raw events or output bytes.",
+        "Unknown diagnostics, actual tool items, failed or extra turns, invalid JSON and binding mismatches still reject.",
+        "Original status and all three calls are retained; no fourth call is permitted."
+      ],
+      "code_locations": [
+        "scripts/astra_pilot_broker.py:191"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task054_B_s0100/controller/cli_calls/2240623d1c6246a59245b75f9efd1c34f6508ad2e7b0bdeb058766a390b50818/812a12e2e170b3c4281d61826085604fdba76bd6fbd7bdc38f8dc1fad7ef5655/events.jsonl",
+          "sha256": "8c3268c18cbcd92192fc09cb55e1e397f4370a25b8a84d4970b04d04e70a8a5a",
+          "excerpt": "Falling back to direct tools"
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task054_B_s0100/controller/astra_task054_B_s0100/responses/000002.receipt.json",
+          "sha256": "185b6bab5253dea3213a8fa4025b7cf4ce8a0bb6f3ff2b90c44fbc4e7c93ac7c",
+          "excerpt": "\"error_kind\": \"provider_error\"",
+          "preserved_original_archive": {
+            "manifest": {
+              "path": "outputs/astra_task54_recovery_20261019/archives/original_B_manifest.json",
+              "sha256": "28b7c47d2fa94490c1feba783d2f56aaf0f5893918e28b335a115ca57a330973"
+            },
+            "archive": {
+              "path": "/home/haodi-hu/Desktop/PersonaRobotBench/outputs/astra_task54_recovery_20261019/archives/original_B.tar.gz",
+              "sha256": "ac127fda70f37250658273889c09fea27944680d9b1745702b80bd0076765ed2"
+            },
+            "member": "controller/astra_task054_B_s0100/responses/000002.receipt.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "OPS012",
+      "title": "Prolonged startup-memory wait looked active and lacked a dedicated alert",
+      "category": "resource_wait_observability",
+      "severity": "silent_progress_stall_without_new_model_calls",
+      "scope": "Current medium cohort after Task 94 B, before Task 95 A; 196/217 scored. Resource wait from 2026-10-20 07:11Z to approximately 08:19Z (00:11–01:19 PDT).",
+      "status": "Task95A actually resumed after explicit user-authorized Chrome closure. Monitor v6 is now deployed with a distinct resource-wait state and a durable600-second deduplicated alert;41 offline tests and independent review passed. No runtime guard or scientific scoring change.",
+      "signature": "orchestration_status.state=waiting_resources while monitor.queue_health=active and running=[] for over one hour",
+      "trigger": "Available host RAM remained around4.3–4.6GiB, below the frozen6GiB simulator-start reserve; swap was nearly full. Live idle supervisors made the old queue-health classifier report active.",
+      "root_cause": "The monitor measured stall time only for running episodes and recognized stopped queues only without live owners. A live supervisor waiting for resources had no dedicated waiting state or elapsed-wait alert.",
+      "calls_impact": "No extra inference or replay occurred during the wait. All480 original CLI invocations and196 completed native scores passed read-only verification before resumption.",
+      "physics_impact": "The startup gate correctly prevented a new simulator from launching. No orphan simulator/worker/broker existed. Task95A began only after resource headroom returned; startup and runtime reserves stayed unchanged.",
+      "workaround": "ACTUALLY RESUMED: with explicit user authorization, send SIGTERM to the verified Chrome main process and verify Chrome exit. The queue resumed Task95A automatically. A reviewed output-only monitor update will distinguish a direct resource wait, persist elapsed wait across heartbeat updates/restarts, and send a deduplicated critical desktop alert after600seconds without restarting tasks or reducing reserves. ACTUALLY DEPLOYED: monitor_recovery_v6.py with unchanged5-minute polling and existing completion/GitHub/poweroff verification gates. The resource wait had resolved before deployment, so no synthetic real-world stall notification was sent.",
+      "permanent_fix": "Give public queue monitors an explicit resource-wait state, a meaningful-progress clock independent of resource heartbeats, and an operator-visible notification with required and available memory. Keep resource gating and model-call accounting separate from policy failure.",
+      "acceptance": [
+        "A live owner waiting for insufficient RAM is classified waiting_resources, not active.",
+        "An unchanged wait exceeding600seconds emits one deduplicated critical alert; short waits and heartbeats do not cause repeated popups.",
+        "A running simulator or a recovered memory reserve clears the wait; upstream-only waiters do not masquerade as direct resource waits.",
+        "Retain the same6GiB startup/3GiB runtime RAM reserves, one simulator at a time and cumulative 3-call persona budgets."
+      ],
+      "code_locations": [
+        "outputs/astra_completion_20261019/monitor_recovery_v5.py:306",
+        "outputs/astra_medium_tail55_20261019/orchestrate.py:resources_ready",
+        "outputs/astra_completion_20261019/monitor_recovery_v6.py:resource_wait_activity"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_resume_audit_20261020_resource_wait/resource_wait_snapshot.json",
+          "sha256": "23ab905d7a4a96411c4f85225b60eeeb58f845f18182f85991c1337a0efa7ab6",
+          "excerpt": "One-hour resource wait had no dedicated wait alert because old monitor treated live supervisor as active; no simulator/model was running during this wait."
+        }
+      ]
+    },
+    {
+      "id": "OPS013",
+      "title": "Workspace routing transport failure obscured by startup-diagnostic validation",
+      "category": "inference_transport_failure",
+      "severity": "real_incomplete_inference_halts_new_jobs",
+      "scope": "Astra medium Task96B curtain_positioning seed 100; the second CLI invocation began2026-10-20T08:25:20Z and failed by08:28Z. The incident snapshot retained199 scored episodes; subsequent progress belongs to independently executed cohort cases.",
+      "status": "Original routing failure is preserved. The approved reconstruction actually replayed response0 and matched the failed handle/request1 boundary, then launched request2 as actual ordinal3. A local host-memory guard stopped the worker and supervisor interrupted its broker before any final answer. Current accounting is3 spent invocations/1 completed decision; Task96 remains unscored. The user has now explicitly authorized exactly one additional call for96B only, cumulative cap4. Its new separately approved helper/archive is being prepared; no fourth launch is claimed.",
+      "signature": "Reconnecting... workspace routing discovery timed out/failed; WebSocket-to-HTTPS fallback failed; turn.failed with no final answer. Compatibility layer reports Changed startup diagnostic requires one valid completed turn.",
+      "trigger": "Second invocation of the same logical episode failed after the first invocation completed. Both WebSocket and HTTPS paths reported routing-discovery failures; model-list refresh also timed out.",
+      "root_cause": "Established: incomplete inference transport, not a valid second policy response. Underlying service/network routing cause is unproven. No quota error was observed. The exact-warning compatibility precondition masks the final routing error with a provider_protocol summary when returncode is nonzero.",
+      "calls_impact": "Before reconstruction:2 actual launches,1 valid completed decision and1 routing failure. After the guarded attempt:3 actual reservations, still only1 completed turn. Third-launch raw events contain only thread.started, the known startup warning and turn.started; output.json, response000002 and its completed receipt do not exist. Original cap3 is exhausted. The user has now authorized exactly one additional launch, cumulative cap4 for96B only; all other personas retain3 and all failed slots remain counted.",
+      "physics_impact": "Original first policy attempted left operate_handle and failed normally at8.8seconds, then requested replanning. The retained native recording has295 samples0..9.8seconds and1176substeps including1second finish settling. A future reconstruction must match the failed RPC boundary at8.8seconds, not resume from the9.8second finish. Latest reconstruction partial has265 samples0..8.8seconds and the same failed handle operation; it did not complete native finish. Do not substitute the older9.8second finish-settling state.",
+      "workaround": "ACTUALLY ATTEMPTED: the pinned task96_transport_recovery/1 helper preserved its49-file original archive, strictly reconstructed original request0, failed-handle state at8.8seconds and failed request1 semantics, then reserved/launched only NEW request2. The15.64second host-guarded worker exited before that CLI turn completed; broker.log ends KeyboardInterrupt inside selector.select. No fresh provider error, final answer or completed-turn receipt was observed. The original routing failure and fatal/error attestations remain unchanged; effective infrastructure_error remains true because no genuine fresh/native completion exists. New four-case operational recovery excludes96 entirely. The user has since authorized one separately disclosed fourth call; its new helper/proofs must bind all 3 spent launches, both failed losses and the new genuine fourth turn. This ledger itself starts no call and authorizes no fifth call, response synthesis, policy-failure relabeling, partial score or final export.",
+      "permanent_fix": "Surface the primary transport failure when a startup warning accompanies an incomplete turn. Publish honest recovery accounting separating actual invocations, completed decisions and historical failures; preserve all raw artifacts and enforce the cumulative call cap across retries.",
+      "acceptance": [
+        "No completed answer, successful receipt or cached valid decision is invented for failed request1: history is exactly2 invocations,1 completed decision and1 transport failure before recovery.",
+        "All49 original files, both original reservations and raw failed-turn evidence remain archive-bound; a genuine third ordinal is the absolute maximum and uses original attempt_id plus NEW request index2.",
+        "Initial request equality, failed skill action/result/full measured state and failed request1 boundary equality are checked before the third invocation. Retry occurs at8.8seconds, never the9.8second finish-settling state.",
+        "Resolve only the effective historical infrastructure flag after the valid third turn and new native finish; retain raw_infrastructure_error=true and historical_infrastructure_failures=1 with3 invocations and2 completed turns.",
+        "Any new incomplete inference failure halts subsequent inference, remains unevaluable and prevents final publication/poweroff. An evidenced completed invalid policy remains a scored policy failure.",
+        "Retain exclusive simulator leases,6GiB startup and3GiB runtime host reserves, unchanged physics/scoring thresholds and cumulative3 CLI calls per persona.",
+        "For the actual third launch, preserve all three raw reservations and the incomplete events without inventing a completed answer; classify the new interruption as local host reserve, retain the original routing failure separately, and leave any extra-call protocol decision to the user."
+      ],
+      "code_locations": [
+        "outputs/astra_broker_diagnostic_compat_20261019/bootstrap.py:decode_output_compat",
+        "scripts/astra_pilot_broker.py:process_request",
+        "scripts/astra_pilot_broker.py:verify_receipts",
+        "outputs/astra_task96_transport_recovery_20261020/recovery_adapter.py:ReplayController",
+        "outputs/astra_task96_transport_recovery_20261020/recovery_adapter.py:broker_once",
+        "outputs/astra_task96_transport_recovery_20261020/recovery_adapter.py:effective_evidence"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/controller/astra_task096_B_s0100/responses/000001.receipt.json",
+          "sha256": "6294ef5fa869f6e33701bca8043da768cdfa06a67f3afcf62b3fc5d74049eceb",
+          "excerpts": [
+            "Changed startup diagnostic requires one valid completed turn"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/controller/cli_calls/0d3db85eb8526fd681ea35acae31da64914c59a6322bd3e3fda9a8d829929400/797f797f7752ff8384fb53d6397355255acdbacbf22efb1bc578fba1d1020688/events.jsonl",
+          "sha256": "98860f103727a3fd64e50082dd6df10a39bb26ee054b5c7ac21a333a2f5ce01e",
+          "excerpts": [
+            "\"type\":\"turn.failed\"",
+            "workspace routing discovery failed"
+          ]
+        },
+        {
+          "path": "outputs/astra_task96_transport_recovery_20261020/archives/original_B_manifest.json",
+          "sha256": "3e92732a34e449699ce5374a3dc99280e66031443779f235d778110d0bcbed06",
+          "excerpts": [
+            "\"cached_valid_decisions\": 1",
+            "\"historical_failed_cli_invocations\": 1",
+            "\"retry_boundary_time_s\": 8.8"
+          ]
+        },
+        {
+          "path": "outputs/astra_task96_transport_recovery_20261020/approval.json",
+          "sha256": "f57f6bbd73e692385e7fb33c3b1884be4c51472401bec9fc8f653b456cecf7c3",
+          "excerpts": [
+            "\"ready\": true",
+            "Root independent code review and25offline tests passed"
+          ]
+        },
+        {
+          "path": "outputs/astra_resume_audit_20261020_resource_wait/parallelism_review.json",
+          "sha256": "5d68ea6dc4767b93e2d108d38dc0149d912825a8b11e1e0d85194713ff2bd8ef",
+          "excerpts": [
+            "\"selected_simulator_concurrency\": 1",
+            "\"runtime_host_reserve_bytes\": 3221225472",
+            "Preserve reserve and exclusive simulator leases; parallelize recovery/code/layout work."
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/controller/cli_calls/0d3db85eb8526fd681ea35acae31da64914c59a6322bd3e3fda9a8d829929400/a16494234ff014d37824ed759951c9c5191cfa18586b84849aeae5339b494827/events.jsonl",
+          "sha256": "672a4e86a9cef6ba20cafa7d3ca53c9d5b507736ddaf8758b550e4abcb72ad42",
+          "excerpts": [
+            "\"type\":\"thread.started\"",
+            "\"type\":\"turn.started\""
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/posttail96_broker.log",
+          "sha256": "89bc175dbf47bba041d6fef92f836a5685f76f491a807aa7da5f78489ef06a18",
+          "excerpts": [
+            "KeyboardInterrupt",
+            "selector.select"
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task096_B_s0100/status.json",
+          "sha256": "37e4b91face44e749a3fa261313054897b0cde82b891fb05455a8132114f48fa",
+          "excerpts": [
+            "\"invocations\": 3",
+            "\"completed_calls\": 1",
+            "\"transport_recovery_resolved\": false"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "OPS014",
+      "title": "Native acceptance harness exited before publishing worker completion receipts",
+      "category": "acceptance_harness_teardown_order",
+      "severity": "validation_attestation_missing",
+      "scope": "Isolated public Reliability checkout native_smoke_20261020/run_01,14 selected personas, official Isaac Sim6 launcher, zero model calls; not part of the frozen217 Astra outcomes.",
+      "status": "First harness run is not accepted. All14 guard exits were0 without guard stop reasons, but all14 case receipts have worker:null. A receipt-before-shutdown fix has23 CPU tests; real rerun remains root-controlled and is not claimed here.",
+      "classification": "Harness completion-publication defect, not demonstrated task physics failure. Native recordings/evidence exist but the required completion attestations do not.",
+      "signature": "guard returncode0 and stop_reason=null; case status=failed with worker=null after native_checks/physics_ready=true and normal Simulation App Shutting Down.",
+      "trigger": "The initial harness placed worker.json publication after SimulationApp.close in its cleanup path. The SDK fast shutdown can terminate the process before close returns.",
+      "root_cause": "The local SDK close implementation invokes shutdown/quickReleaseFrameworkAndTerminate under fast_shutdown. A successful process exit therefore skipped the later Python publication. Missing worker receipts alone cannot prove that any task interface or physics check failed.",
+      "calls_impact": "All14 cases and the run receipt record model_calls0. No model invocation, learning result or Astra 217 evaluation was created.",
+      "physics_impact": "Probe episodes and native_evidence files were saved, and phase markers reached native_checks. Without the missing structured worker attestations, neither all checks passed nor task physics failed can be certified from this run.",
+      "action": "Preserve run_01 unchanged. Publish and fsync the worker/check receipt BEFORE SDK close, pass an exit code reflecting actual checks, then let the parent independently verify actual guarded exit and artifacts. The fix alone is not a passed native rerun.",
+      "workaround": "New isolated harness implementation writes completion evidence before app.close, preserving actual exit-code verification. No historical guard, worker, policy or score is fabricated.",
+      "permanent_fix": "Treat teardown as potentially non-returning; publish immutable native acceptance evidence before shutdown and validate process exit separately.",
+      "acceptance": [
+        "A fake non-returning close still leaves the worker receipt durable before exit.",
+        "Failed native checks retain failed status/nonzero exit; successful guard exit cannot compensate for an absent or invalid worker receipt.",
+        "Repeat the selected real SDK acceptance suite with0 model calls and matching isolated source paths before declaring the permanent fixes validated."
+      ],
+      "code_locations": [
+        "scripts/runtime_smoke.py:persist_worker_and_close",
+        "isaacsim.simulation_app/simulation_app.py:SimulationApp.close"
+      ],
+      "evidence": [
+        {
+          "path": "outputs/simulator_error_audit_20261019/native_smoke_run01/receipt.json",
+          "sha256": "cc0f2f0c71de0205f82f1cddbd7810f96d93f9934219216b35b21baa2ab160f6",
+          "excerpts": [
+            "\"model_calls\": 0",
+            "\"worker\": null",
+            "\"status\": \"failed\""
+          ]
+        },
+        {
+          "path": "outputs/simulator_error_audit_20261019/native_smoke_run01/task020_A/receipt.json",
+          "sha256": "c178c84140d43e827286add60b279b8e5581a10e9e7c7b38f50612a0ab327a98",
+          "excerpts": [
+            "\"returncode\": 0",
+            "\"worker\": null"
+          ]
+        },
+        {
+          "path": "outputs/simulator_error_audit_20261019/native_smoke_run01/task020_A/phase.json",
+          "sha256": "d06097b83c78cb9e26a5e5612f348b84168d8d078f8ed69d5dc55360c5d0568d",
+          "excerpts": [
+            "\"physics_ready\": true",
+            "\"phase\": \"native_checks\""
+          ]
+        },
+        {
+          "path": "outputs/simulator_error_audit_20261019/native_smoke_run01/task020_A/guard/task020_A.log",
+          "sha256": "e03067cbf63d9f40b162d6c6f366d0efc1b55201ef8bc960040ba2a811992968",
+          "excerpts": [
+            "Simulation App Shutting Down"
+          ]
+        },
+        {
+          "path": "outputs/simulator_error_audit_20261019/native_smoke_run01/sdk_shutdown_excerpt.txt",
+          "sha256": "ca54e1ce8472a8cb3e09e3c90d4539e57ff563116983eb7c5273906959a2e283",
+          "excerpts": [
+            "quickReleaseFrameworkAndTerminate"
+          ]
+        }
+      ]
+    }
+  ],
+  "nonfatal_warnings": [
+    {
+      "id": "WARN001",
+      "title": "Duplicate AssemblerFixedJoint names differ between USD and physics tensor mapping",
+      "category": "articulation_identity_warning",
+      "severity": "warning_nonfatal_mapping_unverified",
+      "scope": "Task 18 A/B medium worker initialization.",
+      "status": "Observed warning; no separate infrastructure exception or mapping-equivalence validation.",
+      "signature": "Joint names mismatch / Joint indices mismatch: USD contains duplicate AssemblerFixedJoint; physics tensor reports AssemblerFixedJoint and AssemblerFixedJoint_0.",
+      "root_cause": "The logged USD/tensor inventories disagree on duplicate assembler fixed-joint names and corresponding dictionary indices. Whether this affects any active controlled DOF is unproven; do not assume harmless merely because initialization completes.",
+      "action": "Inspect authored assembler joint naming; use unique identifiers and validate name-to-index mapping against the actual tensor backend. Assert controlled G1 DOF indices, measured joint round-trip, native contact/grasp behavior and scoring parity before permanent repair.",
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task018_A_s0100/resources/physics.log",
+          "sha256": "e82a1ee096aca5a0798a5d71471c07cfbedc0c2eb33ffe2d857357593f10b778",
+          "excerpts": [
+            "Joint names mismatch: USD (",
+            "'AssemblerFixedJoint', 'AssemblerFixedJoint', 'left_hand_index_0_joint'",
+            "'AssemblerFixedJoint', 'AssemblerFixedJoint_0', 'left_hand_index_0_joint'",
+            "Joint indices mismatch: USD ("
+          ]
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task018_B_s0100/resources/physics.log",
+          "sha256": "b359aa86c44ae08796500ebe50c6dda2075ecaea20a3b6fda33c8394c49f09dd",
+          "excerpts": [
+            "Joint names mismatch: USD (",
+            "'AssemblerFixedJoint', 'AssemblerFixedJoint', 'left_hand_index_0_joint'",
+            "'AssemblerFixedJoint', 'AssemblerFixedJoint_0', 'left_hand_index_0_joint'",
+            "Joint indices mismatch: USD ("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WARN002",
+      "title": "Fabric cannot find displayOpacity indices on whiteboard marker geometry",
+      "category": "usd_visual_attribute_warning",
+      "severity": "warning_nonfatal",
+      "scope": "Task 14 A/B/C/D; action_items, schedule and brainstorming mark cell Shape prims.",
+      "status": "Observed visual/Fabric attribute warnings; no separate infrastructure exception established.",
+      "signature": "attribute primvars:displayOpacity:indices not found for path /World/Marks/.../Shape",
+      "root_cause": "Fabric requests an indexed opacity attribute absent on the indicated mark geometry. Exact authoring/interpolation cause and visual consequence remain unverified.",
+      "action": "Inspect opacity primvar interpolation/index authoring and author a consistent schema. Render all affected mark states, confirm correct board visibility/content, and verify collision/native scorer evidence remains unchanged.",
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task014_A_s0100/resources/physics.log",
+          "sha256": "2afeccb682990214ec58297042a5f3fb0b5471451803ccafaf049db410adbb10",
+          "excerpt": "2026-10-19T09:20:16Z [2,715ms] [Warning] [omni.fabric.plugin] Warning: attribute primvars:displayOpacity:indices not found for path /World/Marks/action_items/cell_3/Shape",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task014_B_s0100/resources/physics.log",
+          "sha256": "cadd365cecbd7c49086f86069e9dbfa1c03a206522c5fa17173ae3a01430ee37",
+          "excerpt": "2026-10-19T09:21:08Z [2,748ms] [Warning] [omni.fabric.plugin] Warning: attribute primvars:displayOpacity:indices not found for path /World/Marks/schedule/cell_8/Shape",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task014_C_s0100/resources/physics.log",
+          "sha256": "745b943fd26e9338ef297cebfe545071c7c9e9ceb9ce9765e1ab33017852f896",
+          "excerpt": "2026-10-19T09:22:08Z [2,789ms] [Warning] [omni.fabric.plugin] Warning: attribute primvars:displayOpacity:indices not found for path /World/Marks/brainstorming/cell_3/Shape",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task014_D_s0100/resources/physics.log",
+          "sha256": "723e7ca3657d935a646a49af5bfbf1083a2824dbee03f3afebbc577fd283a446",
+          "excerpt": "2026-10-19T09:23:05Z [2,703ms] [Warning] [omni.fabric.plugin] Warning: attribute primvars:displayOpacity:indices not found for path /World/Marks/brainstorming/cell_1/Shape",
+          "line_start": 99,
+          "line_end": 99
+        }
+      ]
+    },
+    {
+      "id": "WARN003",
+      "title": "Nonuniform visual scaling may not match native collision representation",
+      "category": "collision_geometry_warning",
+      "severity": "warning_nonfatal_geometry_parity_unverified",
+      "scope": "Task 17 A/B muffin/Crown; Task 23 A Human/Head.",
+      "status": "Observed physics-schema warning; collision geometry parity not independently established by this audit.",
+      "signature": "Non-uniform scale may result in a non matching collision representation on prim: /World/Objects/muffin/Crown or /World/Objects/Human/Head",
+      "root_cause": "SDK flags nonuniform transform scaling on collider-related prims. Warning alone does not establish the size or behavioral effect of any collision mismatch.",
+      "action": "Inspect actual collision shapes and author scale-applied geometry supported by the selected primitive/collider representation. Compare collider bounds, native raycasts and contact controls against intended visual geometry; retain task goals and contact thresholds.",
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task017_A_s0100/resources/physics.log",
+          "sha256": "765edc419c6325b34d7918cca42fee16a43df7e9b94f5d55317e2c5026bf7a74",
+          "excerpt": "2026-10-19T09:32:28Z [2,569ms] [Warning] [omni.physicsschema.plugin] Non-uniform scale may result in a non matching collision representation on prim: /World/Objects/muffin/Crown",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task017_B_s0100/resources/physics.log",
+          "sha256": "600cfa420f25814f450d8dabf66509e8823b2938433643fbdc4296b7c2b5f904",
+          "excerpt": "2026-10-19T09:33:25Z [2,498ms] [Warning] [omni.physicsschema.plugin] Non-uniform scale may result in a non matching collision representation on prim: /World/Objects/muffin/Crown",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task023_A_s0100/resources/physics.log",
+          "sha256": "f5adf7ea479091db78d009daa14d4fe40dbd041f7cfa7516944952a67426d2d8",
+          "excerpt": "2026-10-19T21:05:47Z [3,004ms] [Warning] [omni.physicsschema.plugin] Non-uniform scale may result in a non matching collision representation on prim: /World/Objects/Human/Head",
+          "line_start": 99,
+          "line_end": 99
+        }
+      ]
+    },
+    {
+      "id": "WARN004",
+      "title": "TGS scene warns about bodies using more than four velocity iterations",
+      "category": "solver_version_compatibility_warning",
+      "severity": "warning_nonfatal_behavior_change_notice",
+      "scope": "Task 19 A/B/C camera rigid body; Task 87A /World/Controls/volume_down/Cap.",
+      "status": "Observed SDK solver compatibility warning; no separate infrastructure exception or iteration-count repair validated.",
+      "signature": "Detected a rigid ... with more than 4 velocity iterations being added to a TGS scene. The related behavior changed recently, please consult the changelog.",
+      "root_cause": "SDK reports a version-sensitive TGS behavior change for the authored iteration count. Actual impact on contacts/button actuation is unproven by these logs.",
+      "action": "Pin SDK/solver/iteration settings and document intended behavior. Validate camera-body contacts and button actuation with deterministic native controls; do not silently lower iterations or change solver settings within the frozen cohort.",
+      "evidence": [
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task019_A_s0100/resources/physics.log",
+          "sha256": "7ac911994e35f02096b8bef1dbc022f628130f956d33645e44988d2ff37932b5",
+          "excerpt": "2026-10-19T09:36:07Z [2,540ms] [Warning] [omni.physx.plugin] Detected a rigid at /World/Objects/camera with more than 4 velocity iterations being added to a TGS scene.The related behavior changed recently, please consult the changelog. This warning will only print once.",
+          "line_start": 99,
+          "line_end": 99
+        },
+        {
+          "path": "outputs/astra_coverage_pilot_20261019_medium3/astra_task087_A_s0100/resources/physics.log",
+          "sha256": "d262be17fe4b40dc98d10f5a7e5c5ed69f6a13ba9724e53367504fe8776f2872",
+          "excerpt": "2026-10-19T08:27:30Z [2,722ms] [Warning] [omni.physx.plugin] Detected a rigid at /World/Controls/volume_down/Cap with more than 4 velocity iterations being added to a TGS scene.The related behavior changed recently, please consult the changelog. This warning will only print once.",
+          "line_start": 99,
+          "line_end": 99
+        }
+      ]
+    }
+  ],
+  "counts_by_category": {
+    "native_adapter_contract": 1,
+    "native_startup_order": 1,
+    "native_physics_view_api": 1,
+    "skill_adapter_capability_contract": 1,
+    "native_asset_physics_configuration": 1,
+    "render_capture_failure": 1,
+    "simulator_resource_guard": 1,
+    "environment_dependency": 1,
+    "environment_watch_capacity": 1,
+    "environment_gpu_access": 1,
+    "headless_optional_extension": 1,
+    "adapter_fixture_dof_schema": 1,
+    "pure_scoring_event_contract": 1,
+    "runtime_resource_guard": 1
+  }
+}

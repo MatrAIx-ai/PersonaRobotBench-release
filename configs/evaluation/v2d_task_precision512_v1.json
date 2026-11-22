@@ -1,0 +1,69 @@
+{
+  "version": "v2d_task_precision512_v1",
+  "status": "RELEASED_EVALUATION_POLICY",
+  "default_scope": "full_v2d",
+  "distance_multiplier": 0.001953125,
+  "selection_provenance": "User-requested bounded common-factor halving on the same 170 saved development actions. Evaluated 1/2,1/4,1/8,1/16,1/32 relative to the previous official policy; selected first below40percent. All curve points and per-source numeric predicates retained. This is explicitly post-hoc target-rate selection, not independent validation or a guaranteed rate for new models.",
+  "policy": "Retain original task success and require the fixed precision check where a declared adapter applies. Other task contracts retain their original criteria. Missing required precision evidence is not a pass or a failed model trial.",
+  "adapters": [
+    "free_walk",
+    "fixed_step",
+    "drawer",
+    "sign"
+  ],
+  "sign_keys": [
+    "contact_lateral_max_m",
+    "near_forearm_max_m",
+    "contact_max_m"
+  ],
+  "unchanged": [
+    "semantic targets",
+    "minimum movements",
+    "angles",
+    "flow",
+    "coverage",
+    "force and safety limits",
+    "persona criteria",
+    "native execution termination",
+    "original actions and scores"
+  ],
+  "native_termination_version": "original",
+  "precision_physical_controls_requalified": false,
+  "success_rate_guaranteed": false,
+  "per_sample_threshold_tuning": false,
+  "helper_path": "scripts/audit_saved_task_thresholds.py",
+  "helper_sha256": "848d96b896a0a8676ccaaba36b2a8dc35c4b419ac6122ca9779882e9afdeda90",
+  "calibration_manifest": "reports/v2d_criteria_prompt_completion_20261114/task_sensitivity/run02/summary.json",
+  "calibration_manifest_sha256": "ac1431409e330ea02d9df8127d7afc83bf0dc915e84ed86f109530ab45a0fa20",
+  "reporting": "Report full-cohort and distance-applicable denominators separately, preserve previous and original task scores, and report persona and joint metrics independently. No target success rate is guaranteed.",
+  "previous_version": "v2d_task_precision16_v1",
+  "previous_policy_sha256": "430e94b46c5fc4737b82c92a1f14304c14df0f39e5b9c8eadd67836cb45b9c94",
+  "relative_to_previous_distance_multiplier": 0.03125,
+  "semantic_justification": "Tighter geometric proximity and final stability tolerance for the already declared maximum-distance predicates. This does not validate semantic fidelity or physical feasibility at the stricter threshold.",
+  "extra_helpers": [
+    {
+      "path": "scripts/v2d_task_extra_distance_v2.py",
+      "sha256": "9c7fc88daa151dc8887ead365b9d7ede861085dcff99a4b1445ebb7682ccf5ba",
+      "distance_multiplier": 0.03125,
+      "adapters": [
+        "sign_extended_distance",
+        "ntu_gesture_distance",
+        "headphone_puton_distance"
+      ]
+    },
+    {
+      "path": "scripts/v2d_task_extra_material_distance_v2.py",
+      "sha256": "3794dc171d20eabfacd8f655b2444717b4e01def8b8800a156fda22d4721cadd",
+      "distance_multiplier": 0.03125,
+      "adapters": [
+        "arctic_translation"
+      ]
+    }
+  ],
+  "new_distance_coverage": "Original four adapters: previous 1/16 bounds times common1/32 ->1/512 of original. Newly reviewed previously unchanged sign/NTU/ARCTIC bounds: original times common1/32. No per-source overrides; non-distance, target bands, angles, physical safety, minimum motion and detector settings unchanged.",
+  "parameter_search": true,
+  "selection_manifest": "reports/v2d_distance_half_20261114/task_sensitivity01/summary.json",
+  "selection_manifest_sha256": "564be2dd7a26357b1618a5f05d743100624c3ad58bc945ed7bc7bae9238bcae9",
+  "physical_controls_requalified": false,
+  "precision_limit_warning": "Gait final stance tolerances become approximately0.0001286m and yield0/50 on saved nonzero errors. Tightened thresholds have not been physically requalified; do not interpret the chosen aggregate rate as independent model performance."
+}

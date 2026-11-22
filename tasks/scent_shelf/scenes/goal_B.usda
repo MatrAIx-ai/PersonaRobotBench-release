@@ -1,0 +1,59 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @scent_shelf_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "ScentedCandle"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.32, 0.01, 0.94)
+        }
+
+        over "AirFreshener"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.12, 0.05, 1.12)
+        }
+
+        over "HandLotion"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.42, 0, 0.975)
+        }
+
+        over "SoapBar"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.33, 0.04, 0.915)
+        }
+    }
+
+    over "MirrorCabinet"
+    {
+        over "Door"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "DoorHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

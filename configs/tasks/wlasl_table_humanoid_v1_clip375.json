@@ -1,0 +1,355 @@
+{
+ "version": "wlasl_table_humanoid_v1",
+ "family": "two_hand_forearm_rest",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "table",
+ "scope": "Scoped TABLE (variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: the left forearm held level across the body as a base, the right B hand coming down from above, palm down, onto the top of the left forearm and resting there, then a stable end. Contact between the arms is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, the right forearm lying along the left one, the number of taps, a forearm fully across the body, contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "56557",
+  "user_id": "4",
+  "semantic_action": "table",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "TABLE, in the released variation-0 form, is made with both forearms held level across the front of the body, the right one above the left, both hands flat B hands (fingers straight and together) with the palms down. The left forearm is the base. The right hand and forearm come down from above onto the top of the left forearm and rest there briefly; the movement may be repeated. In the independent same-gloss example the right forearm comes down onto the left one twice, a short tap and then a rest of about 0.4 s.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "table",
+     "Code": "A_03_025",
+     "SignType.2.0": "OneHanded",
+     "Handshape.2.0": "open_b",
+     "NonDominantHandshape.2.0": "NA",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Arm",
+     "MinorLocation.2.0": "ForearmBack",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Open B hand, location the back of the non-dominant forearm, contact, a straight repeated movement. ASL-LEX codes the sign one-handed because the non-dominant arm only provides the location; both released examples hold the left forearm level across the body, its hand flat, and the contract scores the right hand coming down onto it."
+   },
+   {
+    "id": "calibration_374_source_frames",
+    "sample_id": "56556",
+    "clip_id": 374,
+    "signer_id": "38",
+    "variation_id": 0,
+    "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e",
+    "use": "Independent same-gloss, same-variation example: the right forearm comes down onto the left one twice, a short tap and then a rest of about 0.4 s. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 374,
+  "sample_id": "56556",
+  "signer_id": "38",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/table_v1_clip375_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "B",
+  "finger_extension_max_rad": 0.35,
+  "finger_together_max_rad": 0.15,
+  "forearm_across_min": 0.7,
+  "forearm_level_max": 0.35,
+  "wrist_y_max_m": 0.0,
+  "forearm_height_m": [
+   -0.3,
+   -0.05
+  ],
+  "palm_down_min": 0.7,
+  "contact_regions": [
+   "palm",
+   "fingers",
+   "little_side",
+   "index_side"
+  ],
+  "contact_max_m": 0.012,
+  "above_axis_min_m": 0.03,
+  "along_min_fraction": 0.25,
+  "forearm_margin_m": 0.03,
+  "contact_hold_min_s": 0.25,
+  "rest_speed_max_m_s": 0.03,
+  "rests_min": 1,
+  "landing_drop_min_m": 0.04,
+  "landing_window_s": 2.0,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "across_body_lower_chest",
+   "orientation": "fingers_across_palm_down"
+  },
+  "start": {
+   "location": "over_forearm_base_wrist",
+   "orientation": "palm_down"
+  },
+  "handshape": "B",
+  "base_handshape": "B",
+  "region": "palm",
+  "fist_region": "fingers",
+  "wrong_orientation": "palm_up",
+  "not_across": {
+   "location": "base_chest_forward",
+   "orientation": "palm_down"
+  },
+  "wrist_drop": [
+   [
+    "down",
+    "large"
+   ]
+  ]
+ },
+ "threshold_provenance": {
+  "handshape": "Both examples sign open B hands, palms down, fingers across the body. The right hand B as for BED and HELP's base: fingers straight (at most 0.35 rad) and together (neighbouring spread at most 0.15 rad); its thumb is free. The left hand (flat in both) is not scored.",
+  "base": "Both examples hold the left forearm level across the chest. The bounds of COMPUTER variation 0 (configs/tasks/wlasl_computer_forearm_humanoid_v1.json): the unit direction from elbow to wrist at least 0.7 toward the right, more across than forward; level within 0.35 (20 degrees); the wrist at or beyond the midline; the middle of the forearm 0.05 to 0.30 m below the shoulder line. The examples hold it at about 90 degrees; on the kinematic emulator the G1 left arm reaches about 52 degrees (0.79), so a fully crossed forearm cannot be required.",
+  "palm": "Both rest the right hand palm down: its palm normal within 45 degrees of straight down (body z at most -0.7).",
+  "contact": "Both rest the right hand, and its forearm, on the back of the left forearm, the right hand nearer the left elbow than the wrist. A right hand region (palm, fingers, little-finger side or index side) within 12 mm of the left forearm's collider hull (the contact band of the hand-contact contracts), never more than 10 mm into it, with the right palm centre at least 0.03 m above the forearm axis (COMPUTER's above_axis_min_m) and, along the forearm, from a quarter of its length from the wrist to 3 cm beyond the elbow: on the forearm, not on the wrist or the left hand. With the palm down, the region that meets the forearm is the palm side of the hand. The right forearm lying along the left one is not scored (the hands-and-forearms penetration guard keeps the arms apart within 10 mm).",
+  "rest": "A rest held at least 0.25 s: 375 rests 0.29 s and 374's second contact 0.43 s (its first tap, 0.13 s, is a tap only; frames counted inclusively at 23.976 and 29.97 fps). During the rest the right palm centre moves at most 0.03 m/s relative to the middle of the forearm, as in HELP version 3, whose version-2 physical controls kept a touch released at once in the contact band for 0.33 s. At least one rest: 374 taps twice, 375 once.",
+  "landing": "Both bring the right forearm down from above (374 lifts it between its two contacts, 375 lowers it from above the left): within 2 s before the rest begins, the right palm centre was at least 0.04 m higher. The controls start the right hand 13 cm above the wrist end of the forearm (HELP version 1 measured 3.8 cm when the hand came down only from touch_hand's 5 cm approach).",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (hand-forearm contact from the collider hulls of both arms). It requires the left forearm held level across the body as a base and the right B hand, palm down, coming down from above onto the top of the left forearm (not the wrist or the hand) and resting there, still on it, for at least contact_hold_min_s, neither hand sinking into the body or into the other arm, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12314",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1f22ed11f652aac926edfb87a884e8163ac476dd4d8b4bf2cb23b46ea3cfc7e5"
+  },
+  {
+   "sample_id": "12318",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367"
+  },
+  {
+   "sample_id": "12316",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "47421232251b255ee6d91d3712861ecdccab0f015dff9ff2d8cdee64a4922728"
+  },
+  {
+   "sample_id": "12317",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "0c81a808c7315c2e560b37c78d19f1bf242f0b202d77059ca67ea0ec3a4a9f0a"
+  },
+  {
+   "sample_id": "05731",
+   "semantic_action": "before",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5"
+  },
+  {
+   "sample_id": "08920",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a"
+  },
+  {
+   "sample_id": "08919",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "9476ad1b8e9275ec9dfea95cad28373a2e9b3f909b26a8adee4472b4f3b89649"
+  },
+  {
+   "sample_id": "14884",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30"
+  },
+  {
+   "sample_id": "14886",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "0b19d16536d0e35cabde6abb0ee6f1848e4e7286d5c03b10c79224167a5eaf7f"
+  },
+  {
+   "sample_id": "27207",
+   "semantic_action": "help",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "368957deeb991fbb1ef309c1712e941c61abb9fcf82022573ee34cb5e8ebc515"
+  },
+  {
+   "sample_id": "57937",
+   "semantic_action": "thin",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "c00a68fff38010b0f820740da4bdd402b0bf89aec508bc2b6b2a9c4a5a87c92a"
+  },
+  {
+   "sample_id": "64212",
+   "semantic_action": "year",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "bd56a3e9eca41eea46d69e3291fe419834849882be8079c85421f32650411520"
+  },
+  {
+   "sample_id": "64283",
+   "semantic_action": "yes",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0"
+  },
+  {
+   "sample_id": "06473",
+   "semantic_action": "black",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "7b67c48305e75c3160e54330228bc1dbb260346949ea5e04e6de1fdaab668979"
+  },
+  {
+   "sample_id": "36931",
+   "semantic_action": "mother",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3c707aecb8c238943abea533f5ab88e143d35779001087dce3434fa9ea7d0918"
+  },
+  {
+   "sample_id": "57632",
+   "semantic_action": "thanksgiving",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "0c7c6e3986b9d5fdf9a759ae61c04f16a5c01f706f964d881d39e8f765db83ab"
+  },
+  {
+   "sample_id": "62966",
+   "semantic_action": "what",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b6ecaf97b0051f31c1b194a75c8277c1b841d79cb7e806e39b44dc6799e5b026"
+  },
+  {
+   "sample_id": "63667",
+   "semantic_action": "woman",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b9f9912dc69f4f00c526f8878d2b75bc388b4106e64e8d63fd0f3776b86b1cea"
+  },
+  {
+   "sample_id": "05631",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "c52b97f78cfaac5f4b42e14aba83c963b54b57b130900299bc6866be595f6b2b"
+  },
+  {
+   "sample_id": "05632",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9d91f6f754b936269b6f0a6496f1eca0f60001b680135e614a047ab3b2e27445"
+  },
+  {
+   "sample_id": "05633",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a7f7b15c61a662bdedf04d1e12ab00d51079c4e1455e47c3ac03a1f8687ce2a4"
+  },
+  {
+   "sample_id": "07393",
+   "semantic_action": "bowling",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fa3ce5d300682f08923d5a2e8656e31b73c27a695e10cbc2b854e78d8ae56bf9"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "hover_without_contact": "FAIL",
+  "brief_touch": "FAIL",
+  "wrong_handshape_right_s": "FAIL",
+  "wrong_handshape_right_5": "FAIL",
+  "wrong_palm_orientation": "FAIL",
+  "forearm_not_across": "FAIL",
+  "rests_on_the_wrist": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the contact windows of both released TABLE clips (374, 375; both B14 queries) and sampled frames elsewhere, and wrote the readings (2026-10-21); the coding agent that wrote this contract viewed zoomed frames of both contact windows, this query's among them. No other variation-0 example exists, so 374 and 375 calibrate each other's contracts. Thresholds come from ASL-LEX, the two readings, earlier contracts (COMPUTER variation 0, HELP version 3) and the G1 body; no query frame was measured for a threshold. The base, start and near-miss placements of the controls were chosen on the kinematic emulator.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_table_humanoid_v1.json",
+  "base_sha256": "a582db7812045d59f1cfb0eee59d5da64235b1457465b7b7dbf65c029a130381",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "374 and 375 are the only released variation-0 TABLE examples (signers 38 and 4); each calibrates the other's contract."
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Current main scene and native evaluator unchanged. Scripted expert uses existing motion planning, declared assisted grasp/base and a rate-limited lid joint assist. Native presentation events are independently reduced from actual body poses and PhysX collider rays from the authored Overview camera. Geometric visibility, no OCR or image model.",
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "check_tags": {
+    "preference": [
+      "^measured_visible_presentation$",
+      "^preferred_inspection_motion$",
+      "^presentation_dwell_observed$"
+    ]
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "preferences": {}
+      },
+      "B": {
+        "preferences": {}
+      },
+      "C": {
+        "preferences": {}
+      }
+    }
+  },
+  "stance": {
+    "max_y": 0.33,
+    "note": "Generated from current main static scene colliders; same0.30 m virtual rear-wall convention as the existing infra planner."
+  }
+}

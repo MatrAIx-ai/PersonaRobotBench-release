@@ -1,0 +1,93 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @waste_sorting_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "GlassBottle"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.38, 0.11, 0.882)
+        }
+
+        over "Newspaper"
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            double3 xformOp:translate = (-0.05, 0.17, 0.807)
+        }
+
+        over "SodaCan"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.09, 0.17, 0.852)
+        }
+
+        over "TakeoutBox"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.38, 0.17, 0.827)
+        }
+
+        over "BananaPeel"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.38, 0.17, 0.877)
+        }
+    }
+
+    over "LeftBin"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "MiddleBin"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "RightBin"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

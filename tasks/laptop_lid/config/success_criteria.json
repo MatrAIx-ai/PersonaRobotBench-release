@@ -1,0 +1,9 @@
+{
+  "A": [{"name": "laptop_in_centre", "check": "center_inside", "object": "laptop", "region": "desk_centre_zone", "tolerance": 0.0},
+        {"name": "laptop_level", "check": "axis", "object": "laptop", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.98},
+        {"name": "lid_closed", "check": "joint", "object": "laptop", "key": "lid", "range": [-5, 1]}],
+  "B": [{"name": "laptop_in_centre", "check": "center_inside", "object": "laptop", "region": "desk_centre_zone", "tolerance": 0.0},
+        {"name": "laptop_level", "check": "axis", "object": "laptop", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.98},
+        {"name": "lid_open_about_110", "check": "joint", "object": "laptop", "key": "lid", "range": [-125, -95]},
+        {"name": "keyboard_faces_chair", "check": "facing", "object": "laptop", "axis": "-Y", "landmark": "chair", "max_deg": 20}]
+}

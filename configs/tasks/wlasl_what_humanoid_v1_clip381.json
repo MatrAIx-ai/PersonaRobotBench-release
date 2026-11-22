@@ -1,0 +1,300 @@
+{
+ "version": "wlasl_what_humanoid_v1",
+ "family": "two_hand_shake",
+ "hands": "mirrored",
+ "form": "what_1",
+ "scope": "Scoped WHAT (variation 1) components on the welded G1 torso and both arms with the mounted Sharpa hands, the left side mirroring the right: both 5 hands palm up in front of the body between waist and chest height, moving in and out together at least once, clear of the body and of each other, with a stable end. Not complete ASL recognition, nonmanual production (the questioning face and shoulders), contact between the hands (not simulated) or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "62965",
+  "user_id": "36",
+  "semantic_action": "what",
+  "variation_id": 1
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "WHAT, in the released variation-1 form, is made with both hands, mirror-symmetric. Both hands are 5 hands (fingers spread, thumbs open) held palm up in front of the body between waist and chest height, each on its own side, and they move in and out together. In the independent same-gloss example the palm-up hands are held out to the sides at waist height and move outward, inward, outward and inward together, mirror-symmetric.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "what_1",
+     "Code": "D_02_084",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "5",
+     "NonDominantHandshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Two 5 hands, symmetrical, neutral space without contact, a straight movement, repeated. Both released variation-1 examples hold the palms up and move the hands in and out together."
+   },
+   {
+    "id": "calibration_380_source_frames",
+    "sample_id": "62968",
+    "clip_id": 380,
+    "signer_id": "32",
+    "variation_id": 1,
+    "video_sha256": "2fd2e20e2166d6aea81771f305e4c3d7a9639c31a4c4ce4e71855702576e92a4",
+    "use": "Independent same-gloss, same-variation example: the palm-up hands are held out to the sides at waist height and move outward, inward, outward and inward together, mirror-symmetric. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 380,
+  "sample_id": "62968",
+  "signer_id": "32",
+  "variation_id": 1,
+  "report": "reports/wlasl_sign_smoke/what_v1_clip381_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "5",
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "palm_up_min": 0.5,
+  "location_box_body_m": {
+   "x": [
+    0.12,
+    0.45
+   ],
+   "y": [
+    -0.4,
+    -0.03
+   ],
+   "z": [
+    -0.35,
+    -0.03
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "shake_amplitude_min_m": 0.05,
+  "shake_reversals_min": 1,
+  "shake_reversal_min_m": 0.02,
+  "shake_run_min_s": 0.5,
+  "shake_lateral_dominance_min": 2.0,
+  "hands_gap_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "neutral_space_waist_height_wide",
+  "orientation": "palm_up",
+  "wrong_location": "neutral_space_shoulder_height_wide"
+ },
+ "threshold_provenance": {
+  "handshape": "ASL-LEX 5 on both hands: the 5 hand of MOTHER and FINISH (palmward bend at most 0.35 rad, fan at least 0.2 rad, thumb out at least 0.07 m).",
+  "palm": "Both examples hold the palms up: palm normal z at least 0.5, as for BOWLING.",
+  "location": "ASL-LEX Neutral space without contact. 380 holds the hands at waist height out to the sides, 381 at chest height; on the G1 a box 0.12 to 0.45 m forward, 0.03 to 0.40 m from the midline on the hand's own side and 0.35 to 0.03 m below the shoulder line (waist to chest on the G1), with the 1 cm body clearance. The left hand meets the same box as its mirror image.",
+  "movement": "ASL-LEX Movement Straight, repeated. Both examples move the hands in and out together: 380 with three reversals, 381 with one (outward, then inward); each hand travels roughly 0.08 to 0.1 m sideways. One reversal suffices. At least 0.05 m of sideways travel, about half that of the examples and more than the robot's small 4 cm step; a reversal counts after 2 cm of return. Only moments whose sideways motion is at least twice the rest of the motion count (dominance 2): on the robot, placing the hands swings them out past the target and back in by about 6 cm at a sideways-to-other ratio of 1.3, and that settle must not count as an in-and-out movement. The handshape, palms up and box must hold for at least 0.5 s.",
+  "hands": "Contact between the hands is not simulated, so their link origins must stay at least 2 cm apart; the controller refuses motions that would bring them within 4 cm.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign: every action moves the right hand and the controller makes the left hand its mirror image. The independent checker reads measured rigid-body poses only, the left hand measured as its mirror image. It requires both 5 hands held palm up inside the box in front of the body to move sideways, in and out, over at least shake_amplitude_min_m with at least shake_reversals_min reversals, clear of the body, the hands apart, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "07068",
+   "semantic_action": "book",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "17f871f3c5e6a78c30c3864e77e2ba6620fe1ad23ec45e2a8dc38bad15e922e4"
+  },
+  {
+   "sample_id": "24941",
+   "semantic_action": "go",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe977e6230106557cd7eef03b63f8b8a0e9906987e54770bb9af063cbbbc0148"
+  },
+  {
+   "sample_id": "56838",
+   "semantic_action": "tall",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "deecd6aa24f48db21ee747e9d0673415ce19b44c371052b3a3e18dfb25bbf6bd"
+  },
+  {
+   "sample_id": "50038",
+   "semantic_action": "secretary",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5092bbae9e5fd2b45e801bf45f94076eb08d87a99f161e37c6ed8942a2e7953e"
+  },
+  {
+   "sample_id": "17710",
+   "semantic_action": "drink",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3e2c68beffdd0e66368ad6781274cd0fd07f85c5beffdcebd6e9dd58163290fc"
+  },
+  {
+   "sample_id": "08916",
+   "semantic_action": "candy",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "3cb8ee3e936881f1356c91f37d21a9bae975c1187ca0f006b8ca65222efac15d"
+  },
+  {
+   "sample_id": "14882",
+   "semantic_action": "deaf",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "68e1926771fc2e00d68702c167abf239c8e6301e77f2d5fc6561026b8b59f096"
+  },
+  {
+   "sample_id": "21871",
+   "semantic_action": "fine",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58"
+  },
+  {
+   "sample_id": "27206",
+   "semantic_action": "help",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a06fe3d48371a502afa5216074ef1e4f44b2c398f8015fd5dd62d75e55c6aea9"
+  },
+  {
+   "sample_id": "62159",
+   "semantic_action": "walk",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4aafbfb7f522badc092c20b23d2f688920ca3bb543c48281cd95f00853686e64"
+  },
+  {
+   "sample_id": "64281",
+   "semantic_action": "yes",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9f9050112c8249a61c6577061f9a535f07540e37fc169fc505b4ce380c3587e2"
+  },
+  {
+   "sample_id": "06472",
+   "semantic_action": "black",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb75499401733c8cfa3c6f10f8f2ff2458c93456fab28e3eed0b6063d8ce2032"
+  },
+  {
+   "sample_id": "28108",
+   "semantic_action": "hot",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "105b780d2fc8647242957cba90daf8a1dbbc3dff59d0f952d65cc19b97091b17"
+  },
+  {
+   "sample_id": "36930",
+   "semantic_action": "mother",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4b88b54948740256e8d72ed4da6a1be52720293e734cdea0a1f7db7a07735630"
+  },
+  {
+   "sample_id": "40116",
+   "semantic_action": "orange",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4"
+  },
+  {
+   "sample_id": "63665",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "42f6730433ed3a4f85f2fd507cf227e852dfc81e23e5c27e3608ffc755c5a459"
+  },
+  {
+   "sample_id": "63666",
+   "semantic_action": "woman",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "26e170ec89c0ce029f3b0b26335b6ad97914df707dd1568fe39c816d4167d65f"
+  },
+  {
+   "sample_id": "20980",
+   "semantic_action": "family",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a5577793cfde2f1b3cfb4519de974f0c507476d68b2a390c59cb5fd0a5849bb2"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_palms_up": "FAIL",
+  "one_way": "FAIL",
+  "small_shake": "FAIL",
+  "palms_down": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_location": "FAIL",
+  "forward_back_shake": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of both B14 WHAT variation-1 clips (380, 381), which calibrate each other's contracts; no other variation-1 example exists. Thresholds come from ASL-LEX, the two readings, earlier contracts and the G1 body, and were set before either clip's retarget was measured.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_what_humanoid_v1.json",
+  "base_sha256": "ada34734e35224f1b0ff0c7d47f8eefe9a4a9b5ab9efce8dbb0e1317ef07d437",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "Criteria are those of the base WHAT contract."
+ }
+}

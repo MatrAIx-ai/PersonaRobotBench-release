@@ -1,0 +1,1020 @@
+#usda 1.0
+(
+    customLayerData = {
+        string background_texture_quality = "4K PBR diffuse, roughness and normal maps; 8K window image"
+        string materials = "Poly Haven CC0 textures, see texture_sources.json"
+        string purpose = "Visual-only kitchen backdrop; original task scene is a sublayer and is unchanged."
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @../tasks/kitchen_organization/scenes/kitchen_organization_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Xform "HomeSet"
+    {
+        def Mesh "TexturedOakFloor" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/OakFloor>
+            point3f[] points = [(-3.2, -3.25, 0.003), (3.2, -3.25, 0.003), (3.2, 1.8, 0.003), (-3.2, 1.8, 0.003)]
+            texCoord2f[] primvars:st = [(0, 0), (3.8, 0), (3.8, 3), (0, 3)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Cube "Baseboard" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (5.1, 0.065, 0.15)
+            double3 xformOp:translate = (0, 0.552, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "LeftBaseboard" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (0.06, 3.6, 0.15)
+            double3 xformOp:translate = (-2.52, -1.15, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "WallLeft" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/WarmOffWhiteWall>
+            point3f[] points = [(-2.55, 0.59, 0), (0.97, 0.59, 0), (0.97, 0.59, 2.72), (-2.55, 0.59, 2.72)]
+            texCoord2f[] primvars:st = [(0, 0), (3.5, 0), (3.5, 2.7), (0, 2.7)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Mesh "WallRight" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/WarmOffWhiteWall>
+            point3f[] points = [(2.2, 0.59, 0), (2.55, 0.59, 0), (2.55, 0.59, 2.72), (2.2, 0.59, 2.72)]
+            texCoord2f[] primvars:st = [(0, 0), (0.35, 0), (0.35, 2.7), (0, 2.7)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Mesh "WallBelowWindow" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/WarmOffWhiteWall>
+            point3f[] points = [(0.97, 0.59, 0), (2.2, 0.59, 0), (2.2, 0.59, 1.45), (0.97, 0.59, 1.45)]
+            texCoord2f[] primvars:st = [(0, 0), (1.23, 0), (1.23, 1.45), (0, 1.45)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Mesh "WallAboveWindow" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/WarmOffWhiteWall>
+            point3f[] points = [(0.97, 0.59, 2.35), (2.2, 0.59, 2.35), (2.2, 0.59, 2.72), (0.97, 0.59, 2.72)]
+            texCoord2f[] primvars:st = [(0, 0), (1.23, 0), (1.23, 0.37), (0, 0.37)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Mesh "LeftWall" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/WarmOffWhiteWall>
+            point3f[] points = [(-2.55, -3, 0), (-2.55, 0.59, 0), (-2.55, 0.59, 2.72), (-2.55, -3, 2.72)]
+            texCoord2f[] primvars:st = [(0, 0), (3.6, 0), (3.6, 2.7), (0, 2.7)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Mesh "WindowGarden" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            uniform bool doubleSided = 1
+            int[] faceVertexCounts = [4]
+            int[] faceVertexIndices = [0, 1, 2, 3]
+            rel material:binding = </World/HomeLooks/GardenView>
+            point3f[] points = [(1, 0.8, 1.48), (2.17, 0.8, 1.48), (2.17, 0.8, 2.32), (1, 0.8, 2.32)]
+            texCoord2f[] primvars:st = [(0.31, 0.27), (0.57, 0.27), (0.57, 0.7), (0.31, 0.7)] (
+                interpolation = "faceVarying"
+            )
+        }
+
+        def Cube "WindowFrameLeft" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (0.065, 0.12, 0.97)
+            double3 xformOp:translate = (0.97, 0.51, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WindowFrameRight" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (0.065, 0.12, 0.97)
+            double3 xformOp:translate = (2.2, 0.51, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WindowFrameBottom" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (1.3, 0.12, 0.065)
+            double3 xformOp:translate = (1.585, 0.51, 1.45)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WindowFrameTop" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (1.3, 0.12, 0.065)
+            double3 xformOp:translate = (1.585, 0.51, 2.35)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WindowCenterMullion" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (0.037, 0.1, 0.84)
+            double3 xformOp:translate = (1.585, 0.49, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WindowCrossbar" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+            double size = 1
+            float3 xformOp:scale = (1.25, 0.1, 0.036)
+            double3 xformOp:translate = (1.585, 0.49, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "WindowSill" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.21, 0), (0.21, 1.3), (0, 1.3), (0, 0), (1.3, 0), (1.3, 0.21), (0, 0.21), (0, 0), (1.3, 0), (1.3, 0.045), (0, 0.045), (0, 0), (0.21, 0), (0.21, 0.045), (0, 0.045), (0, 0), (1.3, 0), (1.3, 0.045), (0, 0.045), (0, 0), (0.21, 0), (0.21, 0.045), (0, 0.045)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (1.3, 0.21, 0.045)
+            double3 xformOp:translate = (1.585, 0.46, 1.42)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "UpperLeftBody" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/DarkSage>
+            double size = 1
+            float3 xformOp:scale = (1.43, 0.38, 0.76)
+            double3 xformOp:translate = (-1.46, 0.28, 1.99)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "UpperDoor0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/SageGreen>
+            double size = 1
+            float3 xformOp:scale = (0.68, 0.035, 0.7)
+            double3 xformOp:translate = (-1.82, 0.065, 1.99)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "UpperDoorTrim0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.006, 0), (0.006, 0.6), (0, 0.6), (0, 0), (0.6, 0), (0.6, 0.006), (0, 0.006), (0, 0), (0.6, 0), (0.6, 0.62), (0, 0.62), (0, 0), (0.006, 0), (0.006, 0.62), (0, 0.62), (0, 0), (0.6, 0), (0.6, 0.62), (0, 0.62), (0, 0), (0.006, 0), (0.006, 0.62), (0, 0.62)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.6, 0.006, 0.62)
+            double3 xformOp:translate = (-1.82, 0.044, 1.99)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "UpperHandle0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Brass>
+            double size = 1
+            float3 xformOp:scale = (0.015, 0.035, 0.15)
+            double3 xformOp:translate = (-1.55, 0.029, 1.91)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "UpperDoor1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/SageGreen>
+            double size = 1
+            float3 xformOp:scale = (0.68, 0.035, 0.7)
+            double3 xformOp:translate = (-1.1, 0.065, 1.99)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "UpperDoorTrim1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.006, 0), (0.006, 0.6), (0, 0.6), (0, 0), (0.6, 0), (0.6, 0.006), (0, 0.006), (0, 0), (0.6, 0), (0.6, 0.62), (0, 0.62), (0, 0), (0.006, 0), (0.006, 0.62), (0, 0.62), (0, 0), (0.6, 0), (0.6, 0.62), (0, 0.62), (0, 0), (0.006, 0), (0.006, 0.62), (0, 0.62)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.6, 0.006, 0.62)
+            double3 xformOp:translate = (-1.1, 0.044, 1.99)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "UpperHandle1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Brass>
+            double size = 1
+            float3 xformOp:scale = (0.015, 0.035, 0.15)
+            double3 xformOp:translate = (-0.8300000000000001, 0.029, 1.91)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "OakShelf0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.29, 0), (0.29, 0.92), (0, 0.92), (0, 0), (0.92, 0), (0.92, 0.29), (0, 0.29), (0, 0), (0.92, 0), (0.92, 0.045), (0, 0.045), (0, 0), (0.29, 0), (0.29, 0.045), (0, 0.045), (0, 0), (0.92, 0), (0.92, 0.045), (0, 0.045), (0, 0), (0.29, 0), (0.29, 0.045), (0, 0.045)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.92, 0.29, 0.045)
+            double3 xformOp:translate = (-0.3, 0.33, 1.54)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "ShelfCup0_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.1
+            rel material:binding = </World/HomeLooks/Ivory>
+            double radius = 0.043
+            double3 xformOp:translate = (-0.62, 0.24, 1.61)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "ShelfCup0_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.1
+            rel material:binding = </World/HomeLooks/Ivory>
+            double radius = 0.043
+            double3 xformOp:translate = (-0.42, 0.24, 1.61)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Mesh "OakShelf1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.29, 0), (0.29, 0.92), (0, 0.92), (0, 0), (0.92, 0), (0.92, 0.29), (0, 0.29), (0, 0), (0.92, 0), (0.92, 0.045), (0, 0.045), (0, 0), (0.29, 0), (0.29, 0.045), (0, 0.045), (0, 0), (0.92, 0), (0.92, 0.045), (0, 0.045), (0, 0), (0.29, 0), (0.29, 0.045), (0, 0.045)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.92, 0.29, 0.045)
+            double3 xformOp:translate = (-0.3, 0.33, 1.82)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "ShelfCup1_0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.1
+            rel material:binding = </World/HomeLooks/Ivory>
+            double radius = 0.043
+            double3 xformOp:translate = (-0.62, 0.24, 1.8900000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "ShelfCup1_1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.1
+            rel material:binding = </World/HomeLooks/Ivory>
+            double radius = 0.043
+            double3 xformOp:translate = (-0.42, 0.24, 1.8900000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Mesh "CuttingBoard" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.035, 0), (0.035, 0.34), (0, 0.34), (0, 0), (0.34, 0), (0.34, 0.035), (0, 0.035), (0, 0), (0.34, 0), (0.34, 0.46), (0, 0.46), (0, 0), (0.035, 0), (0.035, 0.46), (0, 0.46), (0, 0), (0.34, 0), (0.34, 0.46), (0, 0.46), (0, 0), (0.035, 0), (0.035, 0.46), (0, 0.46)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.34, 0.035, 0.46)
+            double3 xformOp:translate = (-1.24, -0.045, 0.87)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Mesh "CuttingBoardHandle" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+            customData = {
+                string backgroundUvScale = "one UV repeat per metre"
+            }
+        )
+        {
+            int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+            int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+            rel material:binding = </World/HomeLooks/OakCabinets>
+            point3f[] points = [(-0.5, -0.5, -0.5), (0.5, -0.5, -0.5), (0.5, 0.5, -0.5), (-0.5, 0.5, -0.5), (-0.5, -0.5, 0.5), (0.5, -0.5, 0.5), (0.5, 0.5, 0.5), (-0.5, 0.5, 0.5)]
+            texCoord2f[] primvars:st = [(0, 0), (0.015, 0), (0.015, 0.08), (0, 0.08), (0, 0), (0.08, 0), (0.08, 0.015), (0, 0.015), (0, 0), (0.08, 0), (0.08, 0.06), (0, 0.06), (0, 0), (0.015, 0), (0.015, 0.06), (0, 0.06), (0, 0), (0.08, 0), (0.08, 0.06), (0, 0.06), (0, 0), (0.015, 0), (0.015, 0.06), (0, 0.06)] (
+                interpolation = "faceVarying"
+            )
+            double size = 1
+            uniform token subdivisionScheme = "none"
+            float3 xformOp:scale = (0.08, 0.015, 0.06)
+            double3 xformOp:translate = (-1.24, -0.071, 1.11)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "PlantPot" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.115
+            rel material:binding = </World/HomeLooks/Terracotta>
+            double radius = 0.068
+            double3 xformOp:translate = (-0.07, 0.26, 1.91)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Sphere "Leaf0" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Leaf>
+            double radius = 1
+            float3 xformOp:scale = (0.065, 0.03, 0.045)
+            double3 xformOp:translate = (-0.13266615277019866, 0.2810804984135332, 1.9707845710736542)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Sphere "Leaf1" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Leaf>
+            double radius = 1
+            float3 xformOp:scale = (0.065, 0.03, 0.045)
+            double3 xformOp:translate = (-0.10115346738469205, 0.29605304970014423, 1.9784793172730144)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Sphere "Leaf2" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Leaf>
+            double radius = 1
+            float3 xformOp:scale = (0.065, 0.03, 0.045)
+            double3 xformOp:translate = (-0.05410645353639511, 0.2990033288920621, 2.0116825502692595)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Sphere "Leaf3" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Leaf>
+            double radius = 1
+            float3 xformOp:scale = (0.065, 0.03, 0.045)
+            double3 xformOp:translate = (-0.012611512728038184, 0.2848353354673583, 2.0299872080912453)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Sphere "Leaf4" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Leaf>
+            double radius = 1
+            float3 xformOp:scale = (0.065, 0.03, 0.045)
+            double3 xformOp:translate = (0.005918769548446889, 0.2657661181197634, 2.0179541643231187)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "PendantStem" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.48
+            rel material:binding = </World/HomeLooks/Brass>
+            double radius = 0.013
+            double3 xformOp:translate = (0, -0.72, 2.43)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "PendantShade" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.13
+            rel material:binding = </World/HomeLooks/WarmCream>
+            double radius = 0.16
+            double3 xformOp:translate = (0, -0.72, 2.16)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "PendantDiffuser" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            double height = 0.008
+            rel material:binding = </World/HomeLooks/Ivory>
+            double radius = 0.125
+            double3 xformOp:translate = (0, -0.72, 2.083)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "WindowLight"
+        {
+            color3f inputs:color = (0.91, 0.95, 1)
+            float inputs:height = 0.82
+            float inputs:intensity = 1250
+            float inputs:width = 1.15
+            float xformOp:rotateX = -90
+            double3 xformOp:translate = (1.585, 0.53, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def SphereLight "PendantLight"
+        {
+            color3f inputs:color = (1, 0.78, 0.57)
+            float inputs:intensity = 520
+            float inputs:radius = 0.08
+            double3 xformOp:translate = (0, -0.72, 2.05)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def RectLight "SoftInteriorFill"
+        {
+            color3f inputs:color = (1, 0.93, 0.86)
+            float inputs:height = 1.8
+            float inputs:intensity = 1700
+            float inputs:width = 3.4
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (0.1, -1.75, 2.18)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+    }
+
+    def Xform "HomeLooks"
+    {
+        def Material "WarmCream"
+        {
+            token outputs:surface.connect = </World/HomeLooks/WarmCream/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.82, 0.74)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.72
+                token outputs:surface
+            }
+        }
+
+        def Material "LightQuartz"
+        {
+            token outputs:surface.connect = </World/HomeLooks/LightQuartz/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.89, 0.88, 0.82)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.38
+                token outputs:surface
+            }
+        }
+
+        def Material "SageGreen"
+        {
+            token outputs:surface.connect = </World/HomeLooks/SageGreen/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.3, 0.43, 0.36)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.6
+                token outputs:surface
+            }
+        }
+
+        def Material "DarkSage"
+        {
+            token outputs:surface.connect = </World/HomeLooks/DarkSage/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.28, 0.23)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.56
+                token outputs:surface
+            }
+        }
+
+        def Material "Ivory"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Ivory/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.93, 0.91, 0.83)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.58
+                token outputs:surface
+            }
+        }
+
+        def Material "Brass"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Brass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.65, 0.46, 0.18)
+                float inputs:metallic = 0.8
+                float inputs:roughness = 0.28
+                token outputs:surface
+            }
+        }
+
+        def Material "Charcoal"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Charcoal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.09, 0.1, 0.1)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.42
+                token outputs:surface
+            }
+        }
+
+        def Material "Tile"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Tile/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.84, 0.88, 0.82)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.34
+                token outputs:surface
+            }
+        }
+
+        def Material "TileAlt"
+        {
+            token outputs:surface.connect = </World/HomeLooks/TileAlt/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.78, 0.84, 0.78)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "Terracotta"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Terracotta/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.53, 0.27, 0.17)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.74
+                token outputs:surface
+            }
+        }
+
+        def Material "Leaf"
+        {
+            token outputs:surface.connect = </World/HomeLooks/Leaf/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.18, 0.42, 0.22)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.72
+                token outputs:surface
+            }
+        }
+
+        def Material "OakCabinets" (
+            customData = {
+                string textureResolution = "4096x4096"
+                string textureSource = "Poly Haven CC0"
+            }
+        )
+        {
+            token outputs:surface.connect = </World/HomeLooks/OakCabinets/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/HomeLooks/OakCabinets/Texture.outputs:rgb>
+                normal3f inputs:normal.connect = </World/HomeLooks/OakCabinets/Normal.outputs:rgb>
+                float inputs:roughness = 0.48
+                float inputs:roughness.connect = </World/HomeLooks/OakCabinets/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/kitchen_wood_diff_4k.jpg@
+                float4 inputs:scale = (1, 1, 1, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/HomeLooks/OakCabinets/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/kitchen_wood_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/OakCabinets/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @textures/hd/kitchen_wood_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/OakCabinets/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "OakFloor" (
+            customData = {
+                string textureResolution = "4096x4096"
+                string textureSource = "Poly Haven CC0"
+            }
+        )
+        {
+            token outputs:surface.connect = </World/HomeLooks/OakFloor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/HomeLooks/OakFloor/Texture.outputs:rgb>
+                normal3f inputs:normal.connect = </World/HomeLooks/OakFloor/Normal.outputs:rgb>
+                float inputs:roughness = 0.52
+                float inputs:roughness.connect = </World/HomeLooks/OakFloor/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/wood_floor_diff_4k.jpg@
+                float4 inputs:scale = (1.15, 1.15, 1.15, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/HomeLooks/OakFloor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/wood_floor_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/OakFloor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @textures/hd/wood_floor_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/OakFloor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "QuartzCounter" (
+            customData = {
+                string textureResolution = "4096x4096"
+                string textureSource = "Poly Haven CC0"
+            }
+        )
+        {
+            token outputs:surface.connect = </World/HomeLooks/QuartzCounter/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/HomeLooks/QuartzCounter/Texture.outputs:rgb>
+                normal3f inputs:normal.connect = </World/HomeLooks/QuartzCounter/Normal.outputs:rgb>
+                float inputs:roughness = 0.37
+                float inputs:roughness.connect = </World/HomeLooks/QuartzCounter/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/marble_01_diff_4k.jpg@
+                float4 inputs:scale = (1.3, 1.3, 1.3, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/HomeLooks/QuartzCounter/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/hd/marble_01_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/QuartzCounter/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @textures/hd/marble_01_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/HomeLooks/QuartzCounter/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "WarmOffWhiteWall"
+        {
+            token outputs:surface.connect = </World/HomeLooks/WarmOffWhiteWall/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.91, 0.9, 0.86)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.88
+                token outputs:surface
+            }
+        }
+
+        def Material "GardenView"
+        {
+            token outputs:surface.connect = </World/HomeLooks/GardenView/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/HomeLooks/GardenView/Texture.outputs:rgb>
+                color3f inputs:emissiveColor.connect = </World/HomeLooks/GardenView/Texture.outputs:rgb>
+                float inputs:roughness = 0.9
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Texture"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @textures/symmetrical_garden.jpg@
+                float4 inputs:scale = (1.2, 1.2, 1.2, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/HomeLooks/GardenView/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    over "KitchenCounter"
+    {
+        over "Top" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/LightQuartz>
+        }
+
+        over "Backsplash" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/Ivory>
+        }
+
+        over "LeftCabinet" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/SageGreen>
+        }
+
+        over "RightCabinet" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/HomeLooks/SageGreen>
+        }
+    }
+
+    over "Lights"
+    {
+        over "Ambient"
+        {
+            float inputs:intensity = 420
+            asset inputs:texture:file = @textures/hd/residential_garden_4k.hdr@
+        }
+
+        over "Key"
+        {
+            float inputs:intensity = 1150
+        }
+    }
+}

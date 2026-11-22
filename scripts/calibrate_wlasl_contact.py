@@ -1,0 +1,103 @@
+"""Independent same-gloss calibration record for a thumb-contact sign contract.
+
+Reads only the contract's calibration example: its packaged G1+Sharpa retarget
+and a manual reading of its source frames. Handshape and palm direction are
+checked on the retarget's contact frames; the contact site, contacting point
+and contact count come from the source reading, because packaged retargets do
+not preserve hand-to-face distances (uncalibrated scale). Refuses the query.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from calibrate_wlasl_yes_humanoid import READINGS, frames, sample_dir
+from components_sign_humanoid_metrics import handshape_5, measurements
+from components_sign_humanoid_scene import build_scene
+
+ROOT = Path(__file__).resolve().parents[1]
+MIN_FRACTION = .5  # share of contact-window frames that must meet a retarget criterion
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--contract', type=Path, required=True)
+    p.add_argument('--scene-dir', type=Path, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    a = p.parse_args()
+    contract = json.loads(a.contract.read_text())
+    c = contract['criteria']
+    calibration_id, query_id = contract['calibration']['sample_id'], contract['source_condition']['sample_id']
+    if calibration_id == query_id:
+        raise ValueError('Calibration must use an independent example, never the held-out query')
+    reading_path = READINGS / f'{calibration_id}.json'
+    reading = json.loads(reading_path.read_text())
+    if reading['gloss'] != contract['source_condition']['semantic_action'] or reading['sample_id'] != calibration_id:
+        raise ValueError('Calibration reading must be the same gloss and sample as the contract calibration example')
+    try:
+        folder = sample_dir(calibration_id)
+    except FileNotFoundError:
+        folder = None  # not every WLASL clip has a packaged humanoid retarget
+    rows, source_frames, meta = [], [], None
+    if folder is not None:
+        meta = json.loads((folder / 'sample.json').read_text())
+        a.scene_dir.mkdir(parents=True, exist_ok=False)
+        spec = build_scene(a.scene_dir / 'initial.usda')
+        motion = folder / 'robot_motion.npz'
+        with np.load(motion) as z:
+            hand = set(z['right_link_names'].tolist())
+            links = {n: ('/World/Hand/' + n if n in hand else n) for n in [*z['g1_link_names'].tolist(), *hand]}
+            pelvis = z['g1_positions_m'][0, z['g1_link_names'].tolist().index('pelvis')].tolist()
+            source_frames = z['source_frame_indices'].tolist()
+            rows = [measurements(f, {**spec, 'links': links, 'base': {'position_m': pelvis}}) for f in frames(z, links)]
+    first, last = reading['contact_frames']
+    window = [i for i, s in enumerate(source_frames) if first <= s <= last]
+    shape = [handshape_5(rows[i], c) for i in window]
+    palm = [float(np.asarray(rows[i]['palm_normal_body']) @ np.asarray(c['palm_axis'])) >= c['palm_axis_min'] for i in window]
+    seen = reading['visible']
+
+    def status(fraction, key):
+        note = f'retarget meets it in {fraction:.0%} of contact frames' if window else 'no packaged retarget'
+        if window and fraction >= MIN_FRACTION:
+            return 'MET'
+        if seen.get(key):
+            return f'MET_BY_SOURCE_READING ({note})'
+        return f'NOT_VERIFIABLE ({note})'
+
+    site_ok = seen.get('contact_site') == c['contact_site'] and seen.get('contact_point') == c['contact_point']
+    record = {
+        'scope': 'Independent same-gloss calibration record; not a semantic or persona validation',
+        'contract_version': contract['version'], 'contract_sha256': hashlib.sha256(a.contract.read_bytes()).hexdigest(),
+        'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'query_sample_id': query_id, 'heldout_query_read': False,
+        'calibration_sample': {k: reading[k] for k in ('sample_id', 'signer_id', 'gloss', 'variation_id')},
+        'retarget': ({'path': str(motion.relative_to(ROOT)), 'sha256': hashlib.sha256(motion.read_bytes()).hexdigest(),
+                      'status': meta['overall_status'], 'offscreen_upper_target_frame_counts': meta['offscreen_upper_target_frame_counts'],
+                      'contact_window_frames': len(window)} if folder is not None
+                     else {'available': False, 'reason': 'No packaged humanoid retarget for this sample; source reading only.'}),
+        'source_reading': {'path': str(reading_path.relative_to(ROOT)), 'sha256': hashlib.sha256(reading_path.read_bytes()).hexdigest(), **reading},
+        'per_frame': [{'frame': i, 'source_frame': source_frames[i], 'handshape_5': s, 'palm_direction': pd,
+                       'finger_palmar_flexion_rad': {k: v['mcp_palmar_flexion_rad'] for k, v in rows[i]['fingers'].items()},
+                       'finger_pip_flexion_rad': {k: v['pip_flexion_rad'] for k, v in rows[i]['fingers'].items()},
+                       'finger_spread_rad': rows[i]['finger_spread_rad'], 'thumb_extension_m': rows[i]['thumb_extension_m'],
+                       'palm_normal_body': rows[i]['palm_normal_body'], 'site_offsets_not_used': rows[i]['site_offsets'][c['contact_site']]}
+                      for i, s, pd in zip(window, shape, palm)],
+        'criteria_status': {
+            'handshape_5': status(float(np.mean(shape)) if shape else 0., 'handshape_5'),
+            'palm_direction': status(float(np.mean(palm)) if palm else 0., 'palm_contralateral'),
+            'contact_site_and_point': 'MET_BY_SOURCE_READING' if site_ok else 'NOT_MET',
+            'contact_count': 'MET_BY_SOURCE_READING' if seen.get('contact_count_at_least', 0) >= c['min_contacts'] else 'NOT_MET',
+            'final_stable_hold': 'NOT_APPLICABLE: robot execution requirement.',
+        },
+    }
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    with a.out.open('x') as stream:
+        json.dump(record, stream, indent=1)
+        stream.write('\n')
+    print(json.dumps(record['criteria_status'], indent=1))
+
+
+if __name__ == '__main__':
+    main()

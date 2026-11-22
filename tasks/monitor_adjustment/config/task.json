@@ -1,0 +1,241 @@
+{
+  "task_id": 100,
+  "scene_name": "monitor_adjustment",
+  "title": "Articulated Monitor Viewing",
+  "instruction": "Position the monitor for me.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "yaw": {
+      "prim_path": "/World/Fixtures/Monitor",
+      "link_path": "/World/Fixtures/Monitor/YawLink",
+      "joint_path": "/World/Fixtures/Monitor/Joints/yaw",
+      "type": "revolute",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        0.2,
+        1.3
+      ],
+      "initial": -25,
+      "limits": [
+        -60,
+        60
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.1125
+          ],
+          "size": [
+            0.035,
+            0.035,
+            0.225
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.0775,
+            0
+          ],
+          "size": [
+            0.04,
+            0.155,
+            0.035
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            -0.16,
+            0
+          ],
+          "radius": 0.014,
+          "height": 0.09,
+          "color": "metal",
+          "axis": "X"
+        }
+      ]
+    },
+    "tilt": {
+      "prim_path": "/World/Fixtures/Monitor",
+      "link_path": "/World/Fixtures/Monitor/TiltLink",
+      "joint_path": "/World/Fixtures/Monitor/Joints/tilt",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0.02,
+        1.3
+      ],
+      "initial": 10,
+      "limits": [
+        -30,
+        15
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.64,
+            0.045,
+            0.38
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.024,
+            0
+          ],
+          "size": [
+            0.59,
+            0.004,
+            0.33
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.16,
+            -0.027,
+            0.06
+          ],
+          "size": [
+            0.17,
+            0.002,
+            0.02
+          ],
+          "color": "white"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.1,
+            -0.027,
+            -0.06
+          ],
+          "size": [
+            0.25,
+            0.002,
+            0.015
+          ],
+          "color": "teal"
+        }
+      ],
+      "parent_fixture": "yaw",
+      "parent_offset": [
+        0,
+        -0.18,
+        0
+      ]
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "OfficeDesk",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.5,
+      "depth": 0.85,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "MonitorFoot",
+      "kind": "cube",
+      "position": [
+        0,
+        0.2,
+        0.785
+      ],
+      "size": [
+        0.44,
+        0.28,
+        0.05
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "MonitorPost",
+      "kind": "cube",
+      "position": [
+        0,
+        0.2,
+        0.94
+      ],
+      "size": [
+        0.05,
+        0.05,
+        0.27
+      ],
+      "color": "silver"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 100,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "office"
+}

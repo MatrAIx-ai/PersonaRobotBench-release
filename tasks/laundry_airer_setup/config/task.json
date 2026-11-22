@@ -1,0 +1,457 @@
+{
+  "task_id": 98,
+  "scene_name": "laundry_airer_setup",
+  "title": "Folding Drying Rack",
+  "instruction": "Prepare the drying rack.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "left_wing": {
+      "prim_path": "/World/Fixtures/Left_Wing",
+      "link_path": "/World/Fixtures/Left_Wing/Left_WingLink",
+      "joint_path": "/World/Fixtures/Left_Wing/Joints/left_wing",
+      "type": "revolute",
+      "axis": "Y",
+      "link_initial_position": [
+        -0.25,
+        0.05,
+        1.03
+      ],
+      "initial": 55,
+      "limits": [
+        0,
+        90
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 12,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            -0.24,
+            -0.47,
+            0
+          ],
+          "size": [
+            0.48,
+            0.025,
+            0.025
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.24,
+            0.47,
+            0
+          ],
+          "size": [
+            0.48,
+            0.025,
+            0.025
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.08,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.18,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.28,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.38,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.47,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        }
+      ]
+    },
+    "right_wing": {
+      "prim_path": "/World/Fixtures/Right_Wing",
+      "link_path": "/World/Fixtures/Right_Wing/Right_WingLink",
+      "joint_path": "/World/Fixtures/Right_Wing/Joints/right_wing",
+      "type": "revolute",
+      "axis": "Y",
+      "link_initial_position": [
+        0.25,
+        0.05,
+        1.03
+      ],
+      "initial": -55,
+      "limits": [
+        -90,
+        0
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 12,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0.24,
+            -0.47,
+            0
+          ],
+          "size": [
+            0.48,
+            0.025,
+            0.025
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.24,
+            0.47,
+            0
+          ],
+          "size": [
+            0.48,
+            0.025,
+            0.025
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.08,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.18,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.28,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.38,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.47,
+            0,
+            0
+          ],
+          "size": [
+            0.012,
+            0.94,
+            0.012
+          ],
+          "color": "silver"
+        }
+      ]
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "name": "RackFoot0",
+      "kind": "cube",
+      "position": [
+        -0.18,
+        0.05,
+        0.025
+      ],
+      "size": [
+        0.07,
+        0.85,
+        0.05
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "RackLeg0",
+      "kind": "cube",
+      "position": [
+        -0.18,
+        0.05,
+        0.52
+      ],
+      "size": [
+        0.035,
+        0.035,
+        1.0
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "RackFoot1",
+      "kind": "cube",
+      "position": [
+        0.18,
+        0.05,
+        0.025
+      ],
+      "size": [
+        0.07,
+        0.85,
+        0.05
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "RackLeg1",
+      "kind": "cube",
+      "position": [
+        0.18,
+        0.05,
+        0.52
+      ],
+      "size": [
+        0.035,
+        0.035,
+        1.0
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRail0",
+      "kind": "cube",
+      "position": [
+        0,
+        -0.42,
+        1.03
+      ],
+      "size": [
+        0.46,
+        0.025,
+        0.025
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRail1",
+      "kind": "cube",
+      "position": [
+        0,
+        0.52,
+        1.03
+      ],
+      "size": [
+        0.46,
+        0.025,
+        0.025
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRod0",
+      "kind": "cube",
+      "position": [
+        -0.2,
+        0.05,
+        1.03
+      ],
+      "size": [
+        0.012,
+        0.94,
+        0.012
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRod1",
+      "kind": "cube",
+      "position": [
+        -0.1,
+        0.05,
+        1.03
+      ],
+      "size": [
+        0.012,
+        0.94,
+        0.012
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRod2",
+      "kind": "cube",
+      "position": [
+        0,
+        0.05,
+        1.03
+      ],
+      "size": [
+        0.012,
+        0.94,
+        0.012
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRod3",
+      "kind": "cube",
+      "position": [
+        0.1,
+        0.05,
+        1.03
+      ],
+      "size": [
+        0.012,
+        0.94,
+        0.012
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "CentralRod4",
+      "kind": "cube",
+      "position": [
+        0.2,
+        0.05,
+        1.03
+      ],
+      "size": [
+        0.012,
+        0.94,
+        0.012
+      ],
+      "color": "silver"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 98,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "home"
+}

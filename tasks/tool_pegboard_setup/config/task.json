@@ -1,0 +1,49 @@
+{
+  "task_id": 45,
+  "title": "Personalized Tool Pegboard Setup",
+  "task_type": "tool_pegboard_setup",
+  "scene_name": "tool_pegboard_setup",
+  "instruction": "Set up my tool board.",
+  "coordinate_convention": "meters; Z up; the user and robot stand at negative Y facing the pegboard; world +X is the user's dominant-hand side",
+  "robot_mount": {
+    "position": [0, -0.16, 0.72],
+    "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]
+  },
+  "preview_camera": {
+    "position": [1.85, -2.45, 1.72],
+    "target": [0, 0.30, 0.98],
+    "focal_length_mm": 31
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, persona preference, hook assignments, tool mass/frequency/workflow semantics, pointed-end axes, and exact object poses",
+  "pegboard": {
+    "workbench_surface_z": 0.70,
+    "surface_y": 0.64,
+    "hook_plane_y": 0.45,
+    "tool_plane_y": 0.40,
+    "bounds_xz": {"min": [-0.78, 0.42], "max": [0.78, 1.50]},
+    "placement_tolerance_m": 0.04,
+    "hook_alignment_tolerance_m": 0.035,
+    "hook_height_offset_max_m": 0.09,
+    "hook_depth_tolerance_m": 0.08,
+    "workflow_min_spacing_m": 0.18,
+    "dominant_side_min_x": 0.0,
+    "mass_order_min_gap_m": 0.09,
+    "sharp_user_max_cosine": 0.15,
+    "compact_max_width_m": 0.82,
+    "compact_max_height_m": 0.78,
+    "independent_clearance_m": 0.035
+  },
+  "objects": {
+    "hook_hammer": {"prim_path": "/World/Objects/HookHammer", "initial_position": [-1.06, -0.67, 0.74], "size": [0.06, 0.12, 0.08], "mass": 0.08, "movable": true, "disable_gravity": true, "kind": "movable_pegboard_hook", "role": "hook", "grasp_center_local": [0, 0, 0], "grasp_height_m": 0.08, "attached_tool": "hammer", "shape": "pegboard_hook", "color": "red", "release_lift_m": 0.025, "release_keep_orientation": true},
+    "hook_wrench": {"prim_path": "/World/Objects/HookWrench", "initial_position": [-0.92, -0.67, 0.74], "size": [0.06, 0.12, 0.08], "mass": 0.08, "movable": true, "disable_gravity": true, "kind": "movable_pegboard_hook", "role": "hook", "grasp_center_local": [0, 0, 0], "grasp_height_m": 0.08, "attached_tool": "wrench", "shape": "pegboard_hook", "color": "blue", "release_lift_m": 0.025, "release_keep_orientation": true},
+    "hook_pliers": {"prim_path": "/World/Objects/HookPliers", "initial_position": [-0.78, -0.67, 0.74], "size": [0.06, 0.12, 0.08], "mass": 0.08, "movable": true, "disable_gravity": true, "kind": "movable_pegboard_hook", "role": "hook", "grasp_center_local": [0, 0, 0], "grasp_height_m": 0.08, "attached_tool": "pliers", "shape": "pegboard_hook", "color": "orange", "release_lift_m": 0.025, "release_keep_orientation": true},
+    "hook_screwdriver": {"prim_path": "/World/Objects/HookScrewdriver", "initial_position": [-0.64, -0.67, 0.74], "size": [0.06, 0.12, 0.08], "mass": 0.08, "movable": true, "disable_gravity": true, "kind": "movable_pegboard_hook", "role": "hook", "grasp_center_local": [0, 0, 0], "grasp_height_m": 0.08, "attached_tool": "screwdriver", "shape": "pegboard_hook", "color": "green", "release_lift_m": 0.025, "release_keep_orientation": true},
+    "hook_tape_measure": {"prim_path": "/World/Objects/HookTapeMeasure", "initial_position": [-0.50, -0.67, 0.74], "size": [0.06, 0.12, 0.08], "mass": 0.08, "movable": true, "disable_gravity": true, "kind": "movable_pegboard_hook", "role": "hook", "grasp_center_local": [0, 0, 0], "grasp_height_m": 0.08, "attached_tool": "tape_measure", "shape": "pegboard_hook", "color": "yellow", "release_lift_m": 0.025, "release_keep_orientation": true},
+    "hammer": {"prim_path": "/World/Objects/Hammer", "initial_position": [-0.20, -0.70, 0.89], "size": [0.16, 0.055, 0.38], "mass": 1.2, "movable": true, "disable_gravity": true, "kind": "claw_hammer", "role": "tool", "frequently_used": true, "workflow_rank": 3, "shape": "workshop_hammer", "color": "red", "grasp_center_local": [-0.02, 0, -0.04], "grasp_height_m": 0.10, "grasp_yaw_local_deg": -90, "release_lift_m": 0.01, "release_keep_orientation": true},
+    "wrench": {"prim_path": "/World/Objects/Wrench", "initial_position": [0.12, -0.70, 0.87], "size": [0.12, 0.045, 0.34], "mass": 0.75, "movable": true, "disable_gravity": true, "kind": "combination_wrench", "role": "tool", "frequently_used": false, "workflow_rank": 1, "shape": "workshop_wrench", "color": "blue", "grasp_center_local": [-0.02, 0, -0.02], "grasp_height_m": 0.10, "grasp_yaw_local_deg": -90, "release_lift_m": 0.01, "release_keep_orientation": true},
+    "pliers": {"prim_path": "/World/Objects/Pliers", "initial_position": [0.44, -0.70, 0.855], "size": [0.14, 0.055, 0.31], "mass": 0.45, "movable": true, "disable_gravity": true, "kind": "needle_nose_pliers", "role": "tool", "frequently_used": false, "workflow_rank": 2, "pointed_end_local_axis": [0, 0, 1], "shape": "workshop_pliers", "color": "orange", "grasp_center_local": [-0.045, 0, -0.04], "grasp_height_m": 0.10, "grasp_yaw_local_deg": -90, "release_lift_m": 0.01, "release_keep_orientation": true},
+    "screwdriver": {"prim_path": "/World/Objects/Screwdriver", "initial_position": [0.75, -0.70, 0.86], "size": [0.09, 0.05, 0.32], "mass": 0.25, "movable": true, "disable_gravity": true, "kind": "flathead_screwdriver", "role": "tool", "frequently_used": true, "workflow_rank": 4, "pointed_end_local_axis": [0, 0, 1], "shape": "workshop_screwdriver", "color": "green", "grasp_center_local": [-0.04, 0, -0.05], "grasp_height_m": 0.10, "grasp_yaw_local_deg": -90, "release_lift_m": 0.01, "release_keep_orientation": true},
+    "tape_measure": {"prim_path": "/World/Objects/TapeMeasure", "initial_position": [1.04, -0.70, 0.775], "size": [0.15, 0.07, 0.15], "mass": 0.32, "movable": true, "disable_gravity": true, "kind": "tape_measure", "role": "tool", "frequently_used": true, "workflow_rank": 5, "shape": "tape_measure", "color": "yellow", "grasp_center_local": [-0.065, 0, 0], "grasp_height_m": 0.10, "grasp_yaw_local_deg": -90, "release_lift_m": 0.01, "release_keep_orientation": true}
+  }
+}

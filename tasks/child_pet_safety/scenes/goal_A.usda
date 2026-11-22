@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @child_pet_safety_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "PillBottle"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.8, 0.02, 0.915)
+        }
+
+        over "ChocolateBar"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.66, 0.04, 0.905)
+        }
+
+        over "KitchenKnife"
+        {
+            quatf xformOp:orient = (0.70711, 0, 0, -0.70711)
+            double3 xformOp:translate = (-0.655, -0.09, 0.895)
+        }
+
+        over "SprayCleaner"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.93, -0.065, 0.98)
+        }
+
+        over "DogFoodBag"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (1.34, -0.045, 0.765)
+        }
+    }
+
+    over "UpperCabinet"
+    {
+        over "Door"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "DoorHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "CounterDrawer"
+    {
+        over "Drawer"
+        {
+            double3 xformOp:translate = (1.46, 0, 0.72)
+        }
+
+        over "Slide"
+        {
+            float state:linear:physics:position = 0
+            float state:linear:physics:velocity = 0
+        }
+    }
+}
+

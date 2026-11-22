@@ -1,0 +1,202 @@
+{
+  "task_id": 60,
+  "title": "Personalized Bottle Storage",
+  "task_type": "bottle_storage",
+  "scene_name": "bottle_storage",
+  "instruction": "Store the bottles.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.8,
+      -2.1,
+      2.0
+    ],
+    "target": [
+      0.0,
+      0.1,
+      1.0
+    ],
+    "focal_length_mm": 24
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "wine": {
+      "prim_path": "/World/Objects/Wine",
+      "initial_position": [
+        -0.23,
+        -0.08,
+        0.755
+      ],
+      "size": [
+        0.0745,
+        0.075,
+        0.3048
+      ],
+      "mass": 1.3,
+      "movable": true,
+      "kind": "wine_bottle",
+      "shape": "wine_bottle",
+      "authoring_size": [
+        0.075,
+        0.075,
+        0.31
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        -0.0026
+      ],
+      "grasp_approach_speed_mps": 0.03,
+      "grasp_max_closure": 0.05,
+      "release_keep_orientation": true,
+      "release_lift_m": 0.03
+    },
+    "olive_oil": {
+      "prim_path": "/World/Objects/OliveOil",
+      "initial_position": [
+        0.0,
+        -0.08,
+        0.73
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.2217
+      ],
+      "mass": 0.9,
+      "movable": true,
+      "kind": "olive_oil_bottle",
+      "shape": "square_bottle",
+      "authoring_size": [
+        0.06,
+        0.06,
+        0.26
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        -0.0191
+      ],
+      "grasp_approach_speed_mps": 0.03,
+      "grasp_max_closure": 0.05,
+      "release_keep_orientation": true,
+      "release_lift_m": 0.03
+    },
+    "soda": {
+      "prim_path": "/World/Objects/Soda",
+      "initial_position": [
+        0.23,
+        -0.08,
+        0.715
+      ],
+      "size": [
+        0.0593,
+        0.0593,
+        0.23
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "kind": "soda_bottle",
+      "shape": "soda_bottle",
+      "authoring_size": [
+        0.066,
+        0.066,
+        0.23
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.0
+      ],
+      "grasp_approach_speed_mps": 0.03,
+      "grasp_max_closure": 0.05,
+      "release_keep_orientation": true,
+      "release_lift_m": 0.03
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "lower_shelf": {
+      "min_xy": [
+        -0.1,
+        0.025
+      ],
+      "max_xy": [
+        0.38,
+        0.2
+      ],
+      "surface_z": 0.6892,
+      "height": 0.24,
+      "authoring_surface_z": 0.6892
+    },
+    "upper_shelf": {
+      "min_xy": [
+        0.18,
+        0.025
+      ],
+      "max_xy": [
+        0.66,
+        0.2
+      ],
+      "surface_z": 0.7992,
+      "height": 0.45,
+      "authoring_surface_z": 0.7992
+    },
+    "sideboard": {
+      "min_xy": [
+        -0.65,
+        -0.15
+      ],
+      "max_xy": [
+        0.65,
+        0.35
+      ],
+      "surface_z": 0.6,
+      "height": 0.6,
+      "authoring_surface_z": 0.6
+    },
+    "rack_interior": {
+      "min_xyz": [
+        -0.64,
+        0.005,
+        0.68
+      ],
+      "max_xyz": [
+        -0.3,
+        0.195,
+        0.82
+      ],
+      "authoring_floor_z": 0.69
+    }
+  }
+}

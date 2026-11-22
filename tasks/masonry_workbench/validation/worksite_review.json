@@ -1,0 +1,51 @@
+{
+  "date_utc": "2026-10-05T06:08:21.233832+00:00",
+  "task_id": 82,
+  "author": "Pengyi Liao",
+  "base_commit": "d013c1c1fcbc05aa9ceb6f009b01bf253fbfc1b8",
+  "scene_revision": "Compact trestle bench at a partially tiled interior wall with static worker",
+  "render_manifest": "masonry_workbench/validation/isaac_capture_raw.json",
+  "rendered_views": 6,
+  "render_review": "All six actual Isaac Sim RTX images inspected; A/B layouts clear in TopDown, same worksite context in all views. Overview partly occludes the held background tile.",
+  "offline_checks_passed": 43,
+  "published_image_and_layer_hash_checks_passed": 56,
+  "physics": {
+    "initial": {
+      "report": "masonry_workbench/validation/physics_initial.json",
+      "report_sha256": "ad1bc6316913e8c528199a193af2d40b206eee021e4f1a6ccac1d0504b0431ee",
+      "steps": 240,
+      "simulated_seconds": 2.0,
+      "persona": "A",
+      "success": false,
+      "all_task_objects_stationary": true,
+      "maximum_position_drift_m": 1.5401932477761334e-07,
+      "policy": null
+    },
+    "A": {
+      "report": "masonry_workbench/validation/physics_A.json",
+      "report_sha256": "375ca3f395d579551b1872684a633ef07f92e72e70b468fdb2e23895040b825f",
+      "steps": 240,
+      "simulated_seconds": 2.0,
+      "persona": "A",
+      "success": true,
+      "all_task_objects_stationary": true,
+      "maximum_position_drift_m": 9.170133437009787e-08,
+      "policy": null
+    },
+    "B": {
+      "report": "masonry_workbench/validation/physics_B.json",
+      "report_sha256": "06c3dc9b271cc2c232ba4ccc1c21a2f4520eefd08a3d59b045d2b9d1382fba48",
+      "steps": 240,
+      "simulated_seconds": 2.0,
+      "persona": "B",
+      "success": true,
+      "all_task_objects_stationary": true,
+      "maximum_position_drift_m": 1.0923819204615411e-07,
+      "policy": null
+    }
+  },
+  "scene_sha256": "b8b7b9a351febcdcb21c21b178c39c6cabb4eca4c3c9ed376c962ea3c91b9ca7",
+  "scope": "Scene construction, actual GPU rendering, offline task semantics, and two-second settling of authored initial/reference layouts. No robot manipulation policy or animated human tiling was demonstrated.",
+  "render_manifest_sha256": "a179734966d87d9eacd42a5257e820d0c57c78e980898c108205d00ffe62f4ad",
+  "capture_path_note": "The raw manifest is preserved byte-for-byte and retains historical output paths. All six image copies are tracked and indexed by previews/isaac_capture_manifest.json (paths relative to the repository root)."
+}

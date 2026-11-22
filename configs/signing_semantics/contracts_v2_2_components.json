@@ -1,0 +1,80 @@
+{
+  "version": "2.2-motion-weighted-components",
+  "contracts": [
+    {
+      "language": "ASL",
+      "gloss": "go",
+      "source_path": "outputs/claims/B12_B13_semantic_20261019/sources/asl_go.html",
+      "source_sha256": "187b173a73dea15a53bd0d2f760608bbfa9d2bbfff0e3aff97d4f681496ba1c5",
+      "source_url": "https://www.lifeprint.com/asl101/pages-signs/g/go.htm",
+      "license": "Copyright retained by primary publisher; local research evidence, no republication authorized",
+      "variant": "General forward index arc; excludes rolling Signed English and lateral directional variants",
+      "independent_definition": true,
+      "query_trajectory_used": false,
+      "sufficient": false,
+      "semantic_pass_enabled": false,
+      "engineering_thresholds": {
+        "extended_curvature_max_deg": 25,
+        "curled_curvature_min_deg": 60,
+        "motion_hysteresis_shoulder_widths": 0.15,
+        "concurrent_shape_fraction_min": 0.8,
+        "palm_up_cosine_min": 0.7071067811865476,
+        "motion_onset_speed_shoulder_widths_per_s": 0.02
+      },
+      "threshold_basis": "Conservative engineering bins for straight versus markedly bent bones and displacement above rigid readback noise. NOT calibrated human linguistic tolerance; component probes only. Physical 0.7+0.7 rad PIP/DIP control measured 80.207 degrees versus neutral below 0.001 degrees. These bins separated the independent actuation controls; no linguistic sufficiency follows.",
+      "implemented_terms": [
+        "bilateral index and other-digit curvature",
+        "signed forward index-tip excursion",
+        "concurrent shape during ordered displacement segments",
+        "segment duration",
+        "calibrated palm-normal time series"
+      ],
+      "mandatory_unvalidated_terms": [
+        "thumb configuration",
+        "palm orientation",
+        "arc and single quick stroke timing",
+        "variant-specific nonmanual requirements"
+      ],
+      "motion_onset_note": "Only labels onset time; does not affect displacement or shape acceptance."
+    },
+    {
+      "language": "TID",
+      "gloss": "hungry",
+      "source_path": "outputs/claims/B12_B13_semantic_20261019/sources/tid_meb_dictionary.pdf",
+      "source_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+      "source_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+      "license": "Copyright retained by primary publisher; local research evidence, no republication authorized",
+      "variant": "MEB ACIKMAK, printed page 4 / PDF page 19; right flat hand palm up at abdomen, horizontal side-to-side",
+      "independent_definition": true,
+      "query_trajectory_used": false,
+      "sufficient": false,
+      "semantic_pass_enabled": false,
+      "engineering_thresholds": {
+        "extended_curvature_max_deg": 25,
+        "curled_curvature_min_deg": 60,
+        "motion_hysteresis_shoulder_widths": 0.15,
+        "concurrent_shape_fraction_min": 0.8,
+        "palm_up_cosine_min": 0.7071067811865476,
+        "motion_onset_speed_shoulder_widths_per_s": 0.02
+      },
+      "threshold_basis": "Conservative engineering bins for straight versus markedly bent bones and displacement above rigid readback noise. NOT calibrated human linguistic tolerance; component probes only. Physical 0.7+0.7 rad PIP/DIP control measured 80.207 degrees versus neutral below 0.001 degrees. These bins separated the independent actuation controls; no linguistic sufficiency follows.",
+      "implemented_terms": [
+        "right four-finger curvature",
+        "ordered lateral palm excursions",
+        "concurrent shape during ordered displacement segments",
+        "segment duration",
+        "calibrated palm-normal time series"
+      ],
+      "mandatory_unvalidated_terms": [
+        "thumb configuration",
+        "anatomically calibrated abdomen region",
+        "stroke synchronization with handshape",
+        "variant equivalence and nonmanual requirements"
+      ],
+      "motion_onset_note": "Only labels onset time; does not affect displacement or shape acceptance."
+    }
+  ],
+  "checker_sha256": "d714445d7139446878db0d4e74ac160f9a7541192f5f729ce9b2d0e1f67919b9",
+  "calibration_sha256": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+  "change_reason": "Fix preparation dwell contamination: concurrent handshape fraction is now weighted by measured absolute displacement with both edge endpoints matching. No geometric threshold was relaxed. Old v2.1 results retained; controls are retrospectively reanalyzed, not prospective semantic trials."
+}

@@ -1,0 +1,61 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @reading_corner_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Book"
+        {
+            quatf xformOp:orient = (1, 0.00053, 0.00027, -0)
+            double3 xformOp:translate = (0.38, 0.1, 0.718)
+        }
+
+        over "GlassesCase"
+        {
+            quatf xformOp:orient = (0.99923, 0.02403, -0.03106, 0.00001)
+            double3 xformOp:translate = (0.38, 0.1, 0.7488)
+        }
+    }
+
+    over "ReadingLamp"
+    {
+        over "Knob"
+        {
+            quatf xformOp:orient = (-0.70710677, 0, 0, 0.70710677)
+        }
+
+        over "KnobJoint"
+        {
+            float state:angular:physics:position = 270
+            float state:angular:physics:velocity = 0
+        }
+    }
+
+    over "SideTable"
+    {
+        over "Drawer"
+        {
+            double3 xformOp:translate = (0.45, -0.07999999999999999, 0.5)
+        }
+
+        over "Slide"
+        {
+            float state:linear:physics:position = -0.18
+            float state:linear:physics:velocity = 0
+        }
+    }
+}
+

@@ -1,0 +1,42 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Contact-history adapter for the original speaker task; native task_logic evaluator and all thresholds remain unchanged. Generic final object poses cannot prove completion.",
+  "check_tags": {
+    "preference": [
+      "^persona_button$",
+      "^persona_volume$"
+    ],
+    "rule": "Only the selected button and reconstructed final volume encode the user; every physical validity check is shared."
+  },
+  "episode": {
+    "time_limit_s": 12,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "One native-contact press/release, fixed common layout; no carry process."
+  },
+  "native_evidence": {
+    "sample_hz": 120,
+    "array": "native/painter_speaker_volume/trace_json",
+    "note": "Complete per-physics-step native contact and measured button/speaker/joint samples. Independently timed from 30 Hz benchmark pose/video rows."
+  }
+}

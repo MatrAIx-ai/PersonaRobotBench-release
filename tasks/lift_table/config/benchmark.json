@@ -1,0 +1,36 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^target_height$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 45,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {}
+  },
+  "profile_text": {
+    "A": "I am 1.55 m tall and I work sitting down.",
+    "B": "I am 1.90 m tall and I work standing up."
+  },
+  "reference_motion": {
+    "direct_objects": [
+      "tabletop"
+    ],
+    "note": "The tabletop is driven by its lift motor, not carried."
+  }
+}

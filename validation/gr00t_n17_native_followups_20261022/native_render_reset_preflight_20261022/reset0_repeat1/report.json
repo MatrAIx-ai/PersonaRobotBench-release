@@ -1,0 +1,330 @@
+{
+  "status": "sensor_smoke_ok",
+  "task_id": 87,
+  "folder": "painter_speaker_volume",
+  "persona": "A",
+  "seed": 115,
+  "seconds": 2.0,
+  "physics_dt": 0.008333333333333333,
+  "physics_steps_planned": 240,
+  "sensor_smoke": true,
+  "policy_parameters": {
+    "execute_steps": 8,
+    "target_rate_rad_s": 2.0,
+    "tool_y_deg": 0.0,
+    "action_mode": "joint"
+  },
+  "policy_prompt_override": null,
+  "model_actions_applied": false,
+  "native_task_success": false,
+  "benchmark_commit": "a394f674e324c954d147f4818411e7769ba3dca0",
+  "hostname": "csci-cscidl01",
+  "gpu": 3,
+  "scene": "/dev/shm/personarobotbench_gr00t_20261019/repo/tasks/painter_speaker_volume/scenes/painter_speaker_volume_g1.usda",
+  "initial_layout": "initial",
+  "persona_bridge": {
+    "protocol": "persona_bridge_sensors_v1",
+    "policy_context": "PublicPolicyContext",
+    "instruction_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/evaluation_final_100tasks_seed100_30s/instructions/task087_A_seed100.json",
+    "instruction_sha256": "0a411911a7d904b45250264cb780e8e9a77af6a4182038ddf9084fe2e4212e7e",
+    "compiled_result": {
+      "schema_version": "1.0",
+      "status": "ready",
+      "task": {
+        "id": 87,
+        "folder": "painter_speaker_volume"
+      },
+      "raw_instruction": "Adjust the speaker for me.",
+      "personalized_instruction": "Adjust the speaker for me. Set the speaker volume to 30 percent using its volume buttons. Release the button after pressing and leave the speaker stable.",
+      "resolved_preferences": {
+        "music_preference": "gentle music",
+        "target_volume_percent": 30,
+        "button": "volume_down"
+      },
+      "constraints": [
+        {
+          "key": "music_preference",
+          "value": "gentle music",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "target_volume_percent",
+          "value": 30,
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "button",
+          "value": "volume_down",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        }
+      ],
+      "clarification_questions": [],
+      "evidence": [
+        {
+          "id": "task-preference",
+          "source_path": "task_preferences.87",
+          "kind": "legacy_authored_explicit_profile",
+          "content": {
+            "preferences": {
+              "music_preference": "gentle music",
+              "target_volume_percent": 30,
+              "button": "volume_down"
+            },
+            "evidence_source": "legacy_authored_explicit_profile",
+            "preference_text": "I prefer gentle music at a low listening volume of 30%."
+          }
+        }
+      ],
+      "evaluation_binding": {
+        "task_id": 87,
+        "case_id": "A",
+        "compatibility": "matched_legacy_case",
+        "candidate_cases": [
+          "A"
+        ]
+      },
+      "provenance": {
+        "compiler": "deterministic_explicit_preferences_v1",
+        "profile_sha256": "a62c7647d6182792b9938e0d35aa3ff475ca86eca6df178e632a55dd74e0cc26",
+        "profile_source_format": "persona_bridge",
+        "persona_id": "task-87/case-A",
+        "profile_provenance": {
+          "source": "tasks/painter_speaker_volume/config/personas.json",
+          "kind": "legacy_authored_explicit_profile",
+          "identity_scope": "task_local_case"
+        },
+        "mapping_sha256": null,
+        "evidence_track": "explicit_profile",
+        "uses_reference_goals": false,
+        "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+      }
+    },
+    "config_instruction": "Adjust the speaker for me.",
+    "raw_instruction_override": false,
+    "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+    "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+    "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+    "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+  },
+  "interface": "persona_bridge_sensors_v1",
+  "controller_scope": "fixed-base arm/hand/waist",
+  "seed_scope": "model diffusion, Python, NumPy, torch; native initial layout, no layout randomization",
+  "simulator_version": "6.0.0.1",
+  "physics_engine": "physx",
+  "registered_physics_scenes": {
+    "/World/PhysicsScene": 0.008333333333333333
+  },
+  "original_tensor_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "measured_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "additional_tensor_joint_names": [],
+  "camera_only_aim_override_world_m": [
+    0.22,
+    -0.26,
+    0.95
+  ],
+  "renderer_reset_probe": {
+    "requested": false,
+    "launch_renderer": "RaytracedLighting",
+    "launch_anti_aliasing": 0,
+    "before": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "scope": "Rendering-only settings observation/reapplication after native stage/task/camera setup; original physics/geometry/materials/scorer unchanged",
+    "after_reapplication": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "at_first_capture": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "at_last_capture": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    }
+  },
+  "initial_native_success": false,
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera": {
+    "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+    "view": "head_approximate",
+    "anchor_prim": "/World/Robot/torso_link/d435_link",
+    "native_link": "/World/Robot/torso_link",
+    "mount_offset_toward_target_m": 0.025,
+    "initial_aim_target_stage_units": [
+      0.22,
+      -0.26,
+      0.95
+    ],
+    "local_transform_row_major": [
+      [
+        -0.3402940868630052,
+        -0.8633175944931754,
+        -0.37266964658339147,
+        0.0
+      ],
+      [
+        -0.2783546314384811,
+        -0.2860745267908165,
+        0.9168860694100204,
+        0.0
+      ],
+      [
+        -0.8981751686630064,
+        0.41574522987032214,
+        -0.14295898096045634,
+        0.0
+      ],
+      [
+        0.022454379216575227,
+        -0.010393630746758012,
+        0.003573974524011536,
+        1.0
+      ]
+    ],
+    "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+    "focal_length_override_mm": 12.0
+  },
+  "fk_validation": {
+    "left": {
+      "position_error_m": 1.6032200005616358e-07,
+      "rotation_matrix_max_error": 3.5453998517846926e-07
+    },
+    "right": {
+      "position_error_m": 1.8557284731408688e-07,
+      "rotation_matrix_max_error": 2.8394789373981544e-07
+    }
+  },
+  "physics_clock_start_s": 0.041666666666666664,
+  "measured_physics_elapsed_s": 1.9999999999999998,
+  "evidence_sha256": {
+    "robot_motion.npz": "8ed854f541abdd9ae9b5655253a7046d48c520474cabaed9fc855e87e1f95539",
+    "native_score.json": "5d6b28421c8e8617386e1a4cf8a16ba30fd31b68bb10e62e8ac2ea344c984212",
+    "kinematics.json": "ae9c30fdb4072c2bc7a5f747884f6125fbab2b4f78fc488c7588affadad1ec4c",
+    "initial_head.png": "4588b45ade03af2919b1f5945843efa917069b762f487285736c30d05c740a18",
+    "final_head.png": "a33d8021a88a719a56ded69c0a69de88ccfd11a79f6ecc319e88404247f08f84",
+    "initial_object_state.json": "720cf8cf0ccb4a10c25262441eb2ba78c506ca03ccd35dbb0e6eeba799708ecd",
+    "initial_native_score.json": "a8819bdbfd8f52eb7eeb95cd9f96e63509351f67fd325d0ccfca6f9ed8394b25",
+    "final_object_state.json": "1990b2e840859fd459509c7e81e8625a75dc4dddcc24fed3d90c40ed7421fd1d",
+    "object_motion.json": "4aa22e94321703dbf760d32154458ddc16cd9e33fc90ba6655f2520e24080277",
+    "overview_frames.npz": "0bdca23ce000f50301e7c86c0101598dd903a76f838d4dadbbabf125c4120f41",
+    "native_trace.jsonl": "42862f0455241ca499470e5b3e81de3faa5970b409dbc2b3dc8e8ec77d05a0f5"
+  },
+  "native_evidence_files": [
+    "native_trace.jsonl"
+  ],
+  "physics_steps": 240,
+  "camera_captures": 60,
+  "model_inferences": 0,
+  "measured_robot_samples": 241,
+  "robot_recording_hz": 120.0,
+  "joint_limit_clipped_values": 0,
+  "slew_limited_values": 0,
+  "wall_elapsed_s": 26.28282013349235
+}

@@ -1,0 +1,293 @@
+{
+  "task_id": 71,
+  "title": "Personalized Waste Sorting",
+  "task_type": "waste_sorting",
+  "scene_name": "waste_sorting",
+  "instruction": "Throw these away.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; bin lids 0 = closed (negative = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.05,
+      -1.5,
+      2.75
+    ],
+    "target": [
+      0.0,
+      0.12,
+      0.86
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "glass_bottle": {
+      "prim_path": "/World/Objects/GlassBottle",
+      "initial_position": [
+        -0.44,
+        -0.06,
+        0.87
+      ],
+      "size": [
+        0.06,
+        0.06,
+        0.18
+      ],
+      "mass": 0.3,
+      "movable": true,
+      "kind": "beverage_bottle",
+      "shape": "bottle",
+      "label": "empty glass bottle, rinsed",
+      "material": "glass",
+      "condition": "empty, clean",
+      "packaging": true,
+      "food_waste": false
+    },
+    "soda_can": {
+      "prim_path": "/World/Objects/SodaCan",
+      "initial_position": [
+        0.0,
+        -0.07,
+        0.84
+      ],
+      "size": [
+        0.066,
+        0.066,
+        0.12
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "kind": "beverage_can",
+      "shape": "can",
+      "label": "empty aluminium soda can, rinsed",
+      "material": "aluminium",
+      "condition": "empty, clean",
+      "packaging": true,
+      "food_waste": false
+    },
+    "newspaper": {
+      "prim_path": "/World/Objects/Newspaper",
+      "initial_position": [
+        -0.22,
+        -0.08,
+        0.795
+      ],
+      "size": [
+        0.16,
+        0.12,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "newspaper",
+      "shape": "flat_box",
+      "label": "folded newspaper, clean and dry",
+      "material": "paper",
+      "condition": "clean, dry",
+      "packaging": false,
+      "food_waste": false
+    },
+    "takeout_box": {
+      "prim_path": "/World/Objects/TakeoutBox",
+      "initial_position": [
+        0.34,
+        -0.07,
+        0.815
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.07
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "kind": "takeout_box",
+      "shape": "box",
+      "label": "cardboard takeout box, grease-stained",
+      "material": "cardboard",
+      "condition": "food-soiled (grease stain)",
+      "packaging": true,
+      "food_waste": false
+    },
+    "banana_peel": {
+      "prim_path": "/World/Objects/BananaPeel",
+      "initial_position": [
+        0.14,
+        -0.07,
+        0.795
+      ],
+      "size": [
+        0.12,
+        0.05,
+        0.03
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "kind": "food_scrap",
+      "shape": "peel",
+      "label": "banana peel, wet food scrap",
+      "material": "organic",
+      "condition": "wet food waste",
+      "packaging": false,
+      "food_waste": true
+    }
+  },
+  "fixtures": {
+    "left_lid": {
+      "prim_path": "/World/LeftBin",
+      "link_path": "/World/LeftBin/Lid",
+      "joint_path": "/World/LeftBin/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -90,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        -0.38,
+        0.3,
+        0.992
+      ],
+      "mass": 0.3,
+      "friction": 0.5,
+      "damping": 1.0,
+      "bin": "left_bin",
+      "bin_color": "green",
+      "handle": "bar handle through the lid, 12 cm from the hinge"
+    },
+    "middle_lid": {
+      "prim_path": "/World/MiddleBin",
+      "link_path": "/World/MiddleBin/Lid",
+      "joint_path": "/World/MiddleBin/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -90,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        0.0,
+        0.3,
+        0.992
+      ],
+      "mass": 0.3,
+      "friction": 0.5,
+      "damping": 1.0,
+      "bin": "middle_bin",
+      "bin_color": "blue",
+      "handle": "bar handle through the lid, 12 cm from the hinge"
+    },
+    "right_lid": {
+      "prim_path": "/World/RightBin",
+      "link_path": "/World/RightBin/Lid",
+      "joint_path": "/World/RightBin/LidHinge",
+      "type": "revolute",
+      "axis": "X",
+      "limits": [
+        -90,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_lid",
+      "link_initial_position": [
+        0.38,
+        0.3,
+        0.992
+      ],
+      "mass": 0.3,
+      "friction": 0.5,
+      "damping": 1.0,
+      "bin": "right_bin",
+      "bin_color": "grey",
+      "handle": "bar handle through the lid, 12 cm from the hinge"
+    }
+  },
+  "regions": {
+    "left_bin_interior": {
+      "min_xyz": [
+        -0.53,
+        0.05,
+        0.785
+      ],
+      "max_xyz": [
+        -0.23,
+        0.29,
+        0.992
+      ],
+      "label": "interior of the green left bin (lid: left_lid)"
+    },
+    "middle_bin_interior": {
+      "min_xyz": [
+        -0.15,
+        0.05,
+        0.785
+      ],
+      "max_xyz": [
+        0.15,
+        0.29,
+        0.992
+      ],
+      "label": "interior of the blue middle bin (lid: middle_lid)"
+    },
+    "middle_bin_open": {
+      "min_xyz": [
+        -0.15,
+        0.05,
+        0.785
+      ],
+      "max_xyz": [
+        0.15,
+        0.29,
+        1.092
+      ],
+      "label": "blue middle bin while its lid stays open (lid: middle_lid): interior plus 0.10 m of head room above the rim"
+    },
+    "right_bin_interior": {
+      "min_xyz": [
+        0.23,
+        0.05,
+        0.785
+      ],
+      "max_xyz": [
+        0.53,
+        0.29,
+        0.992
+      ],
+      "label": "interior of the grey right bin (lid: right_lid)"
+    },
+    "counter": {
+      "min_xy": [
+        -0.65,
+        -0.2
+      ],
+      "max_xy": [
+        0.65,
+        0.4
+      ],
+      "surface_z": 0.78,
+      "height": 0.6,
+      "label": "kitchen counter top; the five items start on its front half"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Isaac Sim 6 physics-only experience; renderer/cameras are intentionally absent.
+# SimulationApp sets exe-path to the installation's kit directory.
+[package]
+title = "PersonaRobotBench ARCTIC contact checks"
+version = "0.1.0"
+
+[dependencies]
+"omni.isaac.ml_archive" = { order = -100 }
+"omni.kit.loop-isaac" = {}
+"omni.usd" = {}
+"omni.physx" = {}
+"omni.physx.tensors" = {}
+"isaacsim.core.api" = {}
+"isaacsim.core.experimental.prims" = {}
+"isaacsim.core.simulation_manager" = {}
+
+[settings]
+app.name = "PRB ARCTIC Contact Checks"
+app.settings.persistent = false
+app.exts.folders.'++' = ["${exe-path}/../exts", "${exe-path}/../extscache", "${exe-path}/../extsDeprecated"]
+app.file.ignoreUnsavedStage = true
+app.fastShutdown = false
+app.window.enabled = false
+app.renderer.enabled = false
+app.runLoops.main.rateLimitEnabled = false
+app.runLoops.main.manualModeEnabled = true
+physics.updateToUsd = true

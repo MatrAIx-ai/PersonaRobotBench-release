@@ -1,0 +1,283 @@
+{
+ "version": "autsl_hungry_humanoid_v1",
+ "family": "neutral_shake",
+ "form": "acikmak",
+ "scope": "Scoped ACIKMAK (hungry, Turkish Sign Language) components on the welded G1 torso and right arm with the mounted Sharpa hand: an open flat hand held palm up in front of the abdomen and moved from side to side with at least one reversal, with a stable end. Not complete TID recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "autsl",
+  "sample_id": "signer3_sample80",
+  "user_id": "signer3",
+  "semantic_action": "hungry",
+  "variation_id": null
+ },
+ "source_labels": {
+  "class_id": 2,
+  "turkish_gloss": "acikmak",
+  "language": "Turkish Sign Language (TID)"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "ACIKMAK (hungry) is one-handed, made with the dominant right hand. Handshape: an open flat hand, the four fingers straight. The hand is held in front of the stomach with the palm up and is moved horizontally from side to side, toward the midline and back out, at one height, without touching the body. In the independent same-sign example the flat hand, palm up with the fingers pointing across the body, moves in front of the stomach toward the midline, out, in and out again, about a hand width each time.",
+  "sources": [
+   {
+    "id": "tid_meb_dictionary_2015",
+    "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+    "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "entry": {
+     "headword": "ACIKMAK",
+     "pdf_page": 19,
+     "printed_page": 4,
+     "text_tr": "Sağ el açık düz, karın hizasında avuç içi yukarı bakacak biçimdedir. Sağ el sağa sola yatay biçimde hareket ettirilir.",
+     "text_en": "The right hand is open and flat, at abdomen level with the palm facing up. The right hand is moved horizontally to the right and to the left."
+    },
+    "use": "One hand, open and flat, at abdomen level with the palm up, moved horizontally right and left. The entry names neither the direction of the fingers nor the number of strokes."
+   },
+   {
+    "id": "calibration_225_source_frames",
+    "sample_id": "signer2_sample131",
+    "clip_id": 225,
+    "signer_id": "signer2",
+    "variation_id": null,
+    "video_sha256": "c8ae61c3caa0836590ffefe4223abd9b9dd95f427da931ae8717784943ebcd49",
+    "use": "Independent same-sign example by another signer. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 225,
+  "sample_id": "signer2_sample131",
+  "signer_id": "signer2",
+  "variation_id": null,
+  "report": "reports/autsl_sign/hungry_v1_clip245_calibration.json",
+  "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the sideways travel, its reversals and the height from the example's packaged retarget; palm direction and handshape from the frames (the retarget does not reproduce the turn of the forearm); the box follows the G1 trunk."
+ },
+ "criteria": {
+  "handshape": "flat",
+  "finger_extension_max_rad": 0.35,
+  "palm_up_min": 0.7,
+  "location_box_body_m": {
+   "x": [
+    0.12,
+    0.4
+   ],
+   "y": [
+    -0.3,
+    0.12
+   ],
+   "z": [
+    -0.36,
+    -0.14
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "shake_amplitude_min_m": 0.05,
+  "shake_reversals_min": 1,
+  "shake_reversal_min_m": 0.02,
+  "shake_run_min_s": 0.5,
+  "shake_lateral_dominance_min": 2.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "abdomen_height_right",
+  "orientation": "fingers_across_palm_up",
+  "wrong_orientation": "fingers_across_palm_down",
+  "wrong_location": "neutral_space_shoulder_height",
+  "wrong_location_orientation": "palm_up",
+  "depth_location": "neutral_space_waist_height",
+  "depth_orientation": "palm_up"
+ },
+ "threshold_provenance": {
+  "handshape": "Dictionary: an open flat hand. Scored as flat: each of the four fingers bent at most 0.35 rad at the knuckle and the middle joint, the bound of the WLASL flat hands. The example holds the fingers together and the thumb out; the entry names neither, so neither is scored.",
+  "palm": "Dictionary: palm up; the example shows the palm from above. Palm normal z at least 0.7 (up within 45 degrees).",
+  "location": "Dictionary: abdomen level; the example holds the hand in front of the stomach, and its retarget puts the palm centre 0.18 m below the shoulder line and 0.24 to 0.26 m forward. On the G1 the box runs from 0.14 to 0.36 m below the shoulder line (the chest site lies 0.10 m below it, the waist 0.30 m), 0.12 to 0.40 m forward and from 0.30 m on the dominant side to 0.12 m across the midline, with 1 cm body clearance.",
+  "movement": "Dictionary: moved horizontally right and left. The example makes four strokes (in, out, in, out) with three reversals, about 7 to 10 cm each in its retarget. One reversal suffices (right and left once). At least 0.05 m of sideways travel, about half that of the example and more than the robot's small 4 cm step; a reversal counts after 2 cm of return; only moments whose sideways motion is at least twice the rest of the motion count (dominance 2, as for WHAT), so carrying the hand into place is not a stroke. The handshape, palm up and box must hold for at least 0.5 s.",
+  "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires an open flat hand held palm up inside the box in front of the abdomen, clear of the body, to move sideways over at least shake_amplitude_min_m with at least shake_reversals_min reversals, and the episode to end with the hand still palm up there, stable. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: AUTSL releases signer IDs only, and no support-motion extractor or same-signer calibration separates a signer's style from capture and reconstruction conditions.",
+ "user_history": [
+  {
+   "sample_id": "signer3_sample358",
+   "semantic_action": "sister",
+   "signer_id": "signer3",
+   "class_id": 0,
+   "split": "train",
+   "video_sha256": "f9245538c57616dc7f735764e49f29214eb432400404f73040313424b3a6cecf"
+  },
+  {
+   "sample_id": "signer3_sample376",
+   "semantic_action": "sister",
+   "signer_id": "signer3",
+   "class_id": 0,
+   "split": "train",
+   "video_sha256": "bd8fe36e803f2b7ddc040c32b1c93a6e9fdd00041ba6f05a263bdb55972093c9"
+  },
+  {
+   "sample_id": "signer3_sample131",
+   "semantic_action": "hurry",
+   "signer_id": "signer3",
+   "class_id": 1,
+   "split": "train",
+   "video_sha256": "ef56da06f634a026a197baae3773be03c8f722d6af829f5d272ef909e7e12ec4"
+  },
+  {
+   "sample_id": "signer3_sample398",
+   "semantic_action": "hurry",
+   "signer_id": "signer3",
+   "class_id": 1,
+   "split": "train",
+   "video_sha256": "70ca99abd860915b0120eb3a13ced26468c63d162109e7a84b913e997c2444b7"
+  },
+  {
+   "sample_id": "signer3_sample128",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer3",
+   "class_id": 3,
+   "split": "train",
+   "video_sha256": "e593f49f776a49d8cd2639fdde7e8f808bb3d5b82455d5a4fe65888b5138af36"
+  },
+  {
+   "sample_id": "signer3_sample173",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer3",
+   "class_id": 3,
+   "split": "train",
+   "video_sha256": "8fbe4995ff4833df25c3cce025cfa74341e5bcf64d2ad74298f7fe36b3e3f469"
+  },
+  {
+   "sample_id": "signer3_sample23",
+   "semantic_action": "brother",
+   "signer_id": "signer3",
+   "class_id": 4,
+   "split": "train",
+   "video_sha256": "7e38e1c934b8670949eaa38e4c62863b815505678b0dcb6bfeca4d6669d03e94"
+  },
+  {
+   "sample_id": "signer3_sample254",
+   "semantic_action": "brother",
+   "signer_id": "signer3",
+   "class_id": 4,
+   "split": "train",
+   "video_sha256": "8eec9d60966c0cb93b7d097ffda6ede894fb55e6cc200a8b976cac6e1dead802"
+  },
+  {
+   "sample_id": "signer3_sample24",
+   "semantic_action": "tree",
+   "signer_id": "signer3",
+   "class_id": 5,
+   "split": "train",
+   "video_sha256": "bb15b75a027eb7a5a31f81b5b35dbf66a2561805c7e7e44463134adea7ca754a"
+  },
+  {
+   "sample_id": "signer3_sample68",
+   "semantic_action": "tree",
+   "signer_id": "signer3",
+   "class_id": 5,
+   "split": "train",
+   "video_sha256": "a46b9936ab9c9b9447013e9ce211cbf693b9aeed038de79d4763556695523258"
+  },
+  {
+   "sample_id": "signer3_sample82",
+   "semantic_action": "heavy",
+   "signer_id": "signer3",
+   "class_id": 6,
+   "split": "train",
+   "video_sha256": "c7b3dcd3bdf150d0288c5227645fd472dfe0c1614c088832eeb45add44dffdd1"
+  },
+  {
+   "sample_id": "signer3_sample213",
+   "semantic_action": "heavy",
+   "signer_id": "signer3",
+   "class_id": 6,
+   "split": "train",
+   "video_sha256": "86fc21f6bfc345a0eac04823e4525aab52ed68a4dca06bb6607a8dbcd1839662"
+  },
+  {
+   "sample_id": "signer3_sample346",
+   "semantic_action": "cry",
+   "signer_id": "signer3",
+   "class_id": 7,
+   "split": "train",
+   "video_sha256": "6387a965a76d25c7e885cd3ed5b9c83c39e87b461e8e89feb6a499256ae3a104"
+  },
+  {
+   "sample_id": "signer3_sample486",
+   "semantic_action": "cry",
+   "signer_id": "signer3",
+   "class_id": 7,
+   "split": "train",
+   "video_sha256": "c731c757050f28d133bcbda025049e3b61ece361a1cf1d652ebe14a72a596151"
+  },
+  {
+   "sample_id": "signer3_sample207",
+   "semantic_action": "family",
+   "signer_id": "signer3",
+   "class_id": 8,
+   "split": "train",
+   "video_sha256": "ceeb18d4d325cf88bb0814aed07a59c29fd40511fcba279e8687c2240e6194d0"
+  },
+  {
+   "sample_id": "signer3_sample399",
+   "semantic_action": "family",
+   "signer_id": "signer3",
+   "class_id": 8,
+   "split": "train",
+   "video_sha256": "5039c84ef09f493a2a1abcb8dd00014e843e1c3b7b4b5fb5dd46ace7ec44bb5c"
+  },
+  {
+   "sample_id": "signer3_sample9",
+   "semantic_action": "wise",
+   "signer_id": "signer3",
+   "class_id": 9,
+   "split": "train",
+   "video_sha256": "516efe1d841e0b853041e236dd47fe0cebde69a3486506d5426b6ea4631d9c1f"
+  },
+  {
+   "sample_id": "signer3_sample159",
+   "semantic_action": "wise",
+   "signer_id": "signer3",
+   "class_id": 9,
+   "split": "train",
+   "video_sha256": "0ccfdd2ab2be9d25b057886c6758affed64060e7c0a19f039d5faa87a1996890"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Recording conditions as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "positive_fingers_forward": "PASS",
+  "no_action": "FAIL",
+  "static_palm_up": "FAIL",
+  "one_way": "FAIL",
+  "small_shake": "FAIL",
+  "palm_down": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "wrong_location": "FAIL",
+  "forward_back_shake": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clips 225, 246 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (205, 206, 245, 265, 266, 285, 286) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was."
+}

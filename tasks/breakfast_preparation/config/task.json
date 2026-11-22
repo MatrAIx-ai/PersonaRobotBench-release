@@ -1,0 +1,134 @@
+{
+  "robot_mount": {
+    "position": [
+      0,
+      -0.56,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.7,
+      -2.4,
+      1.9
+    ],
+    "target": [
+      0,
+      -0.02,
+      0.9
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "task_id": 17,
+  "proposal_id": 17,
+  "title": "Personalized Breakfast Selection",
+  "task_type": "breakfast_selection",
+  "scene_name": "breakfast_preparation",
+  "instruction": "Get me something for breakfast.",
+  "robot_asset": "../../beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "objects": {
+    "muffin": {
+      "prim_path": "/World/Objects/muffin",
+      "initial_position": [
+        -0.22,
+        0.04,
+        0.8400000000000001
+      ],
+      "size": [
+        0.075,
+        0.075,
+        0.08
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "shape": "muffin",
+      "color": "wood",
+      "label": "muffin",
+      "kind": "ready_to_eat_food",
+      "support_z": 0.8
+    },
+    "cookie": {
+      "prim_path": "/World/Objects/cookie",
+      "initial_position": [
+        0,
+        0.04,
+        0.8225
+      ],
+      "size": [
+        0.075,
+        0.075,
+        0.045
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "shape": "cookie",
+      "color": "wood",
+      "label": "cookie",
+      "kind": "ready_to_eat_food",
+      "support_z": 0.8
+    },
+    "toast": {
+      "prim_path": "/World/Objects/toast",
+      "initial_position": [
+        0.22,
+        0.04,
+        0.8175
+      ],
+      "size": [
+        0.08,
+        0.1,
+        0.035
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "shape": "toast",
+      "color": "wood",
+      "label": "toast",
+      "kind": "ready_to_eat_food",
+      "support_z": 0.8
+    }
+  },
+  "table": {
+    "min_xy": [
+      -0.6,
+      -0.4
+    ],
+    "max_xy": [
+      0.6,
+      0.5
+    ],
+    "surface_z": 0.8
+  },
+  "evaluation": {
+    "position_tolerance_m": 0.025,
+    "orientation_tolerance_deg": 15,
+    "support_tolerance_m": 0.004,
+    "plate_margin_m": 0.008,
+    "linear_speed_limit_m_s": 0.015,
+    "angular_speed_limit_rad_s": 0.1,
+    "settle_duration_s": 0.25
+  },
+  "implementation_status": "Ready-to-eat food selection scene and runtime scoring",
+  "observations": "Object poses, food labels, persona and robot joint state; RGB supplied by the runner.",
+  "task_version": 2,
+  "serving_plate": {
+    "center_xy": [
+      0,
+      -0.22
+    ],
+    "size_xy": [
+      0.28,
+      0.2
+    ],
+    "surface_z": 0.812,
+    "thickness": 0.012,
+    "rim_width": 0.008
+  }
+}

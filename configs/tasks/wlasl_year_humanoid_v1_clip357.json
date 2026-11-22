@@ -1,0 +1,364 @@
+{
+ "version": "wlasl_year_humanoid_v1",
+ "family": "two_hand_orbit_land",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "year",
+ "scope": "Scoped YEAR (variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: both S fists, the right fist passing under the left one and then landing upright on its little-finger edge on the top of the left fist and resting there, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, the full circle around the left fist, the left fist's counter-movement, contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "64212",
+  "user_id": "4",
+  "semantic_action": "year",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "YEAR, in the released variation-0 form, is made with both hands as S fists (fingers closed, thumb across them) in front of the chest. The left fist is held with its thumb side up. The right fist circles around it once: down past it, under it and up again, and lands upright, its little-finger edge on the top of the left fist, where it rests briefly. In the independent same-gloss example the right fist drops from the left fist to the waist, rises to collarbone level and lands on the top of the left fist for about 0.4 s.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "year",
+     "Code": "B_02_015",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "s",
+     "NonDominantHandshape.2.0": "s",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyClosed",
+     "ThumbPosition.2.0": "Closed",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Circular",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Two S hands, neutral space, one circling the other, contact, not repeated."
+   },
+   {
+    "id": "calibration_355_source_frames",
+    "sample_id": "64210",
+    "clip_id": 355,
+    "signer_id": "36",
+    "variation_id": 0,
+    "video_sha256": "93d0386f3bff90dd4a50a000469ff70e9773188c532bbca56b9a9befb2524d13",
+    "use": "Independent same-gloss, same-variation example: the right fist drops from the left fist to the waist, rises to collarbone level and lands on the top of the left fist for about 0.4 s. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 355,
+  "sample_id": "64210",
+  "signer_id": "36",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/year_v1_clip357_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "S",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_front_min_m": 0.008,
+  "thumb_cross_max_m": 0.008,
+  "thumb_contact_max_m": 0.03,
+  "contact_region": "little_side",
+  "base_region": "index_side",
+  "contact_max_m": 0.012,
+  "above_min_m": 0.02,
+  "thumb_side_up_min": 0.5,
+  "contact_hold_min_s": 0.3,
+  "below_min_m": 0.03,
+  "lateral_max_m": 0.2,
+  "orbit_window_s": 15.0,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "base_chest_center",
+   "orientation": "fingers_across_palm_toward_body"
+  },
+  "start": {
+   "location": "neutral_space_shoulder_height",
+   "orientation": "fingers_forward_palm_contralateral"
+  },
+  "loop": [
+   [
+    "down",
+    "large"
+   ],
+   [
+    "down",
+    "large"
+   ],
+   [
+    "down",
+    "small"
+   ],
+   [
+    "down",
+    "small"
+   ],
+   [
+    "toward_midline",
+    "small"
+   ],
+   [
+    "away_from_midline",
+    "small"
+   ],
+   [
+    "up",
+    "large"
+   ],
+   [
+    "up",
+    "large"
+   ],
+   [
+    "up",
+    "large"
+   ]
+  ]
+ },
+ "threshold_provenance": {
+  "handshapes": "S on both hands in all three examples: the fist and thumb bounds of the MANY contract.",
+  "landing": "All three examples land the little-finger edge (bottom) of the right fist on the top (index and thumb side) of the left fist, the right fist thumb side up, and rest there 0.37 s (355), 0.3 s (356) and 0.4 s (357). The right hand's little-finger side within 12 mm of the left index and thumb side (the upper end of the contact band of the other contracts), never more than 10 mm into the other hand, the right palm centre at least 0.02 m above the left one, the right thumb side up (body z at least 0.5, as for HELP version 2); held at least 0.3 s.",
+  "orbit": "All three loop the right fist past the left fist before landing: 355 drops it to the waist and back up, 356 and 357 take it down on the outside, under the left fist and up on the midline side; each starts with the right fist level with or above the left one (355 on top of it, 356 raised above it, 357 wrists crossed then up beside the cheek). The loop is scored as a pass from above to below: within 15 s before the landing (the examples loop in 0.6 to 0.83 s; the robot steps 4 to 8 cm per second, an execution bound) the right palm centre first at least 0.02 m above the left one and then at least 0.03 m below it, having itself come down at least 0.05 m, within 0.20 m sideways (355's retarget drops the right palm 0.30 m below the left one while 0.15 to 0.19 m to its side; 356 and 357 loop 0.12 to 0.15 m wide). The full circle and its direction (front-to-back in 355, frontal in 356 and 357) are not scored.",
+  "base_motion": "Not scored: the left fist moves against the loop in all three examples.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires both S fists, the right one passing under the left one and then landing upright on its little-finger edge on the top of the left fist and resting there for at least contact_hold_min_s, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12314",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1f22ed11f652aac926edfb87a884e8163ac476dd4d8b4bf2cb23b46ea3cfc7e5"
+  },
+  {
+   "sample_id": "12318",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367"
+  },
+  {
+   "sample_id": "12316",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "47421232251b255ee6d91d3712861ecdccab0f015dff9ff2d8cdee64a4922728"
+  },
+  {
+   "sample_id": "12317",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "0c81a808c7315c2e560b37c78d19f1bf242f0b202d77059ca67ea0ec3a4a9f0a"
+  },
+  {
+   "sample_id": "05731",
+   "semantic_action": "before",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5"
+  },
+  {
+   "sample_id": "08920",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a"
+  },
+  {
+   "sample_id": "08919",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "9476ad1b8e9275ec9dfea95cad28373a2e9b3f909b26a8adee4472b4f3b89649"
+  },
+  {
+   "sample_id": "14884",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30"
+  },
+  {
+   "sample_id": "14886",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "0b19d16536d0e35cabde6abb0ee6f1848e4e7286d5c03b10c79224167a5eaf7f"
+  },
+  {
+   "sample_id": "27207",
+   "semantic_action": "help",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "368957deeb991fbb1ef309c1712e941c61abb9fcf82022573ee34cb5e8ebc515"
+  },
+  {
+   "sample_id": "57937",
+   "semantic_action": "thin",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "c00a68fff38010b0f820740da4bdd402b0bf89aec508bc2b6b2a9c4a5a87c92a"
+  },
+  {
+   "sample_id": "64283",
+   "semantic_action": "yes",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0"
+  },
+  {
+   "sample_id": "06473",
+   "semantic_action": "black",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "7b67c48305e75c3160e54330228bc1dbb260346949ea5e04e6de1fdaab668979"
+  },
+  {
+   "sample_id": "36931",
+   "semantic_action": "mother",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3c707aecb8c238943abea533f5ab88e143d35779001087dce3434fa9ea7d0918"
+  },
+  {
+   "sample_id": "56557",
+   "semantic_action": "table",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "d8a9a041813988f3912106d3a9b302a0951795e58234348a8482a09ec0498783"
+  },
+  {
+   "sample_id": "57632",
+   "semantic_action": "thanksgiving",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "0c7c6e3986b9d5fdf9a759ae61c04f16a5c01f706f964d881d39e8f765db83ab"
+  },
+  {
+   "sample_id": "62966",
+   "semantic_action": "what",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b6ecaf97b0051f31c1b194a75c8277c1b841d79cb7e806e39b44dc6799e5b026"
+  },
+  {
+   "sample_id": "63667",
+   "semantic_action": "woman",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b9f9912dc69f4f00c526f8878d2b75bc388b4106e64e8d63fd0f3776b86b1cea"
+  },
+  {
+   "sample_id": "05631",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "c52b97f78cfaac5f4b42e14aba83c963b54b57b130900299bc6866be595f6b2b"
+  },
+  {
+   "sample_id": "05632",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9d91f6f754b936269b6f0a6496f1eca0f60001b680135e614a047ab3b2e27445"
+  },
+  {
+   "sample_id": "05633",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a7f7b15c61a662bdedf04d1e12ab00d51079c4e1455e47c3ac03a1f8687ce2a4"
+  },
+  {
+   "sample_id": "07393",
+   "semantic_action": "bowling",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fa3ce5d300682f08923d5a2e8656e31b73c27a695e10cbc2b854e78d8ae56bf9"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "land_without_loop": "FAIL",
+  "loop_without_landing": "FAIL",
+  "brief_landing": "FAIL",
+  "wrong_handshape_right_b": "FAIL",
+  "wrong_handshape_left_b": "FAIL",
+  "wrong_contact_region": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the three released YEAR clips (355, outside B04; 356 and 357, B04 queries) and wrote the readings; the coding agent that wrote this contract checked the frame sheet of 356. Thresholds come from ASL-LEX, the three readings, earlier contracts and the G1 body; no query frame was measured for a threshold. The base, start and loop of the controls were chosen on the kinematic emulator.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_year_humanoid_v1.json",
+  "base_sha256": "e83bb7a40f4100d1600264dc402ae6e1bc0b3970f67ead91bc79960e678934b4",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "The criteria were set from the three variation-0 readings in the base contract; this contract checks them against 355, the example of another signer independent of this query."
+ }
+}

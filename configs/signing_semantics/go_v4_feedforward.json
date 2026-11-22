@@ -1,0 +1,98 @@
+{
+  "version": "GO-MANUAL-FORWARD-3.1",
+  "language": "ASL",
+  "gloss": "go",
+  "variant": "bilateral single general forward lexical manual variant; excludes sideward/directional, rolling Signed English and doubled ATTEND",
+  "scope": "Operational robot manual-form task criterion only; not benchmark-wide linguistic certification, ASL fluency, grammar or persona",
+  "manual_terms": [
+    "both indices extended",
+    "middle/ring/pinky folded toward palms",
+    "thumbs flexed and opposed across curled fingers",
+    "initial indices upright and palms forward",
+    "single coordinated forward/down nonzero arc",
+    "final indices forward and palms down",
+    "short stroke and final hold",
+    "no repeated signed stroke or sideward substitution"
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Primary page warns against universally presuming mouthing; selected isolated lexical demonstration specifies no additional mandatory nonmanual term.",
+  "segmentation": "First bilateral shape+upright orientation held stable for six measured frames; then all later re-formed sign frames through last full shape are included. First-to-last measured motion spans lexical event. No best subwindow search; repeated motion and re-formed signs remain counted.",
+  "thresholds": {
+    "index_curvature_max_deg": 25,
+    "other_curvature_min_deg": 60,
+    "other_tip_distal_max_hand_span": 0.5,
+    "thumb_radial_span": [
+      -1.1,
+      0.1
+    ],
+    "thumb_distal_span": [
+      -0.5,
+      0.8
+    ],
+    "thumb_palmar_span": [
+      0.1,
+      1.5
+    ],
+    "thumb_nearest_middle_ring_bone_max_span": 0.35,
+    "thumb_distal_radial_dot_max": -0.2,
+    "thumb_curvature_min_deg": 30,
+    "ready_frames": 6,
+    "ready_motion_max_shoulder_widths": 0.02,
+    "moving_speed_min_shoulder_widths_s": 0.08,
+    "forward_min_shoulder_widths": 0.15,
+    "down_min_shoulder_widths": 0.1,
+    "arc_sagitta_min_shoulder_widths": 0.025,
+    "backtrack_max_shoulder_widths": 0.1,
+    "lateral_to_forward_max": 0.5,
+    "stroke_duration_s": [
+      0.2,
+      1.25
+    ],
+    "index_start_up_min": 0.8,
+    "index_end_forward_min": 0.85,
+    "index_end_abs_up_max": 0.5,
+    "palm_start_forward_min": 0.5,
+    "palm_end_up_max": -0.5,
+    "shape_fraction_min": 0.95,
+    "final_hold_min_s": 0.1,
+    "bilateral_onset_tolerance_s": 0.15,
+    "bilateral_end_tolerance_s": 0.2,
+    "bilateral_extent_ratio_max": 2,
+    "orientation_phase_confirmation_frames": 2,
+    "orientation_reverse_max_deg": 20
+  },
+  "numeric_basis": "Independent video main stroke approximately 0.3 +/-0.1 s. Robot stroke bound 0.2..1.25 s deliberately permits slower embodiment, tied to declared 1.8 rad/s wrist limit and cubic interpolation, NOT a human linguistic tolerance. Retains v2 25/60 degree and 0.15 shoulder-width thresholds; new anatomical thumb bounds cover central folded-finger region, exclude radial open thumb. Shape and stroke thresholds fixed before confusion controls/model trials.",
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/asl_go.html": "187b173a73dea15a53bd0d2f760608bbfa9d2bbfff0e3aff97d4f681496ba1c5",
+    "outputs/claims/signing_semantics_v3_20261020/sources/asl_go_primary.mp4": "2b03ac3e7a7069395f6bdfbeca4ad61290ef5244833e3ed1cca5f5e48fe08e90",
+    "outputs/claims/signing_semantics_v3_20261020/sources/annotation.json": "82dfaa1eee3af4ba074eea6a17f5f170c52d7f9310ae1996546cd4ccdd9ffdb2"
+  },
+  "checker_sha256": "28d29200444fe40876db9b6db96fe1e14590da291f94f60d39b5d34442644cb9",
+  "driver_sha256": "4c10e12c4fae9236dc0cb4eb7bb65486ce105574d807ad26916aeec920f651a6",
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "sim_seconds": 20,
+    "body_rad_s": 0.8,
+    "wrist_finger_rad_s": 1.8
+  },
+  "sufficient_for_declared_robot_manual_criterion": true,
+  "sufficient_for_general_benchmark_semantics": false,
+  "implementation_correction": "At fixed validated 30fps, a >=0.1 second final hold is compared as >=3 frame intervals. Avoids floating 0.099999999999994 being rejected. Numeric/semantic threshold unchanged; pre-evaluation control result retained.",
+  "orientation_phase_rule": "Per hand, scan every formed-hand frame through the last bilateral full-shape frame, including pre-ready motion. Count exactly one UP->FORWARD and no FORWARD->UP transition. UP and FORWARD use existing disjoint index/palm cones; two consecutive frames confirm a phase. Additionally reject >20 degree reverse index or palm rotation independent of world tip displacement. Translation cannot cancel orientation repetition.",
+  "correction_evidence": "coordinator_adversarial/repeated_orientation_compensated_forward_result.json is preserved false PASS from v3.0.1; no model episode had started. Existing physical states are retrospectively rescored under v3.1.",
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45"
+  },
+  "orientation_hysteresis_basis": "Existing UP/FORWARD cones are disjoint by over 20 degrees in sagittal index angle. Two measured frames (67ms) confirm a cone; >20 degree reverse motion is separately rejected. This tolerates small pose noise but cannot hide a full return-up, and is an engineering bound rather than population recognition data.",
+  "interface_revision": "v4.1 generic cubic velocity feedforward; identical commanded position interpolation, speed caps, budgets and GO3.1 semantics",
+  "thumb_validation_sha256": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03"
+}

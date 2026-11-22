@@ -1,0 +1,22 @@
+{
+  "pegboard_and_workbench": {
+    "kind": "procedural_fixture",
+    "prims": ["/World/Pegboard", "/World/Workbench"],
+    "generator": "build_scene.py using USD geometric primitives",
+    "colliders": "collision-aligned panel, frame, and workbench components"
+  },
+  "movable_hooks": {
+    "kind": "procedural_objects",
+    "count": 5,
+    "generator": "build_scene.py using USD geometric primitives",
+    "colliders": "compact collision-aligned hook envelopes"
+  },
+  "workshop_tools": {
+    "kind": "procedural_objects",
+    "prims": ["/World/Objects/Hammer", "/World/Objects/Wrench", "/World/Objects/Pliers", "/World/Objects/Screwdriver", "/World/Objects/TapeMeasure"],
+    "generator": "build_scene.py using USD geometric primitives",
+    "fit": "configuration dimensions and masses",
+    "colliders": "collision-aligned rigid envelopes",
+    "note": "No external text-to-3D assets were used."
+  }
+}

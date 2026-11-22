@@ -1,0 +1,216 @@
+{
+  "task_id": 83,
+  "scene_name": "marking_tool_preparation",
+  "title": "Personalized Carpenter Marking Tool Preparation",
+  "instruction": "Prepare my marking tools.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "pencil": {
+      "prim_path": "/World/Objects/Pencil",
+      "initial_position": [
+        -0.62,
+        -0.14,
+        0.769
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.23,
+        0.018,
+        0.018
+      ],
+      "mass": 0.015,
+      "movable": true,
+      "shape": "pencil",
+      "kind": "pencil",
+      "color": "yellow"
+    },
+    "ruler": {
+      "prim_path": "/World/Objects/Ruler",
+      "initial_position": [
+        -0.62,
+        -0.3,
+        0.765
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.32,
+        0.038,
+        0.01
+      ],
+      "mass": 0.1,
+      "movable": true,
+      "shape": "ruler",
+      "kind": "ruler",
+      "color": "silver"
+    },
+    "marker": {
+      "prim_path": "/World/Objects/Marker",
+      "initial_position": [
+        0.62,
+        -0.46,
+        0.7725
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.025,
+        0.025
+      ],
+      "mass": 0.03,
+      "movable": true,
+      "shape": "marker",
+      "kind": "marker",
+      "color": "black"
+    },
+    "square": {
+      "prim_path": "/World/Objects/Square",
+      "initial_position": [
+        0.66,
+        -0.28,
+        0.769
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.16,
+        0.018
+      ],
+      "mass": 0.15,
+      "movable": true,
+      "shape": "square",
+      "kind": "square",
+      "color": "silver"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "tray": {
+      "min_xy": [
+        -0.355,
+        -0.565
+      ],
+      "max_xy": [
+        0.355,
+        -0.195
+      ],
+      "surface_z": 0.802,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "Workbench",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.8,
+      "depth": 1.2,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "tray_riser",
+      "kind": "cube",
+      "position": [
+        0,
+        -0.38,
+        0.775
+      ],
+      "size": [
+        0.74,
+        0.4,
+        0.03
+      ],
+      "color": "wood",
+      "collision": true
+    },
+    {
+      "name": "tray",
+      "kind": "tray",
+      "position": [
+        0,
+        -0.38,
+        0.802
+      ],
+      "size": [
+        0.74,
+        0.4,
+        0.018
+      ],
+      "color": "teal"
+    }
+  ],
+  "progress_regions": {
+    "pencil": [
+      "tray"
+    ],
+    "ruler": [
+      "tray"
+    ],
+    "marker": [
+      "tray"
+    ],
+    "square": [
+      "tray"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 83
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "progress_mode": "tools_in_tray"
+}

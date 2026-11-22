@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "validated_at_utc": "2026-10-06T07:54:36.663574+00:00",
+  "base_commit": "417f476c8c55a153c86825246b647680e309c6ee",
+  "status": "real_sensor_and_inference_passed",
+  "scope": "One Task 1 camera/state capture and real GR00T forward while Isaac Sim 6 remained resident; physics paused during inference.",
+  "actions_applied_to_robot": false,
+  "task_success_evaluated": false,
+  "real_time_control_validated": false,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "physical_vram_mib": 8188,
+    "driver_version": "595.91.07",
+    "system_ram_kib": 15237948,
+    "system_swap_kib": 4194300
+  },
+  "model": {
+    "id": "nvidia/GR00T-N1.6-G1-PnPAppleToPlate",
+    "expected_revision": "897d0313a190f46a2cccaeb34077752a0db4b0de",
+    "code_revision": "5dc80c4afd726b34faad1d8f7e007a13b34e4c88",
+    "config_sha256": "cd265fe9f1c037188a09d317155d3a4c28d1db1a5d8f0bb129934b5e170fdd27",
+    "parameter_count_by_dtype": {
+      "torch.bfloat16": 3286608832
+    }
+  },
+  "checkpoint_verification": [
+    {
+      "name": "model-00001-of-00002.safetensors",
+      "size_bytes": 4991091456,
+      "sha256": "5de38ca2e4d397e26c4aea4aa331091582f24c250b5c80f61bf5e0a2a6b17036",
+      "matches_official_lfs_sha256": true
+    },
+    {
+      "name": "model-00002-of-00002.safetensors",
+      "size_bytes": 1582283096,
+      "sha256": "69e72d1efee93de5e4ddbfe3ade8c91c80feb7a73500b28467fe4c44a9b9a99e",
+      "matches_official_lfs_sha256": true
+    }
+  ],
+  "runtime_versions": {
+    "python": "3.12.15",
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "cuda_build": "12.4",
+    "transformers": "4.51.3",
+    "flash_attn": "2.7.4.post1",
+    "cxx11_abi": false,
+    "official_torch_pin_matches": false
+  },
+  "simulator_runtime": {
+    "isaacsim_version": [
+      "6.0.0",
+      "rc.59",
+      "6",
+      "0",
+      "0",
+      "rc",
+      "59",
+      "release.41464.5f2772bc.gl"
+    ],
+    "python_version": "3.12.13 (tags/v3.12.13-dirty:3bb231a, Mar  4 2026, 13:53:36) [GCC 11.4.0]"
+  },
+  "task": {
+    "id": 1,
+    "folder": "shared_desk",
+    "persona": "A",
+    "scene_sha256": "4a11130d48ee29a7b3b3b6a3d3f2b61dae54a6b48675439999fed105e49335bf",
+    "language": {
+      "raw_instruction": "Set up my desk for work.",
+      "personalized_instruction": "Set up my desk for work. User's task preference: I prefer the mouse on the left side of the keyboard, the notebook on the right, and the coffee mug away from electronics."
+    },
+    "profile_source": "authored benchmark Task 1 case A",
+    "matraix_network_queried": false
+  },
+  "capture": {
+    "image_shape": [
+      240,
+      320,
+      3
+    ],
+    "frame_count": 1,
+    "measured_joint_count": 43,
+    "camera_view": "head_approximate",
+    "furnished_background": false,
+    "base_anchor_active": true,
+    "physics_backend": "CPU",
+    "physics_hz": 120,
+    "initialization_physics_steps": 5,
+    "recorded_physics_steps": 2,
+    "physics_steps_added_by_capture": 0,
+    "missing_state_imputation": false,
+    "renderer": {
+      "headless": true,
+      "hide_ui": true,
+      "disable_viewport_updates": true,
+      "width": 320,
+      "height": 240,
+      "window_width": 320,
+      "window_height": 240,
+      "active_gpu": 0,
+      "physics_gpu": 0,
+      "multi_gpu": false,
+      "max_gpu_count": 1,
+      "renderer": "RealTimePathTracing",
+      "max_bounces": 3,
+      "max_specular_transmission_bounces": 1,
+      "max_volume_bounces": 0,
+      "samples_per_pixel_per_frame": 1,
+      "anti_aliasing": 4,
+      "denoiser": false,
+      "sync_loads": true
+    },
+    "sensor_archive": {
+      "path": "outputs/local_gr00t_runs/phased_fixed_20261006/capture/observation.npz",
+      "sha256": "ba3877463e00391b1380078f2cc888ecaddeae5e6587e32aa780a32bcfad828f"
+    },
+    "preview": {
+      "path": "validation/local_gr00t_probe/task1_rgb.png",
+      "sha256": "661705c2de0337674759285b5ad0b333e1dd6f82a2ca48d5a67f8190d9acd2e1"
+    }
+  },
+  "whole_gpu_baseline": {
+    "status": "failed",
+    "model_load_latency_s": 13.755972398001177,
+    "error_type": "OutOfMemoryError",
+    "stage": "Siglip2 vision embedding forward",
+    "error": "CUDA out of memory. Tried to allocate 2.00 MiB. GPU 0 has a total capacity of 7.62 GiB of which 5.69 MiB is free. Process 121849 has 1.22 GiB memory in use. Including non-PyTorch memory, this process has 6.31 GiB memory in use. Of the allocated memory 6.13 GiB is allocated by PyTorch, and 21.42 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "action_output_created": false,
+    "memory_after_model": {
+      "MemAvailable_kib": 3309456,
+      "SwapFree_kib": 132,
+      "VmHWM_kib": 2177124,
+      "VmRSS_kib": 761296,
+      "cuda": {
+        "free_bytes": 66781184,
+        "total_bytes": 8186822656,
+        "allocated_bytes": 6573937664,
+        "reserved_bytes": 6582960128,
+        "peak_allocated_bytes": 6573937664,
+        "peak_reserved_bytes": 6582960128
+      }
+    },
+    "memory_at_error": {
+      "MemAvailable_kib": 3092576,
+      "SwapFree_kib": 132,
+      "VmHWM_kib": 2177124,
+      "VmRSS_kib": 1005972,
+      "cuda": {
+        "free_bytes": 5963776,
+        "total_bytes": 8186822656,
+        "allocated_bytes": 6585660928,
+        "reserved_bytes": 6608125952,
+        "peak_allocated_bytes": 6586250752,
+        "peak_reserved_bytes": 6608125952
+      }
+    },
+    "resource_samples": {
+      "interval_s": 2,
+      "entire_gpu_sampled_max_used_mib": 7796,
+      "system_sampled_min_available_ram_kib": 3206628,
+      "note": "Sampling can miss transient peaks; system available RAM includes unrelated applications."
+    },
+    "raw_report": {
+      "path": "outputs/local_gr00t_runs/whole_20261006/run_report.json",
+      "sha256": "3cb6d0ff7e6d46173c7eba72dda62970664887a6df4df5a82bfebfb60b487196"
+    }
+  },
+  "phased_gpu_result": {
+    "status": "ok",
+    "simulator_exit_code": 0,
+    "model_exit_code": 0,
+    "simulator_resident_during_inference": true,
+    "simulator_gpu_memory_at_capture_mib": 1245,
+    "model_load_latency_s": 10.782463438001287,
+    "inference_latency_s": 6.091802188002475,
+    "total_invocation_elapsed_s": 36.59795310100162,
+    "memory_final": {
+      "MemAvailable_kib": 2496004,
+      "SwapFree_kib": 252,
+      "VmHWM_kib": 2781224,
+      "VmRSS_kib": 2781224,
+      "cuda": {
+        "free_bytes": 6588923904,
+        "total_bytes": 8186822656,
+        "allocated_bytes": 8519680,
+        "reserved_bytes": 25165824,
+        "peak_allocated_bytes": 3950976000,
+        "peak_reserved_bytes": 4062183424
+      }
+    },
+    "memory_mode_details": {
+      "mode": "phased",
+      "implementation": "safetensors_cpu_mmap_rebind_v1",
+      "execution_device": "cuda:0",
+      "parameter_dtype_on_device": "torch.bfloat16",
+      "checkpoint_weights_modified": false,
+      "denoising_schedule_modified": false,
+      "automatic_device_map_or_offload_hooks": false,
+      "inactive_parameters": "Original file-backed CPU tensors; no CUDA-to-CPU weight copy",
+      "host_memory_note": "CPU mmap pages are reclaimable, not zero-memory; CUDA transfers and activations still need memory",
+      "buffer_handling": "Constructor/checkpoint CPU buffers retained and restored; original buffer dtype preserved",
+      "phase_parameter_bytes": {
+        "backbone": 3735969664,
+        "action_head": 2837248000
+      },
+      "active_phase": null,
+      "calls": [
+        {
+          "backbone_load_forward_release_s": 3.7531273829990823,
+          "action_head_load_forward_release_s": 2.2941060999983165
+        }
+      ],
+      "constructor_training_fp32_promotion_disabled": true,
+      "constructor_weight_initialization_skipped": true,
+      "checkpoint_parameter_dtypes": {
+        "torch.bfloat16": 1106
+      },
+      "checkpoint_mapped_tensor_bytes": 6573217664
+    },
+    "resource_samples": {
+      "interval_s": 2,
+      "entire_gpu_sampled_max_used_mib": 5068,
+      "system_sampled_min_available_ram_kib": 2594468,
+      "note": "Sampling can miss transient peaks; system available RAM includes unrelated applications."
+    },
+    "action_arrays": {
+      "left_arm": {
+        "shape": [
+          1,
+          30,
+          7
+        ],
+        "dtype": "float32",
+        "min": -0.10426928848028183,
+        "max": 0.6449623703956604,
+        "first_step": [
+          0.10284324735403061,
+          0.17349591851234436,
+          0.03101707436144352,
+          0.6449623703956604,
+          0.050265245139598846,
+          -0.09607118368148804,
+          -0.02030208334326744
+        ]
+      },
+      "right_arm": {
+        "shape": [
+          1,
+          30,
+          7
+        ],
+        "dtype": "float32",
+        "min": -0.2784806191921234,
+        "max": 0.7636579275131226,
+        "first_step": [
+          0.09955912828445435,
+          -0.1755731999874115,
+          -0.011126967146992683,
+          0.7089067697525024,
+          0.015363859944045544,
+          -0.16377437114715576,
+          -0.022729214280843735
+        ]
+      },
+      "left_hand": {
+        "shape": [
+          1,
+          30,
+          7
+        ],
+        "dtype": "float32",
+        "min": 0.0,
+        "max": 0.0,
+        "first_step": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "right_hand": {
+        "shape": [
+          1,
+          30,
+          7
+        ],
+        "dtype": "float32",
+        "min": -0.672656238079071,
+        "max": 1.4296875,
+        "first_step": [
+          0.926513671875,
+          1.34765625,
+          0.8818359375,
+          1.3388671875,
+          0.01171875,
+          -0.658984363079071,
+          -0.646679699420929
+        ]
+      },
+      "waist": {
+        "shape": [
+          1,
+          30,
+          3
+        ],
+        "dtype": "float32",
+        "min": -0.03692399710416794,
+        "max": 0.18349604308605194,
+        "first_step": [
+          0.15960362553596497,
+          0.010000936686992645,
+          0.09015326201915741
+        ]
+      },
+      "base_height_command": {
+        "shape": [
+          1,
+          30,
+          1
+        ],
+        "dtype": "float32",
+        "min": 0.7400000095367432,
+        "max": 0.7400000095367432,
+        "first_step": [
+          0.7400000095367432
+        ]
+      },
+      "navigate_command": {
+        "shape": [
+          1,
+          30,
+          3
+        ],
+        "dtype": "float32",
+        "min": -0.052734375,
+        "max": 0.095703125,
+        "first_step": [
+          0.095703125,
+          0.0400390625,
+          -0.017578125
+        ]
+      }
+    },
+    "all_action_values_finite": true,
+    "action_archive": {
+      "path": "validation/local_gr00t_probe/task1_predicted_action.npz",
+      "sha256": "f3cd013b0bfe49ea0a19203a12ba74ac77d3e266ad94bfa21ef8ab0efd7b9f9a"
+    },
+    "raw_report": {
+      "path": "outputs/local_gr00t_runs/phased_fixed_20261006/run_report.json",
+      "sha256": "48721b4710607a57604057c878cf67d9356fc75d5c7f5d9801a38b1d8a5ab81e"
+    }
+  },
+  "source_sha256": {
+    "scripts/probe_task_inference.py": "d3e456bfd86f8f4972bc4ddf024c07237277081a1f2a498d67c52eca14e3a8b7",
+    "scripts/probe_gr00t_inference.py": "ab94e8f7ddb50efb1d49aee763a1c92df4a6ad8ad0e2f7986cb1652118af5e53",
+    "scripts/gr00t_memory_probe.py": "8fd51c9c4a38007794adf6d3fee7c3571b302f2f21738ba6244a2a53b3ed87e9",
+    "scripts/run_local_gr00t_probe.py": "4c3a313ac65b431d0efabb16e475672587a4aab4e81b4e629b242ca9f5bfdcb8",
+    "persona_bridge/gr00t.py": "fa1c3969e90e8b963c077923ebb99c289f0c245d1e04dcaad42307f3587df6d0"
+  },
+  "reproduce_command": "python3 scripts/run_local_gr00t_probe.py --task 1 --persona A --memory-mode phased --gr00t-python .venv-gr00t-compat/bin/python",
+  "limitations": [
+    "Single forward only; the 6.09-second observation is not a sustained-throughput benchmark.",
+    "Model actions were saved, not applied. Matching WholeBodyControl integration is still required.",
+    "The public G1 checkpoint was fine-tuned for apple-to-plate, not benchmark Task 1; task competence and persona adherence are untested.",
+    "Camera extrinsics approximate a G1 head camera and do not reproduce training calibration.",
+    "Experimental phased loading with PyTorch 2.5.1 CUDA 12.4 differs from the official N1.6.1 PyTorch 2.7.1 CUDA 12.8 pins.",
+    "One successful headless unfurnished Task 1 run does not validate every task, high-resolution scenes, or GUI coexistence.",
+    "The model remains BF16 with the original four denoising steps; CPU mmap and sequential GPU phase transfers trade latency for lower VRAM."
+  ]
+}

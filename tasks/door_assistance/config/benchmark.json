@@ -1,0 +1,95 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^preferred_final_door_state$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {},
+    "note": "One fixed layout: the package adapter's seeded_initial_state puts the person and the doorstop where the package does, as for the other behaviour tasks."
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      },
+      "C": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.21,
+    "keep_out": [
+      {
+        "center_xy": [
+          0.55,
+          0.0
+        ],
+        "radius_m": 1.11,
+        "from_deg": 180.0,
+        "to_deg": 270.0,
+        "note": "The floor the door sweeps from closed to 90 degrees open (hinged on the right post at x = 0.55, its 1.1 m panel opening toward the robot): the robot stands and walks outside it, as a person stands clear of a door they pull open. Inside it, the panel swept through the robot standing beyond its free end and the folded arm, and the hand reached the handle through the panel late in the swing (kinematic plan, unchecked against the moving door; physics, users A and B)."
+      }
+    ],
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  },
+  "operate": {
+    "restation": {
+      "retries": 2,
+      "step_m": 0.08
+    },
+    "note": "Opt-in for the shared operate skill, this task alone. Under PhysX the opening chain's final approach stalls per-run with the hand 0.11-0.16 m short of the declared handle at door 0/30/53 deg (native gate seed 101), while the same grasp passes in other episodes and all 30 kinematic rows: the stall re-measures the handle's real pose, re-plans the stance for a grasp point up to 0.16 m deeper along the declared outward (reach margin at the handle; stances and walks stay outside stance.keep_out, which bounds how close the base itself may stand) and retries the stroke, at most twice. No check, band or tolerance changes."
+  },
+  "fixture_handles": {
+    "door": {
+      "position": [
+        -0.41,
+        -0.06,
+        1.0
+      ],
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "half_thickness_m": 0.035,
+      "grasp": "forward",
+      "one_sided": true,
+      "arm_clear_box": {
+        "min": [
+          -0.55,
+          -0.025,
+          0.0
+        ],
+        "max": [
+          0.55,
+          0.025,
+          2.0
+        ],
+        "note": "The panel without its handle, at the authored pose (closed): stances keep the arms clear of it over the stroke, and the hand lets go before they come within 1 cm of it (`skills.operate`)."
+      },
+      "note": "The pull handle, a bar standing off the door's face toward the robot, gripped fingers-first from the robot's side. With the palm laid flat against it (the shared operate's first choice) the approach point 8 cm in front of it was out of reach (the hand stopped 6.6-7.4 cm short, 1.8 cm IK error at the stance planned for it). Position and outward at the authored pose (the door closed)."
+    }
+  }
+}

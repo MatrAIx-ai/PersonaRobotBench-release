@@ -1,0 +1,40 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Native transfer checks unchanged. The task-specific drive-only controller records contacts at 120 Hz; CPU runs establish geometry/IK only.",
+  "check_tags": {
+    "preference": [
+      "^preferred_support_strategy$",
+      "^robot_support_while_carrying$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "note": "Fixed pelvis at the authored table-side mount; no mobile-base assistance."
+  }
+}

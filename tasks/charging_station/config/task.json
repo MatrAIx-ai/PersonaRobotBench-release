@@ -1,0 +1,219 @@
+{
+  "task_id": 61,
+  "title": "Personalized Charging Station",
+  "task_type": "charging_station",
+  "scene_name": "charging_station",
+  "instruction": "Charge my devices.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; drawer slides toward -Y (negative travel = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.75,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.4,
+      -1.9,
+      1.6
+    ],
+    "target": [
+      -0.05,
+      0.05,
+      0.72
+    ],
+    "focal_length_mm": 28
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "phone": {
+      "prim_path": "/World/Objects/Phone",
+      "initial_position": [
+        0.505,
+        -0.17,
+        0.791
+      ],
+      "size": [
+        0.075,
+        0.155,
+        0.009
+      ],
+      "mass": 0.19,
+      "movable": true,
+      "kind": "smartphone",
+      "shape": "phone",
+      "label": "screen is the +Z face"
+    },
+    "earbuds_case": {
+      "prim_path": "/World/Objects/EarbudsCase",
+      "initial_position": [
+        -0.03,
+        -0.24,
+        0.794
+      ],
+      "size": [
+        0.05,
+        0.06,
+        0.025
+      ],
+      "mass": 0.06,
+      "movable": true,
+      "kind": "earbuds_case",
+      "shape": "earbuds_case",
+      "initial_orientation_wxyz": [
+        0.85805,
+        -0.51356,
+        -0.00293,
+        0.0
+      ]
+    },
+    "watch": {
+      "prim_path": "/World/Objects/Watch",
+      "initial_position": [
+        0.25,
+        -0.24,
+        0.7925
+      ],
+      "size": [
+        0.045,
+        0.045,
+        0.012
+      ],
+      "mass": 0.05,
+      "movable": true,
+      "kind": "smartwatch",
+      "shape": "watch"
+    }
+  },
+  "fixtures": {
+    "desk_drawer": {
+      "prim_path": "/World/DeskDrawer",
+      "link_path": "/World/DeskDrawer/Drawer",
+      "joint_path": "/World/DeskDrawer/Slide",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.3,
+        0.0
+      ],
+      "initial": -0.3,
+      "unit": "m",
+      "kind": "drawer",
+      "link_initial_position": [
+        -0.35,
+        0.1,
+        0.61
+      ],
+      "mass": 1.0,
+      "friction": 0.4,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "pad_zone": {
+      "min_xyz": [
+        0.03,
+        -0.13,
+        0.791
+      ],
+      "max_xyz": [
+        0.09,
+        -0.07,
+        0.83
+      ]
+    },
+    "pad_surface": {
+      "min_xy": [
+        -0.05,
+        -0.22
+      ],
+      "max_xy": [
+        0.17,
+        0.02
+      ],
+      "surface_z": 0.7793,
+      "height": 0.1
+    },
+    "pad_left": {
+      "min_xy": [
+        -0.18,
+        -0.24
+      ],
+      "max_xy": [
+        -0.02,
+        -0.04
+      ],
+      "surface_z": 0.774,
+      "height": 0.1
+    },
+    "pad_right": {
+      "min_xy": [
+        0.14,
+        -0.2
+      ],
+      "max_xy": [
+        0.28,
+        0.0
+      ],
+      "surface_z": 0.7812,
+      "height": 0.1
+    },
+    "dock_zone": {
+      "min_xyz": [
+        0.33,
+        -0.13,
+        0.8224
+      ],
+      "max_xyz": [
+        0.39,
+        -0.07,
+        0.86
+      ]
+    },
+    "dock_top": {
+      "min_xy": [
+        0.32,
+        -0.14
+      ],
+      "max_xy": [
+        0.4,
+        -0.06
+      ],
+      "surface_z": 0.8304,
+      "height": 0.05
+    },
+    "drawer_interior_closed": {
+      "min_xyz": [
+        -0.52,
+        -0.09,
+        0.5987
+      ],
+      "max_xyz": [
+        -0.18,
+        0.29,
+        0.7
+      ]
+    },
+    "desk": {
+      "min_xy": [
+        -0.6,
+        -0.3
+      ],
+      "max_xy": [
+        0.6,
+        0.3
+      ],
+      "surface_z": 0.7797,
+      "height": 0.5
+    }
+  }
+}

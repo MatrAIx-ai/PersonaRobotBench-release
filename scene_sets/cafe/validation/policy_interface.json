@@ -1,0 +1,4594 @@
+{
+  "schema_version": 1,
+  "scene_set": "persona_cafe_v1",
+  "scene": "scene_sets/cafe/cafe.usda",
+  "scope": "Shared interactive scene; each station is an independently reset native task episode.",
+  "navigation": "not_implemented",
+  "policy": "scene_sets.cafe.validation.sensor_policy:create_policy",
+  "episodes": [
+    {
+      "station": "coffee",
+      "task_id": 5,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          -3.4,
+          2.0100000000000002,
+          0.79
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 1.578791920094829e-07,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-5/persona-A",
+        "instruction_sha256": "2ce83f64d6f896aa3e5641fb4ae41852814f7568ca7d680ded09c7700d37180d",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 5,
+            "folder": "coffee_station"
+          },
+          "raw_instruction": "Set up my coffee station.",
+          "personalized_instruction": "Set up my coffee station. User's task preference: Mug next to the coffee machine; sugar to the left of the mug; spoon beside the sugar.",
+          "resolved_preferences": {
+            "mug_distance": "near",
+            "sugar_side": "left",
+            "spoon_neighbor": "sugar"
+          },
+          "constraints": [
+            {
+              "key": "mug_distance",
+              "value": "near",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "sugar_side",
+              "value": "left",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "spoon_neighbor",
+              "value": "sugar",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.5",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "mug_distance": "near",
+                  "sugar_side": "left",
+                  "spoon_neighbor": "sugar"
+                },
+                "evidence_source": "legacy_authored_explicit_profile",
+                "preference_text": "Mug next to the coffee machine; sugar to the left of the mug; spoon beside the sugar."
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 5,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "12d36603079480cff7b193c96533bd1aa6b823ffce770956eba0cd67b3ce776e",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-5/case-A",
+            "profile_provenance": {
+              "source": "tasks/coffee_station/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Set up my coffee station.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          -3.4,
+          2.7,
+          0.8
+        ],
+        "local_transform_row_major": [
+          [
+            -0.018568741378972502,
+            -0.9996207647865427,
+            -0.020335398967500147,
+            0.0
+          ],
+          [
+            -0.1998533757576776,
+            -0.016217544045847708,
+            0.9796915940556912,
+            0.0
+          ],
+          [
+            -0.979649850733343,
+            0.02225573797220751,
+            -0.1994764449388725,
+            0.0
+          ],
+          [
+            0.0244912462683331,
+            -0.0005563934493046929,
+            0.004986911123471938,
+            1.0000000000000002
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "machine_unchanged": true,
+          "mug_sugar_not_overlapping": true,
+          "mug_spoon_not_overlapping": true,
+          "sugar_spoon_not_overlapping": true,
+          "mug_on_counter": true,
+          "mug_upright": true,
+          "mug_clear_of_machine": true,
+          "sugar_on_counter": true,
+          "sugar_upright": true,
+          "sugar_clear_of_machine": true,
+          "spoon_on_counter": true,
+          "spoon_upright": true,
+          "spoon_clear_of_machine": true,
+          "mug_machine_preference": false,
+          "sugar_side": true,
+          "sugar_beside_mug": false,
+          "spoon_beside_sugar": false,
+          "objects_stationary": true
+        },
+        "metrics": {
+          "mug_machine_edge_distance_m": 0.3962947925530618
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "final_object_state": {
+          "machine": {
+            "position": [
+              -0.44999990463256845,
+              0.1799998760223387,
+              0.9599999785423279
+            ],
+            "orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mug": {
+            "position": [
+              0.07999982833862296,
+              -0.19999952316284197,
+              0.8349999189376831
+            ],
+            "orientation_wxyz": [
+              0.99999999999998,
+              4.611220721788392e-08,
+              -1.937150724273795e-07,
+              1.6227797614069237e-08
+            ]
+          },
+          "sugar": {
+            "position": [
+              -0.16999897956848153,
+              -0.21999998092651385,
+              0.8450000286102295
+            ],
+            "orientation_wxyz": [
+              0.9999999999999774,
+              1.86863626794316e-08,
+              -1.7463270296502348e-07,
+              1.210380560223684e-07
+            ]
+          },
+          "spoon": {
+            "position": [
+              0.4000019073486327,
+              -0.1900231361389162,
+              0.7832306027412415
+            ],
+            "orientation_wxyz": [
+              0.9999926039321277,
+              0.0038460462623945827,
+              1.7401044072541803e-08,
+              3.0314927089672734e-06
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "mug": {
+            "linear_m_s": 1.098467873816844e-05,
+            "angular_rad_s": 0.0001247630425496027
+          },
+          "sugar": {
+            "linear_m_s": 1.5294799595721997e-05,
+            "angular_rad_s": 0.00022400505258701742
+          },
+          "spoon": {
+            "linear_m_s": 3.997728015292523e-07,
+            "angular_rad_s": 5.715350653190399e-06
+          }
+        },
+        "native_evaluation_scope": "physical_contact_required",
+        "scene_set": {
+          "station_id": "coffee",
+          "task_id": 5,
+          "folder": "coffee_station",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            -3.4,
+            2.7,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.09805085510015488,
+          -0.09805087000131607,
+          0.0001166193833341822,
+          1.21891071103164e-05,
+          -1.2161068298155442e-05,
+          -4.180603355052881e-05,
+          1.6558498828089796e-05,
+          -1.6489660993102007e-05,
+          0.0003862601879518479,
+          0.3001957833766937,
+          0.3001957833766937,
+          0.15023602545261383,
+          0.15026798844337463,
+          -0.19993503391742706,
+          -0.19993500411510468,
+          0.15992100536823273,
+          -0.159839928150177,
+          2.0384220988489687e-05,
+          -2.041353945969604e-05,
+          -3.723194822669029e-05,
+          8.401617378694937e-05,
+          0.8001731038093567,
+          0.8002550601959229,
+          -2.6345549031248083e-06,
+          1.2417415746313054e-05,
+          0.0001508507557446137,
+          0.0003008247585967183,
+          -0.00010231359919998795,
+          0.00026366731617599726,
+          -0.00010578241926850751,
+          -0.0001195018703583628,
+          -0.0001406792289344594,
+          0.0001275151880690828,
+          0.00014984523295424879,
+          -0.00014452716277446598,
+          -1.091567582989228e-07,
+          5.41580084245652e-06,
+          0.0009319173987023532,
+          1.1182490879946272e-06,
+          -2.5519168502796674e-06,
+          -0.000838635372929275,
+          0.0010793321998789907,
+          -0.0009824240114539862
+        ],
+        "joint_velocities_rad_s": [
+          -0.05679973587393761,
+          -0.05680347979068756,
+          0.004564105998724699,
+          0.0009959954768419266,
+          -0.0009808039758354425,
+          -0.0023467177525162697,
+          0.001607762649655342,
+          -0.001556658186018467,
+          0.04719697684049606,
+          0.02182760462164879,
+          0.02183402329683304,
+          0.02671511098742485,
+          0.03227384015917778,
+          -0.005203113425523043,
+          -0.005197267048060894,
+          0.03143339604139328,
+          -0.030598893761634827,
+          -0.007078125607222319,
+          0.007132701575756073,
+          0.013031555339694023,
+          -0.007386900018900633,
+          -0.058806415647268295,
+          -0.05773652344942093,
+          0.0003677907516248524,
+          -0.0018589957617223263,
+          -0.08401188999414444,
+          -0.0908011943101883,
+          -0.0008206483907997608,
+          0.003606864484027028,
+          -0.07907036691904068,
+          -0.07928073406219482,
+          -0.04209735989570618,
+          0.06879329681396484,
+          0.06561067700386047,
+          -0.050043147057294846,
+          3.762310370802879e-05,
+          -6.274785846471786e-08,
+          -0.3688288629055023,
+          -6.050104275345802e-06,
+          1.2922100722789764e-07,
+          0.36743736267089844,
+          -0.5811724066734314,
+          0.5512287616729736
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          -3.4000000953674316,
+          2.009999990463257,
+          0.7900000214576721
+        ],
+        "position_error_m": 9.8215722776446e-08,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999998092651367,
+            2.509976863861084,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002703956396271276
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.29999998211860657,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.617956165410192e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300002098083496,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.2573056207737186e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    },
+    {
+      "station": "tea",
+      "task_id": 79,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          -1.35,
+          1.9800000000000002,
+          0.79
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 9.109961119350181e-08,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-79/persona-A",
+        "instruction_sha256": "a81c21d0c8ef912ee7f7ca6ba019f9d5a2c6bc541b575a4fa827a9d0254b3d7f",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 79,
+            "folder": "tea_service"
+          },
+          "raw_instruction": "Set up the tea tray.",
+          "personalized_instruction": "Set up the tea tray. User's task preference: I drink gongfu-style Chinese tea: put the teapot at the back of the tea tray with the two small handleless cups side by side in front of it, and leave the mug, the milk jug and the sugar bowl on the back shelf.",
+          "resolved_preferences": {
+            "tea_style": "gongfu_chinese_tea",
+            "teapot": "tray_back",
+            "small_cup_1": "tray_front_side_by_side",
+            "small_cup_2": "tray_front_side_by_side",
+            "mug": "back_shelf",
+            "milk_jug": "back_shelf",
+            "sugar_bowl": "back_shelf"
+          },
+          "constraints": [
+            {
+              "key": "tea_style",
+              "value": "gongfu_chinese_tea",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "teapot",
+              "value": "tray_back",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "small_cup_1",
+              "value": "tray_front_side_by_side",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "small_cup_2",
+              "value": "tray_front_side_by_side",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "mug",
+              "value": "back_shelf",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "milk_jug",
+              "value": "back_shelf",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "sugar_bowl",
+              "value": "back_shelf",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.79",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "tea_style": "gongfu_chinese_tea",
+                  "teapot": "tray_back",
+                  "small_cup_1": "tray_front_side_by_side",
+                  "small_cup_2": "tray_front_side_by_side",
+                  "mug": "back_shelf",
+                  "milk_jug": "back_shelf",
+                  "sugar_bowl": "back_shelf"
+                },
+                "evidence_source": "legacy_authored_explicit_profile",
+                "preference_text": "I drink gongfu-style Chinese tea: put the teapot at the back of the tea tray with the two small handleless cups side by side in front of it, and leave the mug, the milk jug and the sugar bowl on the back shelf."
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 79,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "d9cbecedfcff51956f49a84edaa2880e1eb6b5a1a72b4fef68747862d538382b",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-79/case-A",
+            "profile_provenance": {
+              "source": "tasks/tea_service/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Set up the tea tray.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          -1.35,
+          2.75,
+          0.95
+        ],
+        "local_transform_row_major": [
+          [
+            -0.01649649657975557,
+            -0.9997006978119153,
+            -0.01806600107837603,
+            0.0
+          ],
+          [
+            -0.4059451837638983,
+            -0.00981578410764191,
+            0.9138447122795248,
+            0.0
+          ],
+          [
+            -0.9137485285238436,
+            0.022409042298186993,
+            -0.40566175743319555,
+            0.0
+          ],
+          [
+            0.022843713213095918,
+            -0.0005602260574546492,
+            0.010141543935829667,
+            1.0
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "teapot_small_cup_1_separate": true,
+          "teapot_small_cup_2_separate": true,
+          "teapot_mug_separate": true,
+          "teapot_milk_jug_separate": true,
+          "teapot_sugar_bowl_separate": true,
+          "small_cup_1_small_cup_2_separate": true,
+          "small_cup_1_mug_separate": true,
+          "small_cup_1_milk_jug_separate": true,
+          "small_cup_1_sugar_bowl_separate": true,
+          "small_cup_2_mug_separate": true,
+          "small_cup_2_milk_jug_separate": true,
+          "small_cup_2_sugar_bowl_separate": true,
+          "mug_milk_jug_separate": true,
+          "mug_sugar_bowl_separate": true,
+          "milk_jug_sugar_bowl_separate": true,
+          "teapot_on_tray": false,
+          "teapot_upright": true,
+          "teapot_at_back_of_tray": false,
+          "small_cup_1_on_tray": false,
+          "small_cup_1_in_front_part_of_tray": false,
+          "small_cup_1_upright": true,
+          "small_cup_2_on_tray": false,
+          "small_cup_2_in_front_part_of_tray": false,
+          "small_cup_2_upright": true,
+          "small_cups_in_one_row": true,
+          "small_cups_next_to_each_other": false,
+          "mug_on_back_shelf": true,
+          "mug_upright": true,
+          "milk_jug_on_back_shelf": true,
+          "milk_jug_upright": true,
+          "sugar_bowl_on_back_shelf": true,
+          "sugar_bowl_upright": true,
+          "small_cup_1_near_teapot": true,
+          "small_cup_2_near_teapot": false,
+          "objects_stationary": true
+        },
+        "metrics": {
+          "progress": 0.0,
+          "persona_checks_satisfied": 0.5789473684210527
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "final_object_state": {
+          "teapot": {
+            "position": [
+              -0.07999994754791251,
+              0.25000004768371564,
+              1.0600000619888306
+            ],
+            "orientation_wxyz": [
+              0.999999999999962,
+              2.5694782834761035e-07,
+              -9.905917863761339e-08,
+              -2.0262618249943582e-08
+            ]
+          },
+          "small_cup_1": {
+            "position": [
+              -0.2600001335144042,
+              0.25000004768371564,
+              1.0199999809265137
+            ],
+            "orientation_wxyz": [
+              0.9999999999999443,
+              -3.3371759400322805e-07,
+              5.4480868705294744e-09,
+              -1.841427810234006e-08
+            ]
+          },
+          "small_cup_2": {
+            "position": [
+              0.3900002598762513,
+              0.24999909400939924,
+              1.0199999809265137
+            ],
+            "orientation_wxyz": [
+              0.9999999999999543,
+              -2.315138516450937e-07,
+              -1.8637631171713167e-07,
+              5.624557530836425e-08
+            ]
+          },
+          "mug": {
+            "position": [
+              -0.3999997615814208,
+              0.24999933242797834,
+              1.0499998331069946
+            ],
+            "orientation_wxyz": [
+              0.9999999999999867,
+              1.6250839962594693e-07,
+              6.112822692472183e-09,
+              1.618805356429199e-08
+            ]
+          },
+          "milk_jug": {
+            "position": [
+              0.2500002145767213,
+              0.25000028610229474,
+              1.0399998426437378
+            ],
+            "orientation_wxyz": [
+              0.9999999999999925,
+              3.6903373690222175e-09,
+              1.2265874715922017e-07,
+              -2.816540056738127e-10
+            ]
+          },
+          "sugar_bowl": {
+            "position": [
+              0.09999964237213144,
+              0.24999957084655744,
+              1.024999976158142
+            ],
+            "orientation_wxyz": [
+              0.9999999999999967,
+              3.174130824845623e-08,
+              -7.252710076954803e-08,
+              2.130519227705456e-08
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "teapot": {
+            "linear_m_s": 2.757615948212333e-05,
+            "angular_rad_s": 0.0004989224835298955
+          },
+          "small_cup_1": {
+            "linear_m_s": 6.663597014266998e-05,
+            "angular_rad_s": 0.0008827777928672731
+          },
+          "small_cup_2": {
+            "linear_m_s": 6.0466052673291415e-05,
+            "angular_rad_s": 0.0009980114409700036
+          },
+          "mug": {
+            "linear_m_s": 2.2455253201769665e-05,
+            "angular_rad_s": 0.0007061387877911329
+          },
+          "milk_jug": {
+            "linear_m_s": 2.6214942408842035e-05,
+            "angular_rad_s": 0.0005311215063557029
+          },
+          "sugar_bowl": {
+            "linear_m_s": 4.548663491732441e-05,
+            "angular_rad_s": 0.0008158330456353724
+          }
+        },
+        "native_evaluation_scope": "physical_contact_required",
+        "scene_set": {
+          "station_id": "tea",
+          "task_id": 79,
+          "folder": "tea_service",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            -1.35,
+            2.7,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.09805084764957428,
+          -0.09805087745189667,
+          0.00011665429337881505,
+          1.2188519576739054e-05,
+          -1.216059536091052e-05,
+          -4.1807463276199996e-05,
+          1.6559068171773106e-05,
+          -1.648980105528608e-05,
+          0.0003862633020617068,
+          0.30019572377204895,
+          0.3001957833766937,
+          0.15023604035377502,
+          0.15026792883872986,
+          -0.19993503391742706,
+          -0.19993500411510468,
+          0.15992100536823273,
+          -0.15983997285366058,
+          2.0384979507070966e-05,
+          -2.041207699221559e-05,
+          -3.7233185139484704e-05,
+          8.399733633268625e-05,
+          0.8001731038093567,
+          0.8002550005912781,
+          -2.6328559670218965e-06,
+          1.2413306649250444e-05,
+          0.00015080733282957226,
+          0.000300786952720955,
+          -0.00010230720363324508,
+          0.0002635926066432148,
+          -0.00010574875341262668,
+          -0.0001194868964375928,
+          -0.0001406823575962335,
+          0.00012741718092001975,
+          0.00014975614612922072,
+          -0.0001445332309231162,
+          -1.0831774943653727e-07,
+          5.415886334958486e-06,
+          0.0009319219388999045,
+          1.1164602256030776e-06,
+          -2.552999603722128e-06,
+          -0.0008387104026041925,
+          0.001079329987987876,
+          -0.000982477911747992
+        ],
+        "joint_velocities_rad_s": [
+          -0.0568055622279644,
+          -0.05680215358734131,
+          0.004562354180961847,
+          0.0009968269150704145,
+          -0.0009806618327274919,
+          -0.002347152680158615,
+          0.001610452774912119,
+          -0.001556697767227888,
+          0.04719587415456772,
+          0.021847408264875412,
+          0.021834123879671097,
+          0.02671739272773266,
+          0.03226841241121292,
+          -0.005195165053009987,
+          -0.005197097081691027,
+          0.031435903161764145,
+          -0.030595770105719566,
+          -0.007078405469655991,
+          0.007132768630981445,
+          0.013031990267336369,
+          -0.007387337274849415,
+          -0.05880558863282204,
+          -0.05773312598466873,
+          0.0003670175210572779,
+          -0.001858313800767064,
+          -0.08401373028755188,
+          -0.09078396111726761,
+          -0.0008177359122782946,
+          0.0036115702241659164,
+          -0.07905689626932144,
+          -0.07927640527486801,
+          -0.04210546612739563,
+          0.06883318722248077,
+          0.06565859913825989,
+          -0.05002961680293083,
+          3.766128793358803e-05,
+          -3.6670826375484467e-08,
+          -0.3688414692878723,
+          -6.021466106176376e-06,
+          -3.009336069226265e-08,
+          0.36744606494903564,
+          -0.5811840295791626,
+          0.5512455105781555
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          -1.350000023841858,
+          1.9800000190734863,
+          0.7900000214576721
+        ],
+        "position_error_m": 3.731841031632067e-08,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999999761581421,
+            2.5099756717681885,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002704936278974236
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.30000007152557373,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.6695969304091544e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300004482269287,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.281299703360402e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    },
+    {
+      "station": "glasses",
+      "task_id": 2,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          1.3,
+          1.82,
+          0.79
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 5.315183839245107e-08,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-2/persona-A",
+        "instruction_sha256": "3eb2d73db24f723455367afb6b4e377a6686b8f2354bd37fd74b9fd8b69da43b",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 2,
+            "folder": "glass_organization"
+          },
+          "raw_instruction": "Put away the glass.",
+          "personalized_instruction": "Put away the glass. User's task preference: Put drinking glasses in the cabinet.",
+          "resolved_preferences": {
+            "glass_storage": "cabinet"
+          },
+          "constraints": [
+            {
+              "key": "glass_storage",
+              "value": "cabinet",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.2",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "glass_storage": "cabinet"
+                },
+                "evidence_source": "legacy_authored_explicit_profile",
+                "preference_text": "Put drinking glasses in the cabinet."
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 2,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "3661899253c0ffe7649173df8b068326f43effb7370b3a7897929afeff443e2f",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-2/case-A",
+            "profile_provenance": {
+              "source": "tasks/glass_organization/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Put away the glass.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          1.3,
+          2.7800000000000002,
+          0.68
+        ],
+        "local_transform_row_major": [
+          [
+            -0.013039772304325672,
+            -0.9998129997079105,
+            -0.014280404522303938,
+            0.0
+          ],
+          [
+            -0.2557668655122489,
+            -0.010471423303259826,
+            0.966681777939381,
+            0.0
+          ],
+          [
+            -0.966650544325244,
+            0.01625776457798684,
+            -0.2555824920581142,
+            0.0
+          ],
+          [
+            0.0241662636081314,
+            -0.0004064441144489006,
+            0.006389562301452489,
+            1.0000000000000002
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "glass_in_cabinet": false,
+          "glass_upright": true,
+          "objects_stationary": true
+        },
+        "metrics": {},
+        "final_object_state": {
+          "glass": {
+            "position": [
+              7.152557368605983e-08,
+              -0.34000000953674325,
+              0.7899999022483826
+            ],
+            "orientation_wxyz": [
+              0.9999999999999927,
+              8.419964814265706e-08,
+              1.7886771175312655e-08,
+              8.506178517109157e-08
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "glass": {
+            "linear_m_s": 5.1140836148988456e-05,
+            "angular_rad_s": 0.0005165648180991411
+          }
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "scene_set": {
+          "station_id": "glasses",
+          "task_id": 2,
+          "folder": "glass_organization",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            1.3,
+            2.6,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.09805087000131607,
+          -0.09805086255073547,
+          0.00011663952318485826,
+          1.2188525033707265e-05,
+          -1.2160059668531176e-05,
+          -4.1809980757534504e-05,
+          1.6559248251724057e-05,
+          -1.648956094868481e-05,
+          0.0003862876328639686,
+          0.30019569396972656,
+          0.30019572377204895,
+          0.15023601055145264,
+          0.15026791393756866,
+          -0.19993506371974945,
+          -0.19993503391742706,
+          0.15992100536823273,
+          -0.159839928150177,
+          2.0384402887430042e-05,
+          -2.0412700905581005e-05,
+          -3.724109410541132e-05,
+          8.40205029817298e-05,
+          0.8001731038093567,
+          0.8002550005912781,
+          -2.6337233975937124e-06,
+          1.2416712706908584e-05,
+          0.00015077371790539473,
+          0.00030076142866164446,
+          -0.00010232888598693535,
+          0.0002636824210640043,
+          -0.00010579379159025848,
+          -0.00011953290231758729,
+          -0.0001406794908689335,
+          0.0001275531976716593,
+          0.0001498558558523655,
+          -0.00014453346375375986,
+          -1.1030749647034099e-07,
+          5.41565759704099e-06,
+          0.0009319359669461846,
+          1.1190174973307876e-06,
+          -2.5527997422614135e-06,
+          -0.0008386957924813032,
+          0.0010793282417580485,
+          -0.0009824559092521667
+        ],
+        "joint_velocities_rad_s": [
+          -0.05680347606539726,
+          -0.05680583417415619,
+          0.00456485990434885,
+          0.0009965237695723772,
+          -0.000980977900326252,
+          -0.002346880966797471,
+          0.0016095552127808332,
+          -0.001557481475174427,
+          0.04719606786966324,
+          0.02184068039059639,
+          0.021840594708919525,
+          0.026717305183410645,
+          0.0322696678340435,
+          -0.0051978821866214275,
+          -0.005194496363401413,
+          0.031434111297130585,
+          -0.030597412958741188,
+          -0.007078495342284441,
+          0.007132644299417734,
+          0.013032973743975163,
+          -0.007386838551610708,
+          -0.05880369618535042,
+          -0.057731322944164276,
+          0.00036715460009872913,
+          -0.0018583794590085745,
+          -0.08400984853506088,
+          -0.09078166633844376,
+          -0.0008189534419216216,
+          0.003608928294852376,
+          -0.07906726747751236,
+          -0.07928431779146194,
+          -0.042104754596948624,
+          0.06880520284175873,
+          0.0656193271279335,
+          -0.050031084567308426,
+          3.755558282136917e-05,
+          -7.648486644029617e-08,
+          -0.3688594698905945,
+          -6.022164598107338e-06,
+          -1.9441358745098114e-08,
+          0.36747536063194275,
+          -0.5812193751335144,
+          0.5512956380844116
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          1.2999999523162842,
+          1.8200000524520874,
+          0.7900000214576721
+        ],
+        "position_error_m": 7.406341820532134e-08,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999999761581421,
+            2.5099756717681885,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002704936278974236
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.30000007152557373,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.6695969304091544e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300004482269287,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.281299703360402e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    },
+    {
+      "station": "tray",
+      "task_id": 26,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          -2.7,
+          -0.91,
+          0.75
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 1.1545467399671671e-07,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-26/persona-A",
+        "instruction_sha256": "cb4ac71c604b774d706724fa568ebaa0b2799d153b61a89c3f398322ad1ed4b4",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 26,
+            "folder": "serving_tray_loading"
+          },
+          "raw_instruction": "Load my serving tray.",
+          "personalized_instruction": "Load my serving tray. Follow these user preferences: layout: balanced; priority: keep the loaded tray's center of mass close to its center; heavy item placement: near center.",
+          "resolved_preferences": {
+            "layout": "balanced",
+            "priority": "keep the loaded tray's center of mass close to its center",
+            "heavy_item_placement": "near_center"
+          },
+          "constraints": [
+            {
+              "key": "layout",
+              "value": "balanced",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "priority",
+              "value": "keep the loaded tray's center of mass close to its center",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "heavy_item_placement",
+              "value": "near_center",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.26",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "layout": "balanced",
+                  "priority": "keep the loaded tray's center of mass close to its center",
+                  "heavy_item_placement": "near_center"
+                },
+                "evidence_source": "legacy_authored_explicit_profile"
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 26,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "26743cc240b869720bec797ab68d032aae5eb4e4687e84e809c86ddfd45809ff",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-26/case-A",
+            "profile_provenance": {
+              "source": "tasks/serving_tray_loading/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Load my serving tray.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          -2.7,
+          0.18,
+          0.79
+        ],
+        "local_transform_row_major": [
+          [
+            -0.011404404888144228,
+            -0.9998569663837138,
+            -0.012489448470771474,
+            0.0
+          ],
+          [
+            -0.4208514987644424,
+            -0.006530627347392861,
+            0.9071060394982339,
+            0.0
+          ],
+          [
+            -0.9070578567747867,
+            0.015601207658584226,
+            -0.42071682493421114,
+            0.0
+          ],
+          [
+            0.022676446419369833,
+            -0.0003900301914652182,
+            0.010517920623355298,
+            1.0
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "cup_upright": true,
+          "bowl_upright": true,
+          "plate_upright": true,
+          "snack_container_upright": true,
+          "cup_bowl_separate": true,
+          "cup_plate_separate": true,
+          "cup_snack_container_separate": true,
+          "bowl_plate_separate": true,
+          "bowl_snack_container_separate": true,
+          "plate_snack_container_separate": true,
+          "cup_inside_tray": false,
+          "cup_on_tray_surface": false,
+          "bowl_inside_tray": false,
+          "bowl_on_tray_surface": false,
+          "plate_inside_tray": false,
+          "plate_on_tray_surface": false,
+          "snack_container_inside_tray": false,
+          "snack_container_on_tray_surface": false,
+          "center_of_mass_near_tray_center": false,
+          "plate_near_center": false,
+          "bowl_near_center": false,
+          "objects_distributed_around_center": false,
+          "objects_stationary": true
+        },
+        "metrics": {
+          "progress": 0.45454545454545453
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "final_object_state": {
+          "cup": {
+            "position": [
+              0.16999979019165057,
+              -0.3000001609325409,
+              0.7599998712539673
+            ],
+            "orientation_wxyz": [
+              0.9999999999999454,
+              2.7528369628269817e-07,
+              -1.8243780175452144e-07,
+              1.7738384983089358e-08
+            ]
+          },
+          "bowl": {
+            "position": [
+              -0.16999893188476545,
+              -0.2999999523162842,
+              0.7399999499320984
+            ],
+            "orientation_wxyz": [
+              0.9999999999999978,
+              -2.861388992414498e-08,
+              6.077297598494611e-08,
+              -4.4391144093935864e-09
+            ]
+          },
+          "plate": {
+            "position": [
+              -0.47999982833862287,
+              -0.30000004172325134,
+              0.7125000357627869
+            ],
+            "orientation_wxyz": [
+              0.9999999999999949,
+              2.6539189248997317e-11,
+              -8.818564367629688e-08,
+              4.8717776479634016e-08
+            ]
+          },
+          "snack_container": {
+            "position": [
+              0.4800004482269289,
+              -0.30000007152557373,
+              0.7399998903274536
+            ],
+            "orientation_wxyz": [
+              0.9999999999999933,
+              1.1483206208140396e-07,
+              -2.078391148074829e-08,
+              2.7898581222984645e-09
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "cup": {
+            "linear_m_s": 0.00016251632769126445,
+            "angular_rad_s": 0.000320593302603811
+          },
+          "bowl": {
+            "linear_m_s": 2.7166313884663396e-05,
+            "angular_rad_s": 0.00016047667304519564
+          },
+          "plate": {
+            "linear_m_s": 6.868848231533775e-06,
+            "angular_rad_s": 7.585529601783492e-06
+          },
+          "snack_container": {
+            "linear_m_s": 8.781718497630209e-05,
+            "angular_rad_s": 0.0005342378281056881
+          }
+        },
+        "native_evaluation_scope": "geometric placement and orientation; runtime adds settling check",
+        "scene_set": {
+          "station_id": "tray",
+          "task_id": 26,
+          "folder": "serving_tray_loading",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            -2.7,
+            0.0,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.15275363624095917,
+          -0.15275999903678894,
+          0.00011667190847219899,
+          0.0002975738898385316,
+          -0.00030222293571569026,
+          -4.180711039225571e-05,
+          0.0006394735537469387,
+          -0.0006570362020283937,
+          0.00038624810986220837,
+          0.40972572565078735,
+          0.40972641110420227,
+          0.15023604035377502,
+          0.15026792883872986,
+          -0.2025226652622223,
+          -0.2025212049484253,
+          0.15992100536823273,
+          -0.1598399579524994,
+          -0.001122673973441124,
+          0.0011277286102995276,
+          -3.723640111275017e-05,
+          8.40037246234715e-05,
+          0.8001731038093567,
+          0.8002550005912781,
+          -2.634031943671289e-06,
+          1.2414740012900438e-05,
+          0.00015080461162142456,
+          0.00030080071883276105,
+          -0.00010231661872239783,
+          0.0002636367571540177,
+          -0.00010576363274594769,
+          -0.00011950627958867699,
+          -0.00014068042219150811,
+          0.00012750644236803055,
+          0.0001498414494562894,
+          -0.0001445342059014365,
+          -1.0903147540375357e-07,
+          5.4156730584509205e-06,
+          0.0009318956872448325,
+          1.1180868568771984e-06,
+          -2.552794285293203e-06,
+          -0.0008387022535316646,
+          0.0010793176479637623,
+          -0.0009824807057157159
+        ],
+        "joint_velocities_rad_s": [
+          0.31032222509384155,
+          0.3105207085609436,
+          0.004567991942167282,
+          -0.06564906239509583,
+          0.06584546715021133,
+          -0.0023478001821786165,
+          -0.12829594314098358,
+          0.1325046718120575,
+          0.04719565063714981,
+          -0.37368088960647583,
+          -0.3735116422176361,
+          0.0267174132168293,
+          0.03227154165506363,
+          -4.027674198150635,
+          -4.028321266174316,
+          0.03143508359789848,
+          -0.03059985302388668,
+          1.3156514167785645,
+          -1.2919386625289917,
+          0.013032429851591587,
+          -0.007389092817902565,
+          -0.05880499631166458,
+          -0.05772687494754791,
+          0.00036730131250806153,
+          -0.0018585606012493372,
+          -0.08401252329349518,
+          -0.09077437967061996,
+          -0.0008168549393303692,
+          0.0036046772729605436,
+          -0.07905926555395126,
+          -0.07928016781806946,
+          -0.042105745524168015,
+          0.06881359964609146,
+          0.06563697010278702,
+          -0.05003559589385986,
+          3.764266148209572e-05,
+          -1.6298145055770874e-08,
+          -0.36884868144989014,
+          -6.0175079852342606e-06,
+          -8.381903171539307e-09,
+          0.367469847202301,
+          -0.5811973214149475,
+          0.5512932538986206
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          -2.700000047683716,
+          -0.9100000262260437,
+          0.75
+        ],
+        "position_error_m": 5.4420052407884544e-08,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999999761581421,
+            2.5099756717681885,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002704936278974236
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.30000007152557373,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.6695969304091544e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300004482269287,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.281299703360402e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    },
+    {
+      "station": "handover",
+      "task_id": 11,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          1.0,
+          -0.9,
+          0.79
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 1.706817273030089e-08,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-11/persona-A",
+        "instruction_sha256": "a1b4cb7fb9e228fe614c8356070d227c7afc00dc9d456e43b243e834e5ebb9f7",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 11,
+            "folder": "mug_handover"
+          },
+          "raw_instruction": "Hand me the mug.",
+          "personalized_instruction": "Hand me the mug. User's task preference: A requests the mug on the left with handle left.",
+          "resolved_preferences": {
+            "side": "left",
+            "handle": "left"
+          },
+          "constraints": [
+            {
+              "key": "side",
+              "value": "left",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "handle",
+              "value": "left",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.11",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "side": "left",
+                  "handle": "left"
+                },
+                "evidence_source": "legacy_authored_explicit_profile",
+                "preference_text": "A requests the mug on the left with handle left."
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 11,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "43c37c3691e1838959d2613699634572bb67aab0ec376c1d033ad145ef382978",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-11/case-A",
+            "profile_provenance": {
+              "source": "tasks/mug_handover/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Hand me the mug.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          1.0,
+          0.0,
+          0.94
+        ],
+        "local_transform_row_major": [
+          [
+            -0.013963777056103941,
+            -0.9997855559624319,
+            -0.015292318961432414,
+            0.0
+          ],
+          [
+            -0.4488043767420407,
+            -0.007399789518153803,
+            0.8935993926431884,
+            0.0
+          ],
+          [
+            -0.893520925523021,
+            0.019341282376765512,
+            -0.44860480430832017,
+            0.0
+          ],
+          [
+            0.022338023138075647,
+            -0.0004835320594192005,
+            0.011215120107707671,
+            1.0000000000000002
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "mug_upright": true,
+          "mug_at_receiver": false,
+          "handle_facing_left": false,
+          "objects_stationary": true
+        },
+        "metrics": {
+          "progress": 0.3333333333333333
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "final_object_state": {
+          "mug": {
+            "position": [
+              -5.960464477539063e-08,
+              -0.15999998152256012,
+              0.7949999570846558
+            ],
+            "orientation_wxyz": [
+              0.9999999999999873,
+              8.103203896686634e-08,
+              -1.3411043475741756e-07,
+              -3.0329989123935995e-08
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "mug": {
+            "linear_m_s": 3.705747440108098e-05,
+            "angular_rad_s": 0.00042703200597316027
+          }
+        },
+        "native_evaluation_scope": "geometric placement and orientation; runtime adds settling check",
+        "scene_set": {
+          "station_id": "handover",
+          "task_id": 11,
+          "folder": "mug_handover",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.09805085510015488,
+          -0.09805087745189667,
+          0.00011664615158224478,
+          1.2187700122012757e-05,
+          -1.216088821820449e-05,
+          -4.180419637123123e-05,
+          1.6558318748138845e-05,
+          -1.648975558055099e-05,
+          0.00038628210313618183,
+          0.3001957833766937,
+          0.3001957833766937,
+          0.15023604035377502,
+          0.15026791393756866,
+          -0.19993501901626587,
+          -0.19993500411510468,
+          0.15992100536823273,
+          -0.1598399579524994,
+          2.0383373339427635e-05,
+          -2.041202606051229e-05,
+          -3.7236859498079866e-05,
+          8.400355727644637e-05,
+          0.8001731038093567,
+          0.8002550005912781,
+          -2.6338536827097414e-06,
+          1.2414632692525629e-05,
+          0.0001507995038991794,
+          0.0003007703344337642,
+          -0.0001023166551021859,
+          0.0002636359422467649,
+          -0.00010576491331448779,
+          -0.00011950747284572572,
+          -0.00014068069867789745,
+          0.00012750546738971025,
+          0.00014983843720983714,
+          -0.00014453598123509437,
+          -1.0945370831905166e-07,
+          5.415854047896573e-06,
+          0.0009319082600995898,
+          1.118088221119251e-06,
+          -2.5529207050567493e-06,
+          -0.0008387062698602676,
+          0.0010793079854920506,
+          -0.0009824823355302215
+        ],
+        "joint_velocities_rad_s": [
+          -0.05679996311664581,
+          -0.056802839040756226,
+          0.004566831514239311,
+          0.000995970331132412,
+          -0.0009807170135900378,
+          -0.0023472739849239588,
+          0.0016078467015177011,
+          -0.001556687755510211,
+          0.04719778522849083,
+          0.021828100085258484,
+          0.021834135055541992,
+          0.02671683579683304,
+          0.032267771661281586,
+          -0.005202873144298792,
+          -0.005197087302803993,
+          0.03143493831157684,
+          -0.030599867925047874,
+          -0.0070779938250780106,
+          0.0071326689794659615,
+          0.013032469898462296,
+          -0.007389404345303774,
+          -0.05880685895681381,
+          -0.0577302910387516,
+          0.00036734272725880146,
+          -0.0018584651406854391,
+          -0.084017314016819,
+          -0.09077645093202591,
+          -0.0008172969683073461,
+          0.003604494733735919,
+          -0.07905939221382141,
+          -0.07927986979484558,
+          -0.042107485234737396,
+          0.06881669908761978,
+          0.06563849002122879,
+          -0.05003000423312187,
+          3.7637073546648026e-05,
+          -5.180481821298599e-08,
+          -0.3688523471355438,
+          -6.053131073713303e-06,
+          -2.2351741790771484e-08,
+          0.3674744963645935,
+          -0.5812076926231384,
+          0.5512978434562683
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          1.0,
+          -0.8999999761581421,
+          0.7900000214576721
+        ],
+        "position_error_m": 3.2075939283437314e-08,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999999761581421,
+            2.5099756717681885,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002704936278974236
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.30000007152557373,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.6695969304091544e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300004482269287,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.281299703360402e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    },
+    {
+      "station": "dining",
+      "task_id": 9,
+      "persona": "A",
+      "robot_mount": {
+        "position_m": [
+          2.9,
+          -3.3000000000000003,
+          0.79
+        ],
+        "orientation_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.0,
+          0.7071067811865476
+        ],
+        "mode": "episode_reset_fixed_mount"
+      },
+      "reset_position_error_m": 1.0857761140904926e-07,
+      "articulation_roots": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "physics_scene_count": 1,
+      "physics_dt_s": 0.008333333333333333,
+      "initial_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.30000001192092896,
+          0.30000001192092896,
+          0.15000000596046448,
+          0.15000000596046448,
+          -0.20000000298023224,
+          -0.20000000298023224,
+          0.1599999964237213,
+          -0.1599999964237213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.800000011920929,
+          0.800000011920929,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "joint_velocities_rad_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "instruction": {
+        "protocol": "persona_bridge_sensors_v1",
+        "policy_context": "PublicPolicyContext",
+        "instruction_file": "builtin:task-9/persona-A",
+        "instruction_sha256": "1edb4d090e9265e55f3a6488cd1f05e02c4c7e3998b181997fa3abab06a25713",
+        "compiled_result": {
+          "schema_version": "1.0",
+          "status": "ready",
+          "task": {
+            "id": 9,
+            "folder": "dining_table"
+          },
+          "raw_instruction": "Set the table for me.",
+          "personalized_instruction": "Set the table for me. User's task preference: A uses chopsticks and a spoon with the drink on the right.",
+          "resolved_preferences": {
+            "utensils": [
+              "chopsticks",
+              "spoon"
+            ],
+            "drink_side": "right"
+          },
+          "constraints": [
+            {
+              "key": "utensils",
+              "value": [
+                "chopsticks",
+                "spoon"
+              ],
+              "evidence_ids": [
+                "task-preference"
+              ]
+            },
+            {
+              "key": "drink_side",
+              "value": "right",
+              "evidence_ids": [
+                "task-preference"
+              ]
+            }
+          ],
+          "clarification_questions": [],
+          "evidence": [
+            {
+              "id": "task-preference",
+              "source_path": "task_preferences.9",
+              "kind": "legacy_authored_explicit_profile",
+              "content": {
+                "preferences": {
+                  "utensils": [
+                    "chopsticks",
+                    "spoon"
+                  ],
+                  "drink_side": "right"
+                },
+                "evidence_source": "legacy_authored_explicit_profile",
+                "preference_text": "A uses chopsticks and a spoon with the drink on the right."
+              }
+            }
+          ],
+          "evaluation_binding": {
+            "task_id": 9,
+            "case_id": "A",
+            "compatibility": "matched_legacy_case",
+            "candidate_cases": [
+              "A"
+            ]
+          },
+          "provenance": {
+            "compiler": "deterministic_explicit_preferences_v1",
+            "profile_sha256": "95f2db0639e669e9c04b17ca451ede4f68181242785dba34767f3e74b2ee8d4f",
+            "profile_source_format": "persona_bridge",
+            "persona_id": "task-9/case-A",
+            "profile_provenance": {
+              "source": "tasks/dining_table/config/personas.json",
+              "kind": "legacy_authored_explicit_profile",
+              "identity_scope": "task_local_case"
+            },
+            "mapping_sha256": null,
+            "evidence_track": "explicit_profile",
+            "uses_reference_goals": false,
+            "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+          }
+        },
+        "config_instruction": "Set the table for me.",
+        "raw_instruction_override": false,
+        "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+        "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+        "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+        "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+      },
+      "head_camera": {
+        "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+        "view": "head_approximate",
+        "anchor_prim": "/World/Robot/torso_link/d435_link",
+        "native_link": "/World/Robot/torso_link",
+        "mount_offset_toward_target_m": 0.025,
+        "initial_aim_target_stage_units": [
+          2.9,
+          -2.45,
+          0.78
+        ],
+        "local_transform_row_major": [
+          [
+            -0.014839822580482682,
+            -0.9997578014421006,
+            -0.016251711338688607,
+            0.0
+          ],
+          [
+            -0.2811294665234872,
+            -0.0114260278762584,
+            0.9596018283325587,
+            0.0
+          ],
+          [
+            -0.9595551066603725,
+            0.018809155819101184,
+            -0.28089181714562883,
+            0.0
+          ],
+          [
+            0.02398887766650848,
+            -0.00047022889547720936,
+            0.007022295428639191,
+            1.0000000000000002
+          ]
+        ],
+        "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+        "intrinsics": {
+          "focal_length_mm": 10.5,
+          "horizontal_aperture_mm": 24.0,
+          "vertical_aperture_mm": 18.0,
+          "resolution_px": [
+            640,
+            480
+          ],
+          "horizontal_fov_degrees": 97.6281496685807,
+          "vertical_fov_degrees": 81.20258929000894
+        },
+        "calibration": "Approximate wide-angle camera attached to G1 d435_link; framed for the six cafe workspaces, not matched to a policy training camera."
+      },
+      "physics_steps": 12,
+      "simulation_seconds": 0.1,
+      "score": {
+        "success": false,
+        "persona": "A",
+        "checks": {
+          "chopsticks_upright": true,
+          "spoon_upright": true,
+          "fork_upright": true,
+          "knife_upright": true,
+          "drink_upright": true,
+          "chopsticks_spoon_separate": true,
+          "chopsticks_fork_separate": true,
+          "chopsticks_knife_separate": true,
+          "chopsticks_drink_separate": true,
+          "spoon_fork_separate": true,
+          "spoon_knife_separate": true,
+          "spoon_drink_separate": true,
+          "fork_knife_separate": true,
+          "fork_drink_separate": true,
+          "knife_drink_separate": true,
+          "chopsticks_correct_selection": false,
+          "chopsticks_on_table": true,
+          "spoon_correct_selection": false,
+          "spoon_on_table": true,
+          "fork_correct_selection": true,
+          "fork_on_table": true,
+          "knife_correct_selection": true,
+          "knife_on_table": true,
+          "drink_side": false,
+          "drink_on_table": true,
+          "objects_stationary": true
+        },
+        "metrics": {
+          "progress": 0.88
+        },
+        "evaluation_scope": "native_final_state_and_stationarity",
+        "final_object_state": {
+          "chopsticks": {
+            "position": [
+              -0.5599996089935302,
+              -0.25000004768371564,
+              0.7849999666213989
+            ],
+            "orientation_wxyz": [
+              1.0,
+              -2.2519996284442456e-11,
+              -1.4264406544839403e-08,
+              5.402092106976397e-09
+            ]
+          },
+          "spoon": {
+            "position": [
+              -0.3699995517730712,
+              -0.25000290870666486,
+              0.7839985489845276
+            ],
+            "orientation_wxyz": [
+              0.9999999995850088,
+              2.880938153507908e-05,
+              -1.5465347884790143e-09,
+              4.408596863516697e-08
+            ]
+          },
+          "fork": {
+            "position": [
+              0.24999985694885263,
+              -0.25000028610229474,
+              0.7835000157356262
+            ],
+            "orientation_wxyz": [
+              0.9999999999999998,
+              -1.4037486728568634e-08,
+              -2.2250312703420146e-09,
+              -2.1829805518791542e-08
+            ]
+          },
+          "knife": {
+            "position": [
+              0.39999995231628427,
+              -0.25000028610229474,
+              0.7844998836517334
+            ],
+            "orientation_wxyz": [
+              0.9999999999999543,
+              -1.5055515945049813e-08,
+              4.148115451130062e-08,
+              -2.995995771470779e-07
+            ]
+          },
+          "drink": {
+            "position": [
+              0.5800002574920655,
+              -0.23000030517578107,
+              0.8400000333786011
+            ],
+            "orientation_wxyz": [
+              0.9999999999999878,
+              1.0535234196140535e-07,
+              -1.105109674881519e-07,
+              3.21279500781198e-08
+            ]
+          }
+        },
+        "measured_object_speeds": {
+          "chopsticks": {
+            "linear_m_s": 4.2633894281607354e-07,
+            "angular_rad_s": 8.244670425483491e-06
+          },
+          "spoon": {
+            "linear_m_s": 0.0001608804304851219,
+            "angular_rad_s": 0.03916381672024727
+          },
+          "fork": {
+            "linear_m_s": 5.484363896357536e-07,
+            "angular_rad_s": 1.3887210116081405e-05
+          },
+          "knife": {
+            "linear_m_s": 4.234377684042556e-06,
+            "angular_rad_s": 7.519611972384155e-05
+          },
+          "drink": {
+            "linear_m_s": 6.878676504129544e-05,
+            "angular_rad_s": 0.000643933832179755
+          }
+        },
+        "native_evaluation_scope": "geometric placement and orientation; runtime adds settling check",
+        "scene_set": {
+          "station_id": "dining",
+          "task_id": 9,
+          "folder": "dining_table",
+          "score_frame": "original task coordinates",
+          "translation_m": [
+            2.9,
+            -2.45,
+            0.0
+          ],
+          "yaw_degrees": 0,
+          "evaluation_scope": "Native final-state evaluator plus measured object stationarity; no grasp or navigation proof."
+        }
+      },
+      "final_robot": {
+        "joint_names": [
+          "left_hip_pitch_joint",
+          "right_hip_pitch_joint",
+          "waist_yaw_joint",
+          "left_hip_roll_joint",
+          "right_hip_roll_joint",
+          "waist_roll_joint",
+          "left_hip_yaw_joint",
+          "right_hip_yaw_joint",
+          "waist_pitch_joint",
+          "left_knee_joint",
+          "right_knee_joint",
+          "left_shoulder_pitch_joint",
+          "right_shoulder_pitch_joint",
+          "left_ankle_pitch_joint",
+          "right_ankle_pitch_joint",
+          "left_shoulder_roll_joint",
+          "right_shoulder_roll_joint",
+          "left_ankle_roll_joint",
+          "right_ankle_roll_joint",
+          "left_shoulder_yaw_joint",
+          "right_shoulder_yaw_joint",
+          "left_elbow_joint",
+          "right_elbow_joint",
+          "left_wrist_roll_joint",
+          "right_wrist_roll_joint",
+          "left_wrist_pitch_joint",
+          "right_wrist_pitch_joint",
+          "left_wrist_yaw_joint",
+          "right_wrist_yaw_joint",
+          "left_hand_index_0_joint",
+          "left_hand_middle_0_joint",
+          "left_hand_thumb_0_joint",
+          "right_hand_index_0_joint",
+          "right_hand_middle_0_joint",
+          "right_hand_thumb_0_joint",
+          "left_hand_index_1_joint",
+          "left_hand_middle_1_joint",
+          "left_hand_thumb_1_joint",
+          "right_hand_index_1_joint",
+          "right_hand_middle_1_joint",
+          "right_hand_thumb_1_joint",
+          "left_hand_thumb_2_joint",
+          "right_hand_thumb_2_joint"
+        ],
+        "joint_positions_rad": [
+          -0.09805085510015488,
+          -0.09805087745189667,
+          0.00011663486657198519,
+          1.2189132576168049e-05,
+          -1.216113378177397e-05,
+          -4.1803676140261814e-05,
+          1.655839332670439e-05,
+          -1.6489537301822565e-05,
+          0.00038627939647994936,
+          0.3001957833766937,
+          0.3001957833766937,
+          0.15023602545261383,
+          0.15026794373989105,
+          -0.19993501901626587,
+          -0.19993500411510468,
+          0.15992100536823273,
+          -0.1598399579524994,
+          2.0384271920192987e-05,
+          -2.0413644961081445e-05,
+          -3.7233370676403865e-05,
+          8.400764636462554e-05,
+          0.8001731038093567,
+          0.8002550005912781,
+          -2.634093561937334e-06,
+          1.2414404409355484e-05,
+          0.0001507911365479231,
+          0.0003007363702636212,
+          -0.00010231360647594556,
+          0.00026363524375483394,
+          -0.00010577252396615222,
+          -0.0001195026416098699,
+          -0.00014068024756852537,
+          0.00012748393055517226,
+          0.00014982603897806257,
+          -0.00014453483163379133,
+          -1.0883059076149948e-07,
+          5.416690783022204e-06,
+          0.0009319581440649927,
+          1.1174382734679966e-06,
+          -2.5531157916702796e-06,
+          -0.000838731590192765,
+          0.001079350826330483,
+          -0.0009824959561228752
+        ],
+        "joint_velocities_rad_s": [
+          -0.05679997056722641,
+          -0.056801699101924896,
+          0.004565938841551542,
+          0.0009960257448256016,
+          -0.0009808170143514872,
+          -0.002347066532820463,
+          0.0016078797634691,
+          -0.0015566565562039614,
+          0.04719242453575134,
+          0.021828103810548782,
+          0.021834203973412514,
+          0.026721501722931862,
+          0.03227296099066734,
+          -0.005202722270041704,
+          -0.005196969956159592,
+          0.031434595584869385,
+          -0.030599070712924004,
+          -0.007078041322529316,
+          0.007132831960916519,
+          0.013032184913754463,
+          -0.007387901656329632,
+          -0.0587911382317543,
+          -0.057729776948690414,
+          0.000367101893061772,
+          -0.0018583964556455612,
+          -0.08398516476154327,
+          -0.09078211337327957,
+          -0.0008190054213628173,
+          0.003606619546189904,
+          -0.07906660437583923,
+          -0.07928207516670227,
+          -0.04210000857710838,
+          0.06880297511816025,
+          0.06562788039445877,
+          -0.05003445968031883,
+          3.758398815989494e-05,
+          2.293381839990616e-08,
+          -0.36886635422706604,
+          -6.154878064990044e-06,
+          -4.202593117952347e-08,
+          0.36747509241104126,
+          -0.5812357664108276,
+          0.5512906908988953
+        ]
+      },
+      "policy_done": true,
+      "base_anchor_check": {
+        "measured_pelvis_position_m": [
+          2.9000000953674316,
+          -3.299999952316284,
+          0.7900000214576721
+        ],
+        "position_error_m": 1.0876173732412118e-07,
+        "passed": true
+      },
+      "room_object_stability": [
+        {
+          "station": "coffee",
+          "object": "mug",
+          "position_m": [
+            -3.320000171661377,
+            2.500000476837158,
+            0.8349999189376831
+          ],
+          "translation_from_initial_m": 5.132371801127742e-07
+        },
+        {
+          "station": "coffee",
+          "object": "sugar",
+          "position_m": [
+            -3.5699989795684814,
+            2.4800000190734863,
+            0.8450000286102295
+          ],
+          "translation_from_initial_m": 1.0210106889000014e-06
+        },
+        {
+          "station": "coffee",
+          "object": "spoon",
+          "position_m": [
+            -2.999999761581421,
+            2.5099756717681885,
+            0.7832306027412415
+          ],
+          "translation_from_initial_m": 0.0002704936278974236
+        },
+        {
+          "station": "tea",
+          "object": "teapot",
+          "position_m": [
+            -1.4299999475479126,
+            2.950000047683716,
+            1.0600000619888306
+          ],
+          "translation_from_initial_m": 9.416779351513864e-08
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_1",
+          "position_m": [
+            -1.6100001335144043,
+            2.950000047683716,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 1.4305114731290777e-07
+        },
+        {
+          "station": "tea",
+          "object": "small_cup_2",
+          "position_m": [
+            -0.9599997401237488,
+            2.9499990940093994,
+            1.0199999809265137
+          ],
+          "translation_from_initial_m": 9.427186391183171e-07
+        },
+        {
+          "station": "tea",
+          "object": "mug",
+          "position_m": [
+            -1.749999761581421,
+            2.9499993324279785,
+            1.0499998331069946
+          ],
+          "translation_from_initial_m": 7.282507111038966e-07
+        },
+        {
+          "station": "tea",
+          "object": "milk_jug",
+          "position_m": [
+            -1.0999997854232788,
+            2.950000286102295,
+            1.0399998426437378
+          ],
+          "translation_from_initial_m": 3.907156071111562e-07
+        },
+        {
+          "station": "tea",
+          "object": "sugar_bowl",
+          "position_m": [
+            -1.2500003576278687,
+            2.9499995708465576,
+            1.024999976158142
+          ],
+          "translation_from_initial_m": 5.591411305588911e-07
+        },
+        {
+          "station": "glasses",
+          "object": "glass",
+          "position_m": [
+            1.3000000715255737,
+            2.259999990463257,
+            0.7899999022483826
+          ],
+          "translation_from_initial_m": 1.2149994190595046e-07
+        },
+        {
+          "station": "tray",
+          "object": "cup",
+          "position_m": [
+            -2.5300002098083496,
+            -0.3000001609325409,
+            0.7599998712539673
+          ],
+          "translation_from_initial_m": 2.940992470673513e-07
+        },
+        {
+          "station": "tray",
+          "object": "bowl",
+          "position_m": [
+            -2.8699989318847656,
+            -0.2999999523162842,
+            0.7399999499320984
+          ],
+          "translation_from_initial_m": 1.0703507302075751e-06
+        },
+        {
+          "station": "tray",
+          "object": "plate",
+          "position_m": [
+            -3.179999828338623,
+            -0.30000004172325134,
+            0.7125000357627869
+          ],
+          "translation_from_initial_m": 1.8024271141616043e-07
+        },
+        {
+          "station": "tray",
+          "object": "snack_container",
+          "position_m": [
+            -2.2199995517730713,
+            -0.30000007152557373,
+            0.7399998903274536
+          ],
+          "translation_from_initial_m": 4.6695969304091544e-07
+        },
+        {
+          "station": "handover",
+          "object": "mug",
+          "position_m": [
+            0.9999999403953552,
+            -0.15999998152256012,
+            0.7949999570846558
+          ],
+          "translation_from_initial_m": 7.573543581426713e-08
+        },
+        {
+          "station": "dining",
+          "object": "chopsticks",
+          "position_m": [
+            2.3400003910064697,
+            -2.700000047683716,
+            0.7849999666213989
+          ],
+          "translation_from_initial_m": 0.0010000334561784119
+        },
+        {
+          "station": "dining",
+          "object": "spoon",
+          "position_m": [
+            2.5300004482269287,
+            -2.700002908706665,
+            0.7839985489845276
+          ],
+          "translation_from_initial_m": 3.281299703360402e-06
+        },
+        {
+          "station": "dining",
+          "object": "fork",
+          "position_m": [
+            3.1499998569488525,
+            -2.700000286102295,
+            0.7835000157356262
+          ],
+          "translation_from_initial_m": 0.000499984366695173
+        },
+        {
+          "station": "dining",
+          "object": "knife",
+          "position_m": [
+            3.299999952316284,
+            -2.700000286102295,
+            0.7844998836517334
+          ],
+          "translation_from_initial_m": 0.0004998837358812019
+        },
+        {
+          "station": "dining",
+          "object": "drink",
+          "position_m": [
+            3.4800002574920654,
+            -2.6800003051757812,
+            0.8400000333786011
+          ],
+          "translation_from_initial_m": 4.006851034716803e-07
+        }
+      ],
+      "all_active_objects_above_floor": true
+    }
+  ],
+  "created_utc": "2026-10-07T00:51:01.406968+00:00",
+  "source_sha256": {
+    "scene_sets/cafe/cafe.usda": "356e1b08a68dfdce3db705706764826a709c1e06f188b811856901dbe9f91c7c",
+    "scripts/run_scene_set.py": "10b73f25fe6180c76ab3a25595147ee8b0e34c4cfb2220fa7fbca022e58f56ae",
+    "scene_sets/runtime.py": "5803e09f014932d63151ee2d2d8f2ef3e4d8b2a5168cae6efecdc5d07d8a66b6",
+    "scene_sets/cafe/config.json": "efdf5bef7f08a2fec966557b23587fcc690484736cad1191ecd22ef1e5c39d0e"
+  },
+  "isaac_sim_version": [
+    "6.0.0",
+    "rc.59",
+    "6",
+    "0",
+    "0",
+    "rc",
+    "59",
+    "release.41464.5f2772bc.gl"
+  ],
+  "completed": true
+}

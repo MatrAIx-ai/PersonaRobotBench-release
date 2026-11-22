@@ -1,0 +1,72 @@
+{
+  "A": [
+    {
+      "name": "flat_stock_in_drill_table",
+      "check": "on_region",
+      "object": "flat_stock",
+      "region": "drill_table",
+      "tolerance": 0.018
+    },
+    {
+      "name": "flat_stock_upright",
+      "check": "axis",
+      "object": "flat_stock",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "table_height_setting",
+      "check": "joint",
+      "fixture": "table_height",
+      "range": [
+        0.145,
+        0.15
+      ]
+    },
+    {
+      "name": "tall_stock_not_selected",
+      "check": "unchanged",
+      "object": "tall_stock"
+    }
+  ],
+  "B": [
+    {
+      "name": "tall_stock_in_drill_table",
+      "check": "on_region",
+      "object": "tall_stock",
+      "region": "drill_table",
+      "tolerance": 0.018
+    },
+    {
+      "name": "tall_stock_upright",
+      "check": "axis",
+      "object": "tall_stock",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "table_height_setting",
+      "check": "joint",
+      "fixture": "table_height",
+      "range": [
+        0,
+        0.005
+      ]
+    },
+    {
+      "name": "flat_stock_not_selected",
+      "check": "unchanged",
+      "object": "flat_stock"
+    }
+  ]
+}

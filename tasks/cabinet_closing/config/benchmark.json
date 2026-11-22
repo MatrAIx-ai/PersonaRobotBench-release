@@ -1,0 +1,84 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^door_closed_firmly$",
+      "^door_closed_gently$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 90,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": -0.48,
+    "keep_out": [
+      {
+        "center_xy": [
+          -0.55,
+          -0.05
+        ],
+        "radius_m": 0.55,
+        "from_deg": 264.0,
+        "to_deg": 292.0
+      }
+    ],
+    "note": "Keep stances in front of /World/Counter/Top (y <= -0.48) and exclude the authored -90 deg open cabinet door panel plus south-of-tip sector (hinged at [-0.55, -0.05], 0.50 m wide) so outer-handle stances approach from the -X side without sweeping an arm through /World/Cabinet/Door/Panel."
+  },
+  "fixture_handles": {
+    "cabinet_door": {
+      "position": [
+        -0.58,
+        -0.5,
+        1.225
+      ],
+      "outward": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "half_thickness_m": 0.0125,
+      "one_sided": true,
+      "note": "Authored /World/Cabinet/Door/Handle bar at the -90 deg open pose (door link [-0.55, -0.05, 1.225] + local [0.45, -0.03, 0], thickness 0.025 m), approached from its outer (-X) face across the closing swing so the grasp surface sits on the handle face rather than 2.34 cm inside the handle collider."
+    }
+  },
+  "operate": {
+    "approach": "tracked",
+    "note": "Wait for a lagging physics hand during the handle approach before treating it as blocked."
+  },
+  "expert": {
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ],
+    "note": "Reset cached stances and IK seeds per episode so batch order cannot couple persona A and B rollouts."
+  }
+}

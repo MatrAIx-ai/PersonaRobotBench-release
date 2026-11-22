@@ -1,0 +1,250 @@
+{
+ "version": "wlasl_graduate_humanoid_v1",
+ "family": "two_hand_high_rest",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "graduate",
+ "scope": "Scoped GRADUATE (variation 0) components on the welded G1 torso and both arms with the mounted Sharpa hands: the left B hand held palm up in front of the waist as a base, the right G hand raised to at least shoulder height and then coming down onto the left palm, resting upright on its little-finger side, then a stable end. Contact between the hands is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, the circular movement before the landing, the G thumb's direction (G against L), contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "25322",
+  "user_id": "38",
+  "semantic_action": "graduate",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "GRADUATE, in the released variation-0 form, is made with both hands. The left hand is a flat B hand (fingers straight and together) held palm up in front of the lower chest, as a base. The right hand is a G hand (index and thumb extended side by side, the other fingers closed); it moves round above the left hand at about face height and comes down from there onto the left palm, resting upright on its little-finger side, and stays there briefly. In the independent same-gloss example the right hand swings up beside the head and down in one arc onto the upturned left palm, and rests there for about 0.4 s.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "graduate",
+     "Code": "B_03_081",
+     "SignType.2.0": "AsymmetricalDifferentHandshape",
+     "Handshape.2.0": "g",
+     "NonDominantHandshape.2.0": "B",
+     "SelectedFingers.2.0": "i",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Hand",
+     "MinorLocation.2.0": "HandAway",
+     "SecondMinorLocation.2.0": "Palm",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Circular",
+     "RepeatedMovement.2.0": "0"
+    },
+    "use": "Dominant g hand, non-dominant B hand, location the non-dominant palm, contact. ASL-LEX also codes a circular movement; the released examples differ there (one small loop in front of the face in 400, one arc from beside the head in 397 to 399), so the contract scores the G hand landing from high above and resting on the palm, which all of them show."
+   },
+   {
+    "id": "calibration_398_source_frames",
+    "sample_id": "25324",
+    "clip_id": 398,
+    "signer_id": "45",
+    "variation_id": 0,
+    "video_sha256": "43841b33adc1631cfcaf70f0fbda694d13a58012fc9fa4cd517c5da9f3107d23",
+    "use": "Independent same-gloss, same-variation example (a B14 query of its own). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 398,
+  "sample_id": "25324",
+  "signer_id": "45",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/graduate_v1_clip400_calibration.json",
+  "interpretation": "On the calibration example's packaged retarget, in its reading's contact window: the left palm up and in place, the right hand above it and upright, the landing and the high approach; the handshapes, the contact surfaces and the hold from its source frames (the retarget carries no collider hulls)."
+ },
+ "criteria": {
+  "handshape": "G",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_cross_max_m": 0.008,
+  "handshape_base": "B",
+  "finger_extension_max_rad": 0.35,
+  "finger_together_max_rad": 0.15,
+  "palm_up_min": 0.5,
+  "base_box_body_m": {
+   "x": [
+    0.15,
+    0.45
+   ],
+   "y": [
+    -0.1,
+    0.15
+   ],
+   "z": [
+    -0.35,
+    -0.05
+   ]
+  },
+  "contact_region": "little_side",
+  "contact_max_m": 0.012,
+  "above_min_m": 0.02,
+  "contact_hold_min_s": 0.3,
+  "landing_drop_min_m": 0.04,
+  "landing_window_s": 2.0,
+  "high_approach_z_min_m": 0.0,
+  "high_approach_window_s": 6.0,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1,
+  "thumb_side_up_min": 0.5,
+  "rest_speed_max_m_s": 0.03
+ },
+ "control_placement": {
+  "base": {
+   "location": "base_waist_center",
+   "orientation": "fingers_forward_left_palm_up"
+  },
+  "high": {
+   "location": "neutral_space_chin_height",
+   "orientation": "palm_contralateral"
+  },
+  "low": {
+   "location": "neutral_space_chest_height",
+   "orientation": "palm_contralateral"
+  },
+  "start": {
+   "location": "over_base_waist_center",
+   "orientation": "fingers_across_palm_toward_body"
+  },
+  "base_handshape": "B",
+  "handshape": "G",
+  "region": "little_side",
+  "wrong_region_orientation": "palm_down"
+ },
+ "threshold_provenance": {
+  "handshapes": "Right: all four examples sign a G hand, the index and the thumb extended side by side (slightly bent in 398), the other three fingers closed. On the robot: the index straight (knuckle and middle joint at most 0.35 rad), the middle, ring and little fingers closed as for the A hand (at least 1.05 rad), the thumb not across the fingers (thumb.cross_m above 0.008 m, as for the A hand of HELP). Whether the thumb runs along the index (G) or away from it (L) is not scored. Left: a flat B hand as for HELP, its thumb not scored.",
+  "base": "All four examples hold the left palm up across the body at lower-chest height. Palm up as for WHAT and BOWLING (normal z at least 0.5). On the G1 a box 0.15 to 0.45 m forward, 0.10 m right to 0.15 m left of the midline and 0.05 to 0.35 m below the shoulder line (lower chest to waist on the G1), with the 1 cm body clearance bound.",
+  "contact": "All four rest the right hand on its bottom (little-finger side) on the middle of the left palm, upright, the index and thumb pointing forward and toward the signer's left. As for HELP version 3: the right little-finger side within 12 mm of the left palm's collider hull, never more than 10 mm into it, the right palm centre at least 0.02 m above the left one, the thumb side up (body z at least 0.5), held at least 0.3 s (400 and 398 rest 0.40 s, 399 0.37 s) while moving at most 0.03 m/s relative to the left palm.",
+  "landing": "As for HELP version 3: within 2 s before the rest begins, the right palm centre was at least 0.04 m higher (it comes down onto the palm from above); the controls come down from 20 cm above the palm, which measured 0.12 m in the HELP version 3 physical positive controls.",
+  "high_approach": "All four come down onto the palm from at least chin height: 397 from the chin, 400 from the nose after its loop, 398 and 399 from beside the head, above the shoulder. Within 6 s before the rest begins, the right palm centre was at the shoulder line or above (body z at least 0), in any orientation: the examples turn the hand on the way down, and the G1 holds it upright only from lower-chest height down. The height is in the body frame, not above the left palm, which rests low at the side until the base is placed. 6 s, not the examples' 0.2 to 0.5 s: the robot moves at 4 to 8 cm per second and places the base in between (an execution bound).",
+  "loop": "Not scored. 400 loops once in front of the face (about 10-15 cm) before dropping; 397 to 399 swing up beside the head and down in one arc, which encloses no closed loop. A loop measured from a standstill above the palm (the COMPUTER version 2 rule, which keeps the approach from rest out of the enclosed area) is shown by 400 only, so no independent example would calibrate it for the 400 contract.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left hand measured as its mirror image; hand-hand contact from the collider hulls of both hands). It requires the left B hand palm up inside the base box and the right G hand, after being raised to at least shoulder height, coming down onto the left palm, upright on its little-finger side, and resting there, still on it, for at least contact_hold_min_s, neither hand sinking into the body or into the other hand, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12313",
+   "semantic_action": "computer",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "61cedf2ca7629d6a46390871ce85432a1cf0946259b4b4d60bd5fb91a13a6de5"
+  },
+  {
+   "sample_id": "09849",
+   "semantic_action": "chair",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5b75717bea83f2fa15935a8043aa8f12bd38e48a7f225a7daafa319b09a6bb18"
+  },
+  {
+   "sample_id": "21870",
+   "semantic_action": "fine",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1013fda029102348eea42f892b1680cd6d564f7d422ebb7e41b4abb03d4d2684"
+  },
+  {
+   "sample_id": "57935",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e"
+  },
+  {
+   "sample_id": "57934",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "22405d1ab4e1566af4101cc7e3a2f4ca4a2d32a1190e2bc82a50aec5750d8579"
+  },
+  {
+   "sample_id": "34824",
+   "semantic_action": "many",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "e67f210d5b575bcc45653977583199c121eae745eed64a49bd9d151467b5e694"
+  },
+  {
+   "sample_id": "56556",
+   "semantic_action": "table",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e"
+  },
+  {
+   "sample_id": "57630",
+   "semantic_action": "thanksgiving",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c"
+  },
+  {
+   "sample_id": "05630",
+   "semantic_action": "bed",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "bc9062038dbd0e74b9fcc50e16efc69388de9711f0a379f096669b6706989dbe"
+  },
+  {
+   "sample_id": "07389",
+   "semantic_action": "bowling",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "hover_without_contact": "FAIL",
+  "brief_touch": "FAIL",
+  "no_high_approach": "FAIL",
+  "wrong_handshape_right_1": "FAIL",
+  "wrong_handshape_right_s": "FAIL",
+  "wrong_handshape_left_5": "FAIL",
+  "wrong_contact_region": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent that wrote this contract read every source frame of 398, 399 and 400 (tiled sheets and zoomed frames of the movement) and of 397, and wrote the readings of 398, 399 and 400 (2026-11-06); 398 and 399 are B14 queries as well as calibration examples, as is 400, this query. Thresholds come from ASL-LEX, the readings, earlier contracts (HELP version 3) and the G1 body; no query frame was measured for a threshold. The base, start and near-miss placements of the controls were chosen on the kinematic emulator."
+}

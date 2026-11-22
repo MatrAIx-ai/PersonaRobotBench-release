@@ -1,0 +1,222 @@
+{
+ "version": "wlasl_hot_humanoid_v1",
+ "family": "site_turn_away",
+ "form": "hot",
+ "scope": "Scoped HOT components on the welded G1 torso and right arm with the mounted Sharpa hand: a curved spread hand held with its index tip in front of the mouth and the palm toward the face, then turned away from the face and carried away from it, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "28111",
+  "user_id": "39",
+  "semantic_action": "hot",
+  "variation_id": 0
+ },
+ "scene": {
+  "face_visor": "face_visor_v1"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "HOT is one-handed, made with the dominant right hand. Handshape: a spread hand with the fingers bent like a claw, thumb open. The hand is held in front of the mouth with the fingertips at the mouth and the palm toward the face, without pressing on it; then the hand turns so that the palm faces away from the face and moves away from the mouth in one movement. In the independent same-gloss example the claw hand rises to the open mouth, stays there briefly with the palm toward the face, then turns the palm outward and swings out to the dominant side, ending at shoulder height with the palm forward.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "hot",
+     "Code": "F_02_093",
+     "Handshape.2.0": "flatspread_5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "HeadAway",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Curved",
+     "RepeatedMovement.2.0": "0",
+     "UlnarRotation.2.0": "1"
+    },
+    "use": "One hand, a spread 5 hand with bent fingers, at the head without contact (MinorLocation HeadAway), a curved movement with ulnar rotation (the palm turns away), not repeated. ASL-LEX codes the fingers bent at the knuckles (flat-spread 5); both released examples curve them at both joints (a claw), which the contract scores."
+   },
+   {
+    "id": "calibration_365_source_frames",
+    "sample_id": "28111",
+    "clip_id": 365,
+    "signer_id": "39",
+    "variation_id": 0,
+    "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6",
+    "use": "Independent same-gloss, same-variation example. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 365,
+  "sample_id": "28111",
+  "signer_id": "39",
+  "variation_id": 0,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip365.json",
+  "interpretation": "Handshape, place, palm direction, the turn and the movement away from the source frames of the calibration example (it has no packaged retarget); distances and angles follow the G1 head and arm."
+ },
+ "criteria": {
+  "handshape": "C5",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "near_site": "mouth",
+  "near_point": "index_tip",
+  "near_normal_max_m": 0.03,
+  "near_lateral_max_m": 0.025,
+  "palm_axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "palm_axis_min": 0.7,
+  "near_min_s": 0.1,
+  "away_min_m": 0.1,
+  "away_palm_axis_max": 0.3,
+  "turn_away_max_s": 4.0,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "in_front_of_mouth",
+  "orientation": "fingers_up_palm_toward_face",
+  "away_location": "neutral_space_shoulder_height",
+  "away_orientation": "palm_down",
+  "wrong_location": "neutral_space_chest_height",
+  "wrong_orientation": "palm_forward"
+ },
+ "threshold_provenance": {
+  "handshape": "ASL-LEX flat-spread 5 with the thumb open; the examples bend the fingers at both joints. Scored as the curved 5 of BOWLING with its bounds: each finger bent more than 0.35 rad and less than 1.05 rad at the knuckle and the middle joint, fingers spread, thumb open.",
+  "place": "ASL-LEX Head, away from it, no contact; in the examples the fingertips are at the open mouth. On the G1 the mouth site is the head collider point 0.11 m above the shoulder line, behind which the face visor is the visible surface. The index tip must be at most 3 cm out from the site and at most 2.5 cm to its side: the chin site lies 2 cm below the mouth site and the nose site 3 cm above it, so the place is the lower face in front of the mouth, not a point on the lips. The hand must be there for at least 0.1 s (the calibration example stays about 0.17 s, the other released example longer).",
+  "palm": "The examples hold the palm toward the face. On the G1 the arm reaches the place with the palm 15 degrees off the face; the palm normal must point toward the face within 45 degrees (cosine 0.7).",
+  "turn_away": "ASL-LEX UlnarRotation 1 with a curved movement, not repeated: the palm turns away and the hand leaves. The palm must end at least 72 degrees off the direction of the face (cosine at most 0.3: palm down, sideways or forward) with the index tip at least 10 cm from the mouth site (the examples move the hand 20 cm or more), the handshape held until then. The examples take under 0.3 s; the bounded robot skills take seconds, so the turn may take up to 4 s after the hand was last at the mouth.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires the curved spread hand held with its index tip in front of the mouth site and the palm toward the face, then, within turn_away_max_s, the palm turned away from the face with the index tip at least away_min_m from the mouth site, the handshape held until then. Touching the face is not required. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "08917",
+   "semantic_action": "candy",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "89a37f1ab34091dab3c1553fae1194b8e42c95d1a5116a24b8761d7a797d1004"
+  },
+  {
+   "sample_id": "57939",
+   "semantic_action": "thin",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "6fa852f59f1940c20a60808c8e6b530030755315c802f6648591f63cae250ef8"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "40117",
+   "semantic_action": "orange",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "4a1684bec0cfcac32c7bba95150bb35b23acf491e68a6e7f297ee9d8558bd61d"
+  },
+  {
+   "sample_id": "63668",
+   "semantic_action": "woman",
+   "signer_id": "39",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_at_site": "FAIL",
+  "leave_without_turning": "FAIL",
+  "small_turn_in_place": "FAIL",
+  "turned_away_from_the_start": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_handshape_5": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "reversed_order": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clip 365 (the calibration example, outside B04 and B14) and of the B04 query 364, read on 2026-10-27 to identify the form; clip 366 was not viewed. Thresholds come from ASL-LEX, earlier contracts and the G1 body; no query frame was measured for a threshold.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_sign_development_20261113/persona_absence_clip365.json",
+    "sha256": "54af928981bcfe794a520259f30d2d88423abdba02e7bd62bb644caf75c1e6cf",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "Authoritative criterion-retention record has TASK_ONLY and no source-persona criterion; no legacy snapshot is present."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No retained source-persona criterion; new authoritative-absence record, not historical calibration."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": true,
+  "calibration_same_user": true,
+  "design_exposure_clip_ids": [
+   364,
+   365
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_hot_humanoid_v1.json",
+  "template_contract_sha256": "cc024de0374d3db98b60f46eddeb1125deefbbee2e8069b0736c2a84deb8a13e",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/hot_v1_clip364_calibration.json",
+  "historical_calibration_report_sha256": "4436e5962029ed73956d5dce9308a9ba619b3eaad663a1d5b62fd54cfb65a49a",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

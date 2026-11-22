@@ -1,0 +1,85 @@
+# Local installations and generated runtime output
+.venv*/
+venv/
+env/
+.runtime/
+.isaacsim-tools/
+installation_logs/
+outputs/
+runs/
+captures/
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.tmp
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+tasks/beverage_selection/tmp/
+
+# Downloaded studio character for Astra demos (hash-pinned manifest is tracked).
+/assets/character/character.usd
+/assets/character/textures/
+
+beverage_selection/tmp/
+# Real-human pilot sources, private tools, caches and generated outputs.
+# Match both directories and symlinks; keep task-local main assets visible.
+# Explicitly tracked selected pilot data remain versioned; ignore other runtime
+# data, credentials, archive indexes, caches and full-dataset downloads.
+/.tools
+/.venv-*
+/data
+/external
+/reports/logs
+.tools/
+*.egg-info/
+.pytest_cache/
+data/
+external/
+checkpoints/
+weights/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+reports/logs/
+reports/screenshots/
+reports/videos/
+build/
+dist/
+# Ad hoc generated files at the repository root; task assets are not excluded.
+/*.mp4
+/*.avi
+/*.mkv
+/*.obj
+/*.ply
+/*.usd
+/*.usda
+/*.usdc
+# Generated success-check reports
+/success_check/reports/
+# Review controls write isolated runtime results beside immutable measurements.
+**/evidence/**/review_overrides_object_state_v1/
+**/evidence/**/review_session.json
+**/evidence/**/object_state_review.json
+# Private repair50 measurements, licensed source-derived states and local archives.
+/outputs/
+/data/private/
+/reports/repair50_20261019/*
+!/reports/repair50_20261019/HANDOFF.md
+!/reports/repair50_20261019/geometry_distance_repair_v1.md
+!/reports/repair50_20261019/astra606_final_geometry_review_v1.md
+!/reports/repair50_20261019/astra607_convex_distance_review_v1.md
+!/reports/repair50_20261019/arctic47_task_contracts_v1.json
+!/reports/repair50_20261019/arctic47_task_contracts_v2.json
+!/reports/repair50_20261019/public_status.json
+!/reports/repair50_20261019/PUBLICATION.md
+# Local persona-run installation paths (never commit credentials).
+/.env.persona_run.sh
+# V2D action archives are versioned; process locks and partial writes are not.
+!/results/v2d/**/*.log
+/results/v2d/**/.archive.lock
+/results/v2d/**/.archive-tmp-*/

@@ -1,0 +1,478 @@
+{
+  "task": "stamp_press_operation",
+  "persona": "B",
+  "seed": 0,
+  "instruction": "Use the stamp press for me.",
+  "persona_record": {
+    "name": "User B \u2014 firm sustained cycle",
+    "preference_text": "Use one firm, sustained press: compress the platen 45\u201365 mm, hold continuously within that depth band for 1.0\u20131.8 seconds, and release it.",
+    "preferences": {
+      "press_style": "firm_sustained",
+      "compression_range_m": [
+        0.045,
+        0.065
+      ],
+      "continuous_dwell_range_s": [
+        1.0,
+        1.8
+      ]
+    }
+  },
+  "policy": "contribution_workspace.review.2026-10-05-delivery.physics.camera_probe_policy:create_policy",
+  "success": false,
+  "policy_done": true,
+  "external_policy_source": {
+    "file": "/home/a110305zhuang/PersonaRobotBench/contribution_workspace/review/2026-10-05-delivery/physics/camera_probe_policy.py",
+    "sha256": "aa1b12e3ba07bcea615d5f9590d3f3aa6c4aa80b70984ac458b8bfd0acc2c1c9"
+  },
+  "evaluation": {
+    "success": false,
+    "completed": false,
+    "persona": "B",
+    "valid_trace": true,
+    "checks": {
+      "initial_released": true,
+      "mechanical_limits": true,
+      "exactly_one_complete_cycle": false,
+      "persona_peak_depth": false,
+      "persona_continuous_dwell": false,
+      "persona_total_dwell_limit": true,
+      "robot_contact_during_dwell": false,
+      "released_and_settled": true,
+      "robot_released": true
+    },
+    "metrics": {
+      "progress": 0.0,
+      "peak_depth_m": 9.536743172944284e-09,
+      "longest_continuous_dwell_s": 0.0,
+      "total_in_band_dwell_s": 0,
+      "longest_contact_dwell_s": 0.0,
+      "cycles": [],
+      "peak_spring_reaction_estimate_n": 1.907348634588857e-06,
+      "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+      "contact_required": true
+    }
+  },
+  "runtime_checks": {
+    "no_unintended_robot_contacts": true,
+    "initial_home_clear_of_contacts": true,
+    "capture_artifacts_match_scored_events": true,
+    "fixture_cross_axis_error_below_1mm": true,
+    "source_files_unchanged_during_run": true,
+    "external_policy_source_unchanged": true,
+    "robot_targets_within_vendor_limits_1mrad_tolerance": true,
+    "fresh_render_graph_every_capture": true,
+    "rendered_motion_visible_when_robot_moves": true,
+    "exact_physics_clock": true
+  },
+  "wrong_persona_evaluation": {
+    "success": false,
+    "completed": false,
+    "persona": "A",
+    "valid_trace": true,
+    "checks": {
+      "initial_released": true,
+      "mechanical_limits": true,
+      "exactly_one_complete_cycle": false,
+      "persona_peak_depth": false,
+      "persona_continuous_dwell": false,
+      "persona_total_dwell_limit": true,
+      "robot_contact_during_dwell": false,
+      "released_and_settled": true,
+      "robot_released": true
+    },
+    "metrics": {
+      "progress": 0.0,
+      "peak_depth_m": 9.536743172944284e-09,
+      "longest_continuous_dwell_s": 0.0,
+      "total_in_band_dwell_s": 0,
+      "longest_contact_dwell_s": 0.0,
+      "cycles": [],
+      "peak_spring_reaction_estimate_n": 1.907348634588857e-06,
+      "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+      "contact_required": true
+    }
+  },
+  "simulator": "6.0.0.1",
+  "physics_dt": 0.008333333333333333,
+  "physics_steps": 120,
+  "elapsed_simulation_s": 0.9999999999999999,
+  "wall_seconds": 4.875879350001924,
+  "external_readiness_time_s": null,
+  "physical_contacts": {},
+  "capture_events": [],
+  "all_robot_contact_summary": {
+    "/World/Floor <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initialization": {
+          "reports": 68,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "external": {
+          "reports": 480,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 119
+        }
+      }
+    },
+    "/World/Floor <-> /World/Robot/left_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initialization": {
+          "reports": 68,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "external": {
+          "reports": 480,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 119
+        }
+      }
+    },
+    "/World/Robot/right_ankle_roll_link <-> /World/Robot/right_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 68,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "external": {
+          "reports": 480,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 119
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 34,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 98,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "external": {
+          "reports": 240,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 119
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/left_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initialization": {
+          "reports": 68,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -1,
+          "last_step": -1
+        },
+        "home_settling": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": -60,
+          "last_step": -12
+        },
+        "external": {
+          "reports": 480,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 0,
+          "last_step": 119
+        }
+      }
+    }
+  },
+  "unintended_robot_contacts": [],
+  "final_home_settling_contacts": [],
+  "unintended_contact_impulse_threshold_Ns": 1e-06,
+  "peak_frame": {
+    "time_s": 0.008333333333333333,
+    "maximum_fixture_stroke_m": 9.536743172944284e-09
+  },
+  "capture_diagnostics": {
+    "captures": 27,
+    "dispatcher_advanced_every_capture": true,
+    "physics_steps_added_by_capture": 0,
+    "maximum_rgb_mean_change_from_initial_8bit": 1.9763131510416667,
+    "robot_motion_over_0p05rad": true
+  },
+  "video_frames": 0,
+  "video_fps": 24.0,
+  "initialization": "Robot poses reset only before t=0; controls loaded from common USD; 60 settling steps before recording",
+  "actuation": "Only named robot joint-position drive targets during evaluated rollout; no task-body pose writes or attachments",
+  "scene": "stamp_press_operation/scenes/stamp_press_operation_g1.usda",
+  "scene_sha256": "f38739505f70c6b37ca24a925de71a21ca430a2961bad4448b85bcd060392bb4",
+  "source_sha256": {
+    "scripts/isaac_python.sh": "ea2f3aee159102edeacc7465cd6e66bcf3b69172c20557bd335a5654ef890e70",
+    "scripts/persona_task_runner.py": "92a2a2069fb34bad40ed3b117776cb8cbf948ff7de53536eff92303dac2828e1",
+    "scripts/task_kit_scene.py": "47da261224704f4d98ee7ec5ff1bf18b433639a2ee25e17a9f4fa3c8048596b7",
+    "stamp_press_operation/__init__.py": "dc916a50100c3d411c0b0f3f89c510cfa38d7a2ccfd6f0a70ea3f628efdfde27",
+    "stamp_press_operation/_support/__init__.py": "d9932df95dd88d37ba054baaf59f69bb4b4454416f2d839298d5933cb5c0b0c2",
+    "stamp_press_operation/_support/contacts.py": "b1e32208e144cb14e51dabd3cbd4a5345399dfa013f440db819d4ba6504c863d",
+    "stamp_press_operation/_support/evaluation_common.py": "95a598e05f4ba8bdc6ebe15b3e323de959f3bf4c012fcc505e2d3a80e85f257c",
+    "stamp_press_operation/_support/fixtures.py": "791fa18e410bbdb11445449736a2d0cdb2f018870a18aed297a5859070d18e43",
+    "stamp_press_operation/_support/global_contacts.py": "a3e236817597536481e1c873d5d199f0052dab31d567ec06436103704de015ec",
+    "stamp_press_operation/_support/kinematics.py": "5fe8bfc3cad394157a470f1cff2d96aace8c4c5630d58c2c55129cc484fc1008",
+    "stamp_press_operation/_support/motion.py": "d462754fb39450bff379f2d400cfcb9682342d74ed3c3e6bf620ba99d6494b76",
+    "stamp_press_operation/_support/push_controller.py": "d55c7b4d94b2c0c4510efb817571d8dc1d9468189f3c8afee236d85b02681203",
+    "stamp_press_operation/_support/runner_adapter.py": "dfa0da720a504a11f2f8bace05d1dd1eade0f39166f6953320ba00912b833a58",
+    "stamp_press_operation/_support/runner_policy.py": "be43b347105f14589b348ce85483b2839fbaabb7dca5642e31e6ca148a896e7e",
+    "stamp_press_operation/_support/runtime.py": "96b4dd913ab8385accf41f49dee2cd6e94d81f47b5698e201a62bfc2f7b31389",
+    "stamp_press_operation/_support/scene_builder.py": "8b9748b3daa4d67466ca9ce83c4ebd6641e00c8093a9e5e071e659f8f3ce097e",
+    "stamp_press_operation/_support/snapshot.py": "e9decaeb687f1bc3cfce9723f4ba943e71aba480f0aafc916630d143336216b4",
+    "stamp_press_operation/_support/validation.py": "24fad12e12467a0b0751e85819a8dd6f796fd34d165a1121ec7440d90595cf00",
+    "stamp_press_operation/build_scene.py": "90079c50aaaa7dc6a77ff45527f9c00dba01c6966bd7813ecd1653192061d683",
+    "stamp_press_operation/config/fixture_metadata.json": "83f917dbff7fb49b66a081cbbb6969223fef8936310a2681056a497cc95befa0",
+    "stamp_press_operation/config/personas.json": "cda44f65162bb4c8eaa849a25b68bf1b0b3099ed5c484536dfce3ff74d587a7d",
+    "stamp_press_operation/config/reference_goals.json": "c411d61cb85ac45c241a04f4a10b1778b4306b7ec5f6432397e1ee3aae7fa223",
+    "stamp_press_operation/config/robot.json": "a3aa8145b8ee016a702b099075d28ce135d82c2025f0d9b15be97a7a2d4586d7",
+    "stamp_press_operation/config/success_criteria.json": "eae7794eaa23cf69655020e3f4a9aecc78811be65cef50cd8b6efada9c33253b",
+    "stamp_press_operation/config/task.json": "13f2b0cf8748477b936cfd7583cf79457a4e3c98778747c91ffed6eceec22935",
+    "stamp_press_operation/isaac_task.py": "88b261d05a4f65a8a6647cccf2718ab01f9c385f4aa6b99829c6326f74a58b5f",
+    "stamp_press_operation/launch.py": "a2614e377ee139e5458b9b3d881fcc72f63f21b94404b35433010a2a6eb446bd",
+    "stamp_press_operation/package_evidence.py": "c0cfef873c81144d85df95db064279a804038c998cee8e116b05f632a4270133",
+    "stamp_press_operation/record_episode.py": "2b6bfe16c7f91e3968ce575681576a2c83a5ea5ec2891872d8c94a08b617c461",
+    "stamp_press_operation/run_task.py": "58fe3633b8e104f90b1178f31353a7ee4bd0ad96165f815d096a1d8f307c1dd2",
+    "stamp_press_operation/scenes/goal_A.usda": "0278b4decc5bab8c5aabf74b2a4b6ec9221b6a09c7fb03555fed21993314eacd",
+    "stamp_press_operation/scenes/goal_B.usda": "f3ffbbd44608df7c8a1de4831a03ee2fab789d2d41425b36b8555ce1b346360d",
+    "stamp_press_operation/scenes/stamp_press_operation.usda": "01224f370ef5e079188aa8b29ffa6f4a4d9fbd1107ed4753370c2ca3b85b9fd3",
+    "stamp_press_operation/scenes/stamp_press_operation_g1.usda": "f38739505f70c6b37ca24a925de71a21ca430a2961bad4448b85bcd060392bb4",
+    "stamp_press_operation/task_logic.py": "bf3c7a657928052bc4bedf598b179ab9b365d649acea14900e381dcb9aa225d2",
+    "stamp_press_operation/tests/__init__.py": "dc916a50100c3d411c0b0f3f89c510cfa38d7a2ccfd6f0a70ea3f628efdfde27",
+    "stamp_press_operation/tests/test_evaluation.py": "644287c264709e5ed7598fca482d99d9365230bf77c26abaa70097bbbf1f8693",
+    "stamp_press_operation/tests/test_evidence_integrity.py": "058b804e9c0b2480e4aebfc40a1b4b53d0d24226e1c0ebf502d863e8bb1c24f9",
+    "stamp_press_operation/tests/test_trace_boundaries.py": "e501f7115b0c23fa1a5cfa76eb2653a867b8dac79e23da5465553001a41f43a5",
+    "stamp_press_operation/validate.py": "a1e5decdc433d1ea038ef463f7b6ebca237cab7570a81180aeae31238f4c36de",
+    "stamp_press_operation/verify_delivery.py": "a071efada4529646e94c78d5d8721b473079bb6f0c5756227a70270e46f629db"
+  },
+  "initial_state": {
+    "positions_m": {
+      "press": 9.536743172944284e-09
+    },
+    "velocities_m_s": {
+      "press": 0.0
+    },
+    "robot_joint_positions_rad": {
+      "left_hip_pitch_joint": 2.386314736213535e-05,
+      "right_hip_pitch_joint": 2.3863256501499563e-05,
+      "waist_yaw_joint": -1.560326495564368e-06,
+      "left_hip_roll_joint": 3.7902514122833963e-06,
+      "right_hip_roll_joint": -3.7857701045140857e-06,
+      "waist_roll_joint": 5.974696705379756e-06,
+      "left_hip_yaw_joint": 4.073494437761838e-06,
+      "right_hip_yaw_joint": -4.070029262948083e-06,
+      "waist_pitch_joint": 0.00019877089653164148,
+      "left_knee_joint": 6.232905434444547e-05,
+      "right_knee_joint": 6.23289670329541e-05,
+      "left_shoulder_pitch_joint": 0.0005769116687588394,
+      "right_shoulder_pitch_joint": 0.000615765166003257,
+      "left_ankle_pitch_joint": 1.944009909493616e-06,
+      "right_ankle_pitch_joint": 1.9443971268628957e-06,
+      "left_shoulder_roll_joint": -1.6583517208346166e-05,
+      "right_shoulder_roll_joint": 3.303218909422867e-05,
+      "left_ankle_roll_joint": 2.150727235195049e-10,
+      "right_ankle_roll_joint": -3.6967820471467405e-10,
+      "left_shoulder_yaw_joint": 0.0001710984215606004,
+      "right_shoulder_yaw_joint": -0.00020579868578352034,
+      "left_elbow_joint": 0.0011093788780272007,
+      "right_elbow_joint": 0.0014565658057108521,
+      "left_wrist_roll_joint": -0.0002755697933025658,
+      "right_wrist_roll_joint": 0.00036554638063535094,
+      "left_wrist_pitch_joint": 7.9938736234908e-06,
+      "right_wrist_pitch_joint": 4.657428144128062e-05,
+      "left_wrist_yaw_joint": 1.890273233584594e-05,
+      "right_wrist_yaw_joint": -4.270962108421372e-06,
+      "left_hand_index_0_joint": -1.928899280301266e-07,
+      "left_hand_middle_0_joint": -1.3438871064863633e-05,
+      "left_hand_thumb_0_joint": 6.37125049252063e-06,
+      "right_hand_index_0_joint": -1.041790369527007e-06,
+      "right_hand_middle_0_joint": 2.4098098947433755e-06,
+      "right_hand_thumb_0_joint": -4.890265699941665e-06,
+      "left_hand_index_1_joint": -2.2185837224242277e-05,
+      "left_hand_middle_1_joint": -1.2567998055601493e-05,
+      "left_hand_thumb_1_joint": 2.2207015717867762e-05,
+      "right_hand_index_1_joint": 2.13097646337701e-05,
+      "right_hand_middle_1_joint": 4.937908670399338e-06,
+      "right_hand_thumb_1_joint": 8.95825451152632e-06,
+      "left_hand_thumb_2_joint": -2.478046496889874e-07,
+      "right_hand_thumb_2_joint": 4.2757256069059224e-11
+    },
+    "fixture_world_states": {
+      "press": {
+        "world_position_m": [
+          0.20000000298023224,
+          -0.25999999046325684,
+          0.949999988079071
+        ],
+        "world_orientation_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "robot_joint_velocities_rad_s": {
+      "left_hip_pitch_joint": 0.0,
+      "right_hip_pitch_joint": 0.0,
+      "waist_yaw_joint": 0.0,
+      "left_hip_roll_joint": 0.0,
+      "right_hip_roll_joint": 0.0,
+      "waist_roll_joint": 0.0,
+      "left_hip_yaw_joint": 0.0,
+      "right_hip_yaw_joint": 0.0,
+      "waist_pitch_joint": 0.0,
+      "left_knee_joint": 0.0,
+      "right_knee_joint": 0.0,
+      "left_shoulder_pitch_joint": 0.0,
+      "right_shoulder_pitch_joint": 0.0,
+      "left_ankle_pitch_joint": 0.0,
+      "right_ankle_pitch_joint": 0.0,
+      "left_shoulder_roll_joint": 0.0,
+      "right_shoulder_roll_joint": 0.0,
+      "left_ankle_roll_joint": 0.0,
+      "right_ankle_roll_joint": 0.0,
+      "left_shoulder_yaw_joint": 0.0,
+      "right_shoulder_yaw_joint": 0.0,
+      "left_elbow_joint": 0.0,
+      "right_elbow_joint": 0.0,
+      "left_wrist_roll_joint": 0.0,
+      "right_wrist_roll_joint": 0.0,
+      "left_wrist_pitch_joint": 0.0,
+      "right_wrist_pitch_joint": 0.0,
+      "left_wrist_yaw_joint": 0.0,
+      "right_wrist_yaw_joint": 0.0,
+      "left_hand_index_0_joint": 0.0,
+      "left_hand_middle_0_joint": 0.0,
+      "left_hand_thumb_0_joint": 0.0,
+      "right_hand_index_0_joint": 0.0,
+      "right_hand_middle_0_joint": 0.0,
+      "right_hand_thumb_0_joint": 0.0,
+      "left_hand_index_1_joint": 0.0,
+      "left_hand_middle_1_joint": 0.0,
+      "left_hand_thumb_1_joint": 0.0,
+      "right_hand_index_1_joint": 0.0,
+      "right_hand_middle_1_joint": 0.0,
+      "right_hand_thumb_1_joint": 0.0,
+      "left_hand_thumb_2_joint": 0.0,
+      "right_hand_thumb_2_joint": 0.0
+    },
+    "readiness": false,
+    "indicator_diffuse_color_rgb": [
+      0.7200000286102295,
+      0.11999999731779099,
+      0.10000000149011612
+    ]
+  },
+  "initial_state_sha256": "8e4ffa42655819ff391e955922cb201140dc999a661c98d4a1f6c077f70284c9",
+  "scope": "Fixed-base Unitree G1, native ThreeFinger hands; passive fixture mechanics; externally supplied explicit user preferences",
+  "modeling_limits": "Operational press cycle only: measured stroke, dwell and release. Ink transfer, paper deformation and impression quality are not simulated. k*x is an elastic-load estimate, not a contact-force measurement.",
+  "render_device_index": 5,
+  "physics_device": "cpu",
+  "renderer": "Isaac Sim RTX",
+  "render_settings": {
+    "camera": "Overview",
+    "width": 1280,
+    "height": 800,
+    "render_every_physics_steps": 5,
+    "headless": true,
+    "video_enabled": false,
+    "portrait_resolution": null,
+    "policy_cameras": [
+      "/World/Cameras/Overview"
+    ],
+    "policy_camera_resolution": [
+      640,
+      400
+    ]
+  },
+  "trace_sha256": "6461d60c6b7ad68249ec72ab379cfc1850741282e5ffa160932db450b15ac69f",
+  "contact_events_file": "contact_events.json.gz",
+  "contact_events_sha256": "c3937b8a136434a668af65d0d2a6668927e48dcfae8dc08903dd7e9c3c37c839",
+  "maximum_robot_target_limit_excess_rad": 0.0,
+  "maximum_cross_axis_error_m": 1.2287812263542101e-08,
+  "original_scene_unchanged": true,
+  "controller_ik": [],
+  "controller_phases": [],
+  "artifacts": {
+    "initial.png": "ec2bbde2c61594e9e6b99ebe191a029d077de70a801f20d91d759f808b4c4480",
+    "peak.png": "9c01542a08f5525e6315893973c3174941375c6bba4f95b4dceb54ebc47465f2",
+    "final.png": "60fa73026b47935239a88aef0139c6406b5f67228839b6f4292fe340d132f95e"
+  }
+}

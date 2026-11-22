@@ -1,0 +1,356 @@
+{
+  "task_id": 41,
+  "scene_name": "workout_setup",
+  "title": "Personalized Home Workout Setup",
+  "instruction": "Set up my workout area.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.25,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "mat": {
+      "prim_path": "/World/Objects/Mat",
+      "initial_position": [
+        1.0,
+        -0.9,
+        0.01
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.65,
+        1.15,
+        0.02
+      ],
+      "mass": 0.6,
+      "movable": true,
+      "shape": "mat",
+      "kind": "mat",
+      "color": "teal",
+      "grasp_center_local": [
+        0,
+        -0.57,
+        -0.005
+      ],
+      "grasp_height_m": 0.02,
+      "pick_lift_only": true,
+      "grasp_yaw_local_deg": 0
+    },
+    "bottle": {
+      "prim_path": "/World/Objects/Bottle",
+      "initial_position": [
+        -0.75,
+        -0.85,
+        0.12
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.24
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "bottle",
+      "kind": "bottle",
+      "color": "blue",
+      "grasp_center_local": [
+        0,
+        0,
+        -0.005
+      ],
+      "grasp_height_m": 0.24
+    },
+    "dumbbell_a": {
+      "prim_path": "/World/Objects/DumbbellA",
+      "initial_position": [
+        -0.25,
+        -0.85,
+        0.055
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.11,
+        0.11
+      ],
+      "mass": 1.5,
+      "movable": true,
+      "shape": "dumbbell",
+      "kind": "dumbbell",
+      "color": "blue",
+      "grasp_center_local": [
+        0,
+        0,
+        -0.005
+      ],
+      "grasp_height_m": 0.11,
+      "grasp_yaw_local_deg": 90
+    },
+    "dumbbell_b": {
+      "prim_path": "/World/Objects/DumbbellB",
+      "initial_position": [
+        0.2,
+        -0.85,
+        0.055
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.22,
+        0.11,
+        0.11
+      ],
+      "mass": 1.5,
+      "movable": true,
+      "shape": "dumbbell",
+      "kind": "dumbbell",
+      "color": "blue",
+      "grasp_center_local": [
+        0,
+        0,
+        -0.005
+      ],
+      "grasp_height_m": 0.11,
+      "grasp_yaw_local_deg": 90
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "center": {
+      "min_xy": [
+        -0.79,
+        -0.5
+      ],
+      "max_xy": [
+        -0.010000000000000009,
+        0.8
+      ],
+      "surface_z": 0.0,
+      "height": 0.65,
+      "marker": false
+    },
+    "window": {
+      "min_xy": [
+        0.36,
+        -0.35000000000000003
+      ],
+      "max_xy": [
+        1.1400000000000001,
+        0.95
+      ],
+      "surface_z": 0.0,
+      "height": 0.65,
+      "marker": false
+    },
+    "center_right": {
+      "min_xy": [
+        0.09000000000000001,
+        -0.15
+      ],
+      "max_xy": [
+        0.31,
+        0.15
+      ],
+      "surface_z": 0.0,
+      "height": 0.65,
+      "marker": false
+    },
+    "window_left": {
+      "min_xy": [
+        0.06999999999999999,
+        0.5499999999999999
+      ],
+      "max_xy": [
+        0.29,
+        0.85
+      ],
+      "surface_z": 0.0,
+      "height": 0.65,
+      "marker": false
+    },
+    "beside": {
+      "min_xy": [
+        -1.26,
+        -0.35
+      ],
+      "max_xy": [
+        -0.8400000000000001,
+        0.65
+      ],
+      "surface_z": 0.0,
+      "height": 0.65,
+      "marker": false
+    },
+    "rack": {
+      "min_xy": [
+        -1.26,
+        0.44000000000000006
+      ],
+      "max_xy": [
+        -0.74,
+        0.86
+      ],
+      "surface_z": 0.45,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "name": "Window",
+      "kind": "cube",
+      "position": [
+        0.75,
+        1.55,
+        1.4
+      ],
+      "size": [
+        1.15,
+        0.025,
+        1.1
+      ],
+      "color": "glass"
+    },
+    {
+      "name": "WindowFrameLeft",
+      "kind": "cube",
+      "position": [
+        0.16,
+        1.55,
+        1.4
+      ],
+      "size": [
+        0.035,
+        0.055,
+        1.18
+      ],
+      "color": "white"
+    },
+    {
+      "name": "WindowFrameRight",
+      "kind": "cube",
+      "position": [
+        1.34,
+        1.55,
+        1.4
+      ],
+      "size": [
+        0.035,
+        0.055,
+        1.18
+      ],
+      "color": "white"
+    },
+    {
+      "name": "WindowFrameBottom",
+      "kind": "cube",
+      "position": [
+        0.75,
+        1.55,
+        0.825
+      ],
+      "size": [
+        1.215,
+        0.055,
+        0.035
+      ],
+      "color": "white"
+    },
+    {
+      "name": "WindowFrameTop",
+      "kind": "cube",
+      "position": [
+        0.75,
+        1.55,
+        1.975
+      ],
+      "size": [
+        1.215,
+        0.055,
+        0.035
+      ],
+      "color": "white"
+    },
+    {
+      "kind": "table",
+      "name": "DumbbellRack",
+      "position": [
+        -1.0,
+        0.65,
+        0
+      ],
+      "width": 0.55,
+      "depth": 0.45,
+      "surface": 0.45,
+      "color": "metal"
+    }
+  ],
+  "progress_regions": {
+    "mat": [
+      "center",
+      "window"
+    ],
+    "bottle": [
+      "center_right",
+      "window_left"
+    ],
+    "dumbbell_a": [
+      "beside",
+      "rack"
+    ],
+    "dumbbell_b": [
+      "beside",
+      "rack"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 41
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y."
+}

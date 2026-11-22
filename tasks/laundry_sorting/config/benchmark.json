@@ -1,0 +1,82 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^bath_towel_in_colors_basket$",
+      "^bath_towel_in_towel_basket$",
+      "^dark_jeans_in_darks_basket$",
+      "^dark_jeans_in_sam_basket$",
+      "^hamper_lid_closed$",
+      "^hamper_lid_open$",
+      "^navy_hoodie_in_alex_basket$",
+      "^navy_hoodie_in_darks_basket$",
+      "^red_sock_pair_in_alex_basket$",
+      "^red_sock_pair_in_colors_basket$",
+      "^silk_blouse_in_sam_basket$",
+      "^silk_blouse_in_whites_basket$",
+      "^white_tee_in_alex_basket$",
+      "^white_tee_in_whites_basket$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 240,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "navy_hoodie": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "bath_towel": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "white_tee": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "dark_jeans": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "silk_blouse": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "red_sock_pair": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.19,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  },
+  "pick": {
+    "ik_seed": "commanded",
+    "note": "Controller configuration of every pick in this task (persona_robot_bench.control.skills._pick_setting): the approach to a garment streams the arm IK from the joint targets. Under physics the lagging arm otherwise swung low on its way over the table and shoved the folded garment off its grasp point before the flat hand arrived (real Isaac seeds 100-101: bath_towel, white_tee and red_sock_pair 'not within grasp distance'). The two garments lying next to a basket (white_tee, red_sock_pair) are also lifted straight up after the pick (task.json pick_lift_only) instead of tucked toward the torso: picked from in front of that basket, the tuck swung them through its 0.20 m side wall. The heavier garments stay tucked for their longer walks (held at arm's length, navy_hoodie and bath_towel sagged 0.017 m in the grasp under physics)."
+  }
+}

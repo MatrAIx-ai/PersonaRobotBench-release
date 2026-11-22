@@ -1,0 +1,1 @@
+The G1 robot uses the existing licensed Unitree asset bundle in `../shared_desk/assets/vendor/`. See its `LICENSE.unitree` and `provenance.json`. Keep this repository together. All task geometry is procedural.

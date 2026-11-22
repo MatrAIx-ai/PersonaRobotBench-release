@@ -1,0 +1,37 @@
+# Isaac Sim 6 static native-scene captures; omit editor, sensors and Replicator.
+[package]
+title = "PersonaRobotBench context previews"
+version = "0.1.0"
+
+[dependencies]
+"omni.isaac.ml_archive" = { order = -100 }
+"omni.kit.loop-isaac" = {}
+"omni.usd" = {}
+"omni.physx" = {}
+"isaacsim.core.rendering_manager" = {}
+"isaacsim.core.version" = {}
+"omni.kit.viewport.window" = {}
+"omni.kit.viewport.utility" = {}
+"omni.hydra.rtx" = {}
+
+[settings]
+app.name = "PRB Context Previews"
+app.settings.persistent = false
+app.exts.folders.'++' = ["${exe-path}/../exts", "${exe-path}/../extscache", "${exe-path}/../extsDeprecated"]
+app.file.ignoreUnsavedStage = true
+app.fastShutdown = true
+app.window.enabled = false
+app.renderer.enabled = true
+app.vulkan = true
+app.runLoops.main.rateLimitEnabled = false
+app.runLoops.main.manualModeEnabled = true
+app.renderer.skipWhileMinimized = false
+app.renderer.sleepMsOnFocus = 0
+app.renderer.sleepMsOutOfFocus = 0
+renderer.multiGpu.enabled = false
+renderer.multiGpu.autoEnable = false
+exts."omni.usd".locking.onClose = false
+exts."omni.kit.renderer.core".present.enabled = false
+rtx.hydra.supportMultiTickRate = true
+rtx.newDenoiser.enabled = true
+persistent.renderer.startupMessageDisplayed = true

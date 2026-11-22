@@ -1,0 +1,261 @@
+"""Bounded, measured Astra signing diagnostic; semantic acceptance is owner-waived.
+
+Uses the released robot ASSETS, never a query motion or a reference replay as
+policy input or motor output. This is a fixed-base, authored G1/Sharpa assembly.
+"""
+import argparse
+from b13_signing_ids import B13_IDS
+from b12_signing_ids import B12_IDS
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import sys
+import traceback
+
+import numpy as np
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def write(path, data):
+    Path(path).write_text(json.dumps(data, indent=2, allow_nan=False) + '\n')
+
+
+def response_schema(names):
+    def obj(p):
+        return dict(type='object', properties=p, required=list(p), additionalProperties=False)
+    return obj(dict(
+        request_id=dict(type='string'), model=dict(type='string', enum=['gpt-6-astra']),
+        reasoning_effort=dict(type='string', enum=['medium']), rationale=dict(type='string'),
+        steps=dict(type='array', minItems=1, maxItems=8, items=obj(dict(
+            action=obj(dict(skill=dict(type='string', enum=['move_joints', 'hold', 'done']),
+                            joint_targets=dict(type='array', maxItems=len(names), items=obj(dict(
+                                joint=dict(type='string', enum=names), position_rad=dict(type='number')))),
+                            duration_s=dict(type='number', minimum=.2, maximum=3.))),
+            when=obj(dict(last_status=dict(type='string', enum=['any']),
+                          object_held=dict(type='null'), object_not_held=dict(type='null'))),
+            on_failure=dict(type='string', enum=['replan']))))))
+
+
+def target_vector(action, names, limits, current):
+    target = np.asarray(current, dtype=float).copy()
+    seen = set()
+    if action['skill'] != 'move_joints' and action['joint_targets']:
+        raise ValueError('hold/done must not contain joint targets')
+    for item in action['joint_targets']:
+        name, value = item['joint'], float(item['position_rad'])
+        if name in seen or name not in limits or name not in names:
+            raise ValueError('Duplicate or uncontrolled joint')
+        if not math.isfinite(value) or not limits[name][0] <= value <= limits[name][1]:
+            raise ValueError('Nonfinite or out-of-limit target; no silent clipping')
+        seen.add(name)
+        target[names.index(name)] = value
+    if action['skill'] == 'move_joints' and not seen:
+        raise ValueError('move_joints requires at least one target')
+    return target
+
+
+def build_scene(destination, assets):
+    from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics
+    stage = Usd.Stage.CreateNew(str(destination))
+    UsdGeom.SetStageUpAxis(stage, 'Z'); UsdGeom.SetStageMetersPerUnit(stage, 1.)
+    world = UsdGeom.Xform.Define(stage, '/World'); stage.SetDefaultPrim(world.GetPrim())
+    scene = UsdPhysics.Scene.Define(stage, '/World/Physics')
+    scene.CreateGravityMagnitudeAttr(0.)  # Declared microgravity/fixed-base diagnostic, not balance.
+    scene.GetPrim().CreateAttribute('physxScene:timeStepsPerSecond', Sdf.ValueTypeNames.Int).Set(240)
+    robot = UsdGeom.Xform.Define(stage, '/World/Robot')
+    body = UsdGeom.Xform.Define(stage, '/World/Robot/Body')
+    body.GetPrim().GetReferences().AddReference(str(assets/'00_g1_29dof_rev_1_0.usda'))
+    body.AddTranslateOp().Set(Gf.Vec3d(0, 0, 1.05))
+    entries = {'left': '08_left_sharpa_wave.usda', 'right': '25_right_sharpa_wave.usda'}
+    for side, name in entries.items():
+        hand = UsdGeom.Xform.Define(stage, '/World/Robot/'+side.capitalize()+'Hand')
+        hand.GetPrim().GetReferences().AddReference(str(assets/name))
+    links = {p.GetName(): str(p.GetPath()) for p in stage.Traverse() if p.HasAPI(UsdPhysics.RigidBodyAPI)}
+    for p in stage.Traverse():
+        if p.HasAPI(UsdPhysics.ArticulationRootAPI):
+            p.RemoveAPI(UsdPhysics.ArticulationRootAPI)
+        if p.HasAPI(UsdPhysics.RigidBodyAPI):
+            p.CreateAttribute('physxRigidBody:disableGravity', Sdf.ValueTypeNames.Bool).Set(True)
+            p.CreateAttribute('physxRigidBody:solverPositionIterationCount', Sdf.ValueTypeNames.Int).Set(32)
+            p.CreateAttribute('physxRigidBody:solverVelocityIterationCount', Sdf.ValueTypeNames.Int).Set(8)
+    cache = UsdGeom.XformCache()
+    for side in entries:
+        palm = stage.GetPrimAtPath(links[side+'_hand_C_MC'])
+        wrist = stage.GetPrimAtPath(links[side+'_wrist_yaw_link'])
+        palm_world = cache.GetLocalToWorldTransform(palm)
+        wrist_world = cache.GetLocalToWorldTransform(wrist)
+        hand = UsdGeom.Xformable(stage.GetPrimAtPath('/World/Robot/'+side.capitalize()+'Hand'))
+        # Explicit authored mount; not inferred from the query trajectory.
+        hand.MakeMatrixXform().Set(palm_world.GetInverse()*wrist_world)
+        joint = UsdPhysics.FixedJoint.Define(stage, '/World/Mount_'+side)
+        joint.CreateBody0Rel().SetTargets([wrist.GetPath()]); joint.CreateBody1Rel().SetTargets([palm.GetPath()])
+    pelvis = stage.GetPrimAtPath(links['pelvis'])
+    anchor = UsdPhysics.FixedJoint.Define(stage, '/World/PelvisAnchor')
+    anchor.CreateBody1Rel().SetTargets([pelvis.GetPath()])
+    cache = UsdGeom.XformCache(); pose = cache.GetLocalToWorldTransform(pelvis)
+    anchor.CreateLocalPos0Attr(pose.ExtractTranslation()); anchor.CreateLocalRot0Attr(Gf.Quatf(pose.ExtractRotationQuat()))
+    UsdPhysics.ArticulationRootAPI.Apply(robot.GetPrim())
+    robot.GetPrim().AddAppliedSchema('PhysxArticulationAPI')
+    robot.GetPrim().CreateAttribute('physxArticulation:enabledSelfCollisions', Sdf.ValueTypeNames.Bool).Set(False)
+    limits = {}; axes = {}
+    for p in stage.Traverse():
+        if p.IsA(UsdPhysics.RevoluteJoint):
+            j = UsdPhysics.RevoluteJoint(p); name = p.GetName()
+            lo, hi = float(j.GetLowerLimitAttr().Get()), float(j.GetUpperLimitAttr().Get())
+            limits[name] = [math.radians(lo), math.radians(hi)]
+            axes[name] = str(j.GetAxisAttr().Get())
+            hand = any(x in name for x in ['thumb_', 'index_', 'middle_', 'ring_', 'pinky_'])
+            drive = UsdPhysics.DriveAPI.Apply(p, 'angular')
+            drive.CreateTypeAttr('force'); drive.CreateStiffnessAttr(12. if hand else 500.)
+            drive.CreateDampingAttr(1. if hand else 50.); drive.CreateMaxForceAttr(2. if hand else 100.)
+            drive.CreateTargetPositionAttr(math.degrees(np.clip(0., *limits[name])))
+    bounds = UsdGeom.BBoxCache(Usd.TimeCode.Default(), ['default', 'render']).ComputeWorldBound(robot.GetPrim()).ComputeAlignedRange()
+    lower, upper = np.array(bounds.GetMin()), np.array(bounds.GetMax())
+    center = (lower+upper)/2
+    distance = max(3., float(np.linalg.norm(upper-lower))*1.7)
+    eye = center+distance*np.array([1., -.5, .15])/np.linalg.norm([1., -.5, .15])
+    backdrop = UsdGeom.Cube.Define(stage, '/World/VisualBackdrop'); backdrop.CreateSizeAttr(1.)
+    backdrop.AddTranslateOp().Set(Gf.Vec3d(float(lower[0]-2.), 0, float(center[2])))
+    backdrop.AddScaleOp().Set(Gf.Vec3f(.05, 12., 10.))
+    backdrop.CreateDisplayColorAttr([Gf.Vec3f(.12, .15, .18)])
+    light = UsdLux.DomeLight.Define(stage, '/World/Light'); light.CreateIntensityAttr(500.)
+    camera = UsdGeom.Camera.Define(stage, '/World/Camera')
+    camera.MakeMatrixXform().Set(Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye), Gf.Vec3d(*center), Gf.Vec3d(0, 0, 1)).GetInverse())
+    camera.CreateFocalLengthAttr(24.); camera.CreateClippingRangeAttr((.01, 100.))
+    stage.GetRootLayer().Save()
+    return dict(links=links, limits=limits, axes=axes, gravity_m_s2=0., self_collision=False,
+                base='pelvis fixed to world', hand_mount='palm frame coincident with wrist yaw frame; authored identity rotation',
+                source_motion_used=False, camera_center_m=center.tolist(), camera_eye_m=eye.tolist())
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--clip', type=int, choices=B13_IDS + B12_IDS, required=True)
+    p.add_argument('--out', type=Path, required=True)
+    p.add_argument('--assets', type=Path, required=True)
+    p.add_argument('--mode', choices=['control', 'no_action', 'astra'], required=True)
+    p.add_argument('--planner-spool', type=Path)
+    p.add_argument('--max-decisions', type=int, choices=[1, 2], default=2)
+    a = p.parse_args(); a.out = a.out.resolve(); a.out.mkdir(parents=True, exist_ok=False)
+    report = dict(clip=a.clip, mode=a.mode, status='FAIL', task_success='NOT_EVALUATED',
+                  source_persona_success='N/A', owner_acceptance='FAIL', automatic_task_success='NOT_EVALUATED',
+                  acceptance_note='Strict semantic policy: diagnostics alone never grant acceptance; calibrated semantic checker required.',
+                  scope='AUTHORED_FIXED_BASE_G1_DUAL_SHARPA_PHYSX_JOINT_ACTION_DIAGNOSTIC',
+                  original_scene_or_motion_reconstruction=False, source_motion_used=False,
+                  model='gpt-6-astra' if a.mode == 'astra' else None, effort='medium' if a.mode == 'astra' else None,
+                  seed='UNSEEDED', implementation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    import osqp
+    from isaacsim import SimulationApp
+    app = SimulationApp(dict(headless=True, width=960, height=720, multi_gpu=False, active_gpu=0,
+                             physics_gpu=0, limit_cpu_threads=6, create_new_stage=False,
+                             extra_args=['--/app/vulkan=true', '--/renderer/asyncInit=false']))
+    trace = []; events = []; planner = None; encoder = None
+    try:
+        import omni.usd, omni.physx, omni.replicator.core as rep
+        import subprocess
+        from isaacsim.core.api import World
+        from isaacsim.core.prims import Articulation, RigidPrim
+        spec = build_scene(a.out/'initial.usda', a.assets.resolve()); write(a.out/'scene.json', spec)
+        omni.usd.get_context().open_stage(str(a.out/'initial.usda'))
+        for _ in range(8): app.update()
+        world = World(physics_dt=1/240, rendering_dt=1/30, physics_prim_path='/World/Physics', device='cpu')
+        robot = world.scene.add(Articulation('/World/Robot', name='signing_robot'))
+        paths = sorted(spec['links'].values())
+        bodies = world.scene.add(RigidPrim(paths, name='signing_links', reset_xform_properties=False))
+        world.reset(); names = list(robot.dof_names)
+        if len(names) != 73 or len(set(names)) != 73: raise RuntimeError(f'Expected 29+22+22 DOFs, got {names}')
+        current = np.array([np.clip(0., *spec['limits'][n]) for n in names], dtype=np.float32)
+        robot.set_joint_positions(current[None]); robot.set_joint_velocities(np.zeros((1, len(names)), np.float32))
+        robot.set_joint_position_targets(current[None])
+        controlled = [n for n in names if any(s in n for s in ['waist_', 'shoulder_', 'elbow_', 'wrist_', 'thumb_', 'index_', 'middle_', 'ring_', 'pinky_'])]
+        limits = {n: spec['limits'][n] for n in controlled}
+        sim = omni.physx.get_physx_simulation_interface(); clock = 0.; tick = 0
+        product = rep.create.render_product('/World/Camera', (960, 720)); rgb = rep.AnnotatorRegistry.get_annotator('rgb'); rgb.attach([product])
+        encoder = subprocess.Popen(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-nostdin', '-n', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '960x720', '-r', '30', '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-pix_fmt', 'yuv420p', str(a.out/'replay.mp4')], stdin=subprocess.PIPE)
+        def advance(target, seconds, phase):
+            nonlocal current, clock, tick
+            start = current.copy(); steps = max(1, round(seconds*240))
+            for i in range(steps):
+                w = (i+1)/steps; w = w*w*(3-2*w)
+                command = start*(1-w)+target*w
+                robot.set_joint_position_targets(command[None])
+                sim.simulate(1/240, clock); sim.fetch_results(); clock += 1/240; tick += 1
+                if tick % 8 == 0:
+                    pos, rot = bodies.get_world_poses(); q = robot.get_joint_positions()[0]
+                    if not all(np.isfinite(x).all() for x in [pos, rot, q]): raise RuntimeError('Nonfinite measured state')
+                    trace.append(dict(t=clock, phase=phase, joint_positions_rad=q.tolist(), commanded_joint_positions_rad=command.tolist(), link_positions_m=pos.tolist(), link_quaternions_wxyz=rot.tolist()))
+                    world.render(); rep.orchestrator.step(rt_subframes=1, delta_time=0.)
+                    frame = np.asarray(rgb.get_data(), dtype=np.uint8)
+                    if frame.shape[:2] == (720, 960): encoder.stdin.write(np.ascontiguousarray(frame[..., :3]).tobytes())
+            current = np.asarray(target, dtype=np.float32).copy()
+        advance(current, .5, 'initial_settle')
+        initial = robot.get_joint_positions()[0].copy()
+        report.update(joint_names=names, controlled_joint_names=controlled, link_paths=paths, physical_spec=spec)
+        if a.mode == 'control':
+            target = current.copy(); target[names.index('left_shoulder_roll_joint')] = .2
+            advance(target, 1., 'positive_control_left_shoulder')
+            measured = robot.get_joint_positions()[0]
+            report['actuation_control'] = dict(requested_delta_rad=.2, measured_delta_rad=float(measured[names.index('left_shoulder_roll_joint')]-initial[names.index('left_shoulder_roll_joint')]), max_joint_error_rad=float(np.max(abs(measured-target))))
+        elif a.mode == 'no_action':
+            advance(current, 1., 'no_action_control')
+            report['no_action_max_drift_rad'] = float(np.max(abs(robot.get_joint_positions()[0]-initial)))
+        else:
+            from v2d_autonomous_policy import AutonomousPlanner
+            row = next(r for r in json.loads((ROOT/'motion_player/index.json').read_text())['samples'] if r['number'] == a.clip)
+            language = 'Turkish Sign Language (TID)' if row['dataset'] == 'autsl' else 'American Sign Language (ASL)'
+            task = dict(key=f'v2d_clip{a.clip}_signing_diagnostic', clip_id=a.clip,
+                        instruction=f"Attempt the {language} sign for '{row['action']}'. Choose joint motions yourself. This diagnostic cannot certify semantic correctness.",
+                        source_user_id=row['user_id'], source_persona_fields={}, source_persona_checker='N/A',
+                        allowed_skills=['move_joints', 'hold', 'done'], robot_embodiment='fixed-base G1 29 DOF plus two 22-DOF Sharpa hands; gravity disabled and self collision disabled',
+                        joint_limits_rad=limits, joint_axes_in_local_frames={n: spec['axes'][n] for n in controlled},
+                        action_contract='Sparse absolute joint targets in radians. Unmentioned joints hold their targets. hold/done use an empty joint_targets list. Targets outside limits are rejected. Controller interpolates with speed limits (body 0.8 rad/s, fingers 1.8 rad/s), minimum duration 0.2 s. No reference motion is available. Feet/legs remain fixed.',
+                        budget=dict(max_model_decisions=a.max_decisions, max_actions=12, max_sim_seconds=20),
+                        success_checker='UNAVAILABLE_STRICT_SEMANTIC_CHECKER: no task/persona PASS may be inferred.')
+            planner = AutonomousPlanner(a.planner_spool, task, response_schema(controlled), max_decisions=a.max_decisions)
+            done = False
+            for _ in range(a.max_decisions):
+                observation = dict(time_s=clock, robot=dict(joint_names=names, joint_positions_rad=robot.get_joint_positions()[0].tolist()),
+                                   links={Path(p).name: trace[-1]['link_positions_m'][i] for i,p in enumerate(paths) if any(s in Path(p).name for s in ['hand_C_MC','fingertip','wrist_yaw','pelvis'])},
+                                   execution_history=events[-8:], remaining_sim_seconds=20-clock)
+                actions = planner.decide(observation)
+                for action in actions:
+                    if len(events) >= 12 or clock >= 20: done = True; break
+                    start = clock
+                    try:
+                        target = target_vector(action, names, limits, current)
+                        speed = np.array([1.8 if any(s in n for s in ['thumb_','index_','middle_','ring_','pinky_']) else .8 for n in names])
+                        seconds = max(float(action['duration_s']), float(np.max(abs(target-current)/speed))*1.5)
+                        if clock+seconds > 20: raise ValueError('Action exceeds remaining simulation budget')
+                        advance(target, seconds, 'astra:'+action['skill'])
+                        err = float(np.max(abs(robot.get_joint_positions()[0]-target)))
+                        result = dict(status='success' if err < .2 else 'failed', max_joint_target_error_rad=err, actual_duration_s=clock-start)
+                    except ValueError as e: result = dict(status='failed', reason=str(e))
+                    events.append(dict(request_id=planner.decisions[-1]['request_id'], start_s=start, end_s=clock, action=action, result=result))
+                    write(a.out/'autonomous_events.json', events)
+                    if action['skill'] == 'done': done = True; break
+                    if result['status'] != 'success': break
+                if done: break
+            report['astra_decisions'] = planner.decisions
+        if any(e['result']['status'] != 'success' for e in events):
+            raise RuntimeError('One or more physical actions failed; diagnostics cannot accept action failure')
+        report.update(status='EXECUTED', owner_acceptance='NOT_ACCEPTED_DIAGNOSTIC_ONLY', simulated_seconds=clock,
+                      measured_max_joint_excursion_rad=float(np.max(abs(np.array([r['joint_positions_rad'] for r in trace])-initial))),
+                      physical_state_finite=True, pose_updates_after_reset=0)
+    except Exception as e:
+        report.update(error=repr(e), traceback=traceback.format_exc()); print(report['traceback'], flush=True)
+    finally:
+        if planner is not None: planner.close('failed' if report.get('error') else 'completed')
+        if encoder is not None:
+            encoder.stdin.close(); report['video_encoder_exit'] = encoder.wait(timeout=60)
+        write(a.out/'trace.json', trace); write(a.out/'autonomous_events.json', events)
+        write(a.out/'verification.json', report); print('SIGNING_DIAGNOSTIC_RESULT', json.dumps(report), flush=True)
+        app.close()
+    return int(bool(report.get('error')))
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

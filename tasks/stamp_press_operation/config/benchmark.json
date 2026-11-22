@@ -1,0 +1,47 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Contact-history adapter for the contributed stamp-press task; native task_logic evaluator and all thresholds remain unchanged. Generic final object poses cannot prove completion.",
+  "check_tags": {
+    "preference": [
+      "^persona_continuous_dwell$",
+      "^persona_peak_depth$",
+      "^robot_contact_during_dwell$"
+    ],
+    "rule": "Derived by scoring each user's synthetic reference history for the other user; every other native check is shared physical validity."
+  },
+  "episode": {
+    "time_limit_s": 18.0,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.075,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "One fixed common layout; one native-contact press-hold-release with no carry. The platen is the only recorded object and returns to rest, so the side-effect tolerance is its mechanical travel (0.075 m): a firm press moves it 0.045-0.065 m. The native checks bound its travel and release."
+  },
+  "stance": {
+    "max_y": 0.06,
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  },
+  "native_evidence": {
+    "sample_hz": 120,
+    "array": "native/stamp_press_operation/trace_json",
+    "note": "Complete per-physics-step native contact and measured cap-travel samples. Independently timed from 30 Hz benchmark pose/video rows."
+  }
+}

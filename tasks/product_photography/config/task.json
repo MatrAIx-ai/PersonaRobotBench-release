@@ -1,0 +1,207 @@
+{
+  "robot_mount": {
+    "position": [
+      0,
+      -0.56,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.7,
+      -2.4,
+      1.9
+    ],
+    "target": [
+      0,
+      -0.02,
+      0.9
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "task_id": 19,
+  "proposal_id": 19,
+  "title": "Personalized Camera Viewpoint",
+  "task_type": "camera_photography",
+  "scene_name": "product_photography",
+  "instruction": "Pick up the camera and frame the product for a photo.",
+  "robot_asset": "../../beverage_selection/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "objects": {
+    "product": {
+      "prim_path": "/World/Objects/product",
+      "initial_position": [
+        -0.18,
+        -0.12,
+        0.87
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.14
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "orange",
+      "support_z": 0.8
+    },
+    "white_panel": {
+      "prim_path": "/World/Objects/white_panel",
+      "initial_position": [
+        -0.42,
+        0.12,
+        0.9750000000000001
+      ],
+      "size": [
+        0.25,
+        0.025,
+        0.35
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "white",
+      "support_z": 0.8
+    },
+    "blue_panel": {
+      "prim_path": "/World/Objects/blue_panel",
+      "initial_position": [
+        0.42,
+        0.12,
+        0.9750000000000001
+      ],
+      "size": [
+        0.25,
+        0.025,
+        0.35
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "blue",
+      "support_z": 0.8
+    },
+    "key_light": {
+      "prim_path": "/World/Objects/key_light",
+      "initial_position": [
+        -0.45,
+        -0.24,
+        0.99
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.38
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "metal",
+      "support_z": 0.8
+    },
+    "fill_light": {
+      "prim_path": "/World/Objects/fill_light",
+      "initial_position": [
+        0.45,
+        -0.24,
+        0.99
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.38
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "metal",
+      "support_z": 0.8
+    },
+    "reflector": {
+      "prim_path": "/World/Objects/reflector",
+      "initial_position": [
+        0.28,
+        0.07,
+        0.9400000000000001
+      ],
+      "size": [
+        0.1,
+        0.025,
+        0.28
+      ],
+      "mass": 0.2,
+      "movable": false,
+      "shape": "box",
+      "color": "silver",
+      "support_z": 0.8
+    },
+    "camera": {
+      "prim_path": "/World/Objects/camera",
+      "initial_position": [
+        0,
+        0.04,
+        0.84
+      ],
+      "size": [
+        0.075,
+        0.08,
+        0.08
+      ],
+      "mass": 0.12,
+      "movable": true,
+      "shape": "camera",
+      "color": "metal",
+      "support_z": 0.8
+    }
+  },
+  "table": {
+    "min_xy": [
+      -0.6,
+      -0.4
+    ],
+    "max_xy": [
+      0.6,
+      0.5
+    ],
+    "surface_z": 0.8
+  },
+  "evaluation": {
+    "position_tolerance_m": 0.015,
+    "orientation_tolerance_deg": 5,
+    "aim_tolerance_deg": 10,
+    "linear_speed_limit_m_s": 0.02,
+    "angular_speed_limit_rad_s": 0.15,
+    "transport_linear_speed_limit_m_s": 0.5,
+    "transport_angular_speed_limit_rad_s": 1.5,
+    "hold_duration_s": 0.5,
+    "pickup_height_m": 0.04
+  },
+  "implementation_status": "Camera pickup and held viewpoint task",
+  "observations": "Object poses, persona and robot joint state; RGB supplied by runner.",
+  "task_version": 3,
+  "camera_optics": {
+    "local_position": [
+      0,
+      0.04,
+      0
+    ],
+    "forward_axis": [
+      0,
+      1,
+      0
+    ],
+    "up_axis": [
+      0,
+      0,
+      1
+    ],
+    "focal_length_mm": 18
+  }
+}

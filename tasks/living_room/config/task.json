@@ -1,0 +1,89 @@
+{
+  "task_id": 12,
+  "title": "Living Room Setup",
+  "task_type": "living",
+  "scene_name": "living_room",
+  "instruction": "Set up the living room for me.",
+  "coordinate_convention": "meters; Z up; left=-X, right=+X from camera/user view",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.24,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.25,
+      -2.3,
+      2.0
+    ],
+    "target": [
+      0.25,
+      0.12,
+      0.63
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states and exact object poses; sensor streams not configured",
+  "objects": {
+    "remote": {
+      "prim_path": "/World/Objects/Remote",
+      "initial_position": [
+        -0.32,
+        -0.28,
+        0.437
+      ],
+      "size": [
+        0.16,
+        0.07,
+        0.034
+      ],
+      "mass": 0.16,
+      "movable": true,
+      "kind": "remote",
+      "shape": "remote"
+    },
+    "blanket": {
+      "prim_path": "/World/Objects/Blanket",
+      "initial_position": [
+        0,
+        -0.28,
+        0.46
+      ],
+      "size": [
+        0.32,
+        0.22,
+        0.08
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "kind": "blanket",
+      "shape": "folded_blanket"
+    },
+    "drink": {
+      "prim_path": "/World/Objects/Drink",
+      "initial_position": [
+        0.3,
+        -0.28,
+        0.48
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.12
+      ],
+      "mass": 0.38,
+      "movable": true,
+      "kind": "drink",
+      "shape": "glass_cup"
+    }
+  }
+}

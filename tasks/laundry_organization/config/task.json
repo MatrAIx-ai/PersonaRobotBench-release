@@ -1,0 +1,179 @@
+{
+  "task_id": 8,
+  "title": "Personalized Laundry Organization",
+  "task_type": "laundry",
+  "scene_name": "laundry_organization",
+  "instruction": "Put away my clothes.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.25,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.9,
+      -2.5,
+      1.9
+    ],
+    "target": [
+      0,
+      0.1,
+      0.9
+    ]
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "joint states and exact object poses; cameras/sensors not streamed",
+  "garment_model": "passive hinged rigid panels; no deformable fabric, draping, or cloth self-collision",
+  "objects": {
+    "shirt": {
+      "prim_path": "/World/Objects/Shirt/Torso",
+      "initial_position": [
+        -0.31,
+        -0.8,
+        0.748
+      ],
+      "size": [
+        0.42,
+        0.28,
+        0.012
+      ],
+      "mass": 0.24,
+      "movable": true,
+      "kind": "shirt",
+      "placement_path": "/World/Objects/Shirt",
+      "folded_size": [
+        0.2,
+        0.28,
+        0.048
+      ],
+      "folded_offset": [
+        0,
+        0,
+        0.018
+      ],
+      "fold_joints": {
+        "left_fold": {
+          "link_path": "/World/Objects/Shirt/LeftPanel",
+          "axis": "Y",
+          "hinge": [
+            -0.1,
+            0,
+            0.009
+          ],
+          "side_sign": -1,
+          "limits_deg": [
+            -5,
+            180
+          ]
+        },
+        "right_fold": {
+          "link_path": "/World/Objects/Shirt/RightPanel",
+          "axis": "Y",
+          "hinge": [
+            0.1,
+            0,
+            0.018
+          ],
+          "side_sign": 1,
+          "limits_deg": [
+            -180,
+            5
+          ]
+        }
+      }
+    },
+    "pants": {
+      "prim_path": "/World/Objects/Pants/Waist",
+      "initial_position": [
+        0.3,
+        -0.7,
+        0.748
+      ],
+      "size": [
+        0.28,
+        0.4,
+        0.012
+      ],
+      "mass": 0.32,
+      "movable": true,
+      "kind": "pants",
+      "placement_path": "/World/Objects/Pants",
+      "bounds_offset": [
+        0,
+        -0.1,
+        0
+      ],
+      "folded_size": [
+        0.28,
+        0.2,
+        0.03
+      ],
+      "folded_offset": [
+        0,
+        0,
+        0.009
+      ],
+      "fold_joints": {
+        "leg_fold": {
+          "link_path": "/World/Objects/Pants/LegPanel",
+          "axis": "X",
+          "hinge": [
+            0,
+            -0.1,
+            0.012
+          ],
+          "limits_deg": [
+            -180,
+            5
+          ]
+        }
+      }
+    }
+  },
+  "regions": {
+    "drawer": {
+      "min_xy": [
+        0.045,
+        -0.23
+      ],
+      "max_xy": [
+        0.525,
+        0.17
+      ],
+      "surface_z": 0.57
+    },
+    "lower": {
+      "min_xy": [
+        -0.57,
+        0.13
+      ],
+      "max_xy": [
+        -0.03,
+        0.63
+      ],
+      "surface_z": 0.38
+    },
+    "hanger": {
+      "min_xyz": [
+        -0.53,
+        0.19,
+        0.82
+      ],
+      "max_xyz": [
+        -0.04,
+        0.29,
+        1.2
+      ]
+    }
+  }
+}

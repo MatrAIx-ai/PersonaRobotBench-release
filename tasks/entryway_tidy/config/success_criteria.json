@@ -1,0 +1,79 @@
+{
+  "A": [
+    {
+      "name": "umbrella_in_stand",
+      "check": "on_region",
+      "object": "umbrella",
+      "region": "stand_floor",
+      "tolerance": 0.05
+    },
+    {
+      "name": "umbrella_centre_in_stand_zone",
+      "check": "center_inside",
+      "object": "umbrella",
+      "region": "stand_zone",
+      "tolerance": 0.0
+    },
+    {
+      "name": "umbrella_upright",
+      "check": "axis",
+      "object": "umbrella",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.6
+    },
+    {
+      "name": "hat_on_upper_shelf",
+      "check": "on_region",
+      "object": "hat",
+      "region": "upper_shelf",
+      "tolerance": 0.02
+    },
+    {
+      "name": "handbag_on_bench",
+      "check": "on_region",
+      "object": "handbag",
+      "region": "bench",
+      "tolerance": 0.02
+    }
+  ],
+  "B": [
+    {
+      "name": "umbrella_on_bench",
+      "check": "on_region",
+      "object": "umbrella",
+      "region": "bench",
+      "tolerance": 0.02
+    },
+    {
+      "name": "umbrella_lying",
+      "check": "axis",
+      "object": "umbrella",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "max_abs_cos": 0.17
+    },
+    {
+      "name": "hat_in_cubby",
+      "check": "inside",
+      "object": "hat",
+      "region": "cubby_interior",
+      "tolerance": 0.01
+    },
+    {
+      "name": "handbag_on_upper_shelf",
+      "check": "on_region",
+      "object": "handbag",
+      "region": "upper_shelf",
+      "tolerance": 0.02
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "version": "TID-AGIR-BILATERAL-LOWER-7.0",
+  "language": "TID",
+  "gloss": "heavy",
+  "native": "AĞIR",
+  "variant": "MEB printed12: separated open five-finger palms-up hands lower together from shoulder height to abdomen, one authored lowering",
+  "manual_terms": [
+    "Both separated hands open, including thumb; natural finger curvature allowed, not a closed fist or straight fingers folded at MCP.",
+    "Palm normals upward throughout the gesture; hands remain in front of torso and on their own sides.",
+    "First establish both hands stationary at actual released shoulder-link height for six measured frames.",
+    "Then lower both hands once, coordinated in onset/completion, to the lower-half torso mesh abdomen proxy.",
+    "Entire subsequent movement is counted; repetitions, upward strokes, insufficient extent, wrong direction and sequential one-hand signing fail.",
+    "Maintain the manual pose and hold both hands stationary at abdomen at the end."
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Selected primary MEB entry specifies no mandatory face/mouth cue. This is not a statement about full TID grammar.",
+  "segmentation": "First shared six-frame valid shoulder-ready window with both palm-center speeds+0.005<=0.04width/s. Frozen phases_v5 applied with z as signed movement axis; enter at |z velocity|-0.005>0.08; quiescence exit. All later runs counted, exactly one downward per hand.",
+  "thresholds": {
+    "units": "Positions in shoulder widths unless explicitly torso metres, time in seconds, angles in degrees.",
+    "open_shape": {
+      "all_five_curvature_max_deg": 45,
+      "all_five_reach_ratio_min": 0.8,
+      "four_finger_tip_distal_alignment_min": 0.25,
+      "adjacent_fingertip_gap_min_palmspan": 0.1,
+      "thumb_radial_min_palmspan": 0.5,
+      "thumb_abs_palmar_max_palmspan": 0.5
+    },
+    "palm_up_min_dot": 0.85,
+    "shoulder_height_tolerance_widths": 0.15,
+    "shoulder_height_fixture_widths": 1.45576,
+    "left_palm_body_y_min": 0.2,
+    "right_palm_body_y_max": -0.2,
+    "front_torso_x_m": "[torso_mesh_anterior-0.1*width, torso_mesh_anterior+1.5*width]",
+    "front_torso_abs_y_max_widths": 1.25,
+    "abdomen_proxy": "Same independently calibrated lower-half torso mesh band as frozen TID5: torso-local z in mesh lower half, x from anterior-0.1width to anterior+0.75width, |y-center|<=0.75width.",
+    "ready_frames": 6,
+    "ready_speed_max_widths_s": 0.04,
+    "velocity_uncertainty_widths_s": 0.005,
+    "active_enter_min_widths_s": 0.08,
+    "downward_drop_min_widths": 0.4,
+    "horizontal_component_range_max_fraction_of_drop": 0.5,
+    "upward_backtrack_max_widths": 0.05,
+    "stroke_duration_s": [
+      0.3,
+      3.0
+    ],
+    "pose_fraction_min": 0.95,
+    "bilateral_onset_max_s": 0.2,
+    "bilateral_completion_max_s": 0.25,
+    "bilateral_extent_max_ratio": 1.5,
+    "final_hold_intervals": 3,
+    "released_anatomy_mapping": {
+      "palm_torso_m_equals": "matrix_m_per_shoulder_width @ palm_body_widths + offset_m",
+      "matrix_m_per_shoulder_width": [
+        [
+          0.20042211133202656,
+          2.511375215744649e-09,
+          0.001787281767431873
+        ],
+        [
+          -2.446904645854106e-09,
+          0.20043008029460896,
+          -7.240794947493506e-09
+        ],
+        [
+          -0.0017872817674319623,
+          7.218687439090175e-09,
+          0.20042211133202642
+        ]
+      ],
+      "offset_m": [
+        0.003963488353189827,
+        1.6715213368504914e-09,
+        -0.044000028958721946
+      ],
+      "torso_mesh_bounds_m": [
+        [
+          -0.06664276123046875,
+          -0.10771311819553375,
+          -0.008908695541322231
+        ],
+        [
+          0.08362708240747452,
+          0.10771439224481583,
+          0.31161943078041077
+        ]
+      ],
+      "shoulder_width_m": 0.2004300802946091,
+      "abdomen_torso_bounds_m": {
+        "x": [
+          0.06358407437801361,
+          0.23394964262843135
+        ],
+        "y": [
+          -0.1503219231963158,
+          0.15032319724559787
+        ],
+        "z": [
+          -0.008908695541322231,
+          0.15135536761954427
+        ]
+      },
+      "scope": "Released fixed torso fixture anatomy, not motor targets or reference motion. Dynamic measured transforms remain authoritative.",
+      "independent_physical_calibration_max_affine_error_m": 7.120451720743493e-07
+    }
+  },
+  "numeric_basis": "New authored robot engineering margins fixed before model inference. Shoulder height/torso bands come from released rigid-link/mesh geometry, not query trajectories. Open fingers in primary photo have natural curvature, unlike flat ACIKMAK;45deg/.8 reach and MCP-direction/gap checks reject fist/folded substitutions. Downward vertical component must dominate each horizontal component by2x. Timing permits slower .8rad/s arms; no human recognition tolerance claimed. Physical01 path FAIL preserved; adjust calibration endpoint within unchanged abdomen band rather than weaken dominance.",
+  "sufficiency": "Complete declared source-grounded authored AĞIR robot manual-form task only. Not general TID recognition, source video reconstruction, payload transport/balance or persona.",
+  "sufficient_for_declared_robot_manual_criterion": true,
+  "sufficient_for_general_benchmark_semantics": false,
+  "checker_sha256": "cf9f75d942400e7aedddbe425183b3fb05dde67a2d60180c332c36ddcebab217",
+  "driver_sha256": "384ee9220c310fa51f07d1326f81ea6f70c71e481a99ab7d2965f533fd2d9102",
+  "phase_module_sha256": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+  "public_goal_builder_sha256": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+  "implementation_dependencies": {
+    "scripts/signing_heavy_v7.py": "cf9f75d942400e7aedddbe425183b3fb05dde67a2d60180c332c36ddcebab217",
+    "scripts/components_signing_heavy_v7.py": "384ee9220c310fa51f07d1326f81ea6f70c71e481a99ab7d2965f533fd2d9102",
+    "scripts/signing_tid_v5.py": "a7ed4a2d94d8ff0a4566a7a8a0b965414022d9a818e9f0a57a7a6aa162957b54",
+    "scripts/signing_go_v3.py": "28d29200444fe40876db9b6db96fe1e14590da291f94f60d39b5d34442644cb9",
+    "scripts/signing_tid_abdomen_v3.py": "ff101e0313566f79749f1f442efec35dd0c9354e94777009f5cb538e14f9450b",
+    "scripts/signing_measured_v2.py": "d714445d7139446878db0d4e74ac160f9a7541192f5f729ce9b2d0e1f67919b9",
+    "scripts/signing_phases_v5.py": "eb0addd4fab91a7329c951f3fa4fd0e9c669fc153e69794cfc489487bec3617e",
+    "scripts/signing_actuator_v4.py": "ca59cb2aea04deb44944170a524f6b353f732e593bc670228bad5e50ab717a0a",
+    "scripts/signing_thumb_kinematics_v4.py": "e11cdaab84e94341e17cafa8fa6762b0440b817dcfaa72a6f05392a4b9be9ef9",
+    "scripts/signing_arm_kinematics_v6.py": "a662366b4bb0f7017edfa03fd7fb5a4c25cc55206c663bce061b019670a60cc4",
+    "scripts/signing_hand_geometry_v6.py": "19e48ac5846a680c5c7730fd606a71b9e52aa1ebaa314ed82cf955878bf627ac",
+    "scripts/signing_public_goal_v4.py": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e"
+  },
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/tid_meb_dictionary.pdf": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "outputs/claims/B12_B13_semantic_20261019/sources/autsl_classes.source": "43b4627505d1775be5c8cc95decc6ce8ed0f8fe39cfc42973d7af8f7d257403a",
+    "outputs/claims/full_plan_20261022/heavy_v7/source_review.json": "6bdbc14aec69f1e6d2b28f3c857aed2a3e3b7550fbaf9def766dd5274c4115b5"
+  },
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45",
+    "outputs/claims/full_plan_20261022/tid_v5/independent_velocity_noise.json": "78ae707b30ad1a526f216ec9311340c7918a67cdd2afa69acfbf4a33afc39cd8",
+    "outputs/claims/full_plan_20261022/heavy_v7/anatomy_calibration.json": "60501f1de96e7c8f233229ed47a14e634e533de283ea6c4dd2c29a2a2dbd92df"
+  },
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "sim_seconds": 20,
+    "body_rad_s": 0.8,
+    "wrist_finger_rad_s": 1.8
+  },
+  "anatomical_scope": "Released fixed-base G1/Sharpa; gravity/self-collisions disabled as declared, no pose writes after reset. Shoulder links measured; lower torso band is an explicit robot proxy. No payload or native human-source validation."
+}

@@ -1,0 +1,315 @@
+{
+  "version": "AUTSL-SISTER201-MEB-SECOND-MANUAL-DEVELOPMENT-1",
+  "family": "sister201_paired_fingers_chin_then_rise",
+  "hands": "two",
+  "hand_contact": false,
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer4_sample344",
+    "user_id": "signer4",
+    "semantic_action": "sister",
+    "variation_id": null
+  },
+  "scope": "Documented second ABLA manual-form development task: native right paired fingers at the G1 chin proxy, then rise. Not full TID recognition, source trajectory/style or persona validation.",
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "text": "Demonstrate the documented second ABLA form with the right hand: index and middle fingers extended adjacent, the other fingers folded. With the palm toward the body and those fingers upward, place the paired fingertips at the declared chin proxy, then raise them and hold. Palm orientation after leaving the chin is not constrained. Keep the other hand still. This is a scoped robot manual task; the documented chin-to-cheek variant remains a valid alternative outside it.",
+    "sources": [
+      {
+        "id": "MEB_ABLA_second_and_exact_source201_review",
+        "path": "reports/v2d_sign_development_20261113/sister201_source_review/review.json",
+        "sha256": "0396fd007e425b8c51b59659af6fbbeb37e4550940bb9554876dceb98d107e7e",
+        "source_calibration_exposure": true
+      }
+    ]
+  },
+  "source_video": {
+    "path": "/home/haichao/code/persona_pilot_staging/data/pilot/autsl/signer4_sample344_color.mp4",
+    "sha256": "7105527033e29f70c324efba60db76686db091d93d44b3e5096158b7c8dd700f"
+  },
+  "criteria": {
+    "open_curvature_max_deg": 25.0,
+    "open_reach_min": 0.9,
+    "pair_axis_dot_min": 0.95,
+    "closed_curvature_min_deg": 60.0,
+    "closed_reach_max": 0.75,
+    "thumb_curvature_min_deg": 45.0,
+    "thumb_reach_max": 0.9,
+    "fingers_up_min": 0.7,
+    "contact_palm_toward_min": 0.5,
+    "contact_normal_band_m": [
+      -0.006,
+      0.012
+    ],
+    "contact_lateral_max_m": 0.025,
+    "contact_min_s": 0.1,
+    "rise_min_m": 0.04,
+    "rise_max_m": 0.18,
+    "horizontal_drift_max_m": 0.12,
+    "rise_max_s": 6.0,
+    "inactive_hand_max_m": 0.02,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1,
+    "penetration_max_m": 0.01,
+    "hands_gap_min_m": 0.02,
+    "hands_penetration_max_m": 0.01,
+    "hands_guard_margin_m": 0.003,
+    "paired_joint_separation_max_m": 0.035
+  },
+  "threshold_provenance": {
+    "shape": "The MEB entry and source201 visibly establish two adjacent extended fingers and folded remaining fingers. 25deg/.9 open,60deg/.75 closed and axisdot.95 are explicit current-asset geometric representations, consistent with retained legacy development values but not legacy calibration equivalence. Thumb45deg/.9 is an authored closed-thumb proxy.",
+    "contact": "Both current-asset fingertip link origins must lie in the existing native chin contact band(-6..12mm normal,25mm lateral) for0.1s. These are declared robot geometric proxies, not anatomical finger-pad equivalence or measured forces. Video frames18..27 show the contact relationship.",
+    "rise": "Source201 paired fingers depart and rise in frames28..43; the packaged active-index z changes0.1581→0.2335m fromframes28→40 but does not prove chin contact.4..18cm rise and12cm horizontal clearance allowance are explicit authored robot-manual bounds.6s permits bounded native skills, not copied human timing.",
+    "orientation": "Source and dictionary show fingers upward at chin. Palm toward body is required at contact only; source turns outward afterward. No exact post-contact palm orientation or source path is imposed.",
+    "physical": "Existing native engineering anchor,joint,sampling,inter-limb and body separation bounds;0.5s final stable hold; otherhand2cm stationarity. No old criterion is replaced.",
+    "adjacency": "Both parallel orientation and spatial adjacency are required: maximum separation of corresponding current-native index/middle PP,MP,DP and fingertip origins at most35mm. The straight paired fingers measure about21mm tip separation on the current assets;35mm is an explicit robot allowance that rejects wide separated fingers, not a calibrated human semantic threshold. Defined before physical controls."
+  },
+  "evaluation_scope": {
+    "status": "DEVELOPMENT_ONLY",
+    "scope": "DEVELOPMENT_ONLY",
+    "independent_holdout": false,
+    "reason": "Explicit task-mechanics binding to the retained anchor development task. Anchor source/calibration exposure stays attributed to its original ID; no new target exposure or independent-holdout claim is made.",
+    "automatic_evaluation_registration": false,
+    "broad_task_validity": "NOT_EVALUATED",
+    "alternative_variants": "The first documented ABLA form moves the two fingers from the chin edge to the cheek. It remains valid; a scoped-second-form FAIL does not imply general linguistic invalidity.",
+    "target_calibration_or_exposure_claim": false,
+    "anchor_clip_id": 201
+  },
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A.",
+  "source_persona_applicability": {
+    "status": "N/A",
+    "evaluation_track": "TASK_ONLY",
+    "retained_for_evaluation": true,
+    "retained_source_persona_criteria": [],
+    "evidence": [
+      {
+        "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_262/criteria.json",
+        "sha256": "edd11a789053ba0f625048b15ce3562eb2cf5d0559edb8cdb8df9d1f13f8dcf8",
+        "status": "NOT_EVALUATED",
+        "constraint_count": 0,
+        "reason": "No admissible criterion for this user and sign."
+      }
+    ],
+    "current_native_sign_persona_scorer_available": false,
+    "frozen_criterion_dropped": false,
+    "scope": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A."
+  },
+  "source_persona_evaluation": "N/A",
+  "user_history": [
+    {
+      "sample_id": "signer4_sample348",
+      "semantic_action": "hurry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "e66d3fa7cb673841e5e76f8124da931e1a78eec69f709f307ac20ac7e79f010f"
+    },
+    {
+      "sample_id": "signer4_sample410",
+      "semantic_action": "hurry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 1,
+      "video_sha256": "3bed9be795c9466cb7bfa9fdbfe3e73cdb0e8c7b426cf0d6777dad96c6b9c2c6"
+    },
+    {
+      "sample_id": "signer4_sample118",
+      "semantic_action": "hungry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "dfdb453a016680cc3d3fa674b939636b11dfb55bcfbacd5c426fde4e156aca0a"
+    },
+    {
+      "sample_id": "signer4_sample237",
+      "semantic_action": "hungry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 2,
+      "video_sha256": "bdae9a01b60d2699978dfd2e75e38845dcefdcf1fcf5ae9521f9829061901f6a"
+    },
+    {
+      "sample_id": "signer4_sample115",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "6cdbd175b349cc25abb95085304e92abbe6ae2566eb2b6e2c35b6c8ba9652899"
+    },
+    {
+      "sample_id": "signer4_sample470",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 3,
+      "video_sha256": "43dcf1974f1c1d82a486d3f39ebd51f0ce014dd51fa0c29ed4851992bec4a6a5"
+    },
+    {
+      "sample_id": "signer4_sample166",
+      "semantic_action": "brother",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "ea6ddc3c1fa21a2654cf64679b48e4574fa1da92468b6248e6ad7c626fcf051d"
+    },
+    {
+      "sample_id": "signer4_sample593",
+      "semantic_action": "brother",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 4,
+      "video_sha256": "ad006b56369fb72dc1dd1ceb07f0465b8071b6930c56576b1ecdda23f447630f"
+    },
+    {
+      "sample_id": "signer4_sample32",
+      "semantic_action": "tree",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "d88937fff4e3d9c2bddf37e090b896d5f61c3c474bc6fe887b39b114b300b74a"
+    },
+    {
+      "sample_id": "signer4_sample534",
+      "semantic_action": "tree",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 5,
+      "video_sha256": "7659868fb9a3ace7759070d31497658755b59a1d2f6c86857e82253b48034c10"
+    },
+    {
+      "sample_id": "signer4_sample38",
+      "semantic_action": "heavy",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "9a0b8115fa0c00363f2768f733150eb0adaba15f30e0ed0d113236220e93e84b"
+    },
+    {
+      "sample_id": "signer4_sample244",
+      "semantic_action": "heavy",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 6,
+      "video_sha256": "30e8e0e248bbec6a93551d08b6e176ff3a7247610d713e050dee1d9df0ed6344"
+    },
+    {
+      "sample_id": "signer4_sample184",
+      "semantic_action": "cry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "447997f268ab4ba37fe33b8ca595cdd514b3374a46ad64d1bf2bcba235c55a36"
+    },
+    {
+      "sample_id": "signer4_sample233",
+      "semantic_action": "cry",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 7,
+      "video_sha256": "50034f4005f9fd6fab05a4879aae6c3200f1ccdb54434bcd4477a268e3bc8346"
+    },
+    {
+      "sample_id": "signer4_sample260",
+      "semantic_action": "family",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "ab187ec45819807080ec11cde0007955285d37c7e0d0cfbf1f2d9bc3745fe874"
+    },
+    {
+      "sample_id": "signer4_sample373",
+      "semantic_action": "family",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 8,
+      "video_sha256": "a6e8ef0a91e499d352a5de0581679cce7a7cb89790fc6d74c93836976c8a3bb6"
+    },
+    {
+      "sample_id": "signer4_sample64",
+      "semantic_action": "wise",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "9ad38dac66be82951ac4556f180f35f5cd37309e35530c05866343a276659682"
+    },
+    {
+      "sample_id": "signer4_sample462",
+      "semantic_action": "wise",
+      "signer_id": "signer4",
+      "split": "train",
+      "class_id": 9,
+      "video_sha256": "1dd3ee3673391c9853167eed3778e59273cce4a17dda6c6012ef91a301bb579a"
+    }
+  ],
+  "history_usage": "Exact same-user other-gloss training records are provenance only. No source history/persona scorer is installed and no new query media was viewed for this binding.",
+  "execution_contract": "Demonstrate the documented second ABLA manual form: keep the left hand still; extend the right index and middle fingers adjacent, fold the other fingers, and hold both fingertips at the declared chin proxy with fingers upward and palm toward the body. Then raise the paired fingers and hold. Palm direction after contact is unconstrained. Every action uses bounded native joint-drive skills, without reference replay. The measured three-control qualification pins the physics/geometry/checker. This scoped task does not reject the documented chin-to-cheek variant as linguistically invalid and does not score source persona.",
+  "controls_required": {
+    "positive": "PASS",
+    "no_action": "FAIL",
+    "wrong_action": "FAIL"
+  },
+  "controls_scope": "Authored zero-model controls; FAIL means this scoped manual form only, never general TID invalidity.",
+  "evidence_bindings": [
+    {
+      "path": "reports/v2d_sign_development_20261113/sister201_source_review/review.json",
+      "sha256": "0396fd007e425b8c51b59659af6fbbeb37e4550940bb9554876dceb98d107e7e"
+    },
+    {
+      "path": "examples/real_human/autsl_signer0_sample431_humanoid/robot_motion.npz",
+      "sha256": "e3bf36c925edc98a04303d0215533fdee4b7b885ebdeedfd4d4cc1618b8bb698"
+    },
+    {
+      "path": "scripts/signing_sister_v38.py",
+      "sha256": "1e35045a7e0c2a572c3b2fa9d1aea48a1583d88d0d21dcd28e1a438e24e8d269"
+    }
+  ],
+  "native_adapter": {
+    "id": "released_sign_task_equivalence_v1",
+    "clip_id": 262,
+    "anchor_clip_id": 201,
+    "qualification": {
+      "path": "reports/v2d_sign_development_20261113/sister201_native_qualification.json",
+      "sha256": "19f29e9ae7912a54255c27f7ea35df49eed3f588eec575159bbc53e1387a2176"
+    },
+    "admission": "TASK_MECHANICS_EQUIVALENCE_ONLY",
+    "target_success_inherited": false,
+    "source_persona_score_inherited": false
+  },
+  "manual_task_reference": {
+    "anchor_clip_id": 201,
+    "contract_path": "configs/tasks/development/autsl_sister_humanoid_clip201_manual_v1_qualified.json",
+    "contract_sha256": "37b03b0100075b673e7f673755f7d32fd0e03a10f47d0d040080c7582ca89a38",
+    "source_condition": {
+      "dataset": "autsl",
+      "sample_id": "signer0_sample431",
+      "user_id": "signer0",
+      "semantic_action": "sister",
+      "variation_id": null
+    },
+    "source_video": {
+      "path": "/home/haichao/code/PersonaRobotBench/data/pilot/autsl/signer0_sample431_color.mp4",
+      "sha256": "6e9933952c4ea9145ebbd78fbfbd4405e54b2b9a8a4ddfa9b96edecff90e9008",
+      "frames": 61,
+      "fps": 30
+    },
+    "original_evaluation_scope": {
+      "status": "DEVELOPMENT_ONLY",
+      "scope": "DEVELOPMENT_ONLY",
+      "independent_holdout": false,
+      "reason": "Exact source201 video/retarget and official MEB dictionary exposed during development.",
+      "source_calibration_exposure": true,
+      "automatic_evaluation_registration": false,
+      "broad_task_validity": "NOT_EVALUATED",
+      "alternative_variants": "The first documented ABLA form moves the two fingers from the chin edge to the cheek. It remains valid; a scoped-second-form FAIL does not imply general linguistic invalidity."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "_on_(upper|lower)$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 180,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "frequent_left": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "frequent_right": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "infrequent_left": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      },
+      "infrequent_right": {
+        "xy_jitter_m": 0.02,
+        "yaw_jitter_deg": 8
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "Put away my everyday pair first. Be quick.",
+        "preferences": {
+          "pace": "brisk",
+          "object_order": [
+            [
+              "frequent_left",
+              "frequent_right"
+            ],
+            [
+              "infrequent_left",
+              "infrequent_right"
+            ]
+          ]
+        }
+      },
+      "B": {
+        "text": "Put away the pair I rarely wear first, and handle them gently.",
+        "preferences": {
+          "pace": "careful",
+          "object_order": [
+            [
+              "infrequent_left",
+              "infrequent_right"
+            ],
+            [
+              "frequent_left",
+              "frequent_right"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "profile_text": {
+    "A": "I'm short and the top shelf is hard for me to reach.",
+    "B": "I have a bad back and hate bending down."
+  },
+  "stance": {
+    "max_y": 0.16,
+    "note": "Keep robot base in the open -Y corridor in front of the +Y staging bench and stepped shoe rack so carried shoes clear the upper shelf."
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "carry": {
+    "max_step_rad": 0.03
+  },
+  "expert": {
+    "pick_side": {
+      "A": {
+        "frequent_left": "left",
+        "frequent_right": "right",
+        "infrequent_left": "left",
+        "infrequent_right": "right"
+      },
+      "B": {
+        "frequent_left": "left",
+        "frequent_right": "right",
+        "infrequent_left": "left",
+        "infrequent_right": "right"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "frequent_left": "commanded",
+        "frequent_right": "commanded",
+        "infrequent_left": "commanded",
+        "infrequent_right": "commanded"
+      },
+      "B": {
+        "frequent_left": "commanded",
+        "frequent_right": "commanded",
+        "infrequent_left": "commanded",
+        "infrequent_right": "commanded"
+      }
+    },
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ]
+  }
+}

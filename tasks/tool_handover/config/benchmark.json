@@ -1,0 +1,55 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^grasp_before_release$",
+      "^preferred_motion_speed$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30,
+    "note": "120 s: the receiver stands across the 1.05 m bench, 1.5 m from the mount, so the tool is carried round the bench; a careful user keeps every motion of the tool under 0.22 m/s.",
+    "interpolate_joint_targets": true,
+    "interpolate_note": "Joint targets ramp across the physics steps of each control period here: stepped once per period, the arm's drives ring and the palm oscillates 3-4 mm at about 7.5 Hz, which the careful user's 0.22 m/s cap on the tool's 30 Hz speed reads as speed."
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {},
+    "note": "One fixed layout: the package adapter's seeded_initial_state puts the tool, the person and the receiver's fingers where the package does, as for the other behaviour tasks."
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 1.2,
+    "static_participants": ["/World/Objects/Human"],
+    "static_participants_note": "The receiver stands still for the whole task (a kinematic body): their body is listed with the scene's static colliders (persona_robot_bench/data/scene_obstacles.json), so the stance and base-path planners and the folded-arm guard keep the robot's body and both arms clear of the person. Unlisted, the presentation stance put the idle arm 5 cm inside the person's torso.",
+    "note": "The receiver's hand (y~0.58, z 1.0) sits across the 1.8 m workbench, so presenting the tool needs stances behind its far edge (y up to ~0.9): the cap spans the rear region the carried tool is presented from, while static colliders (bench top and legs, the receiver's palm and forearm) still bound every stance. The earlier front-side-only 0.7 rejected every handover and placing stance (no stance presents the tool / no base path)."
+  },
+  "pick": {
+    "ik_seed": "commanded",
+    "note": "Stream the reach, grasp approach and the post-attach lift from the joint targets: seeded from the measured joints, the lagging arm restarts every step from another posture and the flip-flop moves the held tool 5-9 mm per step (0.24-0.27 m/s at a 30 Hz history), past the careful user's 0.22 m/s cap on the tool's speed."
+  },
+  "carry": {
+    "max_step_rad": 0.02,
+    "note": "Cap the carried tool's joint steps at 0.02 rad per control period (the _carry max_step_rad/_spread medicine, streaming from the joint targets): near joint limits the streamed IK switches posture between two steps, and the switch whips what the hand holds (measured 0.23-0.26 m/s at the pick lift, 0.44 m/s at the presentation carry's hand-off), past the careful user's 0.22 m/s cap. Off for every other task: the block is read only here, and unset it changes nothing."
+  }
+}

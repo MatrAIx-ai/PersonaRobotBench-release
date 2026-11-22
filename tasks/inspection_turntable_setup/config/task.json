@@ -1,0 +1,361 @@
+{
+  "task_id": 34,
+  "scene_name": "inspection_turntable_setup",
+  "title": "Personalized Inspection Turntable Setup",
+  "instruction": "Present the part on the inspection turntable.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "sensor_housing": {
+      "prim_path": "/World/Objects/SensorHousing",
+      "initial_position": [
+        0.5,
+        -0.3,
+        0.85
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.28,
+        0.25,
+        0.18
+      ],
+      "mass": 0.65,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "grey",
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            -0.018,
+            0.005,
+            0
+          ],
+          "size": [
+            0.208,
+            0.17,
+            0.16
+          ],
+          "color": "grey"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            -0.018,
+            -0.1025,
+            0
+          ],
+          "radius": 0.028,
+          "height": 0.035,
+          "color": "blue",
+          "axis": "Y"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            -0.018,
+            -0.121,
+            0
+          ],
+          "radius": 0.02,
+          "height": 0.002,
+          "color": "black",
+          "axis": "Y",
+          "collision": false
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            -0.018,
+            0.005,
+            0.085
+          ],
+          "radius": 0.023,
+          "height": 0.01,
+          "color": "yellow",
+          "axis": "Z"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.104,
+            -0.055,
+            0
+          ],
+          "size": [
+            0.072,
+            0.016,
+            0.13
+          ],
+          "color": "orange"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.104,
+            -0.015,
+            0
+          ],
+          "size": [
+            0.072,
+            0.016,
+            0.13
+          ],
+          "color": "orange"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.104,
+            0.025,
+            0
+          ],
+          "size": [
+            0.072,
+            0.016,
+            0.13
+          ],
+          "color": "orange"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.104,
+            0.065,
+            0
+          ],
+          "size": [
+            0.072,
+            0.016,
+            0.13
+          ],
+          "color": "orange"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.08,
+            -0.06,
+            -0.085
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.01
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.08,
+            0.065,
+            -0.085
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.01
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.06,
+            -0.06,
+            -0.085
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.01
+          ],
+          "color": "black"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.06,
+            0.065,
+            -0.085
+          ],
+          "size": [
+            0.025,
+            0.025,
+            0.01
+          ],
+          "color": "black"
+        }
+      ],
+      "role": "blue connector at local -Y; orange fins at local +X"
+    }
+  },
+  "fixtures": {
+    "turntable_yaw": {
+      "prim_path": "/World/Fixtures/Turntable",
+      "link_path": "/World/Fixtures/Turntable/Turntable_YawLink",
+      "joint_path": "/World/Fixtures/Turntable/Joints/turntable_yaw",
+      "type": "revolute",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        -0.22,
+        0.84
+      ],
+      "initial": 45,
+      "limits": [
+        -180,
+        180
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 8,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.22,
+          "height": 0.05,
+          "color": "silver",
+          "axis": "Z"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.182,
+            0.0255
+          ],
+          "size": [
+            0.024,
+            0.045,
+            0.001
+          ],
+          "color": "blue",
+          "collision": false
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.182,
+            0,
+            0.0255
+          ],
+          "size": [
+            0.045,
+            0.024,
+            0.001
+          ],
+          "color": "orange",
+          "collision": false
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0.1874,
+            -0.1874,
+            0.0325
+          ],
+          "radius": 0.06,
+          "height": 0.065,
+          "color": "blue",
+          "axis": "Z"
+        }
+      ]
+    }
+  },
+  "regions": {
+    "turntable_centre": {
+      "min_xy": [
+        -0.16,
+        -0.38
+      ],
+      "max_xy": [
+        0.16,
+        -0.06
+      ],
+      "surface_z": 0.865,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "InspectionBench",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.4,
+      "depth": 0.9,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "TurntablePedestal",
+      "kind": "cylinder",
+      "position": [
+        0,
+        -0.22,
+        0.7875
+      ],
+      "radius": 0.16,
+      "height": 0.055,
+      "color": "metal",
+      "axis": "Z"
+    }
+  ],
+  "progress_regions": {
+    "sensor_housing": [
+      "turntable_centre"
+    ]
+  },
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 106,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1–94 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated"
+}

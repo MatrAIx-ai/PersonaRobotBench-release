@@ -1,0 +1,285 @@
+{
+ "version": "wlasl_woman5_humanoid_v1",
+ "family": "thumb_contact_sequence",
+ "form": "woman",
+ "scope": "Scoped WOMAN (woman) components on the welded G1 torso and right arm with the mounted Sharpa hand: thumb-tip contact with the chin in handshape 5, then with the upper chest in handshape 5, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "63665",
+  "user_id": "36",
+  "semantic_action": "woman",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "WOMAN (5-hand form) is one-handed, made with the dominant right hand. Handshape 5: all four fingers extended and spread apart, thumb extended. The tip of the thumb touches the chin, then the hand moves down and the thumb tip touches the upper chest. In the independent same-gloss example the thumb tip touches the chin with the palm toward the non-dominant side and then the upper chest with the fingers up toward the non-dominant shoulder.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "woman",
+     "Code": "C_02_028",
+     "Handshape.2.0": "5",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyOpen",
+     "Spread.2.0": "1",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Chin",
+     "Contact.2.0": "1",
+     "Movement.2.0": "Straight",
+     "RepeatedMovement.2.0": "0",
+     "HandshapeM2.2.0": "5",
+     "FlexionM2.2.0": "FullyOpen",
+     "SpreadM2.2.0": "1",
+     "ThumbPositionM2.2.0": "Open",
+     "MajorLocationM2.2.0": "Body",
+     "MinorLocationM2.2.0": "TorsoTop",
+     "ContactM2.2.0": "1"
+    },
+    "use": "Handshapes, one-handedness, the chin and upper-chest locations with contact and their order. Palm direction and the contacting hand point are not coded."
+   },
+   {
+    "id": "calibration_382_source_frames",
+    "sample_id": "63668",
+    "clip_id": 382,
+    "signer_id": "39",
+    "variation_id": 0,
+    "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44",
+    "use": "Independent same-gloss, same-variation example: the thumb tip touches the chin with the palm toward the non-dominant side and then the upper chest with the fingers up toward the non-dominant shoulder. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 382,
+  "sample_id": "63668",
+  "signer_id": "39",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/woman5_v1_clip383_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "palm_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "palm_axis_min": -1.0,
+  "contact_point": "thumb_tip",
+  "sequence": [
+   {
+    "site": "chin",
+    "handshape": "5"
+   },
+   {
+    "site": "chest",
+    "handshape": "5"
+   }
+  ],
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "release_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX woman: 5, FullyOpen, spread, thumb open, at both locations. 5 bounds as in MOTHER and FINE: palmward bend at most 20 degrees per finger, an index-to-little fan of at least 0.2 rad and a thumb tip at least 7 cm from the index knuckle.",
+  "contact": "ASL-LEX Head/Chin with contact, then Body/TorsoTop with contact. The thumb tip must reach each site as in MOTHER and FINE (-6 to +12 mm along the outward normal, 25 mm laterally); the chest step counts only after the thumb has left the chin by 2 cm. The chin-only (MOTHER-like), chest-only (FINE-like) and reversed sequences must fail.",
+  "palm": "The two 5-form examples differ at the chin (382 palm toward the non-dominant side, 383 palm forward), so palm direction is not required.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires, in this order: the thumb tip touching the chin in handshape 5, then, after leaving the chin, the thumb tip touching the upper chest in handshape 5, each for at least contact_min_s. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "07068",
+   "semantic_action": "book",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "17f871f3c5e6a78c30c3864e77e2ba6620fe1ad23ec45e2a8dc38bad15e922e4"
+  },
+  {
+   "sample_id": "24941",
+   "semantic_action": "go",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe977e6230106557cd7eef03b63f8b8a0e9906987e54770bb9af063cbbbc0148"
+  },
+  {
+   "sample_id": "56838",
+   "semantic_action": "tall",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "deecd6aa24f48db21ee747e9d0673415ce19b44c371052b3a3e18dfb25bbf6bd"
+  },
+  {
+   "sample_id": "50038",
+   "semantic_action": "secretary",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5092bbae9e5fd2b45e801bf45f94076eb08d87a99f161e37c6ed8942a2e7953e"
+  },
+  {
+   "sample_id": "17710",
+   "semantic_action": "drink",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3e2c68beffdd0e66368ad6781274cd0fd07f85c5beffdcebd6e9dd58163290fc"
+  },
+  {
+   "sample_id": "08916",
+   "semantic_action": "candy",
+   "signer_id": "36",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "3cb8ee3e936881f1356c91f37d21a9bae975c1187ca0f006b8ca65222efac15d"
+  },
+  {
+   "sample_id": "14882",
+   "semantic_action": "deaf",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "68e1926771fc2e00d68702c167abf239c8e6301e77f2d5fc6561026b8b59f096"
+  },
+  {
+   "sample_id": "21871",
+   "semantic_action": "fine",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "93e3cf66e3551692f19079dc2b9d6741bf5bf9684879c9d0857de8e527130b58"
+  },
+  {
+   "sample_id": "27206",
+   "semantic_action": "help",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a06fe3d48371a502afa5216074ef1e4f44b2c398f8015fd5dd62d75e55c6aea9"
+  },
+  {
+   "sample_id": "62159",
+   "semantic_action": "walk",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4aafbfb7f522badc092c20b23d2f688920ca3bb543c48281cd95f00853686e64"
+  },
+  {
+   "sample_id": "64281",
+   "semantic_action": "yes",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9f9050112c8249a61c6577061f9a535f07540e37fc169fc505b4ce380c3587e2"
+  },
+  {
+   "sample_id": "06472",
+   "semantic_action": "black",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb75499401733c8cfa3c6f10f8f2ff2458c93456fab28e3eed0b6063d8ce2032"
+  },
+  {
+   "sample_id": "28108",
+   "semantic_action": "hot",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "105b780d2fc8647242957cba90daf8a1dbbc3dff59d0f952d65cc19b97091b17"
+  },
+  {
+   "sample_id": "36930",
+   "semantic_action": "mother",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4b88b54948740256e8d72ed4da6a1be52720293e734cdea0a1f7db7a07735630"
+  },
+  {
+   "sample_id": "40116",
+   "semantic_action": "orange",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "cf037ebdc3e8142ddb0c3d666b7f5bc7243d18135c3897c17db1cf90908587b4"
+  },
+  {
+   "sample_id": "20980",
+   "semantic_action": "family",
+   "signer_id": "36",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a5577793cfde2f1b3cfb4519de974f0c507476d68b2a390c59cb5fd0a5849bb2"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_near_sites": "FAIL",
+  "first_site_only": "FAIL",
+  "second_site_only": "FAIL",
+  "reversed_order": "FAIL",
+  "swapped_first_handshape": "FAIL",
+  "wrong_handshape_closed": "FAIL",
+  "wrong_contact_point": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of all four WOMAN clips (382-385) to sort them into the two citation forms that ASL-LEX lists (woman: 5 hand at the chin, then the chest; woman_2: A hand at the chin, then 5 at the chest). Each clip is the query of one contract and the calibration example of another. Thresholds come from ASL-LEX, the MOTHER and FINE contracts and robot geometry; no query frame was measured for a threshold.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_woman5_humanoid_v1.json",
+  "base_sha256": "f67cce2dbe82acad0378d62ba8b6dc4b9155c6c8cebe0152c991288fadc141cb",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "Criteria are those of the base WOMAN 5-form contract."
+ }
+}

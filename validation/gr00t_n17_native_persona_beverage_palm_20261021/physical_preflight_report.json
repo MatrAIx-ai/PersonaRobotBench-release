@@ -1,0 +1,322 @@
+{
+  "status": "sensor_smoke_ok",
+  "task_id": 18,
+  "folder": "beverage_selection",
+  "persona": "A",
+  "seed": 100,
+  "seconds": 2.0,
+  "physics_dt": 0.008333333333333333,
+  "physics_steps_planned": 240,
+  "sensor_smoke": true,
+  "policy_parameters": {
+    "execute_steps": 8,
+    "target_rate_rad_s": 2.0,
+    "tool_y_deg": 0.0,
+    "action_mode": "joint"
+  },
+  "policy_prompt_override": null,
+  "model_actions_applied": false,
+  "native_task_success": false,
+  "benchmark_commit": "2b1daad58ac1cd5f9c61a430b503da1e8bd70a60",
+  "hostname": "csci-cscidl01",
+  "gpu": 1,
+  "scene": "/dev/shm/personarobotbench_gr00t_20261019/repo/tasks/beverage_selection/scenes/beverage_selection_g1.usda",
+  "initial_layout": "initial",
+  "persona_bridge": {
+    "protocol": "persona_bridge_sensors_v1",
+    "policy_context": "PublicPolicyContext",
+    "instruction_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/evaluation_final_100tasks_seed100_30s/instructions/task018_A_seed100.json",
+    "instruction_sha256": "bf5c66d89218762b3b68b510269e3c5e67d1dff6e81dadaeffca744f9fb6b122",
+    "compiled_result": {
+      "schema_version": "1.0",
+      "status": "ready",
+      "task": {
+        "id": 18,
+        "folder": "beverage_selection"
+      },
+      "raw_instruction": "Get me a bottle of something to drink from the fridge.",
+      "personalized_instruction": "Get me a bottle of something to drink from the fridge. Choose the sugar-free sparkling water bottle and place it upright on the receiving pad.",
+      "resolved_preferences": {
+        "beverage": "sparkling_water"
+      },
+      "constraints": [
+        {
+          "key": "beverage",
+          "value": "sparkling_water",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        }
+      ],
+      "clarification_questions": [],
+      "evidence": [
+        {
+          "id": "task-preference",
+          "source_path": "task_preferences.18",
+          "kind": "legacy_authored_explicit_profile",
+          "content": {
+            "preferences": {
+              "beverage": "sparkling_water"
+            },
+            "evidence_source": "legacy_authored_explicit_profile",
+            "preference_text": "I prefer sugar-free sparkling water."
+          }
+        }
+      ],
+      "evaluation_binding": {
+        "task_id": 18,
+        "case_id": "A",
+        "compatibility": "matched_legacy_case",
+        "candidate_cases": [
+          "A"
+        ]
+      },
+      "provenance": {
+        "compiler": "deterministic_explicit_preferences_v1",
+        "profile_sha256": "f20f01e8f59274bae9baec443bb03618af43d6fbf9ed9838efe0c6dba0061cfc",
+        "profile_source_format": "persona_bridge",
+        "persona_id": "task-18/case-A",
+        "profile_provenance": {
+          "source": "tasks/beverage_selection/config/personas.json",
+          "kind": "legacy_authored_explicit_profile",
+          "identity_scope": "task_local_case"
+        },
+        "mapping_sha256": null,
+        "evidence_track": "explicit_profile",
+        "uses_reference_goals": false,
+        "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+      }
+    },
+    "config_instruction": "Get me a bottle of something to drink from the fridge.",
+    "raw_instruction_override": false,
+    "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+    "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+    "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+    "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+  },
+  "interface": "persona_bridge_sensors_v1",
+  "controller_scope": "fixed-base arm/hand/waist",
+  "seed_scope": "model diffusion, Python, NumPy, torch; native initial layout, no layout randomization",
+  "simulator_version": "6.0.0.1",
+  "physics_engine": "physx",
+  "registered_physics_scenes": {
+    "/World/PhysicsScene": 0.008333333333333333
+  },
+  "original_tensor_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "measured_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "additional_tensor_joint_names": [],
+  "camera_only_aim_override_world_m": [
+    -0.02,
+    -0.05,
+    0.93
+  ],
+  "camera_axis_override_ignores_task_aim": true,
+  "initial_native_success": false,
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera": {
+    "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+    "view": "native_d435_axis_hypothesis",
+    "anchor_prim": "/World/Robot/torso_link/d435_link",
+    "native_link": "/World/Robot/torso_link",
+    "local_transform_row_major": [
+      [
+        0.0,
+        -1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        -0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.025,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "view_note": "Read-only camera adaptation hypothesis: native d435_link +X optical forward,+Z up, .025m front offset. Not verified training extrinsics. Original scene/scoring unchanged.",
+    "baseline_aim_before_axis_override_world_m": [
+      -0.02,
+      -0.05,
+      0.93
+    ],
+    "native_axis_forward_offset_m": 0.025,
+    "native_anchor_world_row_major": [
+      [
+        -7.150075269495184e-09,
+        0.674302345890505,
+        -0.7384553786970218,
+        0.0
+      ],
+      [
+        -0.9999999999999991,
+        -3.422854133467234e-08,
+        -2.1572475361942028e-08,
+        0.0
+      ],
+      [
+        -3.9822621212214033e-08,
+        0.7384553786970208,
+        0.6743023458905048,
+        0.0
+      ],
+      [
+        -0.1375300084007996,
+        -0.30633999006271273,
+        1.2638700564514957,
+        1.0
+      ]
+    ],
+    "native_parent": "/World/Robot/torso_link",
+    "focal_length_override_mm": 9.0
+  },
+  "fk_validation": {
+    "left": {
+      "position_error_m": 9.521402740049e-08,
+      "rotation_matrix_max_error": 2.944350929179329e-07
+    },
+    "right": {
+      "position_error_m": 9.432927477361843e-08,
+      "rotation_matrix_max_error": 1.9000758389592365e-07
+    }
+  },
+  "palm_reference_validation": {
+    "left": {
+      "position_error_m": 1.0659875898585586e-07,
+      "rotation_matrix_max_error": 3.955896273610815e-07,
+      "scope": "Physical palm mapping only, not proof of training-frame equivalence"
+    },
+    "right": {
+      "position_error_m": 1.0816606156789492e-07,
+      "rotation_matrix_max_error": 3.535111492425358e-07,
+      "scope": "Physical palm mapping only, not proof of training-frame equivalence"
+    }
+  },
+  "physics_clock_start_s": 0.041666666666666664,
+  "measured_physics_elapsed_s": 1.9999999999999998,
+  "evidence_sha256": {
+    "robot_motion.npz": "55606d3bf13b109b7d28a51a60f389889386700e675113e4ee79e6b8f3d80b7d",
+    "native_score.json": "0b8cdc636a9afb3144d787b4077d4a2cb118896c943bc45f3a7359ca5e1df9ec",
+    "kinematics.json": "b1a73c178d9578c5fd09637d44a9a865fa7830fcd3cf12f4d80c9aa744dc4eca",
+    "initial_head.png": "74d8d81a98b802e9038217601d7c3f07fc8e411f4113d4e1d8c737245ea2043e",
+    "final_head.png": "a43fe4c9ff9e2f5c8b955f7176a3fcef01a40e74749b2dada436a610f5bdfc54",
+    "initial_object_state.json": "fe822a74a06685ff2569c963d06b89acfd1afa4ce548fbd47f64305b7b4f9eb1",
+    "initial_native_score.json": "be2e68bcd661bd367370bdb0bbc89a0427e767b755e32bcce1f6c9aef6d69016",
+    "final_object_state.json": "79a71f38528b66502a9fbff5fbcb713e6d5ebd5692eb32c3dc3978c0322391cd",
+    "object_motion.json": "39a893077e56c01cfb954382b040c383131278ecda4bb982647ceb9a4719dd91",
+    "overview_frames.npz": "2c874668185b83326a36d21ce4938399352c70a3ec19781e08710b1a5189eef4",
+    "native_trace.jsonl": "89bdacff8b04790fa3635258571c63d456c4ab7d0ecf0412f4b8129796db0979"
+  },
+  "native_evidence_files": [
+    "native_trace.jsonl"
+  ],
+  "physics_steps": 240,
+  "camera_captures": 60,
+  "model_inferences": 0,
+  "measured_robot_samples": 241,
+  "robot_recording_hz": 120.0,
+  "joint_limit_clipped_values": 0,
+  "slew_limited_values": 0,
+  "wall_elapsed_s": 25.939385948702693
+}

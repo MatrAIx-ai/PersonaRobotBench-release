@@ -1,0 +1,34 @@
+{
+  "scope": "Prospective PD trials, not yet included in published results",
+  "criterion": {
+    "task": "Raise specified hand above its shoulder and hold still for at least 2 seconds",
+    "wrist_above_same_side_shoulder_m_min": 0.1,
+    "wrist_rise_from_initial_m_min": 0.2,
+    "continuous_hold_s_min": 2.0,
+    "wrist_speed_mps_max": 0.15,
+    "measurement": "FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.",
+    "scope": "Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion.",
+    "semantic_hold_max_radius_m": 0.03,
+    "prospective_semantic_addition": "Stricter hold audit introduced before PD trials: during a qualifying 2-second window, wrist position must stay within 3 cm of its window-start position. Speed limit alone does not bound cumulative drift. Original height/rise/speed/time thresholds remain unchanged; no retroactive success for prior data."
+  },
+  "seconds": 60,
+  "target_rate_rad_s": 0.25,
+  "execute_steps": 8,
+  "seeds": [
+    100,
+    101
+  ],
+  "damping_multipliers": [
+    4,
+    16
+  ],
+  "changed_joint_count": 17,
+  "unchanged": [
+    "model weights",
+    "prompt",
+    "stiffness",
+    "max forces",
+    "leg/hand drives"
+  ],
+  "right_arm_bias_limitation_retained": true
+}

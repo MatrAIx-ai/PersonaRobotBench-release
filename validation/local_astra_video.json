@@ -1,0 +1,654 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "validated_at_utc": "2026-10-06T09:30:31.011399+00:00",
+  "validation": "Independent CPU validation of raw Responses artifacts, physical trajectory, camera capture metadata and every encoded video frame",
+  "validator": {
+    "path": "scripts/validate_astra_video.py",
+    "sha256": "d19ccd6dc36ab350afb952093561e9d328d27e9b7bd3bd00e018d7fa01d0090e",
+    "pyav_version": "16.1.0",
+    "numpy_version": "2.2.6",
+    "pillow_version": "12.0.0"
+  },
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pixel_format": "yuv420p",
+    "fps": 30.0,
+    "frame_count": 900,
+    "duration_s": 30.0,
+    "sha256": "d8a83daa4493f7138d29c7b309c823f275773d6421bad8c569ce68b0fea41111",
+    "size_bytes": 2998457,
+    "ffmpeg_decoded_frames": 900,
+    "ffmpeg_decode_errors": 0,
+    "path": "docs/assets/astra/task1_gpt6_astra_30s.mp4",
+    "time_basis": "Simulation time; inference waits omitted"
+  },
+  "inference": {
+    "model": "gpt-6-astra",
+    "calls": 15,
+    "response_ids": [
+      "resp_087803874ee95511016ac4bc0cb2a481968a8bbe2e5fe2ef9b",
+      "resp_04a1917aa8cf0187016ac4bc6312d48195882b0fea2bd57f70",
+      "resp_0f398747ea08b34c016ac4bcbd94ac8194b6c1df4f517cc405",
+      "resp_0b92c468e5bacb86016ac4bd06c7a881939b37dcb3a97219bc",
+      "resp_03c00c780da43325016ac4bd3e7f38819796f032ae0b7b415d",
+      "resp_008ef3320084eb34016ac4bd7966e88195bd92844052a4da5c",
+      "resp_0be1cce93ded8e49016ac4bdb2ba8c8193a8451e6a68490925",
+      "resp_0cce53a517a0fc07016ac4bdf3d6f481938bf29f94d7dfc4c8",
+      "resp_053eb07597fa67e3016ac4be2e69a4819799e75ae9eadb0b08",
+      "resp_0f7d998bb6000b6a016ac4be6bd01081979a577878df919724",
+      "resp_094a82b568dfbb59016ac4be9cc4848194b7b001d671c7c6ef",
+      "resp_0091da1fde187fc6016ac4becbff988193a098c3dfa4fda568",
+      "resp_00d02b3d3fd93de4016ac4befb0298819081c49354595b7ae9",
+      "resp_02f724613d60250d016ac4bf2a42a08193869e56cb1ce19f72",
+      "resp_0511d32d73f8f129016ac4bf5e9dbc8195ab3b0fd0a645b35d"
+    ],
+    "latency_s": {
+      "min": 5.639813792004134,
+      "median": 6.691039714998624,
+      "mean": 6.874006311600291,
+      "max": 8.649709183002415,
+      "total": 103.11009467400436
+    },
+    "usage_totals": {
+      "input_tokens": 58404,
+      "output_tokens": 3474,
+      "total_tokens": 61878
+    },
+    "all_input_pixels_match_saved_sensors": true,
+    "all_input_proprioception_matches_saved_sensors": true,
+    "all_actions_match_raw_provider_output": true,
+    "call_evidence": [
+      {
+        "index": 0,
+        "model": "gpt-6-astra",
+        "response_id": "resp_087803874ee95511016ac4bc0cb2a481968a8bbe2e5fe2ef9b",
+        "simulation_time_s": 0.0,
+        "inference_latency_s": 7.041103647999989,
+        "usage": {
+          "input_tokens": 3321,
+          "input_tokens_details": {
+            "cache_write_tokens": 3318,
+            "cached_tokens": 0
+          },
+          "output_tokens": 221,
+          "output_tokens_details": {
+            "reasoning_tokens": 35
+          },
+          "total_tokens": 3542
+        },
+        "input_image_sha256": "ec1c072065e2f91db10e1bbb672cdd9301786be39c96690b0ef64fd5074c6454",
+        "request_sha256": "b1bb58fb0603d5b22dabe5203d72593e6fbdcecf3e696842d3e077ab72ce9c5e",
+        "raw_response_sha256": "eff50e080de2d71058277deb7879556348ae25b03f6bd7c3b6017af7eb2eda33",
+        "api_attempts": 1,
+        "intent": "Bring the left hand forward toward the notebook to begin moving it from the left side to the right, keeping fingers open during approach.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 1,
+        "model": "gpt-6-astra",
+        "response_id": "resp_04a1917aa8cf0187016ac4bc6312d48195882b0fea2bd57f70",
+        "simulation_time_s": 2.0,
+        "inference_latency_s": 5.771933190997515,
+        "usage": {
+          "input_tokens": 3497,
+          "input_tokens_details": {
+            "cache_write_tokens": 3494,
+            "cached_tokens": 0
+          },
+          "output_tokens": 173,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3670
+        },
+        "input_image_sha256": "fd2e57951c3725f2b02ad39f29f4b40956b0d89833b01d78ba492b53b8567ea4",
+        "request_sha256": "a69cab8fe8ca801bdc158a728997317d82ffa05f4762d53abe24a032ad1f759a",
+        "raw_response_sha256": "d9ddbaf25db0953b971cd92a03bffa7939fc0b9cbb9bb6d9c8b5d15609e750c1",
+        "api_attempts": 1,
+        "intent": "Extend the open left hand farther toward the notebook with a gradual shoulder lift and elbow extension.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 2,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0f398747ea08b34c016ac4bcbd94ac8194b6c1df4f517cc405",
+        "simulation_time_s": 4.0,
+        "inference_latency_s": 6.691039714998624,
+        "usage": {
+          "input_tokens": 3689,
+          "input_tokens_details": {
+            "cache_write_tokens": 3686,
+            "cached_tokens": 0
+          },
+          "output_tokens": 239,
+          "output_tokens_details": {
+            "reasoning_tokens": 42
+          },
+          "total_tokens": 3928
+        },
+        "input_image_sha256": "a9ff9d0e9b06d61c23cea9c416224b276eecf26d4469cafb911b27e5431cd580",
+        "request_sha256": "32a4146bfb00bedf62e108f2e7d20f49b1757ecc10e34a09f3c5c80964a38ffa",
+        "raw_response_sha256": "ada4ca345ccebc5e6c35ea45fa350c45d49b11212661c9fc9edbfb89340010d7",
+        "api_attempts": 1,
+        "intent": "Lift the left hand above the desk edge with increased elbow bend, then approach the notebook with an open hand.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 3,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0b92c468e5bacb86016ac4bd06c7a881939b37dcb3a97219bc",
+        "simulation_time_s": 6.0,
+        "inference_latency_s": 6.177093476995651,
+        "usage": {
+          "input_tokens": 3908,
+          "input_tokens_details": {
+            "cache_write_tokens": 3905,
+            "cached_tokens": 0
+          },
+          "output_tokens": 222,
+          "output_tokens_details": {
+            "reasoning_tokens": 31
+          },
+          "total_tokens": 4130
+        },
+        "input_image_sha256": "75d8f32f38ddceaee3becf43db8909569ee8c2bd6ebc9312ae1154f25b0cae2f",
+        "request_sha256": "0aa911bbf5e293785a91bc54c64a81c5e975f1779907c27b1aa725c32cafcc49",
+        "raw_response_sha256": "4bd825102b75397c86986ce1e74e913d61e2453c9ec2e3b11e6951b9e6f5abd0",
+        "api_attempts": 1,
+        "intent": "Raise and advance the open left hand toward the notebook, clearing the front desk edge before attempting contact.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 4,
+        "model": "gpt-6-astra",
+        "response_id": "resp_03c00c780da43325016ac4bd3e7f38819796f032ae0b7b415d",
+        "simulation_time_s": 8.0,
+        "inference_latency_s": 7.1683674290034105,
+        "usage": {
+          "input_tokens": 3904,
+          "input_tokens_details": {
+            "cache_write_tokens": 3901,
+            "cached_tokens": 0
+          },
+          "output_tokens": 176,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4080
+        },
+        "input_image_sha256": "f05dfac87545ed6aa02f3195b046c4dc54b57f0c0486c5a9169332d2227fdebf",
+        "request_sha256": "61b7bba0a04b140aaf5ee61095e0b6b1ceebbfe43ede4a90bfbace44af811dc3",
+        "raw_response_sha256": "e214f1d84b910ad996926a6b2bf9064b19e9d755e4fe27b5bd3b63fa6e61c54b",
+        "api_attempts": 1,
+        "intent": "Advance the open left hand toward the notebook by gradually raising the shoulder and extending the elbow slightly.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 5,
+        "model": "gpt-6-astra",
+        "response_id": "resp_008ef3320084eb34016ac4bd7966e88195bd92844052a4da5c",
+        "simulation_time_s": 10.0,
+        "inference_latency_s": 6.673278939000738,
+        "usage": {
+          "input_tokens": 3913,
+          "input_tokens_details": {
+            "cache_write_tokens": 3910,
+            "cached_tokens": 0
+          },
+          "output_tokens": 215,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4128
+        },
+        "input_image_sha256": "3150043fd1830dc6ddf4752cc04473857e4e14cfb71edb0a514b6e8c375f4ebe",
+        "request_sha256": "9f95c22289c90fa29ecdc56c0bc36a1e93b9da7563fcbbecef27fd71e3bd6527",
+        "raw_response_sha256": "ec02fea0065fd367dc063525558e566f8b796c40c45459006132ff6a9fa3d43e",
+        "api_attempts": 1,
+        "intent": "Raise the left arm further and slightly straighten the elbow to approach the notebook above the desk edge, keeping the hand open.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 6,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0be1cce93ded8e49016ac4bdb2ba8c8193a8451e6a68490925",
+        "simulation_time_s": 12.0,
+        "inference_latency_s": 6.147835137999209,
+        "usage": {
+          "input_tokens": 3954,
+          "input_tokens_details": {
+            "cache_write_tokens": 3951,
+            "cached_tokens": 0
+          },
+          "output_tokens": 232,
+          "output_tokens_details": {
+            "reasoning_tokens": 32
+          },
+          "total_tokens": 4186
+        },
+        "input_image_sha256": "6e0edc49079dcae4d88134d0f24539454b328c890d3848d849af5d67808be0c7",
+        "request_sha256": "51b5eed1b8e1d96d4739dc8da0bf724f709a8d38e9b27148ae0b7e0b771549aa",
+        "raw_response_sha256": "347aefce4208e5121534db39dba2e3ca8fb7a31bd14e5616a0b370b75a0cbc79",
+        "api_attempts": 1,
+        "intent": "Bend the left elbow to lift the hand clear of the desk edge and reduce wrist pitch before approaching the notebook again.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 7,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0cce53a517a0fc07016ac4bdf3d6f481938bf29f94d7dfc4c8",
+        "simulation_time_s": 14.000000000000002,
+        "inference_latency_s": 7.255287315005262,
+        "usage": {
+          "input_tokens": 3961,
+          "input_tokens_details": {
+            "cache_write_tokens": 3958,
+            "cached_tokens": 0
+          },
+          "output_tokens": 265,
+          "output_tokens_details": {
+            "reasoning_tokens": 41
+          },
+          "total_tokens": 4226
+        },
+        "input_image_sha256": "eb689e5dabd97e423a8348d9a21b764c0155295fb3eb5497d9116a39dfd1e464",
+        "request_sha256": "52be2c251fe55cc50d8afd69f390a7d82bc73060c38956112ab15f1a42e660eb",
+        "raw_response_sha256": "4bdbee95b7bbf12fe2dc3d9a8d3494141d299e74857beeb080d0ba8627572e6e",
+        "api_attempts": 1,
+        "intent": "Lift the bent left arm farther to clear the desk edge before reaching toward the notebook, keeping fingers open.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 8,
+        "model": "gpt-6-astra",
+        "response_id": "resp_053eb07597fa67e3016ac4be2e69a4819799e75ae9eadb0b08",
+        "simulation_time_s": 16.0,
+        "inference_latency_s": 8.649709183002415,
+        "usage": {
+          "input_tokens": 4036,
+          "input_tokens_details": {
+            "cache_write_tokens": 4033,
+            "cached_tokens": 0
+          },
+          "output_tokens": 310,
+          "output_tokens_details": {
+            "reasoning_tokens": 90
+          },
+          "total_tokens": 4346
+        },
+        "input_image_sha256": "1d7002072f2f62ea60c40ac9f2e1880a3776daacae4eed79b4155cedf0445049",
+        "request_sha256": "5580a303c196ff858a04664813b49c1dd58fbca2ea76a22ae43fbb222a691b97",
+        "raw_response_sha256": "bcf8e7632eba9d54da134fcdd9f2c94317502711e2de510d003d50c0d9fdbad5",
+        "api_attempts": 1,
+        "intent": "Extend the open left hand gradually toward the mouse area, bringing the arm inward while keeping clear of the keyboard.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 9,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0f7d998bb6000b6a016ac4be6bd01081979a577878df919724",
+        "simulation_time_s": 18.0,
+        "inference_latency_s": 8.182742878998397,
+        "usage": {
+          "input_tokens": 4031,
+          "input_tokens_details": {
+            "cache_write_tokens": 4028,
+            "cached_tokens": 0
+          },
+          "output_tokens": 278,
+          "output_tokens_details": {
+            "reasoning_tokens": 59
+          },
+          "total_tokens": 4309
+        },
+        "input_image_sha256": "7bad89e2283d9be604c4f173759cc0bbded4d3a1db4190bfe33f8bbc0b606612",
+        "request_sha256": "df224ccd294362ee23e266086002b004f9cd0aeecfe1c123280395f00a4ac38e",
+        "raw_response_sha256": "a976f223667d9e9a6fb092af4584f3089469df71ceeba684f5c045e1fe094421",
+        "api_attempts": 1,
+        "intent": "Gradually lower and extend the open left hand toward the mouse, checking clearance before attempting a grasp.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 10,
+        "model": "gpt-6-astra",
+        "response_id": "resp_094a82b568dfbb59016ac4be9cc4848194b7b001d671c7c6ef",
+        "simulation_time_s": 20.0,
+        "inference_latency_s": 6.880061380004918,
+        "usage": {
+          "input_tokens": 4060,
+          "input_tokens_details": {
+            "cache_write_tokens": 4057,
+            "cached_tokens": 0
+          },
+          "output_tokens": 255,
+          "output_tokens_details": {
+            "reasoning_tokens": 36
+          },
+          "total_tokens": 4315
+        },
+        "input_image_sha256": "17115d4bc010b23b718f6bba65fb5043e544f1ad7bd57e73b6306b09f4b7e8c9",
+        "request_sha256": "6367c2790112d94b12da03e7a7020e39b986355076a92efd7095b76ced934483",
+        "raw_response_sha256": "cf3254299eec2d7a0156dc251b151cdfd0a4e684d249fff27533a1f2987b150e",
+        "api_attempts": 1,
+        "intent": "Lower the open left hand a small step toward the mouse and angle inward to improve alignment before grasping.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 11,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0091da1fde187fc6016ac4becbff988193a098c3dfa4fda568",
+        "simulation_time_s": 22.0,
+        "inference_latency_s": 6.585541453998303,
+        "usage": {
+          "input_tokens": 4061,
+          "input_tokens_details": {
+            "cache_write_tokens": 4058,
+            "cached_tokens": 0
+          },
+          "output_tokens": 250,
+          "output_tokens_details": {
+            "reasoning_tokens": 22
+          },
+          "total_tokens": 4311
+        },
+        "input_image_sha256": "96f11df48360ee6c092573aa1b0cbb1adfc8b6b007ad46ad5261f5bbf59fff0d",
+        "request_sha256": "d20929320e52e57118bda8a6426f28b42871939ba2a389b20e33972ba9db49fa",
+        "raw_response_sha256": "9673d860f6bca990d853a6902720ca04cdf1465c532ce75a70b137186ca7a09d",
+        "api_attempts": 1,
+        "intent": "Lower the left hand slightly toward the mouse and partially curl the fingers to attempt contact, then reassess alignment.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 12,
+        "model": "gpt-6-astra",
+        "response_id": "resp_00d02b3d3fd93de4016ac4befb0298819081c49354595b7ae9",
+        "simulation_time_s": 24.0,
+        "inference_latency_s": 6.548216165996564,
+        "usage": {
+          "input_tokens": 4050,
+          "input_tokens_details": {
+            "cache_write_tokens": 4047,
+            "cached_tokens": 0
+          },
+          "output_tokens": 243,
+          "output_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "total_tokens": 4293
+        },
+        "input_image_sha256": "7cbfc1ede1c3566a6f10ba96d2322487b266b6e8a17dab8bb4f3c0b7934e21d1",
+        "request_sha256": "5b4bab5014b047359b8d50f82490ad1c5aee623c4f4f54621e87364de28b8117",
+        "raw_response_sha256": "bd7b8c3c29b8a6f91a0cdc4aee0c3e951ecbd0f20b526f14b936bab35611b46f",
+        "api_attempts": 1,
+        "intent": "Open the fingers and lower the left hand slightly toward the obscured mouse area before attempting a firmer grasp.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 13,
+        "model": "gpt-6-astra",
+        "response_id": "resp_02f724613d60250d016ac4bf2a42a08193869e56cb1ce19f72",
+        "simulation_time_s": 26.0,
+        "inference_latency_s": 7.698070967999229,
+        "usage": {
+          "input_tokens": 4043,
+          "input_tokens_details": {
+            "cache_write_tokens": 4040,
+            "cached_tokens": 0
+          },
+          "output_tokens": 193,
+          "output_tokens_details": {
+            "reasoning_tokens": 38
+          },
+          "total_tokens": 4236
+        },
+        "input_image_sha256": "427723a632dab4e827036e9153d7471b0fb8bb110e712b4a5f54dcfe2284a7b9",
+        "request_sha256": "9e0a7a8284298ff214ab2e677d57b7f269827b635a1ab908dc5530e31107ff38",
+        "raw_response_sha256": "2afb1a0469c4512a423b758565eab70cf12495009b9e5a75009c209774721a72",
+        "api_attempts": 1,
+        "intent": "Shift the open left hand slightly right toward the mouse and lower it gradually to establish contact.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      },
+      {
+        "index": 14,
+        "model": "gpt-6-astra",
+        "response_id": "resp_0511d32d73f8f129016ac4bf5e9dbc8195ab3b0fd0a645b35d",
+        "simulation_time_s": 28.000000000000004,
+        "inference_latency_s": 5.639813792004134,
+        "usage": {
+          "input_tokens": 3976,
+          "input_tokens_details": {
+            "cache_write_tokens": 3973,
+            "cached_tokens": 0
+          },
+          "output_tokens": 202,
+          "output_tokens_details": {
+            "reasoning_tokens": 42
+          },
+          "total_tokens": 4178
+        },
+        "input_image_sha256": "a0ee2d8cac9374d855373bad1f7db4878fe3dc38d2ee6847f5678321628c8037",
+        "request_sha256": "ad555fc42a141b65cd3ec909237297bee0ea9c9a82566dcb521e6c08541347f1",
+        "raw_response_sha256": "85870a5832c06a6c723ce851928045176395fa232c87f8bd3d34de415c7d4c92",
+        "api_attempts": 1,
+        "intent": "Move the left hand gradually leftward with the fingertips near the mouse, attempting to slide it toward the keyboard's left side.",
+        "third_person_camera_side": "left",
+        "third_person_camera_eye": [
+          -1.65,
+          -2.1,
+          1.7
+        ]
+      }
+    ]
+  },
+  "robot_motion": {
+    "measured_shape": [
+      900,
+      43
+    ],
+    "commanded_shape": [
+      900,
+      43
+    ],
+    "finite": true,
+    "controlled_joints": 31,
+    "constant_leg_target_count": 12,
+    "joint_limits_respected": true,
+    "position_target_slew_limit_rad_s": 0.8,
+    "measured_target_slew_rad_s": 0.8000135421753385,
+    "target_reconstruction_max_error_rad": 0.0,
+    "target_reconstruction_scope": "Frames 1..899 from frame 0 commanded target, model decisions and 300 Hz slew; initial reset target is not stored",
+    "joint_limit_clipped_target_values": 0,
+    "measured_excursion_rad": {
+      "left_hip_pitch_joint": 0.0024151578545570374,
+      "right_hip_pitch_joint": 0.0024150684475898743,
+      "waist_yaw_joint": 0.02878965437412262,
+      "left_hip_roll_joint": 3.002805169671774e-05,
+      "right_hip_roll_joint": 3.0028029357254127e-05,
+      "waist_roll_joint": 0.03385107032954693,
+      "left_hip_yaw_joint": 4.0288114178110845e-06,
+      "right_hip_yaw_joint": 4.0337499740417115e-06,
+      "waist_pitch_joint": 0.0347381541505456,
+      "left_knee_joint": 7.638335227966309e-05,
+      "right_knee_joint": 7.644295692443848e-05,
+      "left_shoulder_pitch_joint": 1.6519135981798172,
+      "right_shoulder_pitch_joint": 0.002793237566947937,
+      "left_ankle_pitch_joint": 1.9043684005737305e-05,
+      "right_ankle_pitch_joint": 1.901388168334961e-05,
+      "left_shoulder_roll_joint": 0.4824545979499817,
+      "right_shoulder_roll_joint": 0.0015040040016174316,
+      "left_ankle_roll_joint": 6.833245606685523e-06,
+      "right_ankle_roll_joint": 6.835327440057881e-06,
+      "left_shoulder_yaw_joint": 0.0017716486472636461,
+      "right_shoulder_yaw_joint": 0.0007891623536124825,
+      "left_elbow_joint": 1.3518134355545044,
+      "right_elbow_joint": 0.002443969249725342,
+      "left_wrist_roll_joint": 0.002461318683344871,
+      "right_wrist_roll_joint": 0.00023717394651612267,
+      "left_wrist_pitch_joint": 1.6176805905997753,
+      "right_wrist_pitch_joint": 0.0036795297637581825,
+      "left_wrist_yaw_joint": 0.005466204835101962,
+      "right_wrist_yaw_joint": 0.002721155062317848,
+      "left_hand_index_0_joint": 0.3506855676532723,
+      "left_hand_middle_0_joint": 0.35028928639076184,
+      "left_hand_thumb_0_joint": 0.0038645409513264894,
+      "right_hand_index_0_joint": 0.0010268430469295708,
+      "right_hand_middle_0_joint": 0.0011074656722485088,
+      "right_hand_thumb_0_joint": 0.0007597788062412292,
+      "left_hand_index_1_joint": 0.30159524036571383,
+      "left_hand_middle_1_joint": 0.3004761373567817,
+      "left_hand_thumb_1_joint": 0.03103664517402649,
+      "right_hand_index_1_joint": 0.00250081215017417,
+      "right_hand_middle_1_joint": 0.0025202835046229666,
+      "right_hand_thumb_1_joint": 0.00539154524449259,
+      "left_hand_thumb_2_joint": 0.35026943500292873,
+      "right_hand_thumb_2_joint": 0.002667186473913341
+    }
+  },
+  "camera": {
+    "synchronized_video_frames": 900,
+    "verified_fresh_captures": 1815,
+    "capture_added_physics_steps": 0,
+    "live_view_timestamps_match": true,
+    "latest_submitted_input_timestamps_match": true,
+    "robot_input_resolution": [
+      640,
+      480
+    ],
+    "third_person_source_resolution": [
+      1440,
+      810
+    ],
+    "third_person_camera_mode": "auto",
+    "third_person_camera_side_per_inference": [
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left",
+      "left"
+    ]
+  },
+  "source_sha256": {
+    "scripts/record_astra_task_video.py": "73e41d27bcb77c4db0753e83c7d04dd9f0748204ea028f3c3992378827793cb8",
+    "scripts/astra_video_policy_worker.py": "db353d228819e10835cc13df98e6d20c4e46472c98365c08d68417dc37f13450",
+    "persona_bridge/astra.py": "d7b7ae6df1b8e029591bb5f26e5bfdcef5d02ebfb567c3e6f124a1c155a93b2a",
+    "scripts/robot_video_composite.py": "0a30916abb3970d96ba919d022c6a91c9a1368b129882431c12ef48a8b2d00c3",
+    "scripts/probe_task_inference.py": "d3e456bfd86f8f4972bc4ddf024c07237277081a1f2a498d67c52eca14e3a8b7",
+    "scripts/record_gr00t_task_video.py": "7f96f790539b84b637adfa7425a8c7fc191d738ce8619964d480c529a7bb2917",
+    "scripts/probe_gr00t_inference.py": "ab94e8f7ddb50efb1d49aee763a1c92df4a6ad8ad0e2f7986cb1652118af5e53"
+  },
+  "source_files_unchanged": true,
+  "scene_sha256": "c80091a19406b92d4ec1b2e8fd9765dfe8b615646d0c20f569a98f7aa9898323",
+  "wall_elapsed_s": 941.7396806620018,
+  "task_success_evaluated": false,
+  "fixed_base": true,
+  "preview_video_time_s": 15,
+  "published_assets": {
+    "docs/assets/astra/task1_gpt6_astra_30s.mp4": "d8a83daa4493f7138d29c7b309c823f275773d6421bad8c569ce68b0fea41111",
+    "docs/assets/astra/task1_preview.jpg": "da3d5d078683dbf21e64a357c2ed4f2a98287446f6ad0fac47f5b818f74f957f",
+    "docs/assets/astra/task1_contact_sheet.jpg": "16be2a9735065565a34ada3b81d549b8079cdf8431e4898db49c284fdf7205ae"
+  },
+  "task": 1,
+  "persona": "A",
+  "scope": "Real GPT-6 Astra Responses API inference from robot RGB and measured joints, executing fixed-base G1 joint targets through Isaac Sim PhysX",
+  "actions_applied_to_robot": true,
+  "physics_hz": 300,
+  "physics_steps": 9000,
+  "full_whole_body_control": false,
+  "artifacts": {
+    "recording_report": "outputs/astra_task1_video_30s_visible/recording_report.json",
+    "raw_inference_exchange": "outputs/astra_task1_video_30s_visible/exchange",
+    "robot_motion": "outputs/astra_task1_video_30s_visible/robot_motion.npz",
+    "camera_timing": "outputs/astra_task1_video_30s_visible/frame_camera_timing.jsonl",
+    "independent_validation": "outputs/astra_task1_video_30s_visible/video_validation.json"
+  },
+  "cpu_tests": {
+    "passed": 96,
+    "persona_bridge_tests": 93,
+    "runner_rendering_tests": 3,
+    "astra_tests_included": 15
+  }
+}

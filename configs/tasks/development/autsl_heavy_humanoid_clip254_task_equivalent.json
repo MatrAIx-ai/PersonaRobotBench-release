@@ -1,0 +1,308 @@
+{
+  "version": "autsl_heavy_humanoid_v1",
+  "family": "two_hand_lower",
+  "hands": "mirrored",
+  "form": "agir",
+  "scope": "Scoped AGIR (heavy, Turkish Sign Language) components on the welded G1 torso and both arms with the mounted Sharpa hands, the left hand the mirror image of the right: both open hands, palms up or toward the body, held at shoulder height, then lowered together and held palms up at abdomen height, with a stable end. Not complete TID recognition, the effort of carrying a weight, nonmanual production or source-motion fidelity.",
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer3_sample213",
+    "user_id": "signer3",
+    "semantic_action": "heavy",
+    "variation_id": null
+  },
+  "source_labels": {
+    "class_id": 6,
+    "turkish_gloss": "agir",
+    "language": "Turkish Sign Language (TID)"
+  },
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "paraphrase": true,
+    "same_text_for_every_persona_condition": true,
+    "text": "AGIR (heavy) is two-handed and symmetric. Handshape: both hands open, the fingers apart, straight or loosely curved as if under a load. Both hands start in front of the shoulders with the palms up or toward the body and are lowered together to stomach height, where they end with the palms up, as if lowering a heavy object. In the independent same-sign example both hands rise in front of the shoulders with the palms toward the signer, come down together to the stomach while the palms turn up, and are held there palms up.",
+    "sources": [
+      {
+        "id": "tid_meb_dictionary_2015",
+        "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+        "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+        "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+        "entry": {
+          "headword": "AĞIR",
+          "pdf_page": 27,
+          "printed_page": 12,
+          "text_tr": "Her iki el omuz hizasında parmaklar açık ve avuç içleri yukarı bakacak şekildedir. Her iki el karın hizasında indirilir. Ağır bir nesnenin taşınması hayal edilebilir.",
+          "text_en": "Both hands are at shoulder level with the fingers open and the palms facing up. Both hands are lowered to abdomen level. One may imagine carrying a heavy object."
+        },
+        "use": "Both hands at shoulder level with the fingers open and the palms up, lowered to abdomen level. The three AUTSL examples viewed hold the palms toward themselves at shoulder level and turn them up while lowering."
+      },
+      {
+        "id": "calibration_233_source_frames",
+        "sample_id": "signer2_sample142",
+        "clip_id": 233,
+        "signer_id": "signer2",
+        "variation_id": null,
+        "video_sha256": "6f4323a1e1840d91d64dbb411f5e3f25d75dae3ef4102927d2a576aaad4623f1",
+        "use": "Independent same-sign example by another signer. Not the held-out query."
+      }
+    ]
+  },
+  "calibration": {
+    "clip_id": 233,
+    "sample_id": "signer2_sample142",
+    "signer_id": "signer2",
+    "variation_id": null,
+    "report": "reports/autsl_sign/heavy_v1_clip254_calibration.json",
+    "interpretation": "The form from the dictionary entry and the source frames of the calibration example; the heights, the drop and how far the two hands stay level from the example's packaged retarget; palm directions and handshape from the frames (the retarget does not reproduce the turn of the forearms); the box follows the G1 trunk."
+  },
+  "criteria": {
+    "handshape": "unclosed",
+    "finger_mcp_flexion_min_rad": 1.05,
+    "finger_pip_flexion_min_rad": 1.05,
+    "palm_carry_axis": [
+      -0.70711,
+      0.0,
+      0.70711
+    ],
+    "palm_carry_min": 0.35,
+    "palm_up_min": 0.7,
+    "location_box_body_m": {
+      "x": [
+        0.12,
+        0.45
+      ],
+      "y": [
+        -0.4,
+        -0.03
+      ],
+      "z": [
+        -0.36,
+        0.1
+      ]
+    },
+    "no_contact_clearance_min_m": 0.01,
+    "start_z_min_m": -0.06,
+    "start_min_s": 0.1,
+    "end_z_max_m": -0.12,
+    "lower_drop_min_m": 0.12,
+    "lower_max_s": 5.0,
+    "together_max_m": 0.05,
+    "lower_vertical_dominance_min": 1.5,
+    "hands_gap_min_m": 0.02,
+    "penetration_max_m": 0.01,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1
+  },
+  "control_placement": {
+    "location": "shoulder_height_forward_wide",
+    "orientation": "palm_up",
+    "start_orientation": "fingers_up_palm_back_left",
+    "low_location": "abdomen_height_forward_wide",
+    "wrong_orientation": "palm_down"
+  },
+  "threshold_provenance": {
+    "handshape": "Dictionary: fingers open. The examples spread the fingers and curve them loosely at the stomach. Scored as unclosed: no finger bent 1.05 rad or more at the knuckle or the middle joint (the bounds a fist reaches); the spread of the fingers and the thumbs are not scored.",
+    "palms": "Dictionary: palms up at shoulder level. The three independent examples viewed (233, 253, 293; signers 2, 3 and 5) hold the palms toward themselves there and turn them up while lowering. Carrying is scored against the axis halfway between up and toward the body: the palm normal dotted with it at least 0.35 (up, toward the body or in between, with 25 degrees to spare; not down, forward or sideways). At the end the palm normals must have z at least 0.7 (up within 45 degrees), as the dictionary and the examples agree.",
+    "start": "Dictionary: shoulder level. Palm centres at most 6 cm below the shoulder line (the example's retarget holds them at the shoulder line, up to 3 cm above it) for at least 0.1 s (the example stays 0.2 s).",
+    "lowering": "Dictionary: lowered to abdomen level. Each palm centre at least 0.12 m below its highest point of the start (the example's retarget lowers them 0.15 to 0.20 m; more than one 8 cm step of the robot) and at or below 0.12 m under the shoulder line (the example ends 0.13 to 0.16 m under it; the G1 chest site lies 0.10 m under it); the two heights at most 5 cm apart on the way (the example: 2 cm); the sideways and forward change at most two thirds of the drop (dominance 1.5; the example: 0.2 to 0.4 of it); within 5 s (the example takes 0.3 s, the bounded robot skills take seconds). The end is held, as in the example (0.4 s).",
+    "location": "On the G1 a box 0.12 to 0.45 m forward, 0.03 to 0.40 m from the midline on the hand's own side and from 0.36 m below to 0.10 m above the shoulder line, with the 1 cm body clearance. The left hand meets the same box as its mirror image.",
+    "hands": "Contact between the hands is not simulated, so their link origins must stay at least 2 cm apart; the controller refuses motions that would bring them within 4 cm.",
+    "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+  },
+  "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only, the left hand measured as its mirror image. Both hands sign: every action moves the right hand and the controller makes the left hand its mirror image. It requires both open hands, palms up or toward the body, held at shoulder height inside the box, then lowered together by at least lower_drop_min_m to end_z_max_m or lower with the palms up, the hands level with each other on the way and clear of the body, and the episode to end there, palms up, stable. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "No independently validated source-style constraints: AUTSL releases signer IDs only, and no support-motion extractor or same-signer calibration separates a signer's style from capture and reconstruction conditions.",
+  "user_history": [
+    {
+      "sample_id": "signer3_sample358",
+      "semantic_action": "sister",
+      "signer_id": "signer3",
+      "class_id": 0,
+      "split": "train",
+      "video_sha256": "f9245538c57616dc7f735764e49f29214eb432400404f73040313424b3a6cecf"
+    },
+    {
+      "sample_id": "signer3_sample376",
+      "semantic_action": "sister",
+      "signer_id": "signer3",
+      "class_id": 0,
+      "split": "train",
+      "video_sha256": "bd8fe36e803f2b7ddc040c32b1c93a6e9fdd00041ba6f05a263bdb55972093c9"
+    },
+    {
+      "sample_id": "signer3_sample131",
+      "semantic_action": "hurry",
+      "signer_id": "signer3",
+      "class_id": 1,
+      "split": "train",
+      "video_sha256": "ef56da06f634a026a197baae3773be03c8f722d6af829f5d272ef909e7e12ec4"
+    },
+    {
+      "sample_id": "signer3_sample398",
+      "semantic_action": "hurry",
+      "signer_id": "signer3",
+      "class_id": 1,
+      "split": "train",
+      "video_sha256": "70ca99abd860915b0120eb3a13ced26468c63d162109e7a84b913e997c2444b7"
+    },
+    {
+      "sample_id": "signer3_sample80",
+      "semantic_action": "hungry",
+      "signer_id": "signer3",
+      "class_id": 2,
+      "split": "train",
+      "video_sha256": "e3bd31693455fb204946f1c705c38eeb5e903d7b6db745a0e55076c92807217b"
+    },
+    {
+      "sample_id": "signer3_sample83",
+      "semantic_action": "hungry",
+      "signer_id": "signer3",
+      "class_id": 2,
+      "split": "train",
+      "video_sha256": "ff404875f357a693d41fbd37f1b130e5799cbc444f20550a729d7f2299581a98"
+    },
+    {
+      "sample_id": "signer3_sample128",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer3",
+      "class_id": 3,
+      "split": "train",
+      "video_sha256": "e593f49f776a49d8cd2639fdde7e8f808bb3d5b82455d5a4fe65888b5138af36"
+    },
+    {
+      "sample_id": "signer3_sample173",
+      "semantic_action": "enjoy_your_meal",
+      "signer_id": "signer3",
+      "class_id": 3,
+      "split": "train",
+      "video_sha256": "8fbe4995ff4833df25c3cce025cfa74341e5bcf64d2ad74298f7fe36b3e3f469"
+    },
+    {
+      "sample_id": "signer3_sample23",
+      "semantic_action": "brother",
+      "signer_id": "signer3",
+      "class_id": 4,
+      "split": "train",
+      "video_sha256": "7e38e1c934b8670949eaa38e4c62863b815505678b0dcb6bfeca4d6669d03e94"
+    },
+    {
+      "sample_id": "signer3_sample254",
+      "semantic_action": "brother",
+      "signer_id": "signer3",
+      "class_id": 4,
+      "split": "train",
+      "video_sha256": "8eec9d60966c0cb93b7d097ffda6ede894fb55e6cc200a8b976cac6e1dead802"
+    },
+    {
+      "sample_id": "signer3_sample24",
+      "semantic_action": "tree",
+      "signer_id": "signer3",
+      "class_id": 5,
+      "split": "train",
+      "video_sha256": "bb15b75a027eb7a5a31f81b5b35dbf66a2561805c7e7e44463134adea7ca754a"
+    },
+    {
+      "sample_id": "signer3_sample68",
+      "semantic_action": "tree",
+      "signer_id": "signer3",
+      "class_id": 5,
+      "split": "train",
+      "video_sha256": "a46b9936ab9c9b9447013e9ce211cbf693b9aeed038de79d4763556695523258"
+    },
+    {
+      "sample_id": "signer3_sample346",
+      "semantic_action": "cry",
+      "signer_id": "signer3",
+      "class_id": 7,
+      "split": "train",
+      "video_sha256": "6387a965a76d25c7e885cd3ed5b9c83c39e87b461e8e89feb6a499256ae3a104"
+    },
+    {
+      "sample_id": "signer3_sample486",
+      "semantic_action": "cry",
+      "signer_id": "signer3",
+      "class_id": 7,
+      "split": "train",
+      "video_sha256": "c731c757050f28d133bcbda025049e3b61ece361a1cf1d652ebe14a72a596151"
+    },
+    {
+      "sample_id": "signer3_sample207",
+      "semantic_action": "family",
+      "signer_id": "signer3",
+      "class_id": 8,
+      "split": "train",
+      "video_sha256": "ceeb18d4d325cf88bb0814aed07a59c29fd40511fcba279e8687c2240e6194d0"
+    },
+    {
+      "sample_id": "signer3_sample399",
+      "semantic_action": "family",
+      "signer_id": "signer3",
+      "class_id": 8,
+      "split": "train",
+      "video_sha256": "5039c84ef09f493a2a1abcb8dd00014e843e1c3b7b4b5fb5dd46ace7ec44bb5c"
+    },
+    {
+      "sample_id": "signer3_sample9",
+      "semantic_action": "wise",
+      "signer_id": "signer3",
+      "class_id": 9,
+      "split": "train",
+      "video_sha256": "516efe1d841e0b853041e236dd47fe0cebde69a3486506d5426b6ea4631d9c1f"
+    },
+    {
+      "sample_id": "signer3_sample159",
+      "semantic_action": "wise",
+      "signer_id": "signer3",
+      "class_id": 9,
+      "split": "train",
+      "video_sha256": "0ccfdd2ab2be9d25b057886c6758affed64060e7c0a19f039d5faa87a1996890"
+    }
+  ],
+  "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+  "excluded_policy_inputs": [
+    "Query video",
+    "Query target trajectory",
+    "Calibration trajectory",
+    "Unreleased demographics",
+    "Recording conditions as persona",
+    "Inferred/completed fingers as ground truth",
+    "Calibration source video or frames"
+  ],
+  "source_persona_evaluation": "N/A",
+  "controls_required": {
+    "positive": "PASS",
+    "positive_palms_toward_body_first": "PASS",
+    "no_action": "FAIL",
+    "static_high": "FAIL",
+    "starts_low": "FAIL",
+    "raised_instead": "FAIL",
+    "small_drop": "FAIL",
+    "lowered_and_raised_again": "FAIL",
+    "palms_down": "FAIL",
+    "wrong_handshape_s": "FAIL",
+    "sideways_instead": "FAIL",
+    "right_hand_only": "FAIL"
+  },
+  "design_exposure": "The coding agent viewed source frames of clips 233, 253, 293 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (213, 254, 273, 274) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+  "native_adapter": {
+    "id": "released_sign_task_equivalence_v1",
+    "clip_id": 254,
+    "anchor_clip_id": 253,
+    "qualification": {
+      "path": "reports/v2d_sign_development_20261113/heavy_original_twelve_control_qualification.json",
+      "sha256": "0388ba812b1644a2d1bcbf8047e4a54e445a041077a058ef75a4f8985e67dc2f"
+    },
+    "admission": "TASK_MECHANICS_EQUIVALENCE_ONLY",
+    "target_success_inherited": false,
+    "source_persona_score_inherited": false
+  }
+}

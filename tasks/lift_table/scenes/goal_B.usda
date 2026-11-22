@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @lift_table_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "LiftTable"
+    {
+        over "Tabletop"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0.25, 1.05)
+        }
+
+        over "HeightJoint"
+        {
+            float drive:linear:physics:targetPosition = 0.18
+        }
+    }
+}
+

@@ -1,0 +1,341 @@
+{
+ "version": "autsl_family_humanoid_v1",
+ "family": "two_hand_wrist_cross",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "aile",
+ "scope": "Scoped AILE (family, Turkish Sign Language) components on the welded G1 torso and both arms with the mounted Sharpa hands: the two wrists laid together with their inner sides toward each other, the hands open or loosely curved and crossed, in front of the abdomen or the lower chest, held so, then a stable end. Contact between the wrists is geometric (collider hulls; self-contact is not simulated). Not complete TID recognition, which wrist lies on the other, the direction of the fingers (the examples hold the crossed forearms upright in front of the chest; the G1 crosses its hands level in front of the abdomen), contact force, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "autsl",
+  "sample_id": "signer5_sample43",
+  "user_id": "signer5",
+  "semantic_action": "family",
+  "variation_id": null
+ },
+ "source_labels": {
+  "class_id": 8,
+  "turkish_gloss": "aile",
+  "language": "Turkish Sign Language (TID)"
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "AILE (family) is two-handed. Handshape: both hands open, flat or loosely curved. The two wrists are brought together so that their inner sides touch, the hands crossed, and are held so for a moment. The dictionary entry places the hands at abdomen level. In the independent same-sign example the forearms cross in front of the chest, the wrist of one arm against the wrist of the other with the inner sides together, both hands loosely curved, and stay so for about 0.7 s.",
+  "sources": [
+   {
+    "id": "tid_meb_dictionary_2015",
+    "citation": "Türk İşaret Dili Sözlüğü (Turkish Sign Language Dictionary). T.C. Millî Eğitim Bakanlığı, Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü, Ankara, 2015.",
+    "data_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_file": "turk-isaret-dili-sozlugu-20211219170540.pdf",
+    "data_sha256": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "entry": {
+     "headword": "AİLE",
+     "pdf_page": 30,
+     "printed_page": 15,
+     "text_tr": "Her iki el karın hizasında düz ve kıvrık, bilek içleri birbirine değecek şekilde, bilekler birbirine dokundurulur.",
+     "text_en": "Both hands are at abdomen level, flat and curved; the wrists are touched to each other so that the inner sides of the wrists meet."
+    },
+    "use": "Both hands at abdomen level, flat and curved; the wrists touched to each other so that their inner sides meet. The entry names neither which wrist lies on the other nor the direction of the fingers."
+   },
+   {
+    "id": "calibration_237_source_frames",
+    "sample_id": "signer2_sample12",
+    "clip_id": 237,
+    "signer_id": "signer2",
+    "variation_id": null,
+    "video_sha256": "7e0576cfbf1fb2061cb22fc461dd3d787a1560df6478bed58eebadb409618fec",
+    "use": "Independent same-sign example by another signer. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 237,
+  "sample_id": "signer2_sample12",
+  "signer_id": "signer2",
+  "variation_id": null,
+  "report": "reports/v2d_blocked_repair_20261113/sign_binding_clip298.json",
+  "interpretation": "The form from the dictionary entry and the source frames of the calibration example: the wrists together with their inner sides facing, the crossed hands, the hold and its duration from the frames. The example's packaged retarget keeps the two wrist joints on their own sides, about 16 cm apart, so it does not reproduce the crossing; it gives the handshape, the angle between the two hands and the height. The contact band and the distance of the wrist joints follow the G1 wrists."
+ },
+ "criteria": {
+  "handshape": "unclosed",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "contact_max_m": 0.012,
+  "hands_penetration_max_m": 0.01,
+  "wrist_joint_distance_max_m": 0.09,
+  "inner_side_min": 0.7,
+  "cross_min_rad": 1.05,
+  "location_box_body_m": {
+   "x": [
+    0.12,
+    0.45
+   ],
+   "y": [
+    -0.12,
+    0.12
+   ],
+   "z": [
+    -0.36,
+    -0.02
+   ]
+  },
+  "contact_hold_min_s": 0.3,
+  "rest_speed_max_m_s": 0.03,
+  "holds_min": 1,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "crossed_abdomen",
+   "orientation": "fingers_forward_left_palm_up"
+  },
+  "start": {
+   "location": "over_crossed_abdomen",
+   "orientation": "fingers_forward_left_palm_down"
+  },
+  "handshape": "5",
+  "site": "left_wrist",
+  "part": "wrist",
+  "wrong_base_orientation": "fingers_forward_left_palm_down",
+  "shallow_base_orientation": "palm_up",
+  "palm_site": "left_palm"
+ },
+ "threshold_provenance": {
+  "handshape": "Dictionary: both hands flat and curved. The examples hold both hands open and loosely curved, one of them close to a loose fist. Scored as unclosed, as AGIR: no finger bent 1.05 rad or more at the knuckle or the middle joint (the bounds a fist reaches); the spread of the fingers and the thumbs are not scored.",
+  "wrists": "Dictionary: the wrists are touched to each other. The wrist bodies of the two arms (the two G1 links next to each hand) within 12 mm of each other (the contact band of the hand-contact contracts), never more than 10 mm into each other, with the two wrist joints at most 9 cm apart: a G1 wrist laid on the other one has its joint 6.5 cm from the other joint, and 9 cm leaves the contact band and the 1 cm by which a touch may stop short. The example's packaged retarget does not reproduce this: it keeps the wrist joints 15 to 18 cm apart, each on its own side.",
+  "inner_sides": "Dictionary: so that the inner sides of the wrists meet. In the examples the wrist nearer the body has its palm turned away from the signer and the wrist in front of it has its palm toward the signer. Scored along the line from the left wrist joint to the right one: the left palm normal at least 0.7 along it and the right palm normal at most -0.7 (each palm within 45 degrees of facing the other wrist). With one wrist lying on the other, as the G1 does it, that is the lower palm up and the upper palm down.",
+  "crossing": "The examples cross the forearms; the two hands point about 70 degrees apart in the retarget of the calibration example (1.16 to 1.35 rad) and at a right angle on the G1. The directions of the two metacarpals at least 1.05 rad (60 degrees) apart; hands 45 degrees apart, the nearest pose the G1 reaches with the wrists together, do not count.",
+  "location": "Dictionary: abdomen level. The examples hold the wrists in front of the upper chest. The left wrist joint 0.12 to 0.45 m forward, within 0.12 m of the midline and from 0.36 m to 0.02 m below the shoulder line (the example's retarget: 0.02 to 0.05 m below it; the G1 lays its wrists together 0.22 m below it).",
+  "hold": "The example holds the wrists together for 0.73 s. A hold of at least 0.3 s in which the right wrist joint moves at most 0.03 m/s relative to the left one, the bounds of HELP: a touch released at once stays in the contact band about 0.3 s on the robot but is not still. At least one hold; the hands may part afterwards, as in the example.",
+  "hands": "Self-contact is not simulated: the controller refuses motions that would push one hand or forearm more than 8 mm into the other, and the checker fails an episode in which they overlap by more than 10 mm.",
+  "engineering": "Penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values, as in the WLASL contracts."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only (contact between the wrists from the collider hulls of both arms). Both hands sign; the hands skill chooses which hand moves. It requires the two wrists laid together with their inner sides toward each other (for the right wrist lying on the left one: the left palm up, the right palm down), both hands open or loosely curved and crossed at least cross_min_rad apart, in front of the abdomen or the lower chest, held still together for at least contact_hold_min_s, neither hand sinking into the body or into the other arm, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "An exact-source frozen persona criterion exists and is retained in source_persona_applicability. It belongs to its original scene/neutral trace; this native sign adapter has no compatible persona scorer. Task-only execution may be measured, but source-persona evaluation remains pending, not N/A or PASS.",
+ "user_history": [
+  {
+   "sample_id": "signer5_sample383",
+   "semantic_action": "sister",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 0,
+   "video_sha256": "d233e4504f2664f1c9211b3e70266ea9904014533bebe332609ec4e4333dfede"
+  },
+  {
+   "sample_id": "signer5_sample444",
+   "semantic_action": "sister",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 0,
+   "video_sha256": "036319218a837042272fbfeb87972f087d0ed7c0df608de6fe463d5be4d46ce1"
+  },
+  {
+   "sample_id": "signer5_sample2",
+   "semantic_action": "hurry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 1,
+   "video_sha256": "eeba0b47f76994651e7bec3734d2abf2d0f9b7533f75438342aa22234515a6dd"
+  },
+  {
+   "sample_id": "signer5_sample149",
+   "semantic_action": "hurry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 1,
+   "video_sha256": "18876dd829617efcb490ebe1e00345e9cf0fbbc7510f7acd18a488704bfc68c8"
+  },
+  {
+   "sample_id": "signer5_sample109",
+   "semantic_action": "hungry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 2,
+   "video_sha256": "19c83e885f3f3a6df932078afc40cbbec3f1cdb814d28a07bd705e8ee363683a"
+  },
+  {
+   "sample_id": "signer5_sample213",
+   "semantic_action": "hungry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 2,
+   "video_sha256": "032dabec100f917c86f1788b378ca8b8fcc8894e3fc52a711b5f7aa11ed39cf4"
+  },
+  {
+   "sample_id": "signer5_sample189",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 3,
+   "video_sha256": "ba5a68e5ae6ccb0db522b12c050cfe067eeb53d7b54f3d1d6377146c56a79384"
+  },
+  {
+   "sample_id": "signer5_sample232",
+   "semantic_action": "enjoy_your_meal",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 3,
+   "video_sha256": "70e05d2783c4f343901239afdefd5a5949c4addc17470a0fdd480d9d82a456d6"
+  },
+  {
+   "sample_id": "signer5_sample226",
+   "semantic_action": "brother",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 4,
+   "video_sha256": "f5a0db9efbb2661ee1d92c5cc6c86ed0dbebaed926684890249f0c776a87a496"
+  },
+  {
+   "sample_id": "signer5_sample236",
+   "semantic_action": "brother",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 4,
+   "video_sha256": "bffccf782674569dbb5db1d736029c403b86a9ec195bafe2e25c478dcbe20b74"
+  },
+  {
+   "sample_id": "signer5_sample20",
+   "semantic_action": "tree",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 5,
+   "video_sha256": "dc0f2552411466ee4b6ce81b72bb9b52860401532d905db23774711498bfeebf"
+  },
+  {
+   "sample_id": "signer5_sample426",
+   "semantic_action": "tree",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 5,
+   "video_sha256": "b1e1b7b6d65150c5d26eb660081e6cb542fabe111aacc122f185ffa89e802d23"
+  },
+  {
+   "sample_id": "signer5_sample111",
+   "semantic_action": "heavy",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 6,
+   "video_sha256": "5ce582130673c807e51d3bd72700f967a0636bf5c6279f35e4c260c8f3e8bc5a"
+  },
+  {
+   "sample_id": "signer5_sample153",
+   "semantic_action": "heavy",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 6,
+   "video_sha256": "a952cb931f2d2d2cae6389f5ce8e874f807d96558539697a104fb38b9464bbea"
+  },
+  {
+   "sample_id": "signer5_sample51",
+   "semantic_action": "cry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 7,
+   "video_sha256": "bccbaa028331d8160b7bdfd07f7f3da753957c8d5c44b0b092bcfea7e13f2009"
+  },
+  {
+   "sample_id": "signer5_sample360",
+   "semantic_action": "cry",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 7,
+   "video_sha256": "e7aa45624707138f0cf0ccc17d542c418bccefa188b39d1e2d2e7043d0b4a000"
+  },
+  {
+   "sample_id": "signer5_sample38",
+   "semantic_action": "wise",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 9,
+   "video_sha256": "452775408e428180cc93c18f738864658ff499e302e01081a7ae0016289d3c8f"
+  },
+  {
+   "sample_id": "signer5_sample169",
+   "semantic_action": "wise",
+   "signer_id": "signer5",
+   "split": "train",
+   "class_id": 9,
+   "video_sha256": "e9961110feb950314f0125468e0fff4e75cf4294741c9a750b91ee3dbed1bc2b"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Recording conditions as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "PENDING_SOURCE_PERSONA_ADAPTER",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "hover_without_contact": "FAIL",
+  "brief_touch": "FAIL",
+  "left_palm_down": "FAIL",
+  "crossed_too_little": "FAIL",
+  "wrist_on_palm": "FAIL",
+  "wrong_handshape_s": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clips 237, 217 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (277, 278) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+ "source_persona_applicability": {
+  "status": "FROZEN_PENDING_ADAPTER",
+  "evaluation_track": "TASK_AND_SOURCE_PERSONA",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [
+   {
+    "kind": "source_persona",
+    "status": "IMPLEMENTED_CANDIDATE",
+    "paths": [
+     "reports/v2d_tasks/interface_snapshots/20261106/clip_298/criteria.json"
+    ],
+    "scorer": "scripts/v2d_persona_contract.py",
+    "scope": "Consistency with independent same-user support; not proof of identity-specific style."
+   }
+  ],
+  "evidence": [
+   {
+    "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_298/criteria.json",
+    "sha256": "eeaa46671c2cbc6c67b4fdab7d354e0f981a615879ab5fc1942b747bfd5007a0",
+    "status": "FROZEN",
+    "binding": {
+     "query_id": "signer5_sample43",
+     "source_dataset": "autsl",
+     "source_record_sha256": "211aeb4391e1a9ade5ba14e0a2adee48693ff3b509cdf1b3f8841b69e5718763",
+     "source_subject_id": "signer5",
+     "user_id": "signer5"
+    },
+    "constraint_count": 1
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "Task binding only. Existing persona criteria retain their original scene/neutral trace and remain pending a compatible scorer."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_source_contracts.py",
+  "kind": "exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/autsl_family_humanoid_v1_clip277.json",
+  "template_contract_sha256": "e7f2722efc8cac575da5b60f64f75841b2ebfbfcf80c60265813e5b755c78b96",
+  "historical_calibration_report": "reports/autsl_sign/family_v1_clip277_calibration.json",
+  "historical_calibration_report_sha256": "ee0e757c174639adbf3fb36a9e3ecec2b6d83bc2897c3104037f316a224fce69",
+  "template_design_exposure": "The coding agent viewed source frames of clips 237, 217 (the calibration example first), all outside B04 and none a query of this sign, on 2026-11-11 to read the form; none of the B04 queries (277, 278) was viewed. Thresholds come from the dictionary entry, the WLASL contracts and the G1 body; the retarget of the calibration example was measured to check them, no query was.",
+  "evidence_report": "reports/v2d_blocked_repair_20261113/sign_binding_clip298.json",
+  "note": "No new query media or motion inspected. Semantic/numeric criteria, scene and control definitions are inherited unchanged. Same-user cross-sign training support is rebuilt from the released manifest. Historical calibration/control evidence is not a new run. Source-persona applicability is separate from task availability."
+ }
+}

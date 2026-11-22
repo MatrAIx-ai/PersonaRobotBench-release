@@ -1,0 +1,44 @@
+{
+  "A": [
+    {
+      "name": "tablet_in_stand",
+      "check": "center_inside",
+      "object": "tablet",
+      "region": "stand_zone",
+      "tolerance": 0.0
+    },
+    {
+      "name": "tablet_screen_faces_chair",
+      "check": "axis",
+      "object": "tablet",
+      "axis": "Z",
+      "direction": [
+        0,
+        -1,
+        0
+      ],
+      "min_cos": 0.5
+    }
+  ],
+  "B": [
+    {
+      "name": "tablet_flat_in_centre",
+      "check": "on_region",
+      "object": "tablet",
+      "region": "desk_centre",
+      "tolerance": 0.015
+    },
+    {
+      "name": "tablet_screen_up",
+      "check": "axis",
+      "object": "tablet",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.95
+    }
+  ]
+}

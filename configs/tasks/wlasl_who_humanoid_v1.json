@@ -1,0 +1,176 @@
+{
+ "version": "wlasl_who_humanoid_v1",
+ "family": "contact_motion",
+ "form": "who",
+ "scope": "Scoped WHO components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape 1 with the index tip on the chin, the index hooking and straightening repeatedly while the tip stays there, with a stable end. Not complete ASL recognition, the thumb position, nonmanual production (the questioning face) or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "63228",
+  "user_id": "6",
+  "semantic_action": "who",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "WHO is one-handed, made with the dominant right hand. Handshape 1: the index finger extended, the other fingers closed. The index fingertip rests on the chin just below the lower lip, pointing up, and the index hooks and straightens repeatedly while its tip stays at the chin. In the independent same-gloss example the index tip rests under the lower lip and the index hooks and straightens twice.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "who",
+     "Code": "C_01_041",
+     "Handshape.2.0": "l",
+     "SelectedFingers.2.0": "i",
+     "Flexion.2.0": "FullyOpen",
+     "FlexionChange.2.0": "1",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Chin",
+     "Contact.2.0": "1",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "One-handed, Head/Chin with contact, FlexionChange 1, repeated: the index bends repeatedly at the chin. ASL-LEX codes an L hand (thumb open); the thumb is hidden in both released examples, so only the index and the closed fingers are scored."
+   },
+   {
+    "id": "calibration_329_source_frames",
+    "sample_id": "63229",
+    "clip_id": 329,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "803fb9147d86e073a280e23b38ecb97c5d4a8f2762ebd3430bc601d98b94884e",
+    "use": "Independent same-gloss, same-variation example (a B04 query of its own). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 329,
+  "sample_id": "63229",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/who_v1_clip328_calibration.json",
+  "interpretation": "Site, contact point, handshape and the repeated index bend from the source frames of the calibration example, checked against its retarget where usable; robot-geometry thresholds as in the earlier contact contracts."
+ },
+ "criteria": {
+  "handshape": "1",
+  "index_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "contact_site": "chin",
+  "contact_point": "index_tip",
+  "local_movement": "finger_flexion_in_place",
+  "flexion_finger": "index",
+  "hand_still_max_m": 0.03,
+  "flexion_span_min_rad": 0.8,
+  "flexion_reversals_min": 2,
+  "flexion_reversal_min_rad": 0.15,
+  "flexion_run_min_s": 0.3,
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX l: selected index FullyOpen, thumb Open. The thumb is hidden in both examples, so the contract scores handshape 1 (index at most 0.35 rad bent; middle, ring and little at least 1.05 rad) and leaves the thumb free.",
+  "contact": "ASL-LEX Head/Chin with contact. Both examples rest the index tip under the lower lip; on the G1 the chin site (the lower rim of the face ring, 5.8 mm from the visible mesh), with the contact bands of the earlier contact contracts.",
+  "flexion": "ASL-LEX FlexionChange 1, RepeatedMovement 1. The index hooks and straightens while the tip stays at the chin: four reversals in 328, two in 329, so two reversals are required, each counted after 0.15 rad of return. The bend is the sum of the knuckle and middle-joint angles; 0.8 rad is about half of the fold skill at target half (1.5 rad) and more than twice the extension bound, so a straight index cannot pass. The hand must stay (palm centre within 3 cm of its place at the first contact) with the other fingers closed for at least 0.3 s: on this hand the fold bends the knuckle as well and carries the tip up to 12 cm from the chin, returning it at each straightening, so the tip itself is not required to stay.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape 1 with the index tip touching the chin at least once, and within one run in which the hand stays still and the other fingers stay closed, the index must bend and straighten repeatedly (the bend spanning flexion_span_min_rad with at least flexion_reversals_min reversals). The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "17712",
+   "semantic_action": "drink",
+   "signer_id": "6",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "536d2c5a0b8894730e4c838a475108625ff09163ff43abf78abf7e63bdd6e825"
+  },
+  {
+   "sample_id": "57940",
+   "semantic_action": "thin",
+   "signer_id": "6",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "a7a34efd501b6db7879ccfb526d83d287bfa725c496aa51cf1a16e315ed03977"
+  },
+  {
+   "sample_id": "28110",
+   "semantic_action": "hot",
+   "signer_id": "6",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4e787a668eee2ee8fecd3fcc8edaa9cd0c5584337d4182edebfe344b73e87056"
+  },
+  {
+   "sample_id": "34825",
+   "semantic_action": "many",
+   "signer_id": "6",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3a3cd4db9ba875129555eb83688754571d6b38b5a9ec2c9400bdbeb93352de9b"
+  },
+  {
+   "sample_id": "34826",
+   "semantic_action": "many",
+   "signer_id": "6",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "068e38ea3d4978a1bdcb9fd8cf914643579c5e47c96ec65f37c31d1cde77b559"
+  },
+  {
+   "sample_id": "20982",
+   "semantic_action": "family",
+   "signer_id": "6",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "161fd20dedb09c1a2d0c150eb55cff22affd8494c1f6afcd1a44c1b5bb68439c"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_touch": "FAIL",
+  "single_bend": "FAIL",
+  "bend_without_contact": "FAIL",
+  "wrong_handshape_h": "FAIL",
+  "wrong_location": "FAIL",
+  "wrong_motion_twist": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of both released WHO clips (328, 329), which calibrate each other's contracts; no other WHO clip exists in the release. Thresholds come from ASL-LEX, earlier contracts, the fold skill and the G1 body; no query frame was measured for a threshold."
+}

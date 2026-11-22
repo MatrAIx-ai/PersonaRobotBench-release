@@ -1,0 +1,29 @@
+# Dedicated whole-G1 standalone physics worker. All evidence is flushed before
+# the official SDK fast exit. This avoids the installed full-cleanup crash;
+# it does not claim that full extension cleanup has been repaired.
+[package]
+title = "PersonaRobotBench ARCTIC G1 physics worker"
+version = "0.1.0"
+
+# Isaac 6 pip installs supply ML dependencies through the Python environment;
+# the removed archive extension must not be required by the Kit solver.
+[dependencies]
+"omni.kit.loop-isaac" = {}
+"omni.usd" = {}
+"omni.physx" = {}
+"omni.physx.tensors" = {}
+"isaacsim.core.api" = {}
+"isaacsim.core.experimental.prims" = {}
+"isaacsim.core.simulation_manager" = {}
+
+[settings]
+app.name = "PRB ARCTIC G1 physics worker"
+app.settings.persistent = false
+app.exts.folders.'++' = ["${exe-path}/../exts", "${exe-path}/../extscache", "${exe-path}/../extsDeprecated"]
+app.file.ignoreUnsavedStage = true
+app.fastShutdown = true
+app.window.enabled = false
+app.renderer.enabled = false
+app.runLoops.main.rateLimitEnabled = false
+app.runLoops.main.manualModeEnabled = true
+physics.updateToUsd = true

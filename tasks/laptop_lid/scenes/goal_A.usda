@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @laptop_lid_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "LaptopSet"
+        {
+            quatf xformOp:orient = (1, 0.00038, -0.00028, 0)
+            double3 xformOp:translate = (-0, 0.08, 0.7923)
+
+            over "Lid"
+            {
+                quatf xformOp:orient = (1, -0, -0, -0)
+            }
+
+            over "Laptop"
+            {
+                over "Joints"
+                {
+                    over "lid" (
+                        prepend apiSchemas = ["PhysicsJointStateAPI:angular"]
+                    )
+                    {
+                        float state:angular:physics:position = -0
+                        float state:angular:physics:velocity = 0
+                    }
+                }
+            }
+        }
+    }
+}
+

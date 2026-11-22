@@ -1,0 +1,72 @@
+{
+  "scope": "New authored raise-hand task in existing native scene; original task2 score irrelevant and excluded. Two sides x two seeds, fixed model and default tool frame.",
+  "criterion": {
+    "task": "Raise specified hand above its shoulder and hold still for at least 2 seconds",
+    "wrist_above_same_side_shoulder_m_min": 0.1,
+    "wrist_rise_from_initial_m_min": 0.2,
+    "continuous_hold_s_min": 2.0,
+    "wrist_speed_mps_max": 0.15,
+    "measurement": "FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.",
+    "scope": "Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion."
+  },
+  "trials": [
+    {
+      "id": "raise_left_seed100",
+      "task": 2,
+      "persona": "B",
+      "seed": 100,
+      "seconds": 30.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 1.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "left",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_20261021/raise_left_seed100.txt",
+      "prompt": "Raise your left hand higher than your left shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_seed100",
+      "task": 2,
+      "persona": "B",
+      "seed": 100,
+      "seconds": 30.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 1.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_20261021/raise_right_seed100.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_left_seed101",
+      "task": 2,
+      "persona": "B",
+      "seed": 101,
+      "seconds": 30.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 1.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "left",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_20261021/raise_left_seed101.txt",
+      "prompt": "Raise your left hand higher than your left shoulder and hold it still for two seconds."
+    },
+    {
+      "id": "raise_right_seed101",
+      "task": 2,
+      "persona": "B",
+      "seed": 101,
+      "seconds": 30.0,
+      "execute_steps": 8,
+      "target_rate_rad_s": 1.0,
+      "action_mode": "joint",
+      "tool_y_deg": 0.0,
+      "side": "right",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/synthetic_raise_hand_20261021/raise_right_seed101.txt",
+      "prompt": "Raise your right hand higher than your right shoulder and hold it still for two seconds."
+    }
+  ],
+  "base_commit": "9112a2a6d737bf6fd9c3e024d4ca97f013e548a0",
+  "runner_sha256": "a0a314a46474c76e9e86423b875a6a25ebbc00dbbfd421b4fe5960f22a3b5cbc"
+}

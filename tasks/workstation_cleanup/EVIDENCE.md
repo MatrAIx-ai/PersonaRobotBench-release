@@ -1,0 +1,7 @@
+# Evidence and implementation assumptions
+
+A needs gripper contacts and storage deposits for every good screw before any chip-brush contact; chips then enter trash. B uses brush contacts and deposits every screw/chip in recycling. Scoring checks all destinations, contact→deposit timing and final supported poses. Small rigid chips approximate waste. Sweeping and grasp/contact instrumentation are not supplied.
+
+All dimensions, targets, timing, force, appearance, and process thresholds are initial implementation choices, not experimentally calibrated benchmark standards. The scene assets are generated from `config/task.json` using `scripts/behavior_task_scene.py`. Runtime availability and successful physical task completion have not been validated.
+
+`evaluate(state, persona, require_contacts=False)` still requires history. `_evidence` contains `schema_version: 1`, `origin`, `events` and `samples`. Samples have strictly increasing `time`, measured `objects`, named `joints` and `robot_position`; events use the exact schemas in `scripts/behavior_task_logic.py::EVENT_FIELDS`. Unknown fields, malformed numeric values, event reordering and duplicates are rejected. Successful synthetic fixture evaluation is reported as `evidence_origin: synthetic_fixture`, with `runtime_completion_verified: false`. Only the runtime adapter can report an observed simulator completion, after geometry, event/trajectory and applicable stationarity checks pass.

@@ -1,0 +1,23 @@
+{
+  "description": "Bounded source-adapter repair validation; actual actions and measured checkers, without rerunning or replacing the original full cohort.",
+  "defaults": {
+    "backend": "codex",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "embodiment": "g1"
+  },
+  "cases": [
+    {
+      "clip_id": 119,
+      "name": "clip119_A_launch_repair",
+      "authored_persona": "A"
+    },
+    {"clip_id": 270, "name": "clip270_task_only"},
+    {"clip_id": 327, "name": "clip327_task_only"},
+    {
+      "clip_id": 50,
+      "name": "clip50_source_S",
+      "source_persona_criteria": "reports/gait3d_source_persona_rule.json"
+    }
+  ]
+}

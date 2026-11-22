@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "physics_dt": 0.008333333333333333,
+  "controller": "Privileged-state numerical IK, native three-finger friction grasp; no attachment or object pose writes during recording",
+  "seed_note": "Deterministic fixed layout; seed is recorded but does not randomize geometry or claim generalization",
+  "tcp_local_m": [
+    0.11,
+    -0.045,
+    0.0
+  ],
+  "grasp_height_m": 0.97,
+  "max_joint_speed_rad_s": 0.7,
+  "idle_arm_home_rad": {
+    "right_shoulder_pitch_joint": 0.4,
+    "right_shoulder_roll_joint": -0.15,
+    "right_shoulder_yaw_joint": 0.0,
+    "right_elbow_joint": 0.4,
+    "right_wrist_roll_joint": 0.0,
+    "right_wrist_pitch_joint": 0.0,
+    "right_wrist_yaw_joint": 0.0
+  },
+  "drive_tuning": {
+    "body": {
+      "stiffness": 1200.0,
+      "damping": 35.0
+    },
+    "wrist": {
+      "stiffness": 400.0,
+      "damping": 12.0
+    },
+    "finger": {
+      "stiffness": 10.0,
+      "damping": 0.4
+    }
+  },
+  "drive_tuning_note": "Same gains as guided_tile_assistance; vendor effort and angular limits unchanged",
+  "closed_hand_rad": {
+    "left_hand_index_0_joint": -0.9,
+    "left_hand_index_1_joint": -0.9,
+    "left_hand_middle_0_joint": -0.9,
+    "left_hand_middle_1_joint": -0.9,
+    "left_hand_thumb_0_joint": 0.0,
+    "left_hand_thumb_1_joint": 0.5,
+    "left_hand_thumb_2_joint": 0.9
+  }
+}

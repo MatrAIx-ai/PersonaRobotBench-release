@@ -1,0 +1,25 @@
+{
+  "task_id": 70,
+  "title": "Personalized Jar Sorting",
+  "task_type": "jar_sorting",
+  "scene_name": "jar_sorting",
+  "instruction": "Sort my jars into the two trays.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {"position": [0, -0.72, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.7, -2.1, 1.9], "target": [0, 0.1, 0.9], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "jar_red_round":    {"prim_path": "/World/Objects/JarRedRound",    "initial_position": [-0.24, -0.05, 0.83], "size": [0.07, 0.07, 0.10], "mass": 0.4, "movable": true, "kind": "storage_jar", "shape": "round_jar",  "color": "red",   "label": "red, round"},
+    "jar_green_square": {"prim_path": "/World/Objects/JarGreenSquare", "initial_position": [-0.08, -0.05, 0.83], "size": [0.07, 0.07, 0.10], "mass": 0.4, "movable": true, "kind": "storage_jar", "shape": "square_jar", "color": "green", "label": "green, square"},
+    "jar_green_round":  {"prim_path": "/World/Objects/JarGreenRound",  "initial_position": [0.08, -0.05, 0.83],  "size": [0.07, 0.07, 0.10], "mass": 0.4, "movable": true, "kind": "storage_jar", "shape": "round_jar",  "color": "green", "label": "green, round"},
+    "jar_red_square":   {"prim_path": "/World/Objects/JarRedSquare",   "initial_position": [0.24, -0.05, 0.83],  "size": [0.07, 0.07, 0.10], "mass": 0.4, "movable": true, "kind": "storage_jar", "shape": "square_jar", "color": "red",   "label": "red, square"}
+  },
+  "fixtures": {},
+  "regions": {
+    "left_tray":  {"min_xyz": [-0.458, 0.102, 0.792], "max_xyz": [-0.142, 0.338, 1.0]},
+    "right_tray": {"min_xyz": [0.142, 0.102, 0.792],  "max_xyz": [0.458, 0.338, 1.0]},
+    "counter":    {"min_xy": [-0.65, -0.20], "max_xy": [0.65, 0.40], "surface_z": 0.78, "height": 0.6}
+  }
+}

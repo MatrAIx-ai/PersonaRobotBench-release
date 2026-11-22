@@ -1,0 +1,83 @@
+{
+  "task_id": 18,
+  "task": "beverage_selection",
+  "runtime_status": "COMPLETED",
+  "verified_success": true,
+  "simulator": "Isaac Sim 5.1.0; PhysX 120 Hz; RTX 5090; fixed-base G1 ThreeFinger, 43 joints",
+  "controller": "Privileged-state bounded numerical IK with native three-finger friction grasp; no attachment or object pose writes during recording",
+  "paired_exact_initial_states_equal": true,
+  "replicated_A_and_B": true,
+  "negative_controls_passed": true,
+  "delivery_verification": "records/delivery_verification.json",
+  "episodes": {
+    "A_baseline_0": {
+      "success": true,
+      "verified_success": true,
+      "progress": 1.0,
+      "opposite_persona_success": false,
+      "physics_steps": 4925,
+      "report": "records/A_baseline_0/report.json",
+      "video": "records/A_baseline_0/rollout.mp4"
+    },
+    "A_baseline_1": {
+      "success": true,
+      "verified_success": true,
+      "progress": 1.0,
+      "opposite_persona_success": false,
+      "physics_steps": 4925,
+      "report": "records/A_baseline_1/report.json",
+      "video": "records/A_baseline_1/rollout.mp4"
+    },
+    "A_drop_0": {
+      "success": false,
+      "verified_success": false,
+      "progress": 0.8,
+      "opposite_persona_success": false,
+      "physics_steps": 2691,
+      "report": "records/A_drop_0/report.json",
+      "video": "records/A_drop_0/rollout.mp4"
+    },
+    "A_noop_0": {
+      "success": false,
+      "verified_success": false,
+      "progress": 0.0,
+      "opposite_persona_success": false,
+      "physics_steps": 362,
+      "report": "records/A_noop_0/report.json",
+      "video": "records/A_noop_0/rollout.mp4"
+    },
+    "A_wrong_drink_0": {
+      "success": false,
+      "verified_success": false,
+      "progress": 1.0,
+      "opposite_persona_success": true,
+      "physics_steps": 5126,
+      "report": "records/A_wrong_drink_0/report.json",
+      "video": "records/A_wrong_drink_0/rollout.mp4"
+    },
+    "B_baseline_0": {
+      "success": true,
+      "verified_success": true,
+      "progress": 1.0,
+      "opposite_persona_success": false,
+      "physics_steps": 5126,
+      "report": "records/B_baseline_0/report.json",
+      "video": "records/B_baseline_0/rollout.mp4"
+    },
+    "B_baseline_1": {
+      "success": true,
+      "verified_success": true,
+      "progress": 1.0,
+      "opposite_persona_success": false,
+      "physics_steps": 5126,
+      "report": "records/B_baseline_1/report.json",
+      "video": "records/B_baseline_1/rollout.mp4"
+    }
+  },
+  "limitations": [
+    "Fixed initial layout and base; no randomized robustness study",
+    "Ground-truth IK, not a vision-trained policy",
+    "Receiver pad proxy; no human handover or liquid model",
+    "Standalone Isaac 5.1 recorder validated; common-runner 6.0 and furnished-scene manipulation not run"
+  ]
+}

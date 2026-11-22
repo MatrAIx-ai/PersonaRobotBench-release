@@ -1,0 +1,147 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @tree_drawing_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def "ReferenceVisualization"
+    {
+        def "Trajectory0"
+        {
+            def Cylinder "Segment0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.10999999999999999
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, -0.70710677, 0, 0)
+                double3 xformOp:translate = (0, -0.33, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+
+        def "Trajectory1"
+        {
+            def Cylinder "Segment0" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.06708203932499367
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, -0.6324555, -0.31622776, 0)
+                double3 xformOp:translate = (-0.105, -0.255, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment1" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.07211102550927978
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, -0.5883484, 0.39223227, 0)
+                double3 xformOp:translate = (-0.1, -0.195, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment2" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.08544003745317531
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, -0.24828176, 0.6620847, 0)
+                double3 xformOp:translate = (-0.04, -0.15000000000000002, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment3" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.08544003745317531
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, 0.24828176, 0.6620847, -0)
+                double3 xformOp:translate = (0.04, -0.15000000000000002, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment4" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.07211102550927978
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, 0.5883484, 0.39223227, -0)
+                double3 xformOp:translate = (0.1, -0.195, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment5" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.06708203932499367
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, 0.6324555, -0.31622776, 0)
+                double3 xformOp:translate = (0.105, -0.255, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+
+            def Cylinder "Segment6" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Z"
+                double height = 0.18
+                rel material:binding = </World/Looks/red>
+                color3f[] primvars:displayColor = [(0.85, 0.15, 0.05)]
+                double radius = 0.0025
+                custom bool referenceOnly = 1
+                quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
+                double3 xformOp:translate = (0, -0.285, 0.765)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+            }
+        }
+    }
+}
+

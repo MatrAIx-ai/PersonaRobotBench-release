@@ -1,0 +1,90 @@
+{
+  "version": "TID-ACIKMAK-AUTHORED-MANUAL-4.0",
+  "language": "TID",
+  "gloss": "hungry",
+  "variant": "MEB dictionary right-hand open-flat palm-up abdomen side-to-side manual form; authored single right-then-left cycle",
+  "manual_terms": [
+    "right hand open/flat including thumb",
+    "four fingers straight, mutually aligned and in palm plane",
+    "palm upward and fingers directed across body toward left",
+    "hand at anterior lower-torso mesh region throughout",
+    "horizontal motion in both lateral directions",
+    "left inactive",
+    "stable ready and final hold"
+  ],
+  "all_terms_required": true,
+  "nonmanual_required": [],
+  "nonmanual_basis": "Selected MEB lexical manual entry gives no mandatory facial/mouth instruction. No general claim about nonmanual grammar.",
+  "segmentation": "First6 stable30fps frames with valid right-hand pose; include all later valid pose frames through last, no best-window search. Lateral speed>0.08 shoulderwidth/s defines all stroke intervals.",
+  "thresholds": {
+    "digit_curvature_max_deg": 25,
+    "digit_reach_ratio_min": 0.9,
+    "thumb_radial_min_span": 0.5,
+    "thumb_abs_palmar_max_span": 0.5,
+    "finger_axis_parallel_min_dot": 0.9,
+    "finger_axis_abs_palm_normal_max_dot": 0.3,
+    "palm_up_min": 0.85,
+    "index_left_min": 0.8,
+    "index_abs_up_max": 0.5,
+    "abdomen_z": "lower half of released torso visual mesh bounds",
+    "abdomen_front_margins_shoulderwidths": [
+      -0.1,
+      0.75
+    ],
+    "abdomen_lateral_halfwidth_shoulderwidths": 0.75,
+    "ready_frames": 6,
+    "ready_motion_max_shoulderwidths": 0.02,
+    "movement_speed_min_shoulderwidths_s": 0.08,
+    "stroke_extent_min_shoulderwidths": 0.15,
+    "stroke_duration_s": [
+      0.25,
+      2.0
+    ],
+    "forward_vertical_range_to_lateral_max": 0.5,
+    "pose_fraction_min": 0.95,
+    "left_motion_max_shoulderwidths": 0.1,
+    "cycle_order_body_lateral_signs": [
+      -1,
+      1
+    ],
+    "final_hold_min_frames": 3,
+    "abdomen_z_m_in_measured_torso_frame": [
+      -0.008908695541322231,
+      0.15135536761954427
+    ],
+    "torso_visual_mesh_anterior_x_m": 0.08362708240747452,
+    "torso_visual_mesh_lateral_center_m": 6.370246410369873e-07
+  },
+  "source_url": "https://orgm.meb.gov.tr/icdep/content/upload/catalogs/turk-isaret-dili-sozlugu-20211219170540.pdf",
+  "source_page": "PDF page19, printed4",
+  "source_hashes": {
+    "outputs/claims/B12_B13_semantic_20261019/sources/tid_meb_dictionary.pdf": "2e5de259b51d2ca389b6a5e1813b38fc612415afc4db036a3de6fed606893153",
+    "outputs/claims/signing_semantics_v2_20261019/independent_review/tid_meb_page19.png": "0f00417b94a064edc6d2fea0fb6d35391d61d1eba41e53ac53648350dd2c6a7c",
+    "outputs/claims/signing_semantics_v2_20261019/independent_review/signer7_sample30/sheet.png": "3ba0c5fb79ceb92808ccb98466c372c1bf8bb8c388d8be9525a96ef4aa9e3730",
+    "outputs/claims/signing_semantics_v2_20261019/independent_review/signer8_sample171/sheet.png": "fd1a7655faea82f5810b42e7e5c4dff1ac8f50e9e3303c4e3d183d93ed903584"
+  },
+  "source_scope": "Dictionary specifies right/open/flat/abdomen/palmup/horizontal side-to-side. Exact first-side order, one cycle, timing/numeric tolerances and neutral inactive-left task are authored engineering constraints. They are not universal lexical distinctions or fitted query/model trajectories. Independent signer7/8 clips contextual only; mirroring/source-persona equivalence not claimed.",
+  "license": "MEB and AUTSL original rights retained; local evidence only, no redistribution permission inferred",
+  "sufficiency": "Complete declared authored manual task only; general linguistic recognition and original-scene/persona unvalidated",
+  "checker_sha256": "1aaf2cf6e9c0feadc690d3022706b13b2ba7f53a347989639d8b4f8b455cc95b",
+  "driver_sha256": "3ff9eb8156703875f0bb0954fe01f0d1a6262c89d5961b102f806b0ff42022e4",
+  "budgets": {
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "decisions": 2,
+    "actions": 12,
+    "simulation_seconds": 20
+  },
+  "calibration_bindings": {
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/palm_sign.json": "b3f2d550461c9761c76ead873ee66c6ca05b63eabce1d484dff091eaec8737f3",
+    "outputs/claims/signing_semantics_v2_20261019/asset_calibration/landmarks.json": "dcddfee058cc8df2a7a43de5628a73a78ff5c40ce7bcbbbd7ce31665199b3e20",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/trace.json": "c34caa39216048bc7c2d0b25a98cb18e3e7181ac7ad87423da17bdef590a7a91",
+    "outputs/claims/signing_semantics_v3_20261020/thumb_calibration01/thumb_axes_attempt01/verification.json": "2aa3cd681a84a0df2d966d82366c27382a53832696d51c3400c8340d626e1890",
+    "outputs/claims/signing_semantics_v4_20261022/thumb_validation.json": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+    "outputs/claims/signing_semantics_v4_20261022/velocity_feedforward_validation.json": "9fd11195cbea1f150057e2d2d123b28e4fab1acb442b4132c07adff7a0401e45"
+  },
+  "thumb_validation_sha256": "b39b10dcb7fb8e29b604f2a62b4f64ca04319774a192aa9d436f1035d9251d03",
+  "runtime": {},
+  "public_goal_builder_sha256": "32395defc0d0648da57f2391a4b39a56f83cd8f07e539c5ef2e602bef05ab20e",
+  "interface_revision": "task-neutral participation text; no driver/criterion/physical controls changes"
+}

@@ -1,0 +1,180 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^blue_plate_1_in_left_compartment$",
+      "^blue_plate_1_in_right_compartment$",
+      "^blue_plate_2_in_left_compartment$",
+      "^blue_plate_2_in_right_compartment$",
+      "^right_door_closed$",
+      "^right_door_left_open$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 210,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "red_plate_1": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "blue_plate_1": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "red_plate_2": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "blue_plate_2": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "fixture_handles": {
+    "left_door": {
+      "position": [
+        -0.3975,
+        -0.285,
+        1.06
+      ],
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "one_sided": true,
+      "grasp": "forward"
+    },
+    "right_door": {
+      "position": [
+        0.3975,
+        -0.285,
+        1.06
+      ],
+      "outward": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "one_sided": true,
+      "grasp": "forward"
+    }
+  },
+  "operate": {
+    "strokes": 6,
+    "approach": "tracked",
+    "wrist": "loose"
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "expert": {
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "operate_after": {
+      "A": {
+        "blue_plate_2": [
+          "right_door"
+        ]
+      }
+    },
+    "loading_order": {
+      "A": [
+        "blue_plate_1",
+        "blue_plate_2",
+        "red_plate_1",
+        "red_plate_2"
+      ],
+      "B": [
+        "red_plate_1",
+        "blue_plate_1",
+        "red_plate_2",
+        "blue_plate_2"
+      ]
+    },
+    "pick_side": {
+      "A": {
+        "red_plate_1": "left",
+        "red_plate_2": "left",
+        "blue_plate_1": "right",
+        "blue_plate_2": "right"
+      },
+      "B": {
+        "red_plate_1": "left",
+        "blue_plate_1": "left",
+        "red_plate_2": "left",
+        "blue_plate_2": "left"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "red_plate_1": "commanded",
+        "red_plate_2": "commanded",
+        "blue_plate_1": "commanded",
+        "blue_plate_2": "commanded"
+      },
+      "B": {
+        "red_plate_1": "commanded",
+        "blue_plate_1": "commanded",
+        "red_plate_2": "commanded",
+        "blue_plate_2": "commanded"
+      }
+    },
+    "pick_retry": true,
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ]
+  },
+  "stance": {
+    "max_y": -0.415,
+    "keep_out": [
+      {
+        "center_xy": [
+          -0.37,
+          0.07
+        ],
+        "radius_m": 0.37,
+        "from_deg": 240.0,
+        "to_deg": 272.0
+      },
+      {
+        "center_xy": [
+          0.37,
+          0.07
+        ],
+        "radius_m": 0.37,
+        "from_deg": 268.0,
+        "to_deg": 300.0
+      }
+    ],
+    "note": "Keeps stances in front of the counter and clear of the 90-deg open upper-cabinet door panels."
+  }
+}

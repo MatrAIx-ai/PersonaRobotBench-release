@@ -1,0 +1,155 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^medium_mug_handle_right$",
+      "^medium_mug_in_front_row$",
+      "^medium_mug_left_of_short_mug$",
+      "^medium_mug_rim_down$",
+      "^medium_mug_upright$",
+      "^short_mug_handle_right$",
+      "^short_mug_in_front_row$",
+      "^short_mug_rim_down$",
+      "^short_mug_upright$",
+      "^tall_mug_handle_right$",
+      "^tall_mug_in_front_row$",
+      "^tall_mug_left_of_medium_mug$",
+      "^tall_mug_rim_down$",
+      "^tall_mug_upright$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "tall_mug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "medium_mug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "short_mug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.13,
+    "note": "CPU extraction from the frozen current main scene: base remains at least 0.30 m in front of rearmost static furniture; authored scene and native scorer unchanged."
+  },
+  "pick": {
+    "ik_seed": "commanded"
+  },
+  "carry": {
+    "max_step_rad": 0.08
+  },
+  "expert": {
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ],
+    "pick_side": {
+      "A": {
+        "tall_mug": "right",
+        "medium_mug": "right",
+        "short_mug": "right"
+      },
+      "B": {
+        "short_mug": "left",
+        "tall_mug": "left"
+      }
+    },
+    "place_ik_seed": {
+      "A": {
+        "tall_mug": "commanded",
+        "medium_mug": "commanded",
+        "short_mug": "commanded"
+      },
+      "B": {
+        "tall_mug": "commanded",
+        "medium_mug": "commanded",
+        "short_mug": "commanded"
+      }
+    },
+    "handover": {
+      "B": {
+        "tall_mug": {
+          "receive": [
+            {
+              "heading_deg": 90,
+              "offset_m": [
+                0,
+                0
+              ]
+            }
+          ],
+          "receive_hover_m": 0.025,
+          "receive_closure": 1.0,
+          "retreat_back_m": null,
+          "carry_max_step_rad": 0.08
+        },
+        "medium_mug": {
+          "receive": [
+            {
+              "heading_deg": 90,
+              "offset_m": [
+                0,
+                0
+              ]
+            }
+          ],
+          "receive_hover_m": 0.025,
+          "receive_closure": 1.0,
+          "retreat_back_m": 0.12,
+          "carry_max_step_rad": 0.08
+        },
+        "short_mug": {
+          "receive": [
+            {
+              "heading_deg": 90,
+              "offset_m": [
+                0,
+                0
+              ]
+            }
+          ],
+          "receive_hover_m": 0.025,
+          "receive_closure": 1.0,
+          "retreat_back_m": null,
+          "carry_max_step_rad": 0.08
+        }
+      }
+    },
+    "action_knobs": [
+      "careful_folds",
+      "ik_seed"
+    ],
+    "note": "Closed palm-down grasps contact the mug rim while preserving authored starting headings. Upright transfers use local +60 deg for tall_mug, +120 deg for medium_mug and -30 deg for short_mug, fill right-to-left, and insert upright mugs from the robot-facing front so release retreat backs clear of the shelf row before folding; inverted transfers use the disclosed two-hand turnover handover with receiving-finger closure. The short upright mug descends vertically in its right-hand grasp to avoid the front-insertion wrist IK branch. Unhinted picks use the upright grasp; a turnover target selects the inverted grasp. Upright short-mug release lifts the empty hand 15 cm out of the rim, then releases the empty wrist orientation and backs 25 cm toward the robot using commanded IK seeds before folding, independently of insertion length. Inverted medium-mug release likewise lifts the receiving fingers 10 cm before backing the configured retreat distance."
+  }
+}

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @lamp_dimmer_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "DeskLamp"
+    {
+        over "Knob"
+        {
+            quatf xformOp:orient = (0.76040596, 0, 0, 0.64944804)
+        }
+
+        over "KnobJoint"
+        {
+            float state:angular:physics:position = 81
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

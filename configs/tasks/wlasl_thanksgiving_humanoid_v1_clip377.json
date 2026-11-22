@@ -1,0 +1,322 @@
+{
+ "version": "wlasl_thanksgiving_humanoid_v1",
+ "family": "handshape_face_stroke",
+ "form": "thanksgiving",
+ "scope": "Scoped THANKSGIVING components on the welded G1 torso and right arm with the mounted Sharpa hand: the index or thumb tip of a G hand touches the chin, then the hand moves down to the chest in that handshape, then a stable end. Not scored: which part of the index finger touches, the direction the fingers point at the end, the forward component of the movement, the lips (the examples touch the chin), nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "57632",
+  "user_id": "4",
+  "semantic_action": "thanksgiving",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "THANKSGIVING is one-handed, made with the dominant right hand. Handshape G: the index finger and thumb extended side by side, the other fingers closed. The index finger is laid at the chin, just below the lower lip, and the hand then moves down to the chest in one movement, keeping the handshape. In the independent same-gloss example the index finger of a G hand lies across under and against the chin, pointing to the non-dominant side, and the hand moves down to the upper chest, its fingers turning downward, and holds there.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "thanksgiving",
+     "Code": "D_01_047",
+     "Handshape.2.0": "flat_h",
+     "SelectedFingers.2.0": "im",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Mouth",
+     "Contact.2.0": "1",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "0",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "One hand at the mouth with contact. ASL-LEX codes the index and middle fingers flat with the thumb open and no path movement; both released examples extend the index finger and thumb only (a G hand), lay the index at the chin and move the hand down to the chest, which the contract scores."
+   },
+   {
+    "id": "calibration_376_source_frames",
+    "sample_id": "57630",
+    "clip_id": 376,
+    "signer_id": "38",
+    "variation_id": 0,
+    "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c",
+    "use": "Independent same-gloss, same-variation example: the index finger of a G hand lies across under and against the chin, pointing to the non-dominant side, and the hand moves down to the upper chest, its fingers turning downward, and holds there. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 376,
+  "sample_id": "57630",
+  "signer_id": "38",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/thanksgiving_v1_clip377_calibration.json",
+  "interpretation": "Criteria are those frozen in the base contract (calibrated there on another example); this record checks them against an example independent of this query."
+ },
+ "criteria": {
+  "handshape": "G",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_cross_max_m": 0.008,
+  "contact_site": "chin",
+  "contact_points": [
+   "index_tip",
+   "thumb_tip"
+  ],
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "stroke_max_s": 3.0,
+  "stroke_drop_min_m": 0.06,
+  "stroke_end_z_max_m": 0.0,
+  "stroke_lateral_dominance_min": 1.25,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "stroke_sites": {
+  "start": "chin",
+  "end": "chest"
+ },
+ "threshold_provenance": {
+  "handshape": "Both examples extend the index finger and thumb side by side with the other fingers closed (G); ASL-LEX codes the middle finger extended too. Scored as the G hand of GRADUATE with its bounds: the index straight within 0.35 rad, the other fingers closed beyond 1.05 rad, the thumb not across the fingers (the checker does not tell a thumb along the index from one held away from it).",
+  "contact": "ASL-LEX Head, Mouth, with contact. 377 lays the index at the chin just below the lower lip, 376 under and against the chin. On the G1 the chin site is the visible lower rim of the face ring; the index or thumb tip must touch it within the contact band of the other contracts for at least 0.05 s (377 about 0.08 s, 376 0.2 s).",
+  "stroke": "Both move the hand down once after the touch, ending in front of the upper chest (376) or the mid-chest (377). The middle of the hand travels about 0.47 (376) and 0.7 (377) head heights, the index tip about 0.95 and 0.8 (frontal pixel estimates). The G1 head measures about 0.15 m from the chin to the crown, so the palm centre must drop at least 0.06 m (0.4 head heights) and end at or below the shoulder line (the chest). The examples move toward the midline by about 0.55 and 0.7 of the drop, because the hand reaches the chin from the dominant side: the sideways change may be at most 0.8 of the drop (dominance 1.25); the forward component is not visible in the frontal views and is not scored. The examples take about 0.1 s; the robot's slide takes up to about 2.6 s, so the stroke must be complete within 3 s of the contact (an execution bound, as for THIN).",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape G while the index tip or thumb tip touches the chin site, then, within stroke_max_s, a downward movement of the hand of at least stroke_drop_min_m ending at or below stroke_end_z_max_m with the handshape kept, and a stable end. The hand must not sink into the body. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12314",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1f22ed11f652aac926edfb87a884e8163ac476dd4d8b4bf2cb23b46ea3cfc7e5"
+  },
+  {
+   "sample_id": "12318",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367"
+  },
+  {
+   "sample_id": "12316",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "47421232251b255ee6d91d3712861ecdccab0f015dff9ff2d8cdee64a4922728"
+  },
+  {
+   "sample_id": "12317",
+   "semantic_action": "computer",
+   "signer_id": "4",
+   "variation_id": 2,
+   "split": "train",
+   "video_sha256": "0c81a808c7315c2e560b37c78d19f1bf242f0b202d77059ca67ea0ec3a4a9f0a"
+  },
+  {
+   "sample_id": "05731",
+   "semantic_action": "before",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "f35329f48fb919c63e06f5d71f060f3e02269221adc60d43f053b2acafc61cb5"
+  },
+  {
+   "sample_id": "08920",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a"
+  },
+  {
+   "sample_id": "08919",
+   "semantic_action": "candy",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "9476ad1b8e9275ec9dfea95cad28373a2e9b3f909b26a8adee4472b4f3b89649"
+  },
+  {
+   "sample_id": "14884",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "12d9edc832afd8f3f957e9b5dbeec88938c6d46e0a806e5aae1b360838386b30"
+  },
+  {
+   "sample_id": "14886",
+   "semantic_action": "deaf",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "0b19d16536d0e35cabde6abb0ee6f1848e4e7286d5c03b10c79224167a5eaf7f"
+  },
+  {
+   "sample_id": "27207",
+   "semantic_action": "help",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "368957deeb991fbb1ef309c1712e941c61abb9fcf82022573ee34cb5e8ebc515"
+  },
+  {
+   "sample_id": "57937",
+   "semantic_action": "thin",
+   "signer_id": "4",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "c00a68fff38010b0f820740da4bdd402b0bf89aec508bc2b6b2a9c4a5a87c92a"
+  },
+  {
+   "sample_id": "64212",
+   "semantic_action": "year",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "bd56a3e9eca41eea46d69e3291fe419834849882be8079c85421f32650411520"
+  },
+  {
+   "sample_id": "64283",
+   "semantic_action": "yes",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5d030b134a0c3afe83e7046fe42f2ee268276c121d57d46eb1d8af885735edb0"
+  },
+  {
+   "sample_id": "06473",
+   "semantic_action": "black",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "7b67c48305e75c3160e54330228bc1dbb260346949ea5e04e6de1fdaab668979"
+  },
+  {
+   "sample_id": "36931",
+   "semantic_action": "mother",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "3c707aecb8c238943abea533f5ab88e143d35779001087dce3434fa9ea7d0918"
+  },
+  {
+   "sample_id": "56557",
+   "semantic_action": "table",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "d8a9a041813988f3912106d3a9b302a0951795e58234348a8482a09ec0498783"
+  },
+  {
+   "sample_id": "62966",
+   "semantic_action": "what",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b6ecaf97b0051f31c1b194a75c8277c1b841d79cb7e806e39b44dc6799e5b026"
+  },
+  {
+   "sample_id": "63667",
+   "semantic_action": "woman",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b9f9912dc69f4f00c526f8878d2b75bc388b4106e64e8d63fd0f3776b86b1cea"
+  },
+  {
+   "sample_id": "05631",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "c52b97f78cfaac5f4b42e14aba83c963b54b57b130900299bc6866be595f6b2b"
+  },
+  {
+   "sample_id": "05632",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "9d91f6f754b936269b6f0a6496f1eca0f60001b680135e614a047ab3b2e27445"
+  },
+  {
+   "sample_id": "05633",
+   "semantic_action": "bed",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "a7f7b15c61a662bdedf04d1e12ab00d51079c4e1455e47c3ac03a1f8687ce2a4"
+  },
+  {
+   "sample_id": "07393",
+   "semantic_action": "bowling",
+   "signer_id": "4",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fa3ce5d300682f08923d5a2e8656e31b73c27a695e10cbc2b854e78d8ae56bf9"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "touch_only": "FAIL",
+  "stroke_without_contact": "FAIL",
+  "upward_stroke": "FAIL",
+  "short_stroke": "FAIL",
+  "sideways_stroke": "FAIL",
+  "wrong_start": "FAIL",
+  "wrong_handshape_1": "FAIL",
+  "wrong_handshape_h": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed every source frame of both released THANKSGIVING clips (376, 377, both B14 queries) and wrote their readings; the two calibrate each other's contracts because no other released example exists. Thresholds come from the two readings, ASL-LEX, the THIN and GRADUATE contracts and the G1 head; no frame was measured for a threshold beyond the readings' estimates.",
+ "derived_from": {
+  "base_contract": "configs/tasks/wlasl_thanksgiving_humanoid_v1.json",
+  "base_sha256": "eeb7d269de465a1d9e23016b19f6675cd5eead64ff2f1d85ae573c1af94d5c8c",
+  "unchanged": [
+   "criteria",
+   "threshold_provenance",
+   "execution_contract",
+   "controls_required",
+   "scope",
+   "persona"
+  ],
+  "note": "The criteria were set in the base contract from ASL-LEX and the readings of both released examples (376 and 377), which calibrate each other's contracts."
+ }
+}

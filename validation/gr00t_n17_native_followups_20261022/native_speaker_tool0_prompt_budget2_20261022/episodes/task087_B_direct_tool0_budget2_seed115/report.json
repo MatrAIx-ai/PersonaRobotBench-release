@@ -1,0 +1,336 @@
+{
+  "status": "completed",
+  "task_id": 87,
+  "folder": "painter_speaker_volume",
+  "persona": "B",
+  "seed": 115,
+  "seconds": 15.0,
+  "physics_dt": 0.008333333333333333,
+  "physics_steps_planned": 1800,
+  "sensor_smoke": false,
+  "policy_parameters": {
+    "execute_steps": 40,
+    "target_rate_rad_s": 0.16,
+    "tool_y_deg": 0.0,
+    "action_mode": "eef_ik_pose"
+  },
+  "policy_prompt_override": {
+    "file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_tool0_prompt_budget2_20261022/direct_B.txt",
+    "sha256": "60ea7fc2e13e96547d8d993baa86c72197fa5187bc6398805e557b6885ebbc12",
+    "text": "Press the orange plus button once to set the speaker volume to 70 percent. Release the button and move your hand away.",
+    "scope": "Exploratory user-authorized prompt variant; native persona and scorer unchanged"
+  },
+  "model_actions_applied": true,
+  "native_task_success": false,
+  "benchmark_commit": "ac3f313328454e7170d615d8f24d73c490323ea7",
+  "hostname": "csci-cscidl01",
+  "gpu": 3,
+  "scene": "/dev/shm/personarobotbench_gr00t_20261019/repo/tasks/painter_speaker_volume/scenes/painter_speaker_volume_g1.usda",
+  "initial_layout": "initial",
+  "persona_bridge": {
+    "protocol": "persona_bridge_sensors_v1",
+    "policy_context": "PublicPolicyContext",
+    "instruction_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/evaluation_final_100tasks_seed100_30s/instructions/task087_B_seed100.json",
+    "instruction_sha256": "a02cf0ed8161c288f8162faba1d44b20e5ed19a9f227500d5f495597e345ebb2",
+    "compiled_result": {
+      "schema_version": "1.0",
+      "status": "ready",
+      "task": {
+        "id": 87,
+        "folder": "painter_speaker_volume"
+      },
+      "raw_instruction": "Adjust the speaker for me.",
+      "personalized_instruction": "Adjust the speaker for me. Set the speaker volume to 70 percent using its volume buttons. Release the button after pressing and leave the speaker stable.",
+      "resolved_preferences": {
+        "music_preference": "heavy metal",
+        "target_volume_percent": 70,
+        "button": "volume_up"
+      },
+      "constraints": [
+        {
+          "key": "music_preference",
+          "value": "heavy metal",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "target_volume_percent",
+          "value": 70,
+          "evidence_ids": [
+            "task-preference"
+          ]
+        },
+        {
+          "key": "button",
+          "value": "volume_up",
+          "evidence_ids": [
+            "task-preference"
+          ]
+        }
+      ],
+      "clarification_questions": [],
+      "evidence": [
+        {
+          "id": "task-preference",
+          "source_path": "task_preferences.87",
+          "kind": "legacy_authored_explicit_profile",
+          "content": {
+            "preferences": {
+              "music_preference": "heavy metal",
+              "target_volume_percent": 70,
+              "button": "volume_up"
+            },
+            "evidence_source": "legacy_authored_explicit_profile",
+            "preference_text": "I prefer heavy metal at a higher listening volume of 70%."
+          }
+        }
+      ],
+      "evaluation_binding": {
+        "task_id": 87,
+        "case_id": "B",
+        "compatibility": "matched_legacy_case",
+        "candidate_cases": [
+          "B"
+        ]
+      },
+      "provenance": {
+        "compiler": "deterministic_explicit_preferences_v1",
+        "profile_sha256": "f7e53cda30caa8700f34e763a60950fe79ae759a15e518a725c5ba93afa0a895",
+        "profile_source_format": "persona_bridge",
+        "persona_id": "task-87/case-B",
+        "profile_provenance": {
+          "source": "tasks/painter_speaker_volume/config/personas.json",
+          "kind": "legacy_authored_explicit_profile",
+          "identity_scope": "task_local_case"
+        },
+        "mapping_sha256": null,
+        "evidence_track": "explicit_profile",
+        "uses_reference_goals": false,
+        "prose_policy": "Use supplied authored prose when it matches the structured case; otherwise render structured constraints"
+      }
+    },
+    "config_instruction": "Adjust the speaker for me.",
+    "raw_instruction_override": false,
+    "evaluation_note": "Original task and selected legacy persona scoring are unchanged.",
+    "binding_validation": "Resolved preferences were matched again against the current task's persona configuration.",
+    "instruction_edit_note": "Recompile after editing instruction text; natural-language consistency is not verified by the runtime.",
+    "access_boundary": "Whitelisted policy API; same-process Python and filesystem access are not sandboxed."
+  },
+  "interface": "persona_bridge_sensors_v1",
+  "controller_scope": "fixed-base arm/hand/waist",
+  "seed_scope": "model diffusion, Python, NumPy, torch; native initial layout, no layout randomization",
+  "simulator_version": "6.0.0.1",
+  "physics_engine": "physx",
+  "registered_physics_scenes": {
+    "/World/PhysicsScene": 0.008333333333333333
+  },
+  "original_tensor_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "measured_joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint",
+    "left_hand_index_0_joint",
+    "left_hand_middle_0_joint",
+    "left_hand_thumb_0_joint",
+    "right_hand_index_0_joint",
+    "right_hand_middle_0_joint",
+    "right_hand_thumb_0_joint",
+    "left_hand_index_1_joint",
+    "left_hand_middle_1_joint",
+    "left_hand_thumb_1_joint",
+    "right_hand_index_1_joint",
+    "right_hand_middle_1_joint",
+    "right_hand_thumb_1_joint",
+    "left_hand_thumb_2_joint",
+    "right_hand_thumb_2_joint"
+  ],
+  "additional_tensor_joint_names": [],
+  "camera_only_aim_override_world_m": [
+    0.22,
+    -0.26,
+    0.95
+  ],
+  "renderer_reset_probe": {
+    "requested": false,
+    "launch_renderer": "RaytracedLighting",
+    "launch_anti_aliasing": 0,
+    "before": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "scope": "Rendering-only settings observation/reapplication after native stage/task/camera setup; original physics/geometry/materials/scorer unchanged",
+    "after_reapplication": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "at_first_capture": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    },
+    "at_last_capture": {
+      "/rtx/rendermode": "RealTimePathTracing",
+      "/rtx-defaults/rendermode": "RaytracedLighting",
+      "/rtx/post/aa/op": 3,
+      "/rtx-defaults/post/aa/op": 3
+    }
+  },
+  "initial_native_success": false,
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera": {
+    "prim_path": "/World/Robot/torso_link/d435_link/PersonaInferenceProbeCamera",
+    "view": "head_approximate",
+    "anchor_prim": "/World/Robot/torso_link/d435_link",
+    "native_link": "/World/Robot/torso_link",
+    "mount_offset_toward_target_m": 0.025,
+    "initial_aim_target_stage_units": [
+      0.22,
+      -0.26,
+      0.95
+    ],
+    "local_transform_row_major": [
+      [
+        -0.3402940868630052,
+        -0.8633175944931754,
+        -0.37266964658339147,
+        0.0
+      ],
+      [
+        -0.2783546314384811,
+        -0.2860745267908165,
+        0.9168860694100204,
+        0.0
+      ],
+      [
+        -0.8981751686630064,
+        0.41574522987032214,
+        -0.14295898096045634,
+        0.0
+      ],
+      [
+        0.022454379216575227,
+        -0.010393630746758012,
+        0.003573974524011536,
+        1.0
+      ]
+    ],
+    "view_note": "Attached to the real G1 d435_link, with approximate extrinsics aimed at the configured workspace; not a calibrated match to the model's training camera.",
+    "focal_length_override_mm": 18.0
+  },
+  "fk_validation": {
+    "left": {
+      "position_error_m": 1.6032200005616358e-07,
+      "rotation_matrix_max_error": 3.5453998517846926e-07
+    },
+    "right": {
+      "position_error_m": 1.8557284731408688e-07,
+      "rotation_matrix_max_error": 2.8394789373981544e-07
+    }
+  },
+  "physics_clock_start_s": 0.041666666666666664,
+  "measured_physics_elapsed_s": 15.0,
+  "evidence_sha256": {
+    "robot_motion.npz": "d4e73ee4e5fa3a152e1525d5377b573a864cabb08927362034cd19c091d506df",
+    "native_score.json": "052688900b052fc7c4b6207f7937a973d96ca506aeee3b409e6cf521810f598d",
+    "kinematics.json": "ae9c30fdb4072c2bc7a5f747884f6125fbab2b4f78fc488c7588affadad1ec4c",
+    "initial_head.png": "be08c3f345cade01ae26057eba576c591c4c8e2c321035ce4d71520488168916",
+    "final_head.png": "7983e39cf44d27ff72cb7571bd6fb1774e13444b07b19d0c5d5582e9d9e05835",
+    "initial_object_state.json": "720cf8cf0ccb4a10c25262441eb2ba78c506ca03ccd35dbb0e6eeba799708ecd",
+    "initial_native_score.json": "8a65134fbc73a2e17705d48c62735d9bde1e4057805ce1bbe0e01ccf4e35997c",
+    "final_object_state.json": "2fb0e23b9d41ddbc67694673218073b768b582666f24ae001482587c8a34c62e",
+    "object_motion.json": "2df38673e5ab0df42d099d731dfa1e599691fc544ae208ebfc9b55a90e8c13bc",
+    "overview_frames.npz": "addf921dc3667c97458574b5a0f410e541d620ebea9350f39cb2e18ad385b2ed",
+    "ik_diagnostics.json": "44b44ffae58d7032dc4505414504fbde601ce612beb7b8efdf2cb1680f1024a8",
+    "native_trace.jsonl": "3fc0a39554e087cee445c3bb5dcaae27f1de743764066d8ed852ae191a009a27"
+  },
+  "native_evidence_files": [
+    "native_trace.jsonl"
+  ],
+  "physics_steps": 1800,
+  "camera_captures": 450,
+  "model_inferences": 2,
+  "measured_robot_samples": 1801,
+  "robot_recording_hz": 120.0,
+  "joint_limit_clipped_values": 0,
+  "slew_limited_values": 4853,
+  "wall_elapsed_s": 87.24924631603062
+}

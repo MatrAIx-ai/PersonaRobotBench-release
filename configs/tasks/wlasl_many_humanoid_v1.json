@@ -1,0 +1,231 @@
+{
+ "version": "wlasl_many_humanoid_v1",
+ "family": "two_hand_opening",
+ "hands": "mirrored",
+ "form": "many",
+ "scope": "Scoped MANY components on the welded G1 torso and both arms with the mounted Sharpa hands, the left side mirroring the right: both hands raised in front between chest and shoulder height as S hands (fists) and opening together into spread 5 hands, clear of the body and of each other, with a stable end. Not complete ASL recognition, the repetition ASL-LEX codes, nonmanual production, contact between the hands (not simulated) or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "34824",
+  "user_id": "38",
+  "semantic_action": "many",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "MANY is made with both hands, mirror-symmetric. Both hands start as S hands (fists, the thumb across the fingers) raised in front of the shoulders, each on its own side, and open together into 5 hands: the fingers spring open and spread, the thumbs open. In the independent same-gloss example the fists are held a little below shoulder height and both hands open at once, quickly (in about 0.2 s), once.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "many",
+     "Code": "D_03_065",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "s",
+     "NonDominantHandshape.2.0": "s",
+     "SelectedFingers.2.0": "imrp",
+     "Flexion.2.0": "FullyClosed",
+     "FlexionChange.2.0": "1",
+     "Spread.2.0": "NA",
+     "SpreadChange.2.0": "1",
+     "ThumbPosition.2.0": "Closed",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "Two S hands, symmetrical, neutral space without contact, the fingers opening and spreading (FlexionChange 1, SpreadChange 1). ASL-LEX codes the movement as repeated; both released examples open once."
+   },
+   {
+    "id": "calibration_368_source_frames",
+    "sample_id": "34826",
+    "clip_id": 368,
+    "signer_id": "6",
+    "variation_id": 0,
+    "video_sha256": "068e38ea3d4978a1bdcb9fd8cf914643579c5e47c96ec65f37c31d1cde77b559",
+    "use": "Independent same-gloss, same-variation example outside B14. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 368,
+  "sample_id": "34826",
+  "signer_id": "6",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/many_v1_clip369_calibration.json",
+  "interpretation": "Handshapes, two mirrored hands, the opening speed and count, and the height from the source frames of the calibration example (it has no packaged retarget); the location box follows the G1 body."
+ },
+ "criteria": {
+  "handshape_start": "S",
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "thumb_front_min_m": 0.008,
+  "thumb_cross_max_m": 0.008,
+  "thumb_contact_max_m": 0.03,
+  "handshape_end": "5",
+  "finger_extension_max_rad": 0.35,
+  "finger_fan_min_rad": 0.2,
+  "thumb_extension_min_m": 0.07,
+  "location_box_body_m": {
+   "x": [
+    0.12,
+    0.42
+   ],
+   "y": [
+    -0.32,
+    -0.02
+   ],
+   "z": [
+    -0.15,
+    0.12
+   ]
+  },
+  "no_contact_clearance_min_m": 0.01,
+  "opening_max_s": 0.5,
+  "sync_max_s": 0.2,
+  "openings_min": 1,
+  "hands_gap_min_m": 0.02,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "location": "neutral_space_shoulder_height_wide",
+  "orientation": "palm_forward",
+  "wrong_location_placement": {
+   "location": "neutral_space_waist_height_wide",
+   "orientation": "palm_up"
+  }
+ },
+ "threshold_provenance": {
+  "handshape_start": "ASL-LEX s (FullyClosed, thumb Closed): the S hand of the YES contract, every finger bent at least 1.05 rad at the knuckle and the middle joint, the thumb across the front of the fingers.",
+  "handshape_end": "ASL-LEX FlexionChange 1 and SpreadChange 1, and both examples end in spread hands: the 5 hand of MOTHER and FINISH (palmward bend at most 0.35 rad, fan at least 0.2 rad, thumb out at least 0.07 m).",
+  "location": "ASL-LEX Neutral space without contact. Both examples hold the fists in front of the shoulders, a little below shoulder height; on the G1 a box 0.12 to 0.42 m forward, 0.02 to 0.32 m from the midline on the hand's own side and from 0.15 m below to 0.12 m above the shoulder line, with the 1 cm body clearance of the other contracts. The left hand meets the same box as its mirror image.",
+  "opening": "Both examples open once, both hands in the same frames, in 0.17 s (368) and 0.21 s (367). opening_max_s 0.5 s is about 2.4 times the slower example and leaves time for the finger drives; opening finger by finger takes several seconds. A left opening must finish within 0.2 s of the right one. ASL-LEX codes the movement as repeated; both examples open once, so one opening suffices.",
+  "hands": "Contact between the hands is not simulated, so their link origins must stay at least 2 cm apart; the controller refuses motions that would bring them within 4 cm.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign: every action moves the right hand and the controller makes the left hand its mirror image. The independent checker reads measured rigid-body poses only, the left hand measured as its mirror image. It requires both hands to go from handshape S to handshape 5 inside the box in front of the body within opening_max_s, the two openings within sync_max_s of each other, clear of the body, the hands apart, and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "12313",
+   "semantic_action": "computer",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "61cedf2ca7629d6a46390871ce85432a1cf0946259b4b4d60bd5fb91a13a6de5"
+  },
+  {
+   "sample_id": "09849",
+   "semantic_action": "chair",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "5b75717bea83f2fa15935a8043aa8f12bd38e48a7f225a7daafa319b09a6bb18"
+  },
+  {
+   "sample_id": "21870",
+   "semantic_action": "fine",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "1013fda029102348eea42f892b1680cd6d564f7d422ebb7e41b4abb03d4d2684"
+  },
+  {
+   "sample_id": "57935",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e"
+  },
+  {
+   "sample_id": "57934",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "variation_id": 1,
+   "split": "train",
+   "video_sha256": "22405d1ab4e1566af4101cc7e3a2f4ca4a2d32a1190e2bc82a50aec5750d8579"
+  },
+  {
+   "sample_id": "56556",
+   "semantic_action": "table",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e"
+  },
+  {
+   "sample_id": "57630",
+   "semantic_action": "thanksgiving",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c"
+  },
+  {
+   "sample_id": "05630",
+   "semantic_action": "bed",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "bc9062038dbd0e74b9fcc50e16efc69388de9711f0a379f096669b6706989dbe"
+  },
+  {
+   "sample_id": "07389",
+   "semantic_action": "bowling",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1"
+  },
+  {
+   "sample_id": "25322",
+   "semantic_action": "graduate",
+   "signer_id": "38",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "fe87414601fd85fa1814fc036abb1ebe9ff4f0c6cbd1e2f9fef6f97c08e09e66"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_fists": "FAIL",
+  "static_open": "FAIL",
+  "closing": "FAIL",
+  "slow_opening": "FAIL",
+  "open_together": "FAIL",
+  "wrong_location": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of 367 and 368, both outside B14 and both signed by signer 6; 368 calibrates the contract. The B14 query 369 was not viewed. Thresholds come from ASL-LEX, earlier contracts, the two examples and the G1 body; no query frame was measured."
+}

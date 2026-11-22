@@ -1,0 +1,130 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^book_on_armchair_seat$",
+      "^book_on_side_table$",
+      "^drawer_closed$",
+      "^drawer_left_open$",
+      "^glasses_case_in_drawer$",
+      "^glasses_case_on_book$",
+      "^lamp_30_percent$",
+      "^lamp_full_brightness$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 150,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "book": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "glasses_case": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "stance": {
+    "max_y": 0.21,
+    "keep_out": [
+      {
+        "center_xy": [
+          -0.4044,
+          -0.3544
+        ],
+        "radius_m": 0.08,
+        "from_deg": -165,
+        "to_deg": -95
+      },
+      {
+        "center_xy": [
+          0.4,
+          -0.55
+        ],
+        "radius_m": 0.045,
+        "from_deg": -55,
+        "to_deg": -5
+      },
+      {
+        "center_xy": [
+          0.4044,
+          -0.3544
+        ],
+        "radius_m": 0.02,
+        "from_deg": -55,
+        "to_deg": -5
+      },
+      {
+        "center_xy": [
+          0.665,
+          -0.068
+        ],
+        "radius_m": 0.006,
+        "from_deg": -85,
+        "to_deg": -70
+      }
+    ],
+    "note": "Keep walking approaches and stances clear of the coffee-table corners and the side-table front-right overhang while preserving the 0.656 m drawer stance."
+  },
+  "operate": {
+    "approach": "tracked"
+  },
+  "expert": {
+    "clear_placed_objects": true,
+    "pick_side": {
+      "A": {
+        "book": "left"
+      }
+    },
+    "place_ik_seed": {
+      "B": {
+        "book": "commanded",
+        "glasses_case": "commanded"
+      }
+    },
+    "fresh_controller_state": [
+      "A",
+      "B"
+    ]
+  },
+  "fixture_handles": {
+    "side_drawer": {
+      "position": [
+        0.49,
+        -0.29031,
+        0.545955
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "one_sided": true
+    }
+  }
+}

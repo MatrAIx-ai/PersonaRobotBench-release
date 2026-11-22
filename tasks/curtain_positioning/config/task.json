@@ -1,0 +1,227 @@
+{
+  "task_id": 96,
+  "scene_name": "curtain_positioning",
+  "title": "Sliding Curtain Privacy",
+  "instruction": "Set the curtains for me.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "left": {
+      "prim_path": "/World/Fixtures/Left",
+      "link_path": "/World/Fixtures/Left/LeftLink",
+      "joint_path": "/World/Fixtures/Left/Joints/left",
+      "type": "prismatic",
+      "axis": "X",
+      "link_initial_position": [
+        -0.4,
+        -0.02,
+        1.12
+      ],
+      "initial": -0.2,
+      "limits": [
+        -0.85,
+        0
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.79,
+            0.022,
+            1.3
+          ],
+          "color": "blue"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.026,
+            -0.1
+          ],
+          "size": [
+            0.05,
+            0.035,
+            0.14
+          ],
+          "color": "silver"
+        }
+      ]
+    },
+    "right": {
+      "prim_path": "/World/Fixtures/Right",
+      "link_path": "/World/Fixtures/Right/RightLink",
+      "joint_path": "/World/Fixtures/Right/Joints/right",
+      "type": "prismatic",
+      "axis": "X",
+      "link_initial_position": [
+        0.4,
+        -0.02,
+        1.12
+      ],
+      "initial": 0.2,
+      "limits": [
+        0,
+        0.85
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "size": [
+            0.79,
+            0.022,
+            1.3
+          ],
+          "color": "teal"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.026,
+            -0.1
+          ],
+          "size": [
+            0.05,
+            0.035,
+            0.14
+          ],
+          "color": "silver"
+        }
+      ]
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "name": "WindowSill",
+      "kind": "cube",
+      "position": [
+        0,
+        0.04,
+        0.43
+      ],
+      "size": [
+        2.5,
+        0.18,
+        0.08
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "WindowHeader",
+      "kind": "cube",
+      "position": [
+        0,
+        0.04,
+        1.83
+      ],
+      "size": [
+        3.4,
+        0.12,
+        0.06
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "WindowPost0",
+      "kind": "cube",
+      "position": [
+        -0.84,
+        0.04,
+        1.12
+      ],
+      "size": [
+        0.045,
+        0.1,
+        1.35
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "WindowPost1",
+      "kind": "cube",
+      "position": [
+        0.84,
+        0.04,
+        1.12
+      ],
+      "size": [
+        0.045,
+        0.1,
+        1.35
+      ],
+      "color": "wood"
+    },
+    {
+      "name": "WindowPane",
+      "kind": "cube",
+      "position": [
+        0,
+        0.1,
+        1.12
+      ],
+      "size": [
+        1.62,
+        0.015,
+        1.3
+      ],
+      "color": "glass"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "kind": "benchmark_extension",
+    "task_number": 96,
+    "design_date": "2026-10-04",
+    "description": "New task design extending the supplied 1\u201394 catalog."
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "implementation_status": "scene_and_evaluator; physical_task_execution_unvalidated",
+  "domain": "home"
+}

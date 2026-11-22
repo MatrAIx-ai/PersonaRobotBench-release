@@ -1,0 +1,243 @@
+{
+  "task_id": 82,
+  "scene_name": "masonry_workbench",
+  "title": "Personalized Masonry Workbench Setup",
+  "instruction": "Set up my workbench.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.78,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      3.15,
+      -4.25,
+      2.9
+    ],
+    "target": [
+      0,
+      0.45,
+      1.02
+    ],
+    "focal_length_mm": 31
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "tile_a": {
+      "prim_path": "/World/Objects/TileA",
+      "initial_position": [
+        -0.36,
+        -0.14,
+        0.766
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.012
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "cream"
+    },
+    "tile_b": {
+      "prim_path": "/World/Objects/TileB",
+      "initial_position": [
+        0.02,
+        0.14,
+        0.766
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.012
+      ],
+      "mass": 0.55,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "cream"
+    },
+    "trowel": {
+      "prim_path": "/World/Objects/Trowel",
+      "initial_position": [
+        0.34,
+        -0.14,
+        0.7925
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.24,
+        0.1,
+        0.065
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "shape": "trowel",
+      "kind": "trowel",
+      "color": "silver"
+    },
+    "material_box": {
+      "prim_path": "/World/Objects/MaterialBox",
+      "initial_position": [
+        -0.35,
+        0.13,
+        0.845
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.24,
+        0.19,
+        0.17
+      ],
+      "mass": 1.0,
+      "movable": true,
+      "shape": "mortar_tray",
+      "kind": "box",
+      "color": "grey"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "left": {
+      "min_xy": [
+        -0.58,
+        -0.27
+      ],
+      "max_xy": [
+        -0.25,
+        0.27
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": false
+    },
+    "right": {
+      "min_xy": [
+        0.25,
+        -0.27
+      ],
+      "max_xy": [
+        0.58,
+        0.27
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": false
+    },
+    "front": {
+      "min_xy": [
+        -0.16,
+        -0.285
+      ],
+      "max_xy": [
+        0.16,
+        -0.06
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": false
+    },
+    "back": {
+      "min_xy": [
+        -0.16,
+        0.06
+      ],
+      "max_xy": [
+        0.16,
+        0.285
+      ],
+      "surface_z": 0.76,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "Workbench",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.2,
+      "depth": 0.6,
+      "surface": 0.76,
+      "color": "wood"
+    }
+  ],
+  "progress_regions": {
+    "tile_a": [
+      "left",
+      "right"
+    ],
+    "tile_b": [
+      "left",
+      "right"
+    ],
+    "trowel": [
+      "right",
+      "left"
+    ],
+    "material_box": [
+      "back",
+      "front"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 82
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "floor": {
+    "size_xy": [
+      3.8,
+      3.25
+    ],
+    "center_xy": [
+      0,
+      0.05
+    ]
+  },
+  "scene_description": "An unfinished interior tiling worksite: partially installed wall tiles, exposed substrate and combed adhesive, a static worker placing a tile, and a compact plywood trestle bench. Only the four bench objects are task objects.",
+  "revision": {
+    "author": "Pengyi Liao",
+    "date": "2026-10-05",
+    "purpose": "Restore the intended simple active tiling-site context; shrink the workbench while preserving persona layout semantics."
+  }
+}

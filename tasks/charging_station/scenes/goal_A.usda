@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @charging_station_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Phone"
+        {
+            quatf xformOp:orient = (1, -0.00016, 0.00203, 0.00001)
+            double3 xformOp:translate = (0.06, -0.1, 0.7965)
+        }
+
+        over "EarbudsCase"
+        {
+            quatf xformOp:orient = (0.85805, -0.51356, -0.00293, 0)
+            double3 xformOp:translate = (-0.1013, -0.16, 0.8)
+        }
+
+        over "Watch"
+        {
+            quatf xformOp:orient = (0.99793, -0.05959, -0.0239, -0.00456)
+            double3 xformOp:translate = (0.36, -0.1, 0.8481)
+        }
+    }
+
+    over "DeskDrawer"
+    {
+        over "Drawer"
+        {
+            double3 xformOp:translate = (-0.35, -0.19999999999999998, 0.61)
+        }
+
+        over "Slide"
+        {
+            float state:linear:physics:position = -0.3
+            float state:linear:physics:velocity = 0
+        }
+    }
+}
+

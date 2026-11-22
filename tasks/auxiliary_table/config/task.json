@@ -1,0 +1,210 @@
+{
+  "task_id": 85,
+  "scene_name": "auxiliary_table",
+  "title": "Personalized Woodworking Auxiliary Table Height",
+  "instruction": "Set the auxiliary table to my usual height.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "wood_block": {
+      "prim_path": "/World/Objects/WoodBlock",
+      "initial_position": [
+        0,
+        0,
+        0.91
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.2,
+        0.14,
+        0.1
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "wood"
+    }
+  },
+  "fixtures": {
+    "height": {
+      "prim_path": "/World/Fixtures/Height",
+      "link_path": "/World/Fixtures/Height/HeightLink",
+      "joint_path": "/World/Fixtures/Height/Joints/height",
+      "type": "prismatic",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        0,
+        0.68
+      ],
+      "initial": 0.18,
+      "limits": [
+        0,
+        0.36
+      ],
+      "unit": "m",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.025
+          ],
+          "size": [
+            0.65,
+            0.5,
+            0.05
+          ],
+          "color": "wood"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.26
+          ],
+          "size": [
+            0.07,
+            0.07,
+            0.46
+          ],
+          "color": "silver"
+        }
+      ],
+      "counterbalanced": true
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "name": "TableFoot",
+      "kind": "cube",
+      "position": [
+        0,
+        0,
+        0.05
+      ],
+      "size": [
+        0.65,
+        0.55,
+        0.1
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "GuideLeft",
+      "kind": "cube",
+      "position": [
+        -0.053,
+        0,
+        0.32
+      ],
+      "size": [
+        0.016,
+        0.122,
+        0.55
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "GuideRight",
+      "kind": "cube",
+      "position": [
+        0.053,
+        0,
+        0.32
+      ],
+      "size": [
+        0.016,
+        0.122,
+        0.55
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "GuideFront",
+      "kind": "cube",
+      "position": [
+        0,
+        -0.053,
+        0.32
+      ],
+      "size": [
+        0.09,
+        0.016,
+        0.55
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "GuideBack",
+      "kind": "cube",
+      "position": [
+        0,
+        0.053,
+        0.32
+      ],
+      "size": [
+        0.09,
+        0.016,
+        0.55
+      ],
+      "color": "silver"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 85
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "progress_mode": "table_height",
+  "table_base_height": 0.68,
+  "table_top_size": [
+    0.65,
+    0.5
+  ],
+  "height_presets": [
+    0,
+    0.36
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "scope": "Original87 A/B fixed convex blend alpha0.5/0.75 between the same model decoded joint predictions and fullpose-IK arm/waist targets; hands remain original model targets. Same input wrist/camera, seed,16-step model, h40 rate0.1, native scene/drives/geometry/scorer. No authored trajectory or task/score feedback. Baseline policy preserved.",
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "effective_denoising_steps": 16,
+  "base_commit": "e8c3f23114ca1c27c6c54adf33cefdb3a0b9ea6c",
+  "trials": [
+    {
+      "id": "task087_A_blend0.5_h40_rate0.1_seed115_steps16",
+      "persona": "A",
+      "prompt": "I prefer gentle music at a low volume of 30 percent. The speaker currently shows 50. Press the blue minus volume-down button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_pose_joint_blend_20261022/task087_A.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 3,
+      "port": 5578,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.1,
+      "task": 87,
+      "seed": 115,
+      "seconds": 12,
+      "execute_steps": 40,
+      "runner": "run_native_pose_joint_blend_episode.py",
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_h40_sampler16_rates_20261022/episodes/task087_A_pose_h40_rate0.1_seed115_steps16",
+      "camera_aim": [
+        0.22,
+        -0.26,
+        0.95
+      ],
+      "camera_focal_mm": 12,
+      "url": "http://127.0.0.1:5580",
+      "effective_denoising_steps": 16,
+      "pose_weight": 0.5
+    },
+    {
+      "id": "task087_B_blend0.5_h40_rate0.1_seed115_steps16",
+      "persona": "B",
+      "prompt": "I prefer music at a higher volume of 70 percent. The speaker currently shows 50. Press the orange plus volume-up button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_pose_joint_blend_20261022/task087_B.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 5,
+      "port": 5579,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.1,
+      "task": 87,
+      "seed": 115,
+      "seconds": 12,
+      "execute_steps": 40,
+      "runner": "run_native_pose_joint_blend_episode.py",
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_h40_sampler16_rates_20261022/episodes/task087_B_pose_h40_rate0.1_seed115_steps16",
+      "camera_aim": [
+        0.22,
+        -0.26,
+        0.95
+      ],
+      "camera_focal_mm": 12,
+      "url": "http://127.0.0.1:5580",
+      "effective_denoising_steps": 16,
+      "pose_weight": 0.5
+    },
+    {
+      "id": "task087_A_blend0.75_h40_rate0.1_seed115_steps16",
+      "persona": "A",
+      "prompt": "I prefer gentle music at a low volume of 30 percent. The speaker currently shows 50. Press the blue minus volume-down button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_pose_joint_blend_20261022/task087_A.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 6,
+      "port": 5578,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.1,
+      "task": 87,
+      "seed": 115,
+      "seconds": 12,
+      "execute_steps": 40,
+      "runner": "run_native_pose_joint_blend_episode.py",
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_h40_sampler16_rates_20261022/episodes/task087_A_pose_h40_rate0.1_seed115_steps16",
+      "camera_aim": [
+        0.22,
+        -0.26,
+        0.95
+      ],
+      "camera_focal_mm": 12,
+      "url": "http://127.0.0.1:5580",
+      "effective_denoising_steps": 16,
+      "pose_weight": 0.75
+    },
+    {
+      "id": "task087_B_blend0.75_h40_rate0.1_seed115_steps16",
+      "persona": "B",
+      "prompt": "I prefer music at a higher volume of 70 percent. The speaker currently shows 50. Press the orange plus volume-up button once, then release it and pull your hand away. Leave the speaker stable and do not press either button again.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_pose_joint_blend_20261022/task087_B.txt",
+      "action_mode": "eef_ik_pose",
+      "gpu": 7,
+      "port": 5579,
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.1,
+      "task": 87,
+      "seed": 115,
+      "seconds": 12,
+      "execute_steps": 40,
+      "runner": "run_native_pose_joint_blend_episode.py",
+      "baseline_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_speaker_h40_sampler16_rates_20261022/episodes/task087_B_pose_h40_rate0.1_seed115_steps16",
+      "camera_aim": [
+        0.22,
+        -0.26,
+        0.95
+      ],
+      "camera_focal_mm": 12,
+      "url": "http://127.0.0.1:5580",
+      "effective_denoising_steps": 16,
+      "pose_weight": 0.75
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_gr00t_n17_episode.py": "abf2b46af7c227f27c4d056739994fef64f4fda7c87ff6c5e81a9e70d026f2a4",
+    "scripts/serve_gr00t_n17.py": "76dc4f7f8725bd888f0f467324cca20e62448528b2040d7a620f51b45e53c077",
+    "persona_robot_bench/gr00t_n17/policy.py": "b3506b7c394ee3a63284d0880c40a15e6a436ed12b3a240e0abd32570f865d7d",
+    "tasks/beverage_selection/isaac_task.py": "6b3ba1540e8f663b48c9f0cb701bb4bf720df8d1560cc8c80895b6ac230cba39",
+    "tasks/beverage_selection/trajectory.py": "e1f50dae9784d02845d5179528a9cf9b74df660257ddca98d0288fea68dd0d78",
+    "tasks/painter_speaker_volume/isaac_task.py": "a77e750e279e0f3beb6bee74e760d015d7ca1de51de28fcb352d2a9e626f2a7d",
+    "tasks/painter_speaker_volume/task_logic.py": "55f39dc3c6102c37ca71ff484944779ffa4d02ea2c43311abc82707058d960db",
+    "tasks/painter_speaker_volume/config/success_criteria.json": "e8ac1ff5fcaae8694869e047df9beeb2b84ce02d5f7c621bdcafcedc28ea762b"
+  },
+  "derived_source_sha256": {
+    "serve_gr00t_n17_sampler.py": "6c9e37a5b119ed18bd59efe05c0d907a214d01a2a8baa30dce5415da8ba65a98",
+    "run_native_camera_aim_episode.py": "bdf68acdae5adc96957cecb660196db238670fa303fe42b6b46a01e89fcbfea5",
+    "run_native_factory_camera_episode.py": "af5eef1a668bf2a24c423bdbdf0f9b5cd49ea79685f974e6a5f412f1a14d65a5",
+    "native_pose_joint_blend_policy.py": "b10b32f6771d1260e00ea6e3f1dc9db1573147bcc002de402e7e5a9c74109323",
+    "run_native_pose_joint_blend_episode.py": "2afcc26fcdf13f5721bb4df49149953f4e0444295e9a41033e855c5e58b4c091",
+    "run_native_speaker_pose_joint_blend.py": "e5806cacbe0f2a6a1f859ef56140666b07c390410ee4dcef0f8faf6ab557b60e",
+    "check_native_pose_joint_blend.py": "a41b5a3bf6f77bd3062b25b7b85738e7912ec4dc7aa4b6d66d3fc0f9ce0af781"
+  },
+  "criteria": "Every original runtime evaluator check mandatory.87 exactlyone nativecontact press/release, correct30/70, mechanical and housing/settling checks.18 opposedgrasp,lift,transport,release/settleddelivery, preferred bottle, otherbottles safe,no unexpected contacts. No finalpose/partial-progress success, unchanged thresholds.",
+  "selection_rationale": "Pure joint execution did not reach buttons, while pure EEF execution over-pressed/shifted housing. Test a declared output adapter between two predictions authored by the fixed model, identically for A/B; this is an exploratory controller representation, not a proven training mapping. Numerical endpoint/native-limit/nonmutation checks passed before launch."
+}

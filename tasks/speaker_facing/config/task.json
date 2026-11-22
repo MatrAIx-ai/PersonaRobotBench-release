@@ -1,0 +1,107 @@
+{
+  "task_id": 54,
+  "title": "Personalized Speaker Placement",
+  "task_type": "speaker_facing",
+  "scene_name": "speaker_facing",
+  "instruction": "Put the speaker on the shelf.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the sofa is at the front-left and the desk at the front-right",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.9,
+      -2.4,
+      2.0
+    ],
+    "target": [
+      0.0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 24
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "speaker": {
+      "prim_path": "/World/Objects/Speaker",
+      "initial_position": [
+        0.0,
+        -1.25,
+        0.83
+      ],
+      "size": [
+        0.18,
+        0.09,
+        0.1
+      ],
+      "mass": 0.9,
+      "movable": true,
+      "kind": "bluetooth_speaker",
+      "shape": "speaker",
+      "label": "the fabric grille (front) is the local +Y face",
+      "release_lift_m": 0.1
+    }
+  },
+  "fixtures": {},
+  "landmarks": {
+    "sofa": [
+      -1.3,
+      -0.6
+    ],
+    "desk": [
+      1.3,
+      -0.6
+    ]
+  },
+  "regions": {
+    "shelf_left": {
+      "min_xy": [
+        -0.5,
+        0.33
+      ],
+      "max_xy": [
+        -0.02,
+        0.57
+      ],
+      "surface_z": 0.9278,
+      "height": 0.4
+    },
+    "shelf_right": {
+      "min_xy": [
+        0.02,
+        0.33
+      ],
+      "max_xy": [
+        0.5,
+        0.57
+      ],
+      "surface_z": 0.9279,
+      "height": 0.4
+    },
+    "side_table": {
+      "min_xy": [
+        -0.4,
+        -1.6
+      ],
+      "max_xy": [
+        0.4,
+        -1.1
+      ],
+      "surface_z": 0.7799,
+      "height": 0.5
+    }
+  }
+}

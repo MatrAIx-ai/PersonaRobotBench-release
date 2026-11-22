@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @wrench_orientation_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Wrench"
+        {
+            quatf xformOp:orient = (6.123234e-17, 0, 0, 1)
+            double3 xformOp:translate = (0, -0.37, 0.7725)
+        }
+    }
+}
+

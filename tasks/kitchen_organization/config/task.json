@@ -1,0 +1,182 @@
+{
+  "task_id": 6,
+  "title": "Personalized Kitchen Organization",
+  "task_type": "kitchen",
+  "scene_name": "kitchen_organization",
+  "instruction": "Organize my kitchen counter.",
+  "coordinate_convention": "meters; Z up; left=-X, right=+X from camera/user view",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.13,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.85,
+      -2.32,
+      1.94
+    ],
+    "target": [
+      0,
+      -0.2,
+      0.78
+    ],
+    "focal_length_mm": 26
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states and exact object poses; sensor streams not configured",
+  "objects": {
+    "spatula": {
+      "prim_path": "/World/Objects/Spatula",
+      "initial_position": [
+        0.23,
+        -0.34,
+        0.81
+      ],
+      "initial_orientation_wxyz": [
+        0.7071067690849304,
+        0,
+        0,
+        0.7071067932881644
+      ],
+      "size": [
+        0.06,
+        0.31,
+        0.02
+      ],
+      "mass": 0.13,
+      "movable": true,
+      "release_keep_orientation": true,
+      "kind": "spatula",
+      "shape": "cooking_spatula",
+      "role": "cooking_utensil",
+      "grasp_center_local": [
+        0,
+        0.14,
+        0
+      ],
+      "grasp_height_m": 0.016,
+      "grasp_yaw_local_deg": -15
+    },
+    "ladle": {
+      "prim_path": "/World/Objects/Ladle",
+      "initial_position": [
+        -0.62,
+        -0.34,
+        0.813
+      ],
+      "initial_orientation_wxyz": [
+        0.7071067690849304,
+        0,
+        0,
+        0.7071067932881644
+      ],
+      "size": [
+        0.06,
+        0.29,
+        0.026
+      ],
+      "mass": 0.14,
+      "movable": true,
+      "release_keep_orientation": true,
+      "kind": "ladle",
+      "shape": "cooking_ladle",
+      "role": "cooking_utensil",
+      "grasp_center_local": [
+        0,
+        0.14,
+        0
+      ],
+      "grasp_height_m": 0.026
+    },
+    "spice_basil": {
+      "prim_path": "/World/Objects/SpiceBasil",
+      "initial_position": [
+        0.5,
+        -0.23,
+        0.86
+      ],
+      "size": [
+        0.085,
+        0.085,
+        0.12
+      ],
+      "mass": 0.19,
+      "movable": true,
+      "kind": "spice_basil",
+      "shape": "spice_jar",
+      "role": "spice",
+      "label": "Basil",
+      "frequency_rank": 2,
+      "color": "teal"
+    },
+    "spice_cumin": {
+      "prim_path": "/World/Objects/SpiceCumin",
+      "initial_position": [
+        0.665,
+        -0.23,
+        0.86
+      ],
+      "size": [
+        0.085,
+        0.085,
+        0.12
+      ],
+      "mass": 0.19,
+      "movable": true,
+      "kind": "spice_cumin",
+      "shape": "spice_jar",
+      "role": "spice",
+      "label": "Cumin",
+      "frequency_rank": 3,
+      "color": "brown"
+    },
+    "spice_paprika": {
+      "prim_path": "/World/Objects/SpicePaprika",
+      "initial_position": [
+        0.83,
+        -0.23,
+        0.86
+      ],
+      "size": [
+        0.085,
+        0.085,
+        0.12
+      ],
+      "mass": 0.19,
+      "movable": true,
+      "kind": "spice_paprika",
+      "shape": "spice_jar",
+      "role": "spice",
+      "label": "Paprika",
+      "frequency_rank": 1,
+      "color": "orange"
+    }
+  },
+  "fixture_regions": {
+    "stove_center": [
+      -0.6,
+      -0.02,
+      0.8
+    ],
+    "holder_center": [
+      -0.2,
+      -0.3,
+      0.8
+    ],
+    "drawer_center": [
+      0,
+      -0.68,
+      0.58
+    ],
+    "spice_rack_y": -0.13
+  }
+}

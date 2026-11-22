@@ -1,0 +1,319 @@
+{
+  "task_id": 29,
+  "scene_name": "fan_adjustment",
+  "title": "Personalized Fan Adjustment",
+  "instruction": "Adjust the fan for me.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {},
+  "fixtures": {
+    "yaw": {
+      "prim_path": "/World/Fixtures/Fan",
+      "link_path": "/World/Fixtures/Fan/YawLink",
+      "joint_path": "/World/Fixtures/Fan/Joints/yaw",
+      "type": "revolute",
+      "axis": "Z",
+      "link_initial_position": [
+        0,
+        0,
+        1.12
+      ],
+      "initial": 60,
+      "limits": [
+        -180,
+        180
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            0,
+            -0.07
+          ],
+          "size": [
+            0.3,
+            0.045,
+            0.035
+          ],
+          "color": "metal"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            -0.14,
+            0,
+            0
+          ],
+          "size": [
+            0.025,
+            0.06,
+            0.17
+          ],
+          "color": "metal"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0.14,
+            0,
+            0
+          ],
+          "size": [
+            0.025,
+            0.06,
+            0.17
+          ],
+          "color": "metal"
+        }
+      ]
+    },
+    "tilt": {
+      "prim_path": "/World/Fixtures/Fan",
+      "link_path": "/World/Fixtures/Fan/TiltLink",
+      "joint_path": "/World/Fixtures/Fan/Joints/tilt",
+      "type": "revolute",
+      "axis": "X",
+      "link_initial_position": [
+        0,
+        0,
+        1.12
+      ],
+      "initial": 0,
+      "limits": [
+        -30,
+        30
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.13,
+          "height": 0.045,
+          "color": "grey",
+          "axis": "Y"
+        },
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            -0.03,
+            0
+          ],
+          "radius": 0.025,
+          "height": 0.03,
+          "color": "silver",
+          "axis": "Y"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.025,
+            0
+          ],
+          "size": [
+            0.23,
+            0.007,
+            0.026
+          ],
+          "color": "blue",
+          "rotate_y_deg": 0
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.025,
+            0
+          ],
+          "size": [
+            0.23,
+            0.007,
+            0.026
+          ],
+          "color": "blue",
+          "rotate_y_deg": 60
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.025,
+            0
+          ],
+          "size": [
+            0.23,
+            0.007,
+            0.026
+          ],
+          "color": "blue",
+          "rotate_y_deg": 120
+        }
+      ],
+      "parent_fixture": "yaw",
+      "parent_offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    "oscillation": {
+      "prim_path": "/World/Fixtures/OscillationControl",
+      "link_path": "/World/Fixtures/OscillationControl/OscillationLink",
+      "joint_path": "/World/Fixtures/OscillationControl/Joints/oscillation",
+      "type": "revolute",
+      "axis": "Z",
+      "link_initial_position": [
+        0.17,
+        0,
+        0.84
+      ],
+      "initial": 45,
+      "limits": [
+        0,
+        90
+      ],
+      "unit": "rad",
+      "mass": 1.0,
+      "friction": 15,
+      "damping": 5,
+      "geometry": [
+        {
+          "kind": "cylinder",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.025,
+          "height": 0.04,
+          "color": "orange",
+          "axis": "Z"
+        },
+        {
+          "kind": "cube",
+          "position": [
+            0,
+            -0.024,
+            0.023
+          ],
+          "size": [
+            0.006,
+            0.02,
+            0.005
+          ],
+          "color": "black"
+        }
+      ]
+    }
+  },
+  "regions": {},
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "Workbench",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "width": 1.2,
+      "depth": 0.75,
+      "surface": 0.76,
+      "color": "wood"
+    },
+    {
+      "name": "FanFoot",
+      "kind": "cube",
+      "position": [
+        0,
+        0,
+        0.79
+      ],
+      "size": [
+        0.32,
+        0.28,
+        0.06
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "FanStand",
+      "kind": "cube",
+      "position": [
+        0,
+        0,
+        0.895
+      ],
+      "size": [
+        0.055,
+        0.055,
+        0.18
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "UserSeat",
+      "kind": "cube",
+      "position": [
+        0,
+        -1.65,
+        0.35
+      ],
+      "size": [
+        0.5,
+        0.45,
+        0.08
+      ],
+      "color": "blue"
+    }
+  ],
+  "progress_regions": {},
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 29
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y.",
+  "progress_mode": "fixtures"
+}

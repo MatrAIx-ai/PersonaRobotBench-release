@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "C"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @part_retrieval_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Part"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.48, 0.18, 0.7975)
+        }
+
+        over "Tongs"
+        {
+            over "JawSlide" (
+                prepend apiSchemas = ["PhysicsJointStateAPI:linear"]
+            )
+            {
+                float state:linear:physics:position = 6.938894e-18
+                float state:linear:physics:velocity = 0
+            }
+        }
+    }
+}
+

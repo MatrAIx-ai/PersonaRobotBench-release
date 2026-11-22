@@ -1,0 +1,126 @@
+{
+  "task_id": 87,
+  "title": "Personalized Painter Speaker Volume",
+  "author": "Pengyi Liao",
+  "scene_name": "painter_speaker_volume",
+  "instruction": "Adjust the speaker for me.",
+  "source_document": "https://docs.google.com/document/d/1o58HLEGXWj2OrmSx03LAaLiFs_YGH7WCxopEFW_JPgE/edit?tab=t.0",
+  "source_resolution": "The detailed description specifies 50% initial, 20 percentage points per press, A=30%, B=70%. The final progress sentence retains obsolete three-step 20%/80% numbers. This implementation follows the detailed description.",
+  "coordinate_convention": "meters, Z up, robot faces +Y; inward button stroke along speaker-local +Y",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.8
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "physics_dt": 0.008333333333333333,
+  "episode_duration_s": 12.0,
+  "initial_volume_percent": 50,
+  "step_percent": 20,
+  "speaker": {
+    "body_path": "/World/Speaker/Body",
+    "position": [
+      0.22,
+      -0.13,
+      0.525
+    ],
+    "orientation_wxyz": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "mass": 18.0
+  },
+  "floor": {
+    "center_xy": [
+      0,
+      0.1
+    ],
+    "size_xy": [
+      4.4,
+      4.0
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.7,
+      -4.5,
+      2.65
+    ],
+    "target": [
+      -0.1,
+      0.45,
+      1.08
+    ],
+    "focal_length_mm": 26
+  },
+  "topdown_camera": {
+    "center_xy": [
+      0.22,
+      -0.13
+    ],
+    "height_m": 3.6
+  },
+  "controls": [
+    {
+      "name": "volume_down",
+      "kind": "spring",
+      "position": [
+        0.12,
+        -0.26,
+        0.95
+      ],
+      "axis": "Y",
+      "direction": 1,
+      "travel": 0.04,
+      "cap_width": 0.12,
+      "cap_depth": 0.018,
+      "mass": 0.08,
+      "stiffness": 150.0,
+      "damping": 2.0,
+      "cap_color": [
+        0.15,
+        0.43,
+        0.68
+      ]
+    },
+    {
+      "name": "volume_up",
+      "kind": "spring",
+      "position": [
+        0.32,
+        -0.26,
+        0.95
+      ],
+      "axis": "Y",
+      "direction": 1,
+      "travel": 0.04,
+      "cap_width": 0.12,
+      "cap_depth": 0.018,
+      "mass": 0.08,
+      "stiffness": 150.0,
+      "damping": 2.0,
+      "cap_color": [
+        0.88,
+        0.44,
+        0.12
+      ]
+    }
+  ],
+  "scope": "Fixed-base Unitree G1 with native ThreeFinger hands, two passive spring buttons, free-standing rigid speaker; explicit persona profile supplied to a state-informed baseline.",
+  "modeling_limits": "Static painter and painting props provide construction context. No human painting dynamics, acoustics, music generation, walking or learned preference inference. Large accessible mechanical controls simplify native fingertip contact.",
+  "evaluation_kind": "trajectory",
+  "previous_task_ids": [
+    108
+  ],
+  "task_number_migration": "Replaces the retired fastener-sorting design at Task 87; the former public ID 108 is no longer registered."
+}

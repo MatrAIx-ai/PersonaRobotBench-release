@@ -1,0 +1,23 @@
+{
+  "task_id": 74,
+  "title": "Personalized Monitor Height",
+  "task_type": "monitor_height",
+  "scene_name": "monitor_height",
+  "instruction": "Set up my monitor.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the desk's chair side is its -Y (front) edge, where the robot stands",
+  "robot_mount": {"position": [0, -0.72, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.7, -2.1, 1.9], "target": [0, 0.1, 0.9], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "riser":   {"prim_path": "/World/Objects/Riser",   "initial_position": [-0.36, 0.02, 0.80], "initial_orientation_wxyz": [1, 0, 0, 0], "size": [0.40, 0.22, 0.10], "mass": 1.2, "movable": true, "kind": "monitor_riser",    "shape": "riser",   "color": "wood",  "label": "monitor riser stand"},
+    "monitor": {"prim_path": "/World/Objects/Monitor", "initial_position": [0.34, 0.12, 0.89],  "initial_orientation_wxyz": [1, 0, 0, 0], "size": [0.45, 0.05, 0.28], "mass": 2.5, "movable": true, "kind": "computer_monitor", "shape": "monitor", "color": "metal", "label": "computer monitor, screen on the -Y face"}
+  },
+  "fixtures": {},
+  "regions": {
+    "desk_center":    {"min_xy": [-0.28, -0.06], "max_xy": [0.28, 0.26], "surface_z": 0.75, "height": 0.45, "label": "centre of the desk top, straight in front of the chair"},
+    "desk_back_left": {"min_xy": [-0.60, 0.12],  "max_xy": [-0.10, 0.40], "surface_z": 0.75, "height": 0.45, "label": "back-left corner of the desk top, away from the chair"},
+    "desk":           {"min_xy": [-0.60, -0.20], "max_xy": [0.60, 0.40],  "surface_z": 0.75, "height": 0.6,  "label": "whole desk top; the user's chair is at the -Y (front) edge, where the robot stands"}
+  }
+}

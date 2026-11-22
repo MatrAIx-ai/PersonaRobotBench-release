@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @drawer_selection_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "DrawerUnit"
+    {
+        over "TopDrawer"
+        {
+            double3 xformOp:translate = (0, 0.1, 0.47)
+        }
+
+        over "TopDrawerSlide"
+        {
+            float state:linear:physics:position = 0
+            float state:linear:physics:velocity = 0
+        }
+
+        over "BottomDrawer"
+        {
+            double3 xformOp:translate = (0, -0.15, 0.13)
+        }
+
+        over "BottomDrawerSlide"
+        {
+            float state:linear:physics:position = -0.25
+            float state:linear:physics:velocity = 0
+        }
+    }
+}
+

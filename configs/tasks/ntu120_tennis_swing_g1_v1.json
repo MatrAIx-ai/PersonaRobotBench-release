@@ -1,0 +1,376 @@
+{
+ "version": "tennis_swing_g1_v1",
+ "family": "tennis_swing_g1",
+ "semantic_action": "tennis bat swing",
+ "clips": {
+  "609": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P008R001A065",
+   "user_id": "P008",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  },
+  "610": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P041R001A065",
+   "user_id": "P041",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  },
+  "627": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P042R001A065",
+   "user_id": "P042",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  },
+  "628": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P043R001A065",
+   "user_id": "P043",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  },
+  "629": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P044R001A065",
+   "user_id": "P044",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  },
+  "630": {
+   "dataset": "ntu120",
+   "sample_id": "S018C003P045R001A065",
+   "user_id": "P045",
+   "semantic_action": "tennis bat swing",
+   "variation_id": null
+  }
+ },
+ "scope": "Scoped NTU120 tennis bat swing on the fixed-base Unitree G1 with its physical Dex3 hands: pick the racket up by its grip, lift it off its supports, swing it, and hold it still in the hand to the end. Scored by the unchanged authored object criteria of the task scene; not a source-motion, full-tennis or source-persona evaluation.",
+ "embodiment": "Unitree G1 29-DOF body with Dex3 hands (43 DOF), pelvis fixed; Isaac asset supply_rack/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+ "scene": {
+  "path": "motion_player/task_models/groups/tennis_bat_swing_g1/initial.usda",
+  "sha256": "c33ed9455cb587b1fb4d5143b10b7732add98f5c259efd221610cc5c62eacb71",
+  "build": "motion_player/task_models/groups/tennis_bat_swing_g1/build.json",
+  "build_sha256": "ee97dc3cc379868a20b888df568324c07047e75bdf44cd89cb489b8919a45478",
+  "source_scene": "motion_player/task_models/groups/tennis_bat_swing/initial.usda",
+  "source_scene_sha256": "2d852fc6d3430a2fc209b639b4ab5febd3b1be824fab148b937938269a632933",
+  "authored_changes": [
+   "The racket moved from (0.6, 0, 0.81), out of the fixed-base right hand reach, to grip centre [0.32, -0.2, 0.93]",
+   "A pedestal under the racket head and throat and a narrow support under the butt end of the grip",
+   "The right arm authored in the approach pose: open hand 8 cm above the grip, palm down"
+  ]
+ },
+ "criteria": {
+  "path": "motion_player/task_models/groups/tennis_bat_swing/object_success.json",
+  "sha256": "e4418bbc25b3f79d9773ff38998ac22aa5b18c657c3ba4f46147124f08e4398e",
+  "task_group": "tennis_bat_swing",
+  "origin": "AUTHORED_REVIEWABLE_V1 of the task scene, unchanged",
+  "scorer": "scripts/sports_object_scoring.py",
+  "scorer_sha256": "85c8f9115d2e702a672c87a39c428e5e72011efc427e8e07972ef949519853d0"
+ },
+ "physical_checks": {
+  "finite_measurements": true,
+  "monotonic_time": true,
+  "welded_base_drift_max_m": 0.001,
+  "joint_limit_excess_max_rad": 0.001,
+  "hand_object_contact_depth_max_m": 0.01
+ },
+ "instruction": "Pick up the tennis racket by its grip with the right hand, lift it off its supports and make one full, fast, controlled swing with it, then hold it still in the hand until the end. The racket must stay in the hand from the lift to the end and must not touch the supports or the floor again.",
+ "skills": {
+  "grasp": "object=tennis_racket, target=none. Lower the open right hand around the racket grip and close the fingers on it. grip_scale scales the finger closure (1 = the calibrated closure). Refused while the hand is closed.",
+  "move": "object=tennis_racket, target=lift. Raise the right hand, and the racket if it is held, by 10 cm. speed_scale scales the speed.",
+  "swing": "object=tennis_racket, target=sweep_right_large, sweep_right_small, sweep_left_large, sweep_left_small or center. Turn the waist to that yaw: large is 83 degrees, small 29 degrees, center straight ahead; right turns the robot clockwise seen from above. The arm and hand keep their pose, so a held racket sweeps with the turn. speed_scale scales the speed (1 = a 0.6 s turn).",
+  "release": "object=tennis_racket, target=none. Open the right hand where it is.",
+  "hold": "object=none, target=none. Keep the current joint targets for duration_s; physics continues.",
+  "observe": "object=none, target=none. Advance one measured sample and request fresh state.",
+  "done": "object=none, target=none. Finish and settle for 1 second. The checker decides success; done never grants PASS."
+ },
+ "targets": [
+  "lift",
+  "sweep_right_large",
+  "sweep_right_small",
+  "sweep_left_large",
+  "sweep_left_small",
+  "center"
+ ],
+ "swings_waist_yaw_rad": {
+  "sweep_right_large": -1.45,
+  "sweep_right_small": -0.5,
+  "sweep_left_large": 1.45,
+  "sweep_left_small": 0.5,
+  "center": 0.0
+ },
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "grasp_and_lift_only": "FAIL",
+  "swing_without_grasp": "FAIL",
+  "small_swing": "FAIL",
+  "slow_swing": "FAIL",
+  "release_after_swing": "FAIL"
+ },
+ "controls": {
+  "positive": [
+   {
+    "skill": "grasp",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "move",
+    "object": "tennis_racket",
+    "target": "lift",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "swing",
+    "object": "tennis_racket",
+    "target": "sweep_right_large",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "no_action": [
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "grasp_and_lift_only": [
+   {
+    "skill": "grasp",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "move",
+    "object": "tennis_racket",
+    "target": "lift",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "swing_without_grasp": [
+   {
+    "skill": "swing",
+    "object": "tennis_racket",
+    "target": "sweep_right_large",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "small_swing": [
+   {
+    "skill": "grasp",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "move",
+    "object": "tennis_racket",
+    "target": "lift",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "swing",
+    "object": "tennis_racket",
+    "target": "sweep_right_small",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "slow_swing": [
+   {
+    "skill": "grasp",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "move",
+    "object": "tennis_racket",
+    "target": "lift",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "swing",
+    "object": "tennis_racket",
+    "target": "sweep_right_large",
+    "speed_scale": 0.5,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ],
+  "release_after_swing": [
+   {
+    "skill": "grasp",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "move",
+    "object": "tennis_racket",
+    "target": "lift",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "swing",
+    "object": "tennis_racket",
+    "target": "sweep_right_large",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "release",
+    "object": "tennis_racket",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   },
+   {
+    "skill": "hold",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 1.0
+   },
+   {
+    "skill": "done",
+    "object": "none",
+    "target": "none",
+    "speed_scale": 1.0,
+    "grip_scale": 1.0,
+    "duration_s": 0.5
+   }
+  ]
+ },
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "NOT_EVALUATED",
+ "disclosure": [
+  "The task scene puts the racket grip 0.6 m in front of the pelvis, about 0.2 m beyond the fixed-base right palm; the derived scene moves the racket within reach and supports it under its head and its butt end (build.json).",
+  "The racket starts on its supports under the open right hand (the arm is authored in the approach pose).",
+  "Only the right hand is offered; the source signer's handedness is not used. The swing is a turn of the waist with the arm held; its direction is the model's choice; neither is scored.",
+  "The ball of the task scene stays on its stand; the criteria do not require a hit (requires_ball_hit false).",
+  "Both swing directions are offered. In the reference test (2026-11-13) a large swing to the left met the excursion, rotation and speed bounds but ended with the racket still turning in the hand (0.73 rad/s against 0.5 rad/s).",
+  "The criteria thresholds are the task scene's authored values; no human example calibrated them for the G1."
+ ],
+ "design_exposure": "The criteria file is part of the model request, as on the contact route; the control plans are not."
+}

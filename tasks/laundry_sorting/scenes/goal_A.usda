@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @laundry_sorting_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "WhiteTee"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.36, -0.09, 0.813)
+        }
+
+        over "SilkBlouse"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.36, -0.09, 0.853)
+        }
+
+        over "NavyHoodie"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.09, 0.828)
+        }
+
+        over "DarkJeans"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.09, 0.898)
+        }
+
+        over "BathTowel"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.36, -0.09, 0.823)
+        }
+
+        over "RedSockPair"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.36, -0.09, 0.878)
+        }
+    }
+
+    over "BasketRight"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

@@ -1,0 +1,7 @@
+{
+  "A": [{"name": "phone_centered_on_pad", "check": "center_inside", "object": "phone", "region": "pad_zone", "tolerance": 0.0},
+        {"name": "phone_resting_on_pad", "check": "on_region", "object": "phone", "region": "pad_surface", "tolerance": 0.015},
+        {"name": "phone_face_up", "check": "axis", "object": "phone", "axis": "Z", "direction": [0, 0, 1], "min_cos": 0.95}],
+  "B": [{"name": "phone_in_tray", "check": "on_region", "object": "phone", "region": "tray_interior", "tolerance": 0.015},
+        {"name": "phone_face_down", "check": "axis", "object": "phone", "axis": "Z", "direction": [0, 0, 1], "max_cos": -0.95}]
+}

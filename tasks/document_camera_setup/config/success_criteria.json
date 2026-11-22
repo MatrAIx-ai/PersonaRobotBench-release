@@ -1,0 +1,72 @@
+{
+  "A": [
+    {
+      "name": "view_tilt_setting",
+      "check": "joint",
+      "fixture": "view_tilt",
+      "range": [
+        -3,
+        3
+      ]
+    },
+    {
+      "name": "page_in_viewing",
+      "check": "on_region",
+      "object": "page",
+      "region": "viewing",
+      "tolerance": 0.018
+    },
+    {
+      "name": "page_upright",
+      "check": "axis",
+      "object": "page",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "specimen_not_selected",
+      "check": "unchanged",
+      "object": "specimen"
+    }
+  ],
+  "B": [
+    {
+      "name": "view_tilt_setting",
+      "check": "joint",
+      "fixture": "view_tilt",
+      "range": [
+        -38,
+        -32
+      ]
+    },
+    {
+      "name": "specimen_in_viewing",
+      "check": "on_region",
+      "object": "specimen",
+      "region": "viewing",
+      "tolerance": 0.018
+    },
+    {
+      "name": "specimen_upright",
+      "check": "axis",
+      "object": "specimen",
+      "axis": "Z",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "min_cos": 0.98
+    },
+    {
+      "name": "page_not_selected",
+      "check": "unchanged",
+      "object": "page"
+    }
+  ]
+}

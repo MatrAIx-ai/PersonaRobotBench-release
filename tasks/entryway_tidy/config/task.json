@@ -1,0 +1,233 @@
+{
+  "task_id": 62,
+  "title": "Personalized Entryway Tidying",
+  "task_type": "entryway_tidy",
+  "scene_name": "entryway_tidy",
+  "instruction": "Tidy the entryway.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      -0.4,
+      -3.7,
+      2.4
+    ],
+    "target": [
+      -0.4,
+      0.0,
+      0.7
+    ],
+    "focal_length_mm": 18
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "umbrella": {
+      "prim_path": "/World/Objects/Umbrella",
+      "initial_position": [
+        0.25,
+        -0.263,
+        0.8445
+      ],
+      "initial_orientation_wxyz": [
+        0.7071001,
+        0.0030853,
+        0.0030853,
+        -0.7071001
+      ],
+      "size": [
+        0.06,
+        0.0657,
+        0.8
+      ],
+      "mass": 0.4,
+      "movable": true,
+      "kind": "folded_umbrella",
+      "shape": "umbrella",
+      "label": "handle at local -Z end",
+      "authoring_size": [
+        0.04,
+        0.04,
+        0.8
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        -0.4
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        -0.4
+      ]
+    },
+    "hat": {
+      "prim_path": "/World/Objects/Hat",
+      "initial_position": [
+        -0.35,
+        -0.05,
+        0.8312
+      ],
+      "size": [
+        0.1526,
+        0.1926,
+        0.09
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.0
+      ],
+      "mass": 0.15,
+      "movable": true,
+      "kind": "hat",
+      "shape": "hat",
+      "authoring_size": [
+        0.24,
+        0.24,
+        0.09
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0.0
+      ]
+    },
+    "handbag": {
+      "prim_path": "/World/Objects/Handbag",
+      "initial_position": [
+        -0.78,
+        0.08,
+        0.73
+      ],
+      "size": [
+        0.213,
+        0.1051,
+        0.22
+      ],
+      "mass": 0.8,
+      "movable": true,
+      "kind": "handbag",
+      "shape": "handbag",
+      "authoring_size": [
+        0.3,
+        0.12,
+        0.22
+      ],
+      "authoring_bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0.0
+      ]
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "stand_zone": {
+      "min_xyz": [
+        -1.13,
+        -0.91,
+        0.25
+      ],
+      "max_xyz": [
+        -0.77,
+        -0.57,
+        1.0
+      ],
+      "authoring_floor_z": 0.25
+    },
+    "stand_floor": {
+      "min_xy": [
+        -1.03,
+        -0.82
+      ],
+      "max_xy": [
+        -0.87,
+        -0.66
+      ],
+      "surface_z": 0.0313,
+      "height": 0.45,
+      "authoring_surface_z": 0.1
+    },
+    "bench": {
+      "min_xy": [
+        0.715,
+        -0.325
+      ],
+      "max_xy": [
+        1.615,
+        0.025
+      ],
+      "surface_z": 0.4992,
+      "height": 0.5,
+      "authoring_surface_z": 0.4987
+    },
+    "cubby_interior": {
+      "min_xyz": [
+        -2.543,
+        -0.201,
+        0.6312
+      ],
+      "max_xyz": [
+        -2.037,
+        0.255,
+        1.101
+      ],
+      "authoring_floor_z": 0.641
+    },
+    "upper_shelf": {
+      "min_xy": [
+        -2.006,
+        -0.085
+      ],
+      "max_xy": [
+        -1.006,
+        0.235
+      ],
+      "surface_z": 0.8188,
+      "height": 0.4,
+      "authoring_surface_z": 0.8183
+    },
+    "console_table": {
+      "min_xy": [
+        -0.5,
+        -0.2
+      ],
+      "max_xy": [
+        0.5,
+        0.2
+      ],
+      "surface_z": 0.7798,
+      "height": 0.5,
+      "authoring_surface_z": 0.7798
+    }
+  },
+  "floor": {
+    "center_xy": [
+      -0.35,
+      0.0
+    ],
+    "size_xy": [
+      4.8,
+      4.0
+    ]
+  }
+}

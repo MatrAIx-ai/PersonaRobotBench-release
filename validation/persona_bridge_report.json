@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "validated_at_utc": "2026-10-06T05:11:05.937994+00:00",
+  "base_commit": "a86cf58a7d1d80df47c45855692a9eb7208778f7",
+  "scope": "CPU instruction compilation, file/HTTP contracts, fake GR00T calls, and mocked runner integration",
+  "tests": {
+    "run": 85,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "catalog": {
+    "registered_tasks": 115,
+    "cases": 256,
+    "compiled_and_bound": 256
+  },
+  "task82_tracked_files_unchanged": true,
+  "physical_execution_tested": false,
+  "real_gr00t_checkpoint_tested": false,
+  "limitations": [
+    "No Isaac Sim rollout or trained-policy performance claim.",
+    "All-task coverage is compilation and CPU runner preflight, not physical task success.",
+    "GR00T embodiment state/action mappings and checkpoint must be supplied by the user."
+  ],
+  "fake_model_demo": {
+    "validation": "CPU interface only; synthetic images, fake model, no physical execution",
+    "cases": [
+      {
+        "case": "A",
+        "instruction_received_by_policy": "Get me a bottle of something to drink from the fridge. Choose the sugar-free sparkling water bottle and place it upright on the receiving pad.",
+        "last_hold_command": {
+          "joint_targets_rad": {
+            "left_shoulder_pitch_joint": 0.10000000149011612,
+            "left_elbow_joint": 0.20000000298023224
+          },
+          "done": false
+        },
+        "model_calls": 3
+      },
+      {
+        "case": "B",
+        "instruction_received_by_policy": "Get me a bottle of something to drink from the fridge. Choose the orange juice bottle and place it upright on the receiving pad.",
+        "last_hold_command": {
+          "joint_targets_rad": {
+            "left_shoulder_pitch_joint": 0.10000000149011612,
+            "left_elbow_joint": 0.20000000298023224
+          },
+          "done": false
+        },
+        "model_calls": 3
+      }
+    ]
+  },
+  "source_sha256": {
+    "examples/persona_bridge/diet_mapping.json": "7317e96b12a4a3a355672097090bf5e331324aa1bfb1d60000a214a5b4d7acb9",
+    "examples/persona_bridge/fake_gr00t.py": "4bc324224268b1db423fa967ab28061e9e40811c03af5259a9053f6c537c4c6f",
+    "examples/persona_bridge/gr00t_runner_policy.py": "1d219e004418f25b108f9b6127ad2c4c704963a71e206d49b6b58b4aabd47d1f",
+    "examples/persona_bridge/inspect_policy.py": "3c82d7773cd188176c44c87694f38efb36e0d5b5a1a7bff4c6a9eece9a6608f4",
+    "examples/persona_bridge/matraix_beverage.json": "0848980d91c9131a04f2b629f31126260b1bb6a8843434d451ffa5872f975d82",
+    "examples/persona_bridge/matraix_vegan.json": "27016fb5093515bd8e4c17b358d188a21e65e1a727e302bcf241fb60c01e509a",
+    "persona_bridge/__init__.py": "9cf15d77e4cb5feaebad0b4efbe7417661ecd521f59f7319114dd51f30dd1064",
+    "persona_bridge/__main__.py": "e2455a3b6a70cd935cc4b03c9076d8952ac4eed7d49a26f648843d3045be9050",
+    "persona_bridge/catalog.py": "e29fe548653ed42570667ad959f222b80ec1612a54a4715a1e079b84c989f18f",
+    "persona_bridge/gr00t.py": "fa1c3969e90e8b963c077923ebb99c289f0c245d1e04dcaad42307f3587df6d0",
+    "persona_bridge/instruction.schema.json": "1835be1a2a84704049cbae4de89c0ecf2916912d2e871bd88065d751bb07dcf5",
+    "persona_bridge/instructions.py": "603f78c11866fd4975ee6b27e28b3dcd2caeb333c8f1f9215129988f98a4b9ec",
+    "persona_bridge/profiles.py": "b5ccbb09459afcdb9cec157d5ae361049330e26f3aa212517b89733e29abef1a",
+    "persona_bridge/runtime.py": "38d7f068972e5a73d445ba801d53e6d6e122c80227f9e9f15cc2d3ef72f74b7b",
+    "persona_bridge/server.py": "b40af4a302d69172915bf7d476a59e4f219d304733e4d2cd2160b7a710715340",
+    "run_task.sh": "d78bbb437ca6e4f892c11bdb0396cc6a5cb093e1ac63286af0a597f6ecb91878",
+    "scripts/persona_task_runner.py": "3e297a3852ca20538d12e90da2217107eec5de0b50768339933b995466b5ab02",
+    "scripts/run_persona_bridge_task.py": "b3ff73d2390e3167d06e98033cf5748dc990c1637cc4af822c2324947b780136",
+    "tests/test_persona_bridge_examples.py": "7a759ca72d258446060e92ccd2309a745fe780339830da06c8194bf0e2db582b",
+    "tests/test_persona_bridge_gr00t.py": "e10abeba544dc0da3cbf6ef06bf43bc8a515cebd3c8d9468c7966e18f0cfbeb7",
+    "tests/test_persona_bridge_instructions.py": "d3e3f64be5f5bb8ee4716af2131c2143230cdbe311e42b4675197a7e4aae505d",
+    "tests/test_persona_bridge_profiles.py": "720ba2e852791cea10b484e48b00ef1835acb7007b052f164a7eb1b4e527014b",
+    "tests/test_persona_bridge_runtime.py": "7db2b018da0e2aa34ebef314b51ea24eeecf243c881a7b650d617820c23de6e1",
+    "tests/test_persona_bridge_server.py": "a1f172496863bbf2adcbb03f2482bfd57fe7c77b116a89b80baefecb701b8207"
+  }
+}

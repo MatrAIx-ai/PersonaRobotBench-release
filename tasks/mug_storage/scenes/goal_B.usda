@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @mug_storage_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "TallMug"
+        {
+            quatf xformOp:orient = (0, 1, 0, 0)
+            double3 xformOp:translate = (0.34, 0.14, 1.0675)
+        }
+
+        over "MediumMug"
+        {
+            quatf xformOp:orient = (0, 1, 0, 0)
+            double3 xformOp:translate = (0.55, 0.14, 1.0575)
+        }
+
+        over "ShortMug"
+        {
+            quatf xformOp:orient = (0, 1, 0, 0)
+            double3 xformOp:translate = (0.76, 0.14, 1.05)
+        }
+    }
+}
+

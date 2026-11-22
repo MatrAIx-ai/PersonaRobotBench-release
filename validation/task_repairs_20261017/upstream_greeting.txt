@@ -1,0 +1,25 @@
+## Task 32 greeting through a behaviour-task adapter (physics seeds 100–109, 2026-10-15)
+
+Checked by **Lixin Tu, 2026-10-15**, on branch `lixin/greeting-adapter`, with the **scripted expert** executing the task's native skill. The physics run records commit `d82baf4` with no local changes; `816b072` is the same tree after a message-only amend of that commit.
+
+**Why an adapter.** The behaviour packages of the earlier screening (14, 17, 19, 22–25, 27, 28, 30–36, 38; "Blocked packages" below) score a measured history, not final poses: `scripts/behavior_task_logic.py` reads `_evidence` (every physics step's object poses, named joint positions and pelvis position, plus typed events) and `scripts/behavior_task_isaac.py` records it. None had a robot policy, so none could be checked. `persona_robot_bench/native_behavior.py` wraps a package's own Isaac runtime inside the benchmark, as `native_push.py` does for 109–111: the history is persisted in a separate episode array (`native/greeting/evidence_json`), re-attached for scoring (`with_evidence`), audited for density and for the absence of assisted state writes, and the package's evaluator and thresholds are unchanged. The reference goals carry the package's synthetic evidence fixture, flagged as such, so the kinematic pre-check and the spec drafting work; the CPU track cannot execute the task (no measured joints), as for 109–111.
+
+**Task 32 (`greeting`).** The robot stands at the package's fixed mount facing the person; the native skill `greet` moves the right arm through the package's joint-space phases for the user's style (A wave: raised arm, wrist rolled four times; B salute; C hand over heart), holds each phase 0.6 s (the checks need 0.25 s within 0.18 rad) and returns to neutral. The scripted expert picks the user's style; the external planner may use only this skill (`greet`, style wave | salute | heart). The benchmark spec drafted from the native checks tags `preferred_gesture_sequence` as the preference check; `measured_joint_motion`, `returns_to_neutral`, the trace start and end checks are validity.
+
+| Task | CPU goal A/B/C | Physics usable A/B/C | Failure categories | Physics source commit | Reviewer/date |
+|---|---|---|---|---|---|
+| 32 greeting | — (needs the Isaac backend) | A: 10/10, B: 10/10, C: 10/10 | none | `d82baf4` (= `816b072`) | Lixin Tu, 2026-10-15 |
+
+Direct output of `scripts/phys_summary.py --markdown`:
+
+| Task | User | Usable | Categories | Most common failed checks | Failed skills |
+|---|---|---|---|---|---|
+| greeting | A | 10/10 | - | - | - |
+| greeting | B | 10/10 | - | - | - |
+| greeting | C | 10/10 | - | - | - |
+
+Also in the adapter commit: the Isaac backend and the package reset no longer write velocities to kinematic participants (a person, a receiving hand), which PhysX rejected on every reset. pytest `--ignore=runs`: 1226 passed, 1 skipped. Records stay on the checking machine: `runs/greet/phys-d82baf4/` (counted), `runs/greet/phys1/` and `runs/greet/try1/` (exploratory, from the working tree).
+
+**Task 30 (`modular_disassembly`), as authored: 0/10, 0/10.** Registered through the same adapter (the assisted base may walk; the plan is pick and place: A lifts each peg, whose spacer ring is to ride on the peg's collar; B first lifts each ring off its peg over the peg's top, then the pegs). As authored the pegs stand 0.75 m from the stance at the bench edge and no stance grasps them (A), and no grasp reaches a ring around its peg (B): the flat hand over the ring's rim meets the peg, a side grasp closes on the peg. Five exploratory rounds (records `runs/greet/md-try1..6/`, not counted) found the remaining limits: with the stand 0.25 m nearer and a flat hand over the peg's top, both pegs are lifted and the first is set down on its goal; but the ring resting on the peg's collar is thrown off the moment the peg rises (the assisted grasp places the held object each substep, so a body resting on it gets no contact and is then expelled), and the arm's fold after the release clipped the standing peg. A's "ring rides on the peg" therefore cannot be executed under the benchmark's assisted grasp, whatever the scene; the stand and collar changes were not kept. The release fold is a skill-library issue (also behind 105 B) and has a fix on `lixin/skill-fixes`.
+
+**The other behaviour packages.** The same adapter pattern applies, but each needs its own native skill and, for most, instrumentation the simulator does not have (suction and dirt mass for 25, temperatures for 34, calibrated readings for 33, rallies for 14) or a capability the stack lacks (walking beside a person for 23). 36 tool_handover is closest in kind (pick, carry at a user's speed, release on the receiver's measured grasp), but its receiver hand stands 1.5 m from the fixed mount across the bench, so it needs the assisted base and a scene decision first. 30 modular_disassembly scores object histories only and is the next candidate.

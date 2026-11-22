@@ -1,0 +1,150 @@
+{
+  "task_id": 17,
+  "date": "2026-10-15",
+  "simulator": "Isaac Sim 5.1",
+  "physics": "Native PhysX CPU; RTX GPU rendering",
+  "scoring_entry": "evaluate_episode(rows, persona)",
+  "evidence_manifest": "records/manifest.json",
+  "verification_command": "python3 -m scripts.manipulation_evidence verify --task 17",
+  "independent_replay": {
+    "task": 17,
+    "verified": true,
+    "runs": 4,
+    "cross_persona": {
+      "A": {
+        "A": true,
+        "B": false
+      },
+      "B": {
+        "A": false,
+        "B": true
+      }
+    },
+    "scope": "Artifact/source integrity and independent trajectory replay; no simulator required."
+  },
+  "same_source_manifest_and_initial_object_poses": true,
+  "tests": {
+    "shared_suite_passed": 82,
+    "command": ".venv-preview/bin/python -m unittest tests.test_unified_manipulation_scoring tests.test_manipulation_evidence tests.test_breakfast_selection tests.test_camera_photography tasks.breakfast_preparation.tests.test_execution_evidence tasks.product_photography.tests.test_execution_evidence tests.test_mengzhao_drafts tests.test_background_dispatch tests.test_background_loading tests.test_runner_rendering tests.test_task_directory_layout -q"
+  },
+  "review": "Independent code review completed; settling motion/contact inconsistency fixed and re-reviewed.",
+  "scope": "One fixed-layout exact-state IK native run per profile plus no-op and wrong-choice controls.",
+  "runs": {
+    "A": {
+      "directory": "records/A",
+      "persona": "A",
+      "control": "baseline",
+      "success": true,
+      "task_execution_verified": true,
+      "checks": {
+        "supported_and_separate": true,
+        "selected_food_on_plate": true,
+        "other_food_unchanged": true,
+        "released_and_stationary": true,
+        "physical_transfer": true,
+        "complete_trajectory": true
+      },
+      "metrics": {
+        "progress": 1.0
+      },
+      "execution_evidence": {
+        "selected_food": "muffin",
+        "physics_steps": 4508,
+        "max_bottom_lift_m": 0.10525160700443048,
+        "max_horizontal_displacement_m": 0.32600271560793975,
+        "max_airborne_bilateral_transport_m": 0.31551419595600744,
+        "longest_bilateral_grasp_while_lifted_s": 7.283333333333333,
+        "delivered_to_plate": true,
+        "physical_transfer_verified": true,
+        "scope": "Measured native thumb/finger contacts while airborne and physical transfer. Final persona, release and settling are scored separately."
+      }
+    },
+    "B": {
+      "directory": "records/B",
+      "persona": "B",
+      "control": "baseline",
+      "success": true,
+      "task_execution_verified": true,
+      "checks": {
+        "supported_and_separate": true,
+        "selected_food_on_plate": true,
+        "other_food_unchanged": true,
+        "released_and_stationary": true,
+        "physical_transfer": true,
+        "complete_trajectory": true
+      },
+      "metrics": {
+        "progress": 1.0
+      },
+      "execution_evidence": {
+        "selected_food": "cookie",
+        "physics_steps": 4864,
+        "max_bottom_lift_m": 0.10056754279808267,
+        "max_horizontal_displacement_m": 0.25529809236001344,
+        "max_airborne_bilateral_transport_m": 0.19928665099478776,
+        "longest_bilateral_grasp_while_lifted_s": 6.466666666666667,
+        "delivered_to_plate": true,
+        "physical_transfer_verified": true,
+        "scope": "Measured native thumb/finger contacts while airborne and physical transfer. Final persona, release and settling are scored separately."
+      }
+    },
+    "noop": {
+      "directory": "records/noop",
+      "persona": "B",
+      "control": "noop",
+      "success": false,
+      "task_execution_verified": false,
+      "checks": {
+        "supported_and_separate": true,
+        "selected_food_on_plate": false,
+        "other_food_unchanged": true,
+        "released_and_stationary": true,
+        "physical_transfer": false,
+        "complete_trajectory": true
+      },
+      "metrics": {
+        "progress": 0.0
+      },
+      "execution_evidence": {
+        "selected_food": "cookie",
+        "physics_steps": 291,
+        "max_bottom_lift_m": 0.0,
+        "max_horizontal_displacement_m": 0.0,
+        "max_airborne_bilateral_transport_m": 0.0,
+        "longest_bilateral_grasp_while_lifted_s": 0.0,
+        "delivered_to_plate": false,
+        "physical_transfer_verified": false,
+        "scope": "Measured native thumb/finger contacts while airborne and physical transfer. Final persona, release and settling are scored separately."
+      }
+    },
+    "wrong": {
+      "directory": "records/wrong",
+      "persona": "B",
+      "control": "wrong_food",
+      "success": false,
+      "task_execution_verified": false,
+      "checks": {
+        "supported_and_separate": true,
+        "selected_food_on_plate": false,
+        "other_food_unchanged": false,
+        "released_and_stationary": true,
+        "physical_transfer": false,
+        "complete_trajectory": true
+      },
+      "metrics": {
+        "progress": 1.0
+      },
+      "execution_evidence": {
+        "selected_food": "cookie",
+        "physics_steps": 4508,
+        "max_bottom_lift_m": 0.0,
+        "max_horizontal_displacement_m": 0.0,
+        "max_airborne_bilateral_transport_m": 0.0,
+        "longest_bilateral_grasp_while_lifted_s": 0.0,
+        "delivered_to_plate": false,
+        "physical_transfer_verified": false,
+        "scope": "Measured native thumb/finger contacts while airborne and physical transfer. Final persona, release and settling are scored separately."
+      }
+    }
+  }
+}

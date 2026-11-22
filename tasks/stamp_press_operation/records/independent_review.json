@@ -1,0 +1,786 @@
+{
+  "task": "stamp_press_operation",
+  "reviewed_utc": "2026-10-05T01:53:29.188042+00:00",
+  "base": "b5085b6bc5bc253581b217b977e87bb07a8bacab",
+  "verdict": "Ready for manual three-folder delivery within the documented simulation scope.",
+  "unresolved_material_findings": [],
+  "review_method": "Separate AI agents cross-reviewed final code, specification/docs, and native physics/media. The agent who bundled runtime reviewed documentation, not its own runtime correctness. The coordinating agent consolidated the reviews after fixes and fresh evidence.",
+  "current_source_sha256": {
+    "scripts/isaac_python.sh": "ea2f3aee159102edeacc7465cd6e66bcf3b69172c20557bd335a5654ef890e70",
+    "scripts/persona_task_runner.py": "92a2a2069fb34bad40ed3b117776cb8cbf948ff7de53536eff92303dac2828e1",
+    "scripts/task_kit_scene.py": "47da261224704f4d98ee7ec5ff1bf18b433639a2ee25e17a9f4fa3c8048596b7",
+    "stamp_press_operation/__init__.py": "dc916a50100c3d411c0b0f3f89c510cfa38d7a2ccfd6f0a70ea3f628efdfde27",
+    "stamp_press_operation/_support/__init__.py": "d9932df95dd88d37ba054baaf59f69bb4b4454416f2d839298d5933cb5c0b0c2",
+    "stamp_press_operation/_support/contacts.py": "b1e32208e144cb14e51dabd3cbd4a5345399dfa013f440db819d4ba6504c863d",
+    "stamp_press_operation/_support/evaluation_common.py": "95a598e05f4ba8bdc6ebe15b3e323de959f3bf4c012fcc505e2d3a80e85f257c",
+    "stamp_press_operation/_support/fixtures.py": "791fa18e410bbdb11445449736a2d0cdb2f018870a18aed297a5859070d18e43",
+    "stamp_press_operation/_support/global_contacts.py": "a3e236817597536481e1c873d5d199f0052dab31d567ec06436103704de015ec",
+    "stamp_press_operation/_support/kinematics.py": "5fe8bfc3cad394157a470f1cff2d96aace8c4c5630d58c2c55129cc484fc1008",
+    "stamp_press_operation/_support/motion.py": "d462754fb39450bff379f2d400cfcb9682342d74ed3c3e6bf620ba99d6494b76",
+    "stamp_press_operation/_support/push_controller.py": "d55c7b4d94b2c0c4510efb817571d8dc1d9468189f3c8afee236d85b02681203",
+    "stamp_press_operation/_support/runner_adapter.py": "dfa0da720a504a11f2f8bace05d1dd1eade0f39166f6953320ba00912b833a58",
+    "stamp_press_operation/_support/runner_policy.py": "be43b347105f14589b348ce85483b2839fbaabb7dca5642e31e6ca148a896e7e",
+    "stamp_press_operation/_support/runtime.py": "96b4dd913ab8385accf41f49dee2cd6e94d81f47b5698e201a62bfc2f7b31389",
+    "stamp_press_operation/_support/scene_builder.py": "8b9748b3daa4d67466ca9ce83c4ebd6641e00c8093a9e5e071e659f8f3ce097e",
+    "stamp_press_operation/_support/snapshot.py": "e9decaeb687f1bc3cfce9723f4ba943e71aba480f0aafc916630d143336216b4",
+    "stamp_press_operation/_support/validation.py": "24fad12e12467a0b0751e85819a8dd6f796fd34d165a1121ec7440d90595cf00",
+    "stamp_press_operation/build_scene.py": "90079c50aaaa7dc6a77ff45527f9c00dba01c6966bd7813ecd1653192061d683",
+    "stamp_press_operation/config/fixture_metadata.json": "83f917dbff7fb49b66a081cbbb6969223fef8936310a2681056a497cc95befa0",
+    "stamp_press_operation/config/personas.json": "cda44f65162bb4c8eaa849a25b68bf1b0b3099ed5c484536dfce3ff74d587a7d",
+    "stamp_press_operation/config/reference_goals.json": "c411d61cb85ac45c241a04f4a10b1778b4306b7ec5f6432397e1ee3aae7fa223",
+    "stamp_press_operation/config/robot.json": "a3aa8145b8ee016a702b099075d28ce135d82c2025f0d9b15be97a7a2d4586d7",
+    "stamp_press_operation/config/success_criteria.json": "eae7794eaa23cf69655020e3f4a9aecc78811be65cef50cd8b6efada9c33253b",
+    "stamp_press_operation/config/task.json": "13f2b0cf8748477b936cfd7583cf79457a4e3c98778747c91ffed6eceec22935",
+    "stamp_press_operation/isaac_task.py": "88b261d05a4f65a8a6647cccf2718ab01f9c385f4aa6b99829c6326f74a58b5f",
+    "stamp_press_operation/launch.py": "a2614e377ee139e5458b9b3d881fcc72f63f21b94404b35433010a2a6eb446bd",
+    "stamp_press_operation/package_evidence.py": "c0cfef873c81144d85df95db064279a804038c998cee8e116b05f632a4270133",
+    "stamp_press_operation/record_episode.py": "2b6bfe16c7f91e3968ce575681576a2c83a5ea5ec2891872d8c94a08b617c461",
+    "stamp_press_operation/run_task.py": "58fe3633b8e104f90b1178f31353a7ee4bd0ad96165f815d096a1d8f307c1dd2",
+    "stamp_press_operation/scenes/goal_A.usda": "0278b4decc5bab8c5aabf74b2a4b6ec9221b6a09c7fb03555fed21993314eacd",
+    "stamp_press_operation/scenes/goal_B.usda": "f3ffbbd44608df7c8a1de4831a03ee2fab789d2d41425b36b8555ce1b346360d",
+    "stamp_press_operation/scenes/stamp_press_operation.usda": "01224f370ef5e079188aa8b29ffa6f4a4d9fbd1107ed4753370c2ca3b85b9fd3",
+    "stamp_press_operation/scenes/stamp_press_operation_g1.usda": "f38739505f70c6b37ca24a925de71a21ca430a2961bad4448b85bcd060392bb4",
+    "stamp_press_operation/task_logic.py": "bf3c7a657928052bc4bedf598b179ab9b365d649acea14900e381dcb9aa225d2",
+    "stamp_press_operation/tests/__init__.py": "dc916a50100c3d411c0b0f3f89c510cfa38d7a2ccfd6f0a70ea3f628efdfde27",
+    "stamp_press_operation/tests/test_evaluation.py": "644287c264709e5ed7598fca482d99d9365230bf77c26abaa70097bbbf1f8693",
+    "stamp_press_operation/tests/test_evidence_integrity.py": "058b804e9c0b2480e4aebfc40a1b4b53d0d24226e1c0ebf502d863e8bb1c24f9",
+    "stamp_press_operation/tests/test_trace_boundaries.py": "e501f7115b0c23fa1a5cfa76eb2653a867b8dac79e23da5465553001a41f43a5",
+    "stamp_press_operation/validate.py": "a1e5decdc433d1ea038ef463f7b6ebca237cab7570a81180aeae31238f4c36de",
+    "stamp_press_operation/verify_delivery.py": "a071efada4529646e94c78d5d8721b473079bb6f0c5756227a70270e46f629db"
+  },
+  "task_archive_checks": {
+    "success": true,
+    "passed": 56,
+    "total": 56
+  },
+  "physical_controls": {
+    "episodes": 1,
+    "all_expected_outcomes": true
+  },
+  "clean_main_checks": [
+    {
+      "persona": "A",
+      "passed": true,
+      "checks": {
+        "process_success": true,
+        "persona_success": true,
+        "opposite_persona_fails": true,
+        "valid_trace": true,
+        "full_horizon": true,
+        "camera_shape": true,
+        "camera_clock": true,
+        "camera_freshness": true
+      }
+    },
+    {
+      "persona": "B",
+      "passed": true,
+      "checks": {
+        "process_success": true,
+        "persona_success": true,
+        "opposite_persona_fails": true,
+        "valid_trace": true,
+        "full_horizon": true,
+        "camera_shape": true,
+        "camera_clock": true,
+        "camera_freshness": true
+      }
+    }
+  ],
+  "overall_results": {
+    "unit_tests": 118,
+    "offline_checks": 724,
+    "full_recorder_episodes": 15,
+    "full_clean_main_episodes": 6,
+    "camera_interface_probes": 6,
+    "independent_raw_checks": 371,
+    "derived_boundary_semantic_sensor_checks": 493,
+    "settling_grid_cases_within_boundary_checks": 10440
+  },
+  "source_preservation": {
+    "protected_files": 3461,
+    "all_unchanged": true,
+    "changed_or_missing": [],
+    "scope": "Exact bytes and permission modes at start of the current review, including pre-existing user changes."
+  },
+  "independent_reviews": {
+    "code": {
+      "reviewer": "/root/render_collaborator_1_2",
+      "review_round": "Second independent code review, finalized against frozen_matrix_v5 and stable final archives",
+      "reviewed_utc": "2026-10-05T01:50:26.461914+00:00",
+      "verdict": "ready_for_user_manual_submission_as_documented",
+      "blocking_findings": [],
+      "unresolved_code_or_evidence_findings": [],
+      "independence": "Reviewer did not implement runtime, evaluators, authored scenes, controller or archive helpers. Reviewer previously authored task documentation, then independently cross-reviewed implementation and checked final documentation consistency. This is AI review, not a claim of team acceptance.",
+      "review_write_scope": "Only contribution_workspace/review/2026-10-05-delivery/independent_final_code in this round; no task source/docs edited and no simulator or GPU launched by this reviewer.",
+      "base": "b5085b6bc5bc253581b217b977e87bb07a8bacab",
+      "source_review": {
+        "file_count": 117,
+        "changed_since_freeze": [],
+        "clean_copy_differences": [],
+        "v5_matches_independently_reviewed_set": true
+      },
+      "bundled_tests": {
+        "passed": 118,
+        "total": 118,
+        "location": "clean main plus only the three task folders",
+        "report": "final_clean_pytest.xml"
+      },
+      "offline_validators": {
+        "guided_tile_assistance": {
+          "passed": 267,
+          "failed": []
+        },
+        "stamp_press_operation": {
+          "passed": 229,
+          "failed": []
+        },
+        "portrait_shutter_timing": {
+          "passed": 228,
+          "failed": []
+        }
+      },
+      "archive_verifiers": {
+        "guided_tile_assistance": {
+          "success": true,
+          "passed": 56,
+          "total": 56
+        },
+        "stamp_press_operation": {
+          "success": true,
+          "passed": 56,
+          "total": 56
+        },
+        "portrait_shutter_timing": {
+          "success": true,
+          "passed": 151,
+          "total": 151
+        }
+      },
+      "independent_probes": {
+        "passed": 568,
+        "total": 568,
+        "failed": [],
+        "breakdown": {
+          "task_semantics": 79,
+          "randomized_sensor_parity": 400,
+          "derived_boundary_groups": 14,
+          "raw_archive_mapping_replay": 75
+        },
+        "cutoff_grid_cases_inside_groups": 10440
+      },
+      "clean_common_runner_report_checks": {
+        "passed": 36,
+        "total": 36,
+        "full_a_b_episodes": 6
+      },
+      "documentation": {
+        "broken_local_links": 0,
+        "shell_syntax_errors": 0,
+        "shell_blocks_checked": 15,
+        "report": "final_docs_review.json"
+      },
+      "resolved_findings": [
+        {
+          "id": "NUM-1",
+          "issue": "Tile target-distance subtraction rejected the exact 72 mm lower edge.",
+          "fix": "1e-12 m arithmetic allowance, with exact-edge and just-outside regression tests."
+        },
+        {
+          "id": "NUM-2",
+          "issue": "Shutter latency subtraction could reject an exact 3-second response.",
+          "fix": "1e-9 s allowance on derived latency comparisons; current readiness and strict A-before-cue requirements remain unchanged."
+        },
+        {
+          "id": "NUM-3",
+          "issue": "Minimum trace duration subtraction could reject an exact 1-second history starting at a permitted nonzero timestamp.",
+          "fix": "1e-9 s arithmetic allowance, with exact-duration and 10 ns shortfall regressions in every package."
+        },
+        {
+          "id": "NUM-4",
+          "issue": "Settling cutoff subtraction could include one extra 120 Hz sample at a mathematically exact boundary.",
+          "fix": "1e-9 s cutoff allowance; three helpers independently passed 10,440 native-grid boundary cases in aggregate."
+        }
+      ],
+      "evidence_status": "Final v5 source-matched archives are stable and all verifiers pass. Earlier review snapshots are historical, not the final verdict.",
+      "scope_limits": [
+        "Fixed-base native G1 fingertip pushing; no walking/balance/general grasping claim.",
+        "Captive sliders model assistance extent, not a combinatorial puzzle.",
+        "Press depth/dwell/release without ink transfer or imprint quality.",
+        "Recorder saves rendered portrait RGB; readiness is scripted and subject geometry static. Common runner scores timing without saving portraits.",
+        "State-informed scripted baseline and tested RGB interfaces, not learned visual-policy performance or a full training pipeline.",
+        "Complete runtime integrity evidence belongs to the recorder; shared-runner score has its declared narrower scope.",
+        "External Python policies are trusted plugins, not a sandbox.",
+        "IDs 109\u2013111 were blank Doc placeholders at the recorded read; recheck before manual publishing. Status changes follow the team convention at handoff, without a new technical approval gate imposed by this review."
+      ],
+      "evidence_files": [
+        "final_source_review.json",
+        "final_clean_pytest.xml",
+        "guided_tile_assistance_usd_validation.json",
+        "stamp_press_operation_usd_validation.json",
+        "portrait_shutter_timing_usd_validation.json",
+        "guided_tile_assistance_archive_verification.json",
+        "stamp_press_operation_archive_verification.json",
+        "portrait_shutter_timing_archive_verification.json",
+        "review_checks.py",
+        "independent_probes.json",
+        "clean_common_independent.json",
+        "final_docs_review.json",
+        "numeric_boundary_sweep.md"
+      ]
+    },
+    "specification": {
+      "status": "PASS",
+      "evidence_version": "V5",
+      "verdict": "No remaining material specification, description, command, measured-claim or handoff-scope issue. Ready for manual three-folder delivery as documented implementations. IDs remain provisional; update status after delivery according to the team convention, without an added approval gate.",
+      "reviewer_scope": "Reviewer did not author final task docs. Reviewer previously implemented runtime bundling, so this review does not self-certify physical/runtime correctness.",
+      "source_basis": {
+        "main": "b5085b6",
+        "user_pdf_robot_proposals": 108,
+        "repository_pdf_catalog_proposals": 107,
+        "local_packages": 89,
+        "collaborator_packages": 86,
+        "live_doc_modified_time": "2026-10-05T00:32:35.053Z",
+        "live_doc_tabs_read": 5,
+        "ids109_111": "blank placeholders, not reserved"
+      },
+      "source_hashes": {
+        "contribution_workspace/review/2026-10-05-delivery/spec/current_inventory.json": "63a0e7795b32d1e9a9d1f839e382cbf7afbda738c4b306e287f4cc4f6d91f64c",
+        "contribution_workspace/review/2026-10-05-delivery/spec/current_user_pdf.txt": "91792b8a4806feb004182f8b1f6b7c58199d55c411e81e7922d7f38a95570f58",
+        "contribution_workspace/review/2026-10-05-delivery/spec/current_repo_pdf.txt": "059a06b3c2b7f5a801049000dd3422af6e5c6c6cba72958e8f8b9026c6dda01b",
+        "contribution_workspace/review/2026-10-05-delivery/sources/metadata.json": "603ca7f3d3a01fcec85e9345755ce6faba87a76ce24402eafa3c3985f29b6ead",
+        "contribution_workspace/review/2026-10-05-delivery/sources/live_doc_0.txt": "59ff507a5304b82359b07d239ade0a183683a8fb317eab1b1bfdcbd70c68f4a0",
+        "contribution_workspace/review/2026-10-05-delivery/sources/live_doc_1.txt": "c750c96117d6fcfbc52fc008e97b295c592d2d0b5d2c3b28ad1004a87147cba7",
+        "contribution_workspace/review/2026-10-05-delivery/sources/live_doc_2.txt": "ae6373a94b5ae430c7ce4628f7ecbbab4b9beb88d1e19bceb7f3eaee870e4a8d",
+        "contribution_workspace/review/2026-10-05-delivery/sources/live_doc_3.txt": "0053d340d78d7adc972e7be24e244907999989f0c46b9a355417c9de1f463fc2",
+        "contribution_workspace/review/2026-10-05-delivery/sources/live_doc_4.txt": "bcd6fe70d98e2675895bd21890fb09f2389abfb2a6284bb06e47f07bf1c13c20"
+      },
+      "document_hashes": {
+        "guided_tile_assistance/README.md": "f48bf1f76800f973fb19d50ad3d4140162d2512d258f9f101ae16d5648f6d4cc",
+        "guided_tile_assistance/GOOGLE_DOC_ENTRY.md": "a7346ed5617edead7719ff7dc341bf6efde64906e1924c695d54a15444d2a93c",
+        "stamp_press_operation/README.md": "2c5c3613fc6f8d534cff0477e754aa128a71e1dc0e9b917297bcc2aa3bbf6187",
+        "stamp_press_operation/GOOGLE_DOC_ENTRY.md": "8569d266a8ca85b57390c20494bb537a1e8226c1a34213016b241c27a815e232",
+        "portrait_shutter_timing/README.md": "d10d71230ba3dc7c1ec3f75cd7703d687a5f980804a707a2a6c42d86b19101be",
+        "portrait_shutter_timing/GOOGLE_DOC_ENTRY.md": "9c24757c5facc31ff36c64b0003263812507912ff7db357856aca99093898fbb",
+        "guided_tile_assistance/DELIVERY_RECORDS.md": "e8445cfeb60c1f6d510ff9fa77c99ba0fe9ece2f3c04f38ab65f105e9fed6263"
+      },
+      "automated_review": {
+        "passed": true,
+        "checks": 80,
+        "links": 100,
+        "existing_links": 100,
+        "commands": 60,
+        "help_interfaces": 18,
+        "exact_run_matrix_episodes": 15
+      },
+      "findings": [
+        {
+          "id": "DOC-1",
+          "severity": "material_reproduction_gap",
+          "finding": "Original README run labels differed from packager-required names and complete shutter control matrix was not documented.",
+          "resolution": "All3 READMEs now include exact named complete run matrices and package/verify commands. Read-only parser confirms all15 identities and cue configurations.",
+          "status": "resolved"
+        },
+        {
+          "id": "DOC-2",
+          "severity": "minor_factual_error",
+          "finding": "Scratch reviews were described as ignored by repository rules, but are not ignored.",
+          "resolution": "Delivery guide now states outputs/environments are ignored and development reviews are outside the threefolder staging scope.",
+          "status": "resolved"
+        },
+        {
+          "id": "DOC-3",
+          "severity": "delivery_record_omission",
+          "finding": "Task-root validation_report.json files retain older673totalcheck results while current audit reports pass724 checks.",
+          "resolution": "Shipped reports refreshed after final README edits:267/229/228 checks,724total,all passed, each README hash current.",
+          "status": "resolved"
+        }
+      ],
+      "spec_conclusions": [
+        "Persona descriptions share the exact config instruction and scene. Tiles require one versus three completed tiles and whole-history preservation for A.",
+        "Stamp docs match 20\u201335 mm / 0.25\u20130.65 s versus 45\u201365 mm / 1.0\u20131.8 s bands, one cycle, continuous contact dwell, a total dwell limit and a released, settled endpoint.",
+        "Shutter docs match candid activation before 4 s and first readiness, posed activation within 3 s of readiness, debounced activation/release, one attempt and safe_withheld meaning not completed.",
+        "Each describes separate persona success and persona-independent stage/fraction progress. Progress 1 does not necessarily mean persona success.",
+        "The fixed-base G1 with 43 joints and ThreeFinger hands, passive guides/springs, simulator-state baseline, optional RGB, scripted readiness and omitted ink/optical/human inference mechanics are disclosed.",
+        "All task-table rows and entries follow the established scene, shared instruction, User A, User B, success and goal format, with In progress status and proposed IDs.",
+        "Novelty is appropriately incremental: tasks 79/81/83/84/92/103/107 cover selection; 91 covers fixture operation with the same endpoint; 22/66\u201369 cover temporal/contact history; 19/102 cover photo setup; 35/36 cover waiting; and 108 covers button choices. No exact duplicate of the three complete contracts was found among the 108 proposals.",
+        "The delivery scope is exactly three task folders, with original repository helpers/assets retained as dependencies. Direct launch commands do not require root registry or uncommitted renderer changes. No automatic push or Google Doc write is claimed."
+      ],
+      "v5_evidence_claims": {
+        "guided_tile_assistance": {
+          "sources_current": true,
+          "interface_sources_current": true,
+          "own_personas_pass": true,
+          "opposite_personas_fail": true,
+          "ten_integrity_checks_pass": true,
+          "full_initial_exactly_equal": true,
+          "readme_numerical_claims_match": true,
+          "metrics": {
+            "A": {
+              "progress": 1.0,
+              "final_positions_m": {
+                "tile_1": 0.07999998629093169,
+                "tile_2": -1.1920928966180355e-08,
+                "tile_3": -1.1920928966180355e-08
+              },
+              "maximum_absolute_displacement_m": {
+                "tile_1": 0.07999998629093169,
+                "tile_2": 1.1920928966180355e-08,
+                "tile_3": 1.1920928966180355e-08
+              },
+              "required_tile_contact": {
+                "tile_1": true
+              },
+              "settle_duration_s": 0.25,
+              "contact_required": true
+            },
+            "B": {
+              "progress": 1.0,
+              "final_positions_m": {
+                "tile_1": 0.07999998629093169,
+                "tile_2": 0.07997390925884246,
+                "tile_3": 0.07979764342308043
+              },
+              "maximum_absolute_displacement_m": {
+                "tile_1": 0.07999998629093169,
+                "tile_2": 0.07998258173465728,
+                "tile_3": 0.07979764342308043
+              },
+              "required_tile_contact": {
+                "tile_1": true,
+                "tile_2": true,
+                "tile_3": true
+              },
+              "settle_duration_s": 0.25,
+              "contact_required": true
+            }
+          },
+          "offline": {
+            "passed": true,
+            "checks": 267,
+            "readme_hash_current": true
+          },
+          "archive_verifier": {
+            "success": true,
+            "passed": 56,
+            "total": 56
+          },
+          "clean_main": {
+            "passed": true,
+            "episodes": 2
+          },
+          "camera_probes": {
+            "passed": true,
+            "episodes": 2
+          },
+          "controls": {
+            "passed": true,
+            "episodes": 1
+          }
+        },
+        "stamp_press_operation": {
+          "sources_current": true,
+          "interface_sources_current": true,
+          "own_personas_pass": true,
+          "opposite_personas_fail": true,
+          "ten_integrity_checks_pass": true,
+          "full_initial_exactly_equal": true,
+          "readme_numerical_claims_match": true,
+          "metrics": {
+            "A": {
+              "progress": 1.0,
+              "peak_depth_m": 0.026885682940483102,
+              "longest_continuous_dwell_s": 0.5416666666666667,
+              "total_in_band_dwell_s": 0.5416666666666667,
+              "longest_contact_dwell_s": 0.5416666666666667,
+              "cycles": [
+                {
+                  "start_index": 224,
+                  "start_s": 1.8666666666666667,
+                  "end_index": 314,
+                  "end_s": 2.6166666666666667
+                }
+              ],
+              "peak_spring_reaction_estimate_n": 5.37713658809662,
+              "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+              "contact_required": true
+            },
+            "B": {
+              "progress": 1.0,
+              "peak_depth_m": 0.054791191816329965,
+              "longest_continuous_dwell_s": 1.5583333333333331,
+              "total_in_band_dwell_s": 1.5583333333333331,
+              "longest_contact_dwell_s": 1.5583333333333331,
+              "cycles": [
+                {
+                  "start_index": 236,
+                  "start_s": 1.9666666666666666,
+                  "end_index": 491,
+                  "end_s": 4.091666666666667
+                }
+              ],
+              "peak_spring_reaction_estimate_n": 10.958238363265993,
+              "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+              "contact_required": true
+            }
+          },
+          "offline": {
+            "passed": true,
+            "checks": 229,
+            "readme_hash_current": true
+          },
+          "archive_verifier": {
+            "success": true,
+            "passed": 56,
+            "total": 56
+          },
+          "clean_main": {
+            "passed": true,
+            "episodes": 2
+          },
+          "camera_probes": {
+            "passed": true,
+            "episodes": 2
+          },
+          "controls": {
+            "passed": true,
+            "episodes": 1
+          }
+        },
+        "portrait_shutter_timing": {
+          "sources_current": true,
+          "interface_sources_current": true,
+          "own_personas_pass": true,
+          "opposite_personas_fail": true,
+          "ten_integrity_checks_pass": true,
+          "full_initial_exactly_equal": true,
+          "readme_numerical_claims_match": true,
+          "metrics": {
+            "A": {
+              "progress": 1.0,
+              "capture_times_s": [
+                1.9083333333333332
+              ],
+              "raw_press_times_s": [
+                1.8583333333333334
+              ],
+              "confirmed_exposures": [
+                {
+                  "onset_s": 1.8583333333333334,
+                  "confirmed_s": 1.9083333333333332,
+                  "onset_index": 223,
+                  "confirmed_index": 229
+                }
+              ],
+              "confirmed_releases": [
+                {
+                  "onset_s": 2.3,
+                  "confirmed_s": 2.35,
+                  "onset_index": 276,
+                  "confirmed_index": 282
+                }
+              ],
+              "first_readiness_s": 7.925,
+              "capture_latency_s": -6.016666666666667,
+              "raw_press_latency_s": -6.066666666666666,
+              "press_duration_s": 0.44166666666666643,
+              "cycles": [
+                {
+                  "start_index": 223,
+                  "start_s": 1.8583333333333334,
+                  "end_index": 276,
+                  "end_s": 2.3
+                }
+              ],
+              "contact_required": true
+            },
+            "B": {
+              "progress": 1.0,
+              "capture_times_s": [
+                8.325
+              ],
+              "raw_press_times_s": [
+                8.275
+              ],
+              "confirmed_exposures": [
+                {
+                  "onset_s": 8.275,
+                  "confirmed_s": 8.325,
+                  "onset_index": 993,
+                  "confirmed_index": 999
+                }
+              ],
+              "confirmed_releases": [
+                {
+                  "onset_s": 8.716666666666667,
+                  "confirmed_s": 8.766666666666666,
+                  "onset_index": 1046,
+                  "confirmed_index": 1052
+                }
+              ],
+              "first_readiness_s": 7.925,
+              "capture_latency_s": 0.39999999999999947,
+              "raw_press_latency_s": 0.35000000000000053,
+              "press_duration_s": 0.44166666666666643,
+              "cycles": [
+                {
+                  "start_index": 993,
+                  "start_s": 8.275,
+                  "end_index": 1046,
+                  "end_s": 8.716666666666667
+                }
+              ],
+              "contact_required": true
+            }
+          },
+          "offline": {
+            "passed": true,
+            "checks": 228,
+            "readme_hash_current": true
+          },
+          "archive_verifier": {
+            "success": true,
+            "passed": 151,
+            "total": 151
+          },
+          "clean_main": {
+            "passed": true,
+            "episodes": 2
+          },
+          "camera_probes": {
+            "passed": true,
+            "episodes": 2
+          },
+          "controls": {
+            "passed": true,
+            "episodes": 7
+          }
+        }
+      },
+      "independent_validation_records": {
+        "pytest": {
+          "tests": "118",
+          "errors": "0",
+          "failures": "0",
+          "skipped": "0"
+        },
+        "raw_physics": {
+          "success": true,
+          "passed": 371,
+          "total": 371,
+          "matrix_selection": "contribution_workspace/review/2026-10-05-delivery/physics/frozen_matrix_v5"
+        },
+        "code_probes": {
+          "success": true,
+          "passed": 568,
+          "total": 568
+        }
+      },
+      "evidence_sha256": {
+        "guided_tile_assistance/validation_report.json": "dae8dafb921721e037e6c81d972923939ab90f2b0cc447cc8ec26eb016e2de16",
+        "guided_tile_assistance/records/persona_a_report.json": "ebd80bcbe36fc88cd1dac86e754c556962e3610048f90a7318b41e0d92992785",
+        "guided_tile_assistance/records/persona_b_report.json": "074fc467e6eea2745c02643819a0a468a60f987762c9606c389e413bc224b642",
+        "guided_tile_assistance/records/delivery_verification.json": "753f365b57516cf4f1aa3c3381ea14908b4fe64de4a527a4adcaa854ad5f3856",
+        "guided_tile_assistance/records/robustness_report.json": "88fb00380a958d360a20376d5d9e15a872e6434ea2e62e8901fa3407a8f7ef1e",
+        "guided_tile_assistance/records/interface_checks/summary.json": "45b290aa2b915a01fc110d4d1d34840966b4e914e644690cb10214ce5fbab027",
+        "guided_tile_assistance/records/interface_checks/clean_main_check.json": "1e9d3d53f5f00f001ddffda98c9701bbc3dfe55b6aa20818dc8a3a40d49ad2b4",
+        "stamp_press_operation/validation_report.json": "2c426d2def20f1cd084bae98cd0515e8e2a3679bcdff059a98c08d0ef81d3601",
+        "stamp_press_operation/records/persona_a_report.json": "1c294d363dc21a114f22b77e5bfe4d74b735d3590b84dd11408cf2f776bd93fa",
+        "stamp_press_operation/records/persona_b_report.json": "b17125795f74c7f6f398a85f38fa944a6cd440ac4f26710aedd3b8bfeffd3df7",
+        "stamp_press_operation/records/delivery_verification.json": "8eaa9d3123957846c930eaa965b94f6e0aca73a74a16d9ea7dbaefe57339a9d3",
+        "stamp_press_operation/records/robustness_report.json": "beeb7745d6e1fafeeb169f5b741ec0c18e9e39a1ca4da509fb364dc00af31273",
+        "stamp_press_operation/records/interface_checks/summary.json": "4b434200922f28a2c9ac33f41eb81bfd913d9c865fdcc347a6a6f99d8e3fb6b1",
+        "stamp_press_operation/records/interface_checks/clean_main_check.json": "1e9d3d53f5f00f001ddffda98c9701bbc3dfe55b6aa20818dc8a3a40d49ad2b4",
+        "portrait_shutter_timing/validation_report.json": "950c3617a0391777f21444f1ea606990fb0b0bb52b69cb8ab59717c297626bb2",
+        "portrait_shutter_timing/records/persona_a_report.json": "144b0a327bbccc112f10b1e006e68052b638f5b42f7f46541185c573b7ff4f2a",
+        "portrait_shutter_timing/records/persona_b_report.json": "b43d4470fc9bca4a4b7eea5525f6d7f5d2f66f580e503b0c46d0fa48ab54e355",
+        "portrait_shutter_timing/records/delivery_verification.json": "e87c9e8db345eb155899f28606bcc701e85427d592fbfea0525fa5a8b6eab444",
+        "portrait_shutter_timing/records/robustness_report.json": "01a6962bfaa34084ca007a67c976cd3e15672a4bf9fed164989c743aee850188",
+        "portrait_shutter_timing/records/interface_checks/summary.json": "a3492a8246cb74d98542983fdff164d0265c0b4cd474e51d2ffaaddc22bc59e5",
+        "portrait_shutter_timing/records/interface_checks/clean_main_check.json": "1e9d3d53f5f00f001ddffda98c9701bbc3dfe55b6aa20818dc8a3a40d49ad2b4",
+        "contribution_workspace/review/2026-10-05-delivery/physics/final_matrix_independent_audit.json": "f746a269dc8c0463db0fc8aa479663a987a58626ae63759d700c7c52ca0be43d",
+        "contribution_workspace/review/2026-10-05-delivery/physics/frozen_matrix_v5/results.json": "2d340bf2b84f728d803ba70bf9f8bfa7b65b6501d59db6987cabe006758e6c3c",
+        "contribution_workspace/review/2026-10-05-delivery/independent_final_code/final_clean_pytest.xml": "20e384bb8c0b0c81f7e398bf3459b74a30eca185e41c8bd7111521734c0f447a",
+        "contribution_workspace/review/2026-10-05-delivery/independent_final_code/independent_probes.json": "b32e7bdeb07792fee6e8079849b7b5c61bc3e02ac5d2b0202721badb48a2bda4",
+        "contribution_workspace/review/2026-10-05-delivery/clean_common_v5_results.json": "f07f570467c93ae1cdea5c6f9d70e805d976de708b1c685ce5e7edef1faaac04"
+      },
+      "finalization_note": "The root agent will replace the existing consolidated-review placeholders with all reviewer verdicts; every referenced path already resolves. This review does not certify the content of those not-yet-consolidated records."
+    },
+    "physics": {
+      "time_utc": "2026-10-05T01:49:59.499840+00:00",
+      "verdict": "pass_for_scoped_three_folder_submission",
+      "implementation_and_evidence_pass": true,
+      "final_delivery_links_complete": true,
+      "checks": {
+        "independent_raw_matrix_371_checks": true,
+        "all_frozen_sources_current": true,
+        "protected_sources_and_modes_unchanged": true,
+        "final118_tests_pass": true,
+        "clean_checkout_has_no_development_workspace": true,
+        "clean_checkout_frozen_sources_match": true,
+        "guided_tile_assistance:delivered_verifier": true,
+        "guided_tile_assistance:complete_archive_file_set": true,
+        "guided_tile_assistance:archive_hashes": true,
+        "guided_tile_assistance:A:raw_report_exact": true,
+        "guided_tile_assistance:A:raw_trace_exact": true,
+        "guided_tile_assistance:A:native_events_exact": true,
+        "guided_tile_assistance:A:video_exact": true,
+        "guided_tile_assistance:A:images_exact": true,
+        "guided_tile_assistance:B:raw_report_exact": true,
+        "guided_tile_assistance:B:raw_trace_exact": true,
+        "guided_tile_assistance:B:native_events_exact": true,
+        "guided_tile_assistance:B:video_exact": true,
+        "guided_tile_assistance:B:images_exact": true,
+        "guided_tile_assistance:A_seed0_none:control_raw_evidence_exact": true,
+        "guided_tile_assistance:recorder:120_camera_calls": true,
+        "guided_tile_assistance:common_runner:120_camera_calls": true,
+        "guided_tile_assistance:A:clean_main_report_exact": true,
+        "guided_tile_assistance:A:clean_main_success": true,
+        "guided_tile_assistance:B:clean_main_report_exact": true,
+        "guided_tile_assistance:B:clean_main_success": true,
+        "guided_tile_assistance:clean_main_initial_full_state_equal": true,
+        "stamp_press_operation:delivered_verifier": true,
+        "stamp_press_operation:complete_archive_file_set": true,
+        "stamp_press_operation:archive_hashes": true,
+        "stamp_press_operation:A:raw_report_exact": true,
+        "stamp_press_operation:A:raw_trace_exact": true,
+        "stamp_press_operation:A:native_events_exact": true,
+        "stamp_press_operation:A:video_exact": true,
+        "stamp_press_operation:A:images_exact": true,
+        "stamp_press_operation:B:raw_report_exact": true,
+        "stamp_press_operation:B:raw_trace_exact": true,
+        "stamp_press_operation:B:native_events_exact": true,
+        "stamp_press_operation:B:video_exact": true,
+        "stamp_press_operation:B:images_exact": true,
+        "stamp_press_operation:A_seed0_none:control_raw_evidence_exact": true,
+        "stamp_press_operation:recorder:120_camera_calls": true,
+        "stamp_press_operation:common_runner:120_camera_calls": true,
+        "stamp_press_operation:A:clean_main_report_exact": true,
+        "stamp_press_operation:A:clean_main_success": true,
+        "stamp_press_operation:B:clean_main_report_exact": true,
+        "stamp_press_operation:B:clean_main_success": true,
+        "stamp_press_operation:clean_main_initial_full_state_equal": true,
+        "portrait_shutter_timing:delivered_verifier": true,
+        "portrait_shutter_timing:complete_archive_file_set": true,
+        "portrait_shutter_timing:archive_hashes": true,
+        "portrait_shutter_timing:A:raw_report_exact": true,
+        "portrait_shutter_timing:A:raw_trace_exact": true,
+        "portrait_shutter_timing:A:native_events_exact": true,
+        "portrait_shutter_timing:A:video_exact": true,
+        "portrait_shutter_timing:A:images_exact": true,
+        "portrait_shutter_timing:A:portrait_exact": true,
+        "portrait_shutter_timing:B:raw_report_exact": true,
+        "portrait_shutter_timing:B:raw_trace_exact": true,
+        "portrait_shutter_timing:B:native_events_exact": true,
+        "portrait_shutter_timing:B:video_exact": true,
+        "portrait_shutter_timing:B:images_exact": true,
+        "portrait_shutter_timing:B:portrait_exact": true,
+        "portrait_shutter_timing:A_seed0_none:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:B_seed1_baseline:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:B_seed2_baseline:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:B_cue_0p2:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:B_cue_17:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:B_no_cue:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:A_cue_0p2:control_raw_evidence_exact": true,
+        "portrait_shutter_timing:recorder:120_camera_calls": true,
+        "portrait_shutter_timing:common_runner:120_camera_calls": true,
+        "portrait_shutter_timing:A:clean_main_report_exact": true,
+        "portrait_shutter_timing:A:clean_main_success": true,
+        "portrait_shutter_timing:B:clean_main_report_exact": true,
+        "portrait_shutter_timing:B:clean_main_success": true,
+        "portrait_shutter_timing:clean_main_initial_full_state_equal": true,
+        "all_links_except_expected_final_review_records_resolve": true,
+        "same_instance_reset_probe": true
+      },
+      "passed": 79,
+      "total": 79,
+      "details": {
+        "guided_tile_assistance": {
+          "verifier_passed": 56,
+          "verifier_total": 56,
+          "archive_files": 43,
+          "paired_initial": {
+            "checks": {
+              "entire_initial_snapshot_exact": true,
+              "entire_initial_trace_row_exact": true,
+              "same_shared_instruction": true,
+              "same_seed_and_cue": true,
+              "same_sources": true
+            },
+            "mean_rgb_channel_difference_8bit": 0.17592447916666668,
+            "maximum_rgb_channel_difference_8bit": 13,
+            "changed_pixel_fraction": 0.28768359375,
+            "pixel_exact": false,
+            "video_first_physical_frame_time_s": 0.008333333333333333,
+            "initial_png_time_s": 0.0
+          },
+          "schema_persona_id": 109
+        },
+        "stamp_press_operation": {
+          "verifier_passed": 56,
+          "verifier_total": 56,
+          "archive_files": 43,
+          "paired_initial": {
+            "checks": {
+              "entire_initial_snapshot_exact": true,
+              "entire_initial_trace_row_exact": true,
+              "same_shared_instruction": true,
+              "same_seed_and_cue": true,
+              "same_sources": true
+            },
+            "mean_rgb_channel_difference_8bit": 0.175376953125,
+            "maximum_rgb_channel_difference_8bit": 15,
+            "changed_pixel_fraction": 0.2902265625,
+            "pixel_exact": false,
+            "video_first_physical_frame_time_s": 0.008333333333333333,
+            "initial_png_time_s": 0.0
+          },
+          "schema_persona_id": 110
+        },
+        "portrait_shutter_timing": {
+          "verifier_passed": 151,
+          "verifier_total": 151,
+          "archive_files": 91,
+          "paired_initial": {
+            "checks": {
+              "entire_initial_snapshot_exact": true,
+              "entire_initial_trace_row_exact": true,
+              "same_shared_instruction": true,
+              "same_seed_and_cue": true,
+              "same_sources": true
+            },
+            "mean_rgb_channel_difference_8bit": 0.1260185546875,
+            "maximum_rgb_channel_difference_8bit": 13,
+            "changed_pixel_fraction": 0.2082001953125,
+            "pixel_exact": false,
+            "video_first_physical_frame_time_s": 0.008333333333333333,
+            "initial_png_time_s": 0.0
+          },
+          "schema_persona_id": 111
+        }
+      },
+      "protected_file_count": 3461,
+      "protected_changes": [],
+      "local_links_checked": 100,
+      "pending_final_review_records": [],
+      "unexpected_missing_links": [],
+      "evidence_counts": {
+        "pytest": 118,
+        "raw_matrix_checks": 371,
+        "full_physical_episodes": 15,
+        "positive_persona_mp4s": 6,
+        "clean_main_full_episodes": 6,
+        "external_camera_probes": 6,
+        "reset_episodes": 2
+      },
+      "residual_scope": [
+        "Scripted fixed-base G1 control with explicit persona and simulator state; no learned visual-policy competence claim.",
+        "Tiles are independent guided sliders; press has no ink/paper model; shutter uses a scripted cue and static subject.",
+        "Repository main runner and vendor assets are retained dependencies; numeric root registry aliases are outside this folder-only submission.",
+        "Task IDs 109\u2013111 remain provisional and maintainer acceptance is separate from these technical checks."
+      ],
+      "provenance": "Review performed by a separate AI agent; not a human maintainer sign-off."
+    }
+  },
+  "scope": "Fixed-base G1 and declared passive fixtures; explicit persona/state-informed scripted policies. RGB API validated. No learned visual-policy, broad generalization, maintainer acceptance or separate training/export integration is claimed."
+}

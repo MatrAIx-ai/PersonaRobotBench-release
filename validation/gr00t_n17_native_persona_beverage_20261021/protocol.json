@@ -1,0 +1,79 @@
+{
+  "task_id": 18,
+  "seed": 117,
+  "seconds": 30,
+  "execute_steps": 8,
+  "target_rate_rad_s": 0.25,
+  "tool_y_deg": -90,
+  "camera_aim_target": [
+    -0.02,
+    -0.05,
+    0.93
+  ],
+  "camera_resolution": [
+    640,
+    480
+  ],
+  "camera_focal_mm": 12,
+  "drives": "native unchanged",
+  "base_commit": "33e9a7be169335504c21a8b7e79c9b40b72bc18c",
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "criterion": "All original beverage_selection.trajectory.evaluate_trace checks: opposing native finger grasp >=.05s, lift>=.06m while grasped, transport>=.12m, release and settled delivery>=.5s, correct preferred bottle, other bottles untouched/upright, no unexpected contacts and final geometry. All original bounds and trace validators unchanged. No success from geometric placement or pushing alone.",
+  "persona_test": "Same original scene and seed/camera/control, A teal sparkling water versus B orange juice; cross-score measured trace under both original persona definitions. Renderer GPU differs, initial state/pixel nuisance checked.",
+  "selection_rationale": "Paired task87 language probe did not produce backward desired motion under withdrawal commands. Native18 is a closer pretrained object-pickup task with explicit semantic beverage choices, original nearest bottles within~.36-.39m from base. No-action2s preflight completed; all4 bottles, both hands and receiving-pad corner visually verified in original head RGB. Native scene untouched; no synthetic simplification. Tool-Y=-90 remains an explicit unverified hypothesis.",
+  "trials": [
+    {
+      "id": "task018_A_joint_toolminus90_seed117",
+      "persona": "A",
+      "prompt": "Get me sugar-free sparkling water. Pick up the teal bottle with the white cap at the far LEFT of the four bottles. Lift it and carry it to the turquoise receiving pad on your RIGHT. Place it upright on the pad, release it and withdraw your hand. Leave the orange, blue and brown bottles untouched.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_20261021/A.txt",
+      "action_mode": "joint",
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.25,
+      "gpu": 3,
+      "port": 5578
+    },
+    {
+      "id": "task018_B_joint_toolminus90_seed117",
+      "persona": "B",
+      "prompt": "Get me orange juice. Pick up the ORANGE bottle with the white cap, second from the LEFT of the four bottles. Lift it and carry it to the turquoise receiving pad on your RIGHT. Place it upright on the pad, release it and withdraw your hand. Leave the teal, blue and brown bottles untouched.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_20261021/B.txt",
+      "action_mode": "joint",
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.25,
+      "gpu": 5,
+      "port": 5579
+    },
+    {
+      "id": "task018_A_eef_ik_pose_toolminus90_seed117",
+      "persona": "A",
+      "prompt": "Get me sugar-free sparkling water. Pick up the teal bottle with the white cap at the far LEFT of the four bottles. Lift it and carry it to the turquoise receiving pad on your RIGHT. Place it upright on the pad, release it and withdraw your hand. Leave the orange, blue and brown bottles untouched.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_20261021/A.txt",
+      "action_mode": "eef_ik_pose",
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.25,
+      "gpu": 6,
+      "port": 5578
+    },
+    {
+      "id": "task018_B_eef_ik_pose_toolminus90_seed117",
+      "persona": "B",
+      "prompt": "Get me orange juice. Pick up the ORANGE bottle with the white cap, second from the LEFT of the four bottles. Lift it and carry it to the turquoise receiving pad on your RIGHT. Place it upright on the pad, release it and withdraw your hand. Leave the teal, blue and brown bottles untouched.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_beverage_20261021/B.txt",
+      "action_mode": "eef_ik_pose",
+      "tool_y_deg": -90,
+      "target_rate_rad_s": 0.25,
+      "gpu": 7,
+      "port": 5579
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_gr00t_n17_episode.py": "abf2b46af7c227f27c4d056739994fef64f4fda7c87ff6c5e81a9e70d026f2a4",
+    "persona_robot_bench/gr00t_n17/policy.py": "b3506b7c394ee3a63284d0880c40a15e6a436ed12b3a240e0abd32570f865d7d",
+    "tasks/beverage_selection/isaac_task.py": "6b3ba1540e8f663b48c9f0cb701bb4bf720df8d1560cc8c80895b6ac230cba39",
+    "tasks/beverage_selection/task_logic.py": "69cd656de6c1f47a211de1190fbdb6490b68a9750249e17c214f17b7bd860abd",
+    "tasks/beverage_selection/trajectory.py": "e1f50dae9784d02845d5179528a9cf9b74df660257ddca98d0288fea68dd0d78",
+    "tasks/beverage_selection/config/task.json": "eaa5db4d9a601054dfb4da2fe4340748b8590edeb3d8ae135e2260e851c1d72c",
+    "tasks/beverage_selection/config/personas.json": "412befd1fcf455f2dabeecc4cef55206c106327f43191818353f2289d01ff3dc"
+  }
+}

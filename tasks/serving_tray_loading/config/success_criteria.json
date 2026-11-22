@@ -1,0 +1,14 @@
+{
+  "A": [
+    {"name": "all_objects_on_tray", "check": "inside_and_on_surface"},
+    {"name": "center_of_mass_near_tray_center", "check": "mass_weighted_planar_com", "tolerance_m": 0.05},
+    {"name": "heavy_objects_near_center", "check": "center_radius", "objects": ["plate", "bowl"], "maximum_m": 0.16},
+    {"name": "objects_distributed_around_center", "check": "minimum_xy_span", "minimum_xy_m": [0.24, 0.18]}
+  ],
+  "B": [
+    {"name": "all_objects_on_tray", "check": "inside_and_on_surface"},
+    {"name": "frequent_items_near_front", "check": "front_zone", "objects": ["cup", "snack_container"], "maximum_y": 0.12},
+    {"name": "frequent_items_closer_than_others", "check": "relative_access_distance"},
+    {"name": "all_objects_have_retrieval_clearance", "check": "pairwise_edge_clearance", "minimum_m": 0.08}
+  ]
+}

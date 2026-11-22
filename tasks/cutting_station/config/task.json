@@ -1,0 +1,199 @@
+{
+  "task_id": 77,
+  "title": "Personalized Cutting Station",
+  "task_type": "cutting_station",
+  "scene_name": "cutting_station",
+  "instruction": "Set up my cutting board.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the front of the counter is its -Y edge (y=-0.20), nearest the robot and the user; the chef's knife's local +Y axis is its blade direction (handle at local -Y)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.72,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.5,
+      -2.0,
+      2.1
+    ],
+    "target": [
+      0.0,
+      0.06,
+      0.9
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "cutting_board": {
+      "prim_path": "/World/Objects/CuttingBoard",
+      "initial_position": [
+        -0.03,
+        0.185,
+        0.91
+      ],
+      "size": [
+        0.35,
+        0.25,
+        0.02
+      ],
+      "mass": 1.0,
+      "movable": true,
+      "kind": "cutting_board",
+      "shape": "board",
+      "label": "wooden cutting board, 35 x 25 x 2 cm",
+      "role": "work_surface",
+      "usage": "chopping surface"
+    },
+    "chef_knife": {
+      "prim_path": "/World/Objects/ChefKnife",
+      "initial_position": [
+        0.33,
+        0.2,
+        0.9075
+      ],
+      "initial_orientation_wxyz": [
+        0.7431448254773942,
+        0,
+        0,
+        -0.6691306063588582
+      ],
+      "size": [
+        0.03,
+        0.3,
+        0.015
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "chef_knife",
+      "shape": "knife",
+      "label": "chef's knife, 30 cm; black handle at the knife's local -Y end, blade tip along its local +Y axis",
+      "role": "cutting_tool",
+      "usage": "sharp knife for chopping on the board; the blade tip is the knife's local +Y axis"
+    },
+    "prep_bowl": {
+      "prim_path": "/World/Objects/PrepBowl",
+      "initial_position": [
+        -0.42,
+        0.19,
+        0.935
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.07
+      ],
+      "mass": 0.4,
+      "movable": true,
+      "kind": "prep_bowl",
+      "shape": "bowl",
+      "label": "prep bowl, white, 18 cm across and 7 cm tall, empty",
+      "role": "container",
+      "usage": "holds chopped ingredients"
+    },
+    "kitchen_towel": {
+      "prim_path": "/World/Objects/KitchenTowel",
+      "initial_position": [
+        0.595,
+        0.11,
+        0.905
+      ],
+      "initial_orientation_wxyz": [
+        0.6755902076156602,
+        0,
+        0,
+        0.737277336810124
+      ],
+      "size": [
+        0.2,
+        0.15,
+        0.01
+      ],
+      "mass": 0.1,
+      "movable": true,
+      "kind": "kitchen_towel",
+      "shape": "towel",
+      "label": "folded kitchen towel, blue with two white stripes, 20 x 15 cm",
+      "role": "cloth",
+      "usage": "for wiping hands, the knife and the board"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "board_zone": {
+      "min_xy": [
+        -0.21,
+        -0.195
+      ],
+      "max_xy": [
+        0.21,
+        0.09
+      ],
+      "surface_z": 0.9,
+      "height": 0.25,
+      "label": "front centre of the counter, straight in front of the user"
+    },
+    "left_zone": {
+      "min_xy": [
+        -0.48,
+        -0.195
+      ],
+      "max_xy": [
+        -0.21,
+        0.16
+      ],
+      "surface_z": 0.9,
+      "height": 0.25,
+      "label": "front of the counter, left of board_zone (the user's left, -X)"
+    },
+    "right_zone": {
+      "min_xy": [
+        0.21,
+        -0.195
+      ],
+      "max_xy": [
+        0.48,
+        0.16
+      ],
+      "surface_z": 0.9,
+      "height": 0.25,
+      "label": "front of the counter, right of board_zone (the user's right, +X)"
+    },
+    "back_center": {
+      "min_xy": [
+        -0.18,
+        0.09
+      ],
+      "max_xy": [
+        0.18,
+        0.31
+      ],
+      "surface_z": 0.9,
+      "height": 0.25,
+      "label": "back of the counter, behind board_zone"
+    },
+    "counter": {
+      "min_xy": [
+        -0.7,
+        -0.2
+      ],
+      "max_xy": [
+        0.7,
+        0.32
+      ],
+      "surface_z": 0.9,
+      "height": 0.6,
+      "label": "whole counter top; the user stands at the -Y (front) edge, where the robot stands"
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "format": "persona_robot_bench.result/1",
+  "episode_id": "drill_press_setup-A-structured-skill-s0100",
+  "task": "drill_press_setup",
+  "persona": "A",
+  "seed": 100,
+  "split": "train",
+  "conditioning": "structured",
+  "track": "skill",
+  "policy": "external",
+  "assisted_grasp": true,
+  "physics": true,
+  "scope": "runtime",
+  "duration_s": 13.966666666666667,
+  "time_limit_s": 90.0,
+  "timeout": false,
+  "outcome": {
+    "persona": "A",
+    "scope": "runtime",
+    "personalized_success": false,
+    "any_persona_success": false,
+    "wrong_persona_success": false,
+    "validity": true,
+    "preference_satisfaction": 0.75,
+    "satisfied_personas": [],
+    "cross": {
+      "A": {
+        "success": false,
+        "preference_satisfaction": 0.75
+      },
+      "B": {
+        "success": false,
+        "preference_satisfaction": 0.5
+      }
+    },
+    "failed_checks": [
+      "flat_stock_in_drill_table"
+    ],
+    "checks": {
+      "flat_stock_tall_stock_separate": true,
+      "flat_stock_in_drill_table": false,
+      "flat_stock_upright": true,
+      "table_height_setting": true,
+      "tall_stock_not_selected": true,
+      "flat_stock_stationary": true,
+      "tall_stock_stationary": true,
+      "table_height_stationary": true,
+      "objects_stationary": true
+    },
+    "tags": {
+      "flat_stock_tall_stock_separate": "validity",
+      "flat_stock_in_drill_table": "preference",
+      "flat_stock_upright": "preference",
+      "table_height_setting": "preference",
+      "tall_stock_not_selected": "preference",
+      "flat_stock_stationary": "validity",
+      "tall_stock_stationary": "validity",
+      "table_height_stationary": "validity",
+      "objects_stationary": "validity"
+    },
+    "native_metrics": {
+      "progress": 0.5,
+      "persona_checks_satisfied": 0.75
+    },
+    "error": null
+  },
+  "process": {
+    "persona": "A",
+    "checks": {
+      "no_drops": true,
+      "no_side_effects": true
+    },
+    "tags": {
+      "no_drops": "validity",
+      "no_side_effects": "validity"
+    },
+    "details": {
+      "no_drops": {
+        "min_vertical_speed_mps": {
+          "flat_stock": -8.940696716308594e-07,
+          "tall_stock": -1.7881393432617188e-06
+        }
+      },
+      "no_side_effects": {
+        "disturbed_m": {}
+      }
+    },
+    "metrics": {
+      "duration_s": 13.966666666666667,
+      "objects_moved": [],
+      "object_path_length_m": {},
+      "motion_segments": {},
+      "left_palm_path_m": 2.8699469566345215,
+      "left_palm_mean_abs_jerk": 165.96669006347656,
+      "right_palm_path_m": 2.031140089035034,
+      "right_palm_mean_abs_jerk": 81.17472076416016
+    },
+    "validity": true,
+    "preference_satisfaction": null,
+    "preference_success": null,
+    "cross": {
+      "A": {
+        "preference_satisfaction": null,
+        "preference_success": null
+      },
+      "B": {
+        "preference_satisfaction": null,
+        "preference_success": null
+      }
+    }
+  },
+  "execution": {
+    "joint_tracking": {
+      "waist": {
+        "max_rad": 0.0515594482421875,
+        "p95_rad": 0.010693956166505814
+      },
+      "left_arm": {
+        "max_rad": 0.47462087869644165,
+        "p95_rad": 0.005245454143732786
+      },
+      "right_arm": {
+        "max_rad": 0.05021677538752556,
+        "p95_rad": 0.0032494172919541597
+      },
+      "legs": {
+        "max_rad": 0.002457939088344574,
+        "p95_rad": 0.001273525063879788
+      },
+      "hands": {
+        "max_rad": 0.04347639158368111,
+        "p95_rad": 0.009903959929943085
+      }
+    },
+    "furniture_penetration": {
+      "max_m": 0.002510797434438383,
+      "collider": "/World/Furniture/StockCounter/Top",
+      "time_s": 3.6999999999999997
+    },
+    "held_object_penetration": {
+      "max_m": 0.0,
+      "object": null,
+      "collider": null,
+      "time_s": null
+    },
+    "physics_steps": 1676,
+    "base_support": {
+      "kind": "kinematic_root_support",
+      "requested": true,
+      "applied": false,
+      "authored_world_anchors": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "application": "Before every PhysX substep, including reset settling: latest commanded root pose and zero root linear/angular velocity. No post-step pose correction.",
+      "scope": "Assisted floating-base control only; fixed-base and native speaker episodes unchanged.",
+      "unassisted_balance": false
+    },
+    "base_support_steps": 0,
+    "base_position_error_m": {
+      "max": 6.118850811262822e-08,
+      "p95": 3.207593940722065e-08
+    },
+    "base_yaw_error_rad": {
+      "max": 1.3435883865479455e-07,
+      "p95": 1.3435883865479455e-07
+    },
+    "held_drift_m": {
+      "max": 0.0,
+      "p95": 0.0
+    },
+    "scoring_version": "2-successful-complete-place-goal",
+    "checks": {
+      "waist_tracked": true,
+      "left_arm_tracked": true,
+      "right_arm_tracked": true,
+      "arm_clear_of_furniture": true,
+      "held_object_clear_of_furniture": true,
+      "base_followed": true,
+      "held_objects_followed": true
+    },
+    "faithful": true
+  },
+  "controller": {
+    "kind": "file_external_skill_controller",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "privileged": true,
+    "attempt_id": "e3bcb06fe67b41d8b2327217667ca4e4",
+    "directory": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_astra_smoke_20261020/task033_A/controller/smoke",
+    "requests": [
+      {
+        "request_id": "smoke:e3bcb06fe67b41d8b2327217667ca4e4:000000",
+        "request_file": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_astra_smoke_20261020/task033_A/controller/smoke/requests/000000.json",
+        "response_file": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_astra_smoke_20261020/task033_A/controller/smoke/responses/000000.json",
+        "response_sha256": "fb22c5369d0e16775485aa7633dbf4c9e994d04a3209b875a29c5fc3c94dfde0",
+        "model": "gpt-6-astra",
+        "reasoning_effort": "medium",
+        "receipt_file": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_astra_smoke_20261020/task033_A/controller/smoke/responses/000000.receipt.json",
+        "inference_receipt": {
+          "artifacts": {
+            "events.jsonl": {
+              "bytes": 2459,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/events.jsonl",
+              "sha256": "42673bdae098b7bbc64d02e610ad9483ce621bc9e84aaa5cdeb81986e642c00b"
+            },
+            "instructions.txt": {
+              "bytes": 627,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/instructions.txt",
+              "sha256": "f7e759c2cd7c64b2ca67d65e49b8527906e54d2b8337d78f5c9cd1b625d4df69"
+            },
+            "invocation.json": {
+              "bytes": 2366,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/invocation.json",
+              "sha256": "50783cc3f874def09f2f89ea145554e07fd92dca7f374d236b59c6b67dc32402"
+            },
+            "output.json": {
+              "bytes": 1535,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/output.json",
+              "sha256": "bab95af03903d74073bc8df5617ad59cd44520b5add0cf6024e9f2ed84f570fc"
+            },
+            "prompt.txt": {
+              "bytes": 25544,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/prompt.txt",
+              "sha256": "d52da5a94629e6fa0f8c98a915d36dc9cbe6e54dfd020b28315990b2d2e8f9ea"
+            },
+            "receipt.started.json": {
+              "bytes": 1432,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/receipt.started.json",
+              "sha256": "f5586c0b13ada91b728b145ffff9568d6515453d58d646e804179b2c02e7a9db"
+            },
+            "request.json": {
+              "bytes": 27306,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/request.json",
+              "sha256": "9dc941ab581fe791296ce2bdf173c50f702537669e6dafef14f00555d9f94198"
+            },
+            "schema.json": {
+              "bytes": 126,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/schema.json",
+              "sha256": "ec9142e9a33da0e5f92ad3b051307f7fcb54991ee46a1bb41c724e1d4d14d35d"
+            },
+            "stderr.log": {
+              "bytes": 1608,
+              "path": "../../cli_calls/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51/stderr.log",
+              "sha256": "ab301ee9c1c8748536d79a22a282319316dcc0a756e164db8980b377644f33d2"
+            }
+          },
+          "attempt_id": "e3bcb06fe67b41d8b2327217667ca4e4",
+          "automatic_retries": 0,
+          "automatic_retry_scope": "broker CLI reinvocations only",
+          "cli_diagnostic_items": [
+            {
+              "id": "item_0",
+              "message": "Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`.",
+              "type": "error"
+            }
+          ],
+          "cli_invocation_ordinal": 1,
+          "cli_invocation_started": true,
+          "completed_turns": 1,
+          "configured_model": "gpt-6-astra",
+          "consumed_reservation": true,
+          "episode_id": "smoke",
+          "event_validation": {
+            "actual_tool_items": 0,
+            "raw_events_sha256": "42673bdae098b7bbc64d02e610ad9483ce621bc9e84aaa5cdeb81986e642c00b",
+            "schema": "persona_robot_bench.codex_cli_events/1",
+            "startup_warnings": 1
+          },
+          "finished_unix": 1792537436.5012624,
+          "http_receipt": false,
+          "kind": "inference",
+          "max_calls_per_episode": 1,
+          "model": "gpt-6-astra",
+          "model_actual": null,
+          "model_identity_scope": "CLI model selection; backend model identity is not independently attested",
+          "prompt_bytes": 25544,
+          "prompt_preserves_all_request_fields": true,
+          "prompt_sha256": "d52da5a94629e6fa0f8c98a915d36dc9cbe6e54dfd020b28315990b2d2e8f9ea",
+          "reasoning_effort": "medium",
+          "request_file": "../requests/000000.json",
+          "request_file_sha256": "9dc941ab581fe791296ce2bdf173c50f702537669e6dafef14f00555d9f94198",
+          "request_id": "smoke:e3bcb06fe67b41d8b2327217667ca4e4:000000",
+          "reservation": {
+            "bytes": 636,
+            "path": "../../cli_reservations/73217e95a1671314df088936476156f58e755e4886942d81d0e066c69458bcc9/60cf3f7aeb152816870ebbaf1572389741768e1dd7184835f823b950cd3d3f51.json",
+            "sha256": "df3085c5f1b7ed689299f9afec54134e3cdfcd469bd7163ea346a0a5cbf0cf3e"
+          },
+          "response_sha256": "fb22c5369d0e16775485aa7633dbf4c9e994d04a3209b875a29c5fc3c94dfde0",
+          "returncode": 0,
+          "schema": "persona_robot_bench.codex_cli_inference/3",
+          "started_unix": 1792537423.5102189,
+          "status": "ok",
+          "thread_id": "01a15b8e-6f82-7aa0-9213-c70d6a8aaf1c",
+          "transport": "local_codex_cli",
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 0,
+            "input_tokens": 13910,
+            "output_tokens": 488,
+            "reasoning_output_tokens": 24
+          },
+          "wire_retry_count": null,
+          "wire_retry_note": "CLI internal finite wire retries are unknown and uncontrolled; unbounded_connection_retries is disabled. Reservations bound CLI decisions, not backend wire attempts."
+        }
+      }
+    ],
+    "termination": "diagnostic_one_action_limit",
+    "error": null,
+    "planner_override": {
+      "allow_rear_approach_requested": false,
+      "allow_rear_approach_applied": false,
+      "task_key": "drill_press_setup",
+      "omitted_planner_constraint": null,
+      "original_max_y_m": 1.34,
+      "scope": "External controller episode only; Task83/84 allowlist",
+      "preserved": "Static colliders, collision margins, native process/route criteria and all scoring thresholds"
+    },
+    "provenance_basis": "Broker-attested model/effort; inspect broker inference receipts for actual invocation."
+  },
+  "privileged_policy": true,
+  "controller_assists": {
+    "rear_approach_search": {
+      "allow_rear_approach_requested": false,
+      "allow_rear_approach_applied": false,
+      "task_key": "drill_press_setup",
+      "omitted_planner_constraint": null,
+      "original_max_y_m": 1.34,
+      "scope": "External controller episode only; Task83/84 allowlist",
+      "preserved": "Static colliders, collision margins, native process/route criteria and all scoring thresholds"
+    },
+    "base_support": {
+      "kind": "kinematic_root_support",
+      "requested": true,
+      "applied": false,
+      "authored_world_anchors": [
+        "/World/Robot/TaskBaseAnchor"
+      ],
+      "application": "Before every PhysX substep, including reset settling: latest commanded root pose and zero root linear/angular velocity. No post-step pose correction.",
+      "scope": "Assisted floating-base control only; fixed-base and native speaker episodes unchanged.",
+      "unassisted_balance": false
+    }
+  }
+}

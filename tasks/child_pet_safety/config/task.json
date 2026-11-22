@@ -1,0 +1,294 @@
+{
+  "task_id": 73,
+  "title": "Personalized Child and Pet Safety Storage",
+  "task_type": "child_pet_safety",
+  "scene_name": "child_pet_safety",
+  "instruction": "Put these away.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; cabinet door 0 = closed (negative = open, swinging toward -Y); drawer slides toward -Y (negative travel = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.75,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.6,
+      -2.2,
+      1.9
+    ],
+    "target": [
+      0.0,
+      0.1,
+      0.95
+    ],
+    "focal_length_mm": 26
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "pill_bottle": {
+      "prim_path": "/World/Objects/PillBottle",
+      "initial_position": [
+        -0.34,
+        -0.12,
+        0.895
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "mass": 0.08,
+      "movable": true,
+      "kind": "medicine_bottle",
+      "shape": "pill_bottle",
+      "label": "orange prescription pill bottle, white cap",
+      "role": "hazard",
+      "usage": "medicine: poisonous to a toddler and to a dog; store out of reach behind a closed door",
+      "category": "medicine",
+      "hazard_for": [
+        "toddler",
+        "dog"
+      ],
+      "release_lift_m": 0.06
+    },
+    "chocolate_bar": {
+      "prim_path": "/World/Objects/ChocolateBar",
+      "initial_position": [
+        -0.16,
+        -0.06,
+        0.885
+      ],
+      "size": [
+        0.14,
+        0.07,
+        0.05
+      ],
+      "mass": 0.1,
+      "movable": true,
+      "kind": "chocolate_bar",
+      "shape": "bar",
+      "label": "flat dark chocolate bar with a red band",
+      "role": "hazard",
+      "usage": "sweet: a toddler should not reach it; toxic to a dog; store out of reach behind a closed door",
+      "category": "sweet",
+      "hazard_for": [
+        "toddler",
+        "dog"
+      ]
+    },
+    "kitchen_knife": {
+      "prim_path": "/World/Objects/KitchenKnife",
+      "initial_position": [
+        0.28,
+        -0.12,
+        0.875
+      ],
+      "initial_orientation_wxyz": [
+        0.70711,
+        0.0,
+        0.0,
+        -0.70711
+      ],
+      "size": [
+        0.03,
+        0.3,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "kind": "kitchen_knife",
+      "shape": "knife",
+      "label": "30 cm chef's knife, black handle; the blade tip points along the knife's local +Y axis",
+      "role": "hazard",
+      "usage": "sharp tool: dangerous to a toddler, harmless to a dog; the blade tip is the knife's local +Y axis",
+      "category": "sharp",
+      "hazard_for": [
+        "toddler"
+      ]
+    },
+    "dog_food_bag": {
+      "prim_path": "/World/Objects/DogFoodBag",
+      "initial_position": [
+        1.95,
+        -0.08,
+        0.905
+      ],
+      "size": [
+        0.2,
+        0.14,
+        0.09
+      ],
+      "mass": 1.5,
+      "movable": true,
+      "kind": "dog_food_bag",
+      "shape": "bag",
+      "label": "terracotta bag of dry dog food, lying flat",
+      "role": "pet_food",
+      "usage": "dry dog food, used daily; not a hazard",
+      "category": "pet_food",
+      "hazard_for": []
+    },
+    "spray_cleaner": {
+      "prim_path": "/World/Objects/SprayCleaner",
+      "initial_position": [
+        0.6,
+        -0.06,
+        0.895
+      ],
+      "initial_orientation_wxyz": [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.2
+      ],
+      "mass": 0.4,
+      "movable": true,
+      "kind": "spray_cleaner",
+      "shape": "spray_bottle",
+      "label": "blue trigger-spray surface cleaner",
+      "role": "hazard",
+      "usage": "cleaning chemical: a toddler can work the trigger, a dog cannot",
+      "category": "chemical",
+      "hazard_for": [
+        "toddler"
+      ],
+      "release_lift_m": 0.2,
+      "release_keep_orientation": true
+    }
+  },
+  "fixtures": {
+    "cabinet_door": {
+      "prim_path": "/World/UpperCabinet",
+      "link_path": "/World/UpperCabinet/Door",
+      "joint_path": "/World/UpperCabinet/DoorHinge",
+      "type": "revolute",
+      "axis": "Z",
+      "limits": [
+        -90,
+        0
+      ],
+      "initial": -90,
+      "unit": "rad",
+      "kind": "hinged_door",
+      "link_initial_position": [
+        -1.05,
+        -0.11,
+        1.2075
+      ],
+      "mass": 1.2,
+      "friction": 0.6,
+      "damping": 1.0
+    },
+    "drawer": {
+      "prim_path": "/World/CounterDrawer",
+      "link_path": "/World/CounterDrawer/Drawer",
+      "joint_path": "/World/CounterDrawer/Slide",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.3,
+        0.0
+      ],
+      "initial": -0.28,
+      "unit": "m",
+      "kind": "drawer",
+      "link_initial_position": [
+        1.46,
+        0.0,
+        0.72
+      ],
+      "mass": 1.5,
+      "friction": 0.4,
+      "damping": 1.0
+    }
+  },
+  "regions": {
+    "cabinet_shelf": {
+      "min_xy": [
+        -1.045,
+        -0.115
+      ],
+      "max_xy": [
+        -0.495,
+        0.395
+      ],
+      "surface_z": 0.88,
+      "height": 0.6
+    },
+    "cabinet_interior": {
+      "min_xyz": [
+        -1.04,
+        -0.11,
+        0.88
+      ],
+      "max_xyz": [
+        -0.5,
+        0.39,
+        1.52
+      ]
+    },
+    "drawer_interior_closed": {
+      "min_xyz": [
+        1.202,
+        -0.168,
+        0.72
+      ],
+      "max_xyz": [
+        1.718,
+        0.168,
+        0.835
+      ]
+    },
+    "drawer_interior_open": {
+      "min_xyz": [
+        1.202,
+        -0.478,
+        0.72
+      ],
+      "max_xyz": [
+        1.718,
+        -0.012,
+        0.835
+      ]
+    },
+    "basket_interior": {
+      "min_xyz": [
+        0.822,
+        -0.188,
+        0.872
+      ],
+      "max_xyz": [
+        1.078,
+        0.208,
+        0.98
+      ]
+    },
+    "counter": {
+      "min_xy": [
+        -1.05,
+        -0.2
+      ],
+      "max_xy": [
+        2.1,
+        0.4
+      ],
+      "surface_z": 0.86,
+      "height": 0.6
+    }
+  }
+}

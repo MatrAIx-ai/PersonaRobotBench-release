@@ -1,0 +1,1021 @@
+{
+  "success": false,
+  "persona": "B",
+  "checks": {
+    "supported_and_separate": true,
+    "selected_food_on_plate": false,
+    "other_food_unchanged": false,
+    "released_and_stationary": true,
+    "physical_transfer": false,
+    "complete_trajectory": true
+  },
+  "metrics": {
+    "progress": 1.0
+  },
+  "evaluation_scope": "Measured full-trajectory scoring",
+  "task_execution_verified": false,
+  "execution_evidence": {
+    "selected_food": "cookie",
+    "physics_steps": 4508,
+    "max_bottom_lift_m": 0.0,
+    "max_horizontal_displacement_m": 0.0,
+    "max_airborne_bilateral_transport_m": 0.0,
+    "longest_bilateral_grasp_while_lifted_s": 0.0,
+    "delivered_to_plate": false,
+    "physical_transfer_verified": false,
+    "scope": "Measured native thumb/finger contacts while airborne and physical transfer. Final persona, release and settling are scored separately."
+  },
+  "final_object_state": {
+    "muffin": {
+      "position": [
+        0.013043704442679882,
+        -0.18161186575889587,
+        0.8519999980926514
+      ],
+      "orientation_wxyz": [
+        0.9898123741149902,
+        -1.118064751892689e-08,
+        -1.399094884391161e-07,
+        -0.1423778533935547
+      ]
+    },
+    "cookie": {
+      "position": [
+        6.827150400567916e-09,
+        0.04000001773238182,
+        0.8224999904632568
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -2.3529697301682972e-08,
+        -1.1598430660342274e-08,
+        -6.237981242662727e-09
+      ]
+    },
+    "toast": {
+      "position": [
+        0.22000007331371307,
+        0.04000001400709152,
+        0.8174998164176941
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -3.8899759857713434e-08,
+        1.3211899840825936e-07,
+        -3.423227212806523e-08
+      ]
+    }
+  },
+  "contact_source": "Native PhysX contact reports",
+  "runtime_status": "COMPLETED",
+  "simulator": "Isaac Sim 5.1",
+  "physics_backend": "native PhysX CPU; RTX GPU rendering",
+  "scene": "home_backgrounds/breakfast_preparation_home_initial.usda",
+  "control": "wrong_food",
+  "policy_done": true,
+  "tracking_errors": [
+    {
+      "phase": "ready",
+      "tcp_error_m": 0.007598920862047525
+    },
+    {
+      "phase": "pregrasp",
+      "tcp_error_m": 0.0007206396033340311
+    },
+    {
+      "phase": "approach",
+      "tcp_error_m": 0.0013899398239606738
+    },
+    {
+      "phase": "lift",
+      "tcp_error_m": 0.0010379577891725456
+    },
+    {
+      "phase": "transfer",
+      "tcp_error_m": 0.00040849680986528876
+    },
+    {
+      "phase": "lower",
+      "tcp_error_m": 0.0005263673367859519
+    },
+    {
+      "phase": "withdraw",
+      "tcp_error_m": 0.00047071004818778856
+    }
+  ],
+  "contact_summary": {
+    "/World/Floor <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initial": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 49
+        },
+        "prepare": {
+          "reports": 1696,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 4520,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 2668,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 1632,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 1112,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 1128,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 4217
+        },
+        "settle": {
+          "reports": 1160,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4218,
+          "last_step": 4507
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4508,
+          "last_step": 4508
+        }
+      }
+    },
+    "/World/Floor <-> /World/Robot/left_ankle_roll_link": {
+      "self_contact": false,
+      "phases": {
+        "initial": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 49
+        },
+        "prepare": {
+          "reports": 1696,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 4520,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 2668,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 1632,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 1112,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 1128,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 4217
+        },
+        "settle": {
+          "reports": 1160,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4218,
+          "last_step": 4507
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4508,
+          "last_step": 4508
+        }
+      }
+    },
+    "/World/Robot/right_ankle_roll_link <-> /World/Robot/right_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initial": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 49
+        },
+        "prepare": {
+          "reports": 1696,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 4520,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 2668,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 1632,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 1112,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 1128,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 4217
+        },
+        "settle": {
+          "reports": 1160,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4218,
+          "last_step": 4507
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4508,
+          "last_step": 4508
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/right_ankle_roll_link": {
+      "self_contact": true,
+      "phases": {
+        "initial": {
+          "reports": 98,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 49
+        },
+        "prepare": {
+          "reports": 848,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 2260,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 1334,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 554,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 474,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 554,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 816,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 556,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 474,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 564,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 4217
+        },
+        "settle": {
+          "reports": 580,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4218,
+          "last_step": 4507
+        },
+        "complete": {
+          "reports": 2,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4508,
+          "last_step": 4508
+        }
+      }
+    },
+    "/World/Robot/left_ankle_roll_link <-> /World/Robot/left_knee_link": {
+      "self_contact": true,
+      "phases": {
+        "initial": {
+          "reports": 196,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 49
+        },
+        "prepare": {
+          "reports": 1696,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 4520,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 2668,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 1108,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 1632,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 1112,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 948,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 1128,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 4217
+        },
+        "settle": {
+          "reports": 1160,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4218,
+          "last_step": 4507
+        },
+        "complete": {
+          "reports": 4,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 4508,
+          "last_step": 4508
+        }
+      }
+    },
+    "/World/Robot/right_shoulder_roll_link <-> /World/Robot/torso_link": {
+      "self_contact": true,
+      "phases": {
+        "prepare": {
+          "reports": 124,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 301,
+          "last_step": 424
+        },
+        "ready": {
+          "reports": 1130,
+          "positive_impulse_reports": 1068,
+          "summed_impulse_Ns": 4793.8022895937265,
+          "minimum_separation_m": -1.7672338799457066e-05,
+          "first_step": 425,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 667,
+          "positive_impulse_reports": 601,
+          "summed_impulse_Ns": 2562.1206533306304,
+          "minimum_separation_m": -8.298042666865513e-05,
+          "first_step": 1555,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 77,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 2222,
+          "last_step": 2298
+        }
+      }
+    },
+    "/World/Robot/left_hand/left_hand_palm_link <-> /World/Worktable/Top": {
+      "self_contact": false,
+      "phases": {
+        "ready": {
+          "reports": 69,
+          "positive_impulse_reports": 2,
+          "summed_impulse_Ns": 0.11938591918424421,
+          "minimum_separation_m": -0.0001922480878420174,
+          "first_step": 566,
+          "last_step": 634
+        }
+      }
+    },
+    "/World/Robot/left_hand/left_hand_index_0_link <-> /World/Worktable/Top": {
+      "self_contact": false,
+      "phases": {
+        "ready": {
+          "reports": 172,
+          "positive_impulse_reports": 141,
+          "summed_impulse_Ns": 20.794304888092686,
+          "minimum_separation_m": -0.00020670145750045776,
+          "first_step": 589,
+          "last_step": 760
+        }
+      }
+    },
+    "/World/Robot/left_hand/left_hand_index_1_link <-> /World/Worktable/Top": {
+      "self_contact": false,
+      "phases": {
+        "ready": {
+          "reports": 225,
+          "positive_impulse_reports": 218,
+          "summed_impulse_Ns": 49.611870174777565,
+          "minimum_separation_m": -0.001738220453262329,
+          "first_step": 735,
+          "last_step": 959
+        }
+      }
+    },
+    "/World/Robot/right_wrist_roll_link <-> /World/Robot/right_wrist_yaw_link": {
+      "self_contact": true,
+      "phases": {
+        "ready": {
+          "reports": 655,
+          "positive_impulse_reports": 387,
+          "summed_impulse_Ns": 381.1006470749633,
+          "minimum_separation_m": -4.981990059604868e-05,
+          "first_step": 900,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 119,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 1555,
+          "last_step": 1673
+        }
+      }
+    },
+    "/World/Robot/left_wrist_roll_link <-> /World/Robot/left_wrist_yaw_link": {
+      "self_contact": true,
+      "phases": {
+        "ready": {
+          "reports": 530,
+          "positive_impulse_reports": 492,
+          "summed_impulse_Ns": 574.4542132692989,
+          "minimum_separation_m": -4.867604002356529e-05,
+          "first_step": 1025,
+          "last_step": 1554
+        },
+        "pregrasp": {
+          "reports": 85,
+          "positive_impulse_reports": 35,
+          "summed_impulse_Ns": 39.100016163812455,
+          "minimum_separation_m": -3.9887832826934755e-05,
+          "first_step": 1555,
+          "last_step": 1639
+        }
+      }
+    },
+    "/World/Robot/right_shoulder_yaw_link <-> /World/Robot/torso_link": {
+      "self_contact": true,
+      "phases": {
+        "pregrasp": {
+          "reports": 172,
+          "positive_impulse_reports": 66,
+          "summed_impulse_Ns": 206.7471279639137,
+          "minimum_separation_m": -3.831600770354271e-05,
+          "first_step": 2050,
+          "last_step": 2221
+        },
+        "approach": {
+          "reports": 83,
+          "positive_impulse_reports": 27,
+          "summed_impulse_Ns": 83.78538588284033,
+          "minimum_separation_m": -4.779547452926636e-05,
+          "first_step": 2222,
+          "last_step": 2304
+        }
+      }
+    },
+    "/World/Objects/muffin <-> /World/Robot/left_hand/left_hand_index_1_link": {
+      "self_contact": false,
+      "phases": {
+        "approach": {
+          "reports": 204,
+          "positive_impulse_reports": 109,
+          "summed_impulse_Ns": 0.7315379677452674,
+          "minimum_separation_m": -4.9329482862958685e-05,
+          "first_step": 2340,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 366,
+          "positive_impulse_reports": 210,
+          "summed_impulse_Ns": 9.594637649029956,
+          "minimum_separation_m": -5.688551755156368e-05,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 554,
+          "positive_impulse_reports": 277,
+          "summed_impulse_Ns": 11.776733657208236,
+          "minimum_separation_m": -3.550201654434204e-06,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 816,
+          "positive_impulse_reports": 408,
+          "summed_impulse_Ns": 17.13454370035996,
+          "minimum_separation_m": -3.0063092708587646e-06,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 556,
+          "positive_impulse_reports": 278,
+          "summed_impulse_Ns": 11.767077599662677,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 389,
+          "positive_impulse_reports": 150,
+          "summed_impulse_Ns": 8.031961200001907,
+          "minimum_separation_m": -8.495897054672241e-05,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 43,
+          "positive_impulse_reports": 3,
+          "summed_impulse_Ns": 0.005998228828585627,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 3978
+        }
+      }
+    },
+    "/World/Objects/muffin <-> /World/Robot/left_hand/left_hand_thumb_2_link": {
+      "self_contact": false,
+      "phases": {
+        "approach": {
+          "reports": 68,
+          "positive_impulse_reports": 60,
+          "summed_impulse_Ns": 4.975724073766772,
+          "minimum_separation_m": -0.00021105632185935974,
+          "first_step": 2431,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 237,
+          "positive_impulse_reports": 237,
+          "summed_impulse_Ns": 22.247434463893118,
+          "minimum_separation_m": -0.00027296319603919983,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 277,
+          "positive_impulse_reports": 277,
+          "summed_impulse_Ns": 16.71106010105407,
+          "minimum_separation_m": -6.910413503646851e-06,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 408,
+          "positive_impulse_reports": 408,
+          "summed_impulse_Ns": 24.07348349292799,
+          "minimum_separation_m": -6.202608346939087e-06,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 278,
+          "positive_impulse_reports": 278,
+          "summed_impulse_Ns": 16.121502880131164,
+          "minimum_separation_m": -5.148351192474365e-06,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 150,
+          "positive_impulse_reports": 145,
+          "summed_impulse_Ns": 11.713252994942607,
+          "minimum_separation_m": -0.000271771103143692,
+          "first_step": 3699,
+          "last_step": 3848
+        }
+      }
+    },
+    "/World/Objects/muffin <-> /World/Robot/left_hand/left_hand_middle_1_link": {
+      "self_contact": false,
+      "phases": {
+        "approach": {
+          "reports": 83,
+          "positive_impulse_reports": 24,
+          "summed_impulse_Ns": 1.2362155244547748,
+          "minimum_separation_m": -8.524234726792201e-05,
+          "first_step": 2433,
+          "last_step": 2498
+        },
+        "close": {
+          "reports": 368,
+          "positive_impulse_reports": 193,
+          "summed_impulse_Ns": 8.246326434228875,
+          "minimum_separation_m": -7.238611578941345e-05,
+          "first_step": 2499,
+          "last_step": 2735
+        },
+        "lift": {
+          "reports": 554,
+          "positive_impulse_reports": 277,
+          "summed_impulse_Ns": 10.748794643819384,
+          "minimum_separation_m": -3.3080577850341797e-06,
+          "first_step": 2736,
+          "last_step": 3012
+        },
+        "transfer": {
+          "reports": 816,
+          "positive_impulse_reports": 408,
+          "summed_impulse_Ns": 15.60239059694931,
+          "minimum_separation_m": -1.8365681171417236e-06,
+          "first_step": 3013,
+          "last_step": 3420
+        },
+        "lower": {
+          "reports": 556,
+          "positive_impulse_reports": 278,
+          "summed_impulse_Ns": 10.730319587282716,
+          "minimum_separation_m": 0.0,
+          "first_step": 3421,
+          "last_step": 3698
+        },
+        "release": {
+          "reports": 389,
+          "positive_impulse_reports": 150,
+          "summed_impulse_Ns": 7.972085140690612,
+          "minimum_separation_m": -6.766617298126221e-05,
+          "first_step": 3699,
+          "last_step": 3935
+        },
+        "withdraw": {
+          "reports": 32,
+          "positive_impulse_reports": 0,
+          "summed_impulse_Ns": 0.0,
+          "minimum_separation_m": 0.0,
+          "first_step": 3936,
+          "last_step": 3967
+        }
+      }
+    }
+  },
+  "initial_objects": {
+    "muffin": {
+      "position": [
+        -0.22000004351139069,
+        0.039999961853027344,
+        0.8399999737739563
+      ],
+      "orientation_wxyz": [
+        1.0,
+        4.099606343288542e-08,
+        -6.266729002391003e-08,
+        9.712833559660794e-08
+      ]
+    },
+    "cookie": {
+      "position": [
+        6.827150400567916e-09,
+        0.04000001773238182,
+        0.8224999904632568
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -2.3529697301682972e-08,
+        -1.1598430660342274e-08,
+        -6.237981242662727e-09
+      ]
+    },
+    "toast": {
+      "position": [
+        0.22000007331371307,
+        0.04000001400709152,
+        0.8174998164176941
+      ],
+      "orientation_wxyz": [
+        1.0,
+        -3.8899759857713434e-08,
+        1.3211899840825936e-07,
+        -3.423227212806523e-08
+      ]
+    }
+  },
+  "frames": [
+    {
+      "step": 0,
+      "time_s": 0.0,
+      "sha256": "b90d25c1d6c7197dab62b88a0ccf542bee457d9684406ccc596f3897b8aa6a3d"
+    },
+    {
+      "step": 4508,
+      "time_s": 37.56666666666666,
+      "sha256": "cc8a8f56cfb2fa6f26fcde880b015ba8faf525f5981292b4164a487a208e1a22"
+    }
+  ],
+  "scope": "Fixed-base, exact-state IK. Contact records include self/environment contacts; collision-free motion is not certified."
+}

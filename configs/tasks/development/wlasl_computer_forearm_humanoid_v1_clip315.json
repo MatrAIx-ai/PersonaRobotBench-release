@@ -1,0 +1,374 @@
+{
+ "version": "wlasl_computer_forearm_humanoid_v1",
+ "family": "two_hand_forearm_pass",
+ "hands": "two",
+ "hand_contact": true,
+ "form": "computer",
+ "scope": "Scoped COMPUTER (variation 0, the forearm form) components on the welded G1 torso and both arms with the mounted Sharpa hands: the left forearm held across the body in front of the lower chest as a base, and the right C hand over its top near the wrist and then, by its own movement, over it further toward the elbow, then a stable end. Hand-forearm proximity is geometric (collider hulls; self-contact is not simulated). Not complete ASL recognition, contact with the forearm, the path between the two ends (loops or an arc), the number of passes, a forearm fully across the body, the base handshape, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "12312",
+  "user_id": "38",
+  "semantic_action": "computer",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "COMPUTER, in the released variation-0 form, is made with both hands. The left forearm is held across the body in front of the lower chest, roughly level, the left hand (a loose fist, palm down) at the signer's right and the elbow at the left; it stays in place as a base. The right hand is a C hand (fingers together and curved, thumb open). It comes down onto the top of the left forearm near the wrist and moves over the top of the forearm toward the elbow, touching it or just above it. In the independent same-gloss example the C hand touches the top of the forearm just above the wrist, arcs up over it and lands next to the elbow, where it rests briefly; other examples move along the forearm in loops.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "computer",
+     "Code": "A_01_054",
+     "SignType.2.0": "SymmetricalOrAlternating",
+     "Handshape.2.0": "open_8",
+     "NonDominantHandshape.2.0": "open_8",
+     "SelectedFingers.2.0": "m",
+     "Flexion.2.0": "Flat",
+     "ThumbPosition.2.0": "Open",
+     "MajorLocation.2.0": "Neutral",
+     "MinorLocation.2.0": "Neutral",
+     "Contact.2.0": "0",
+     "Movement.2.0": "Circular",
+     "RepeatedMovement.2.0": "1"
+    },
+    "use": "ASL-LEX codes the older two-handed circling form (variation 1 of the released clips); the variation-0 examples sign the forearm form instead, which has no ASL-LEX entry, so the contract scores that form. Kept as the gloss reference: the C hand of the forearm form is not coded there."
+   },
+   {
+    "id": "calibration_314_source_frames",
+    "sample_id": "12318",
+    "clip_id": 314,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "1663c05ad75b381395b1818bfb57d8048e6758417dbbda2b09cc23e117e39367",
+    "use": "Independent same-gloss, same-variation example (outside B04). Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 314,
+  "sample_id": "12318",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/v2d_sign_development_20261113/sign_development_clip315.json",
+  "interpretation": "The right palm along the left forearm measured on the calibration example's packaged retarget (both arms) in the reading's movement window; the base posture, the handshapes and the contact from its source frames, the retarget not reproducing the forearm across the body."
+ },
+ "criteria": {
+  "handshape": "C",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "finger_together_max_rad": 0.15,
+  "thumb_extension_min_m": 0.07,
+  "forearm_across_min": 0.7,
+  "forearm_level_max": 0.35,
+  "wrist_y_max_m": 0.0,
+  "forearm_height_m": [
+   -0.3,
+   -0.05
+  ],
+  "near_forearm_max_m": 0.03,
+  "above_axis_min_m": 0.03,
+  "above_axis_max_m": 0.1,
+  "forearm_margin_m": 0.03,
+  "start_fraction_max": 0.35,
+  "pass_fraction_min": 0.3,
+  "pass_window_s": 4.0,
+  "hands_penetration_max_m": 0.01,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "control_placement": {
+  "base": {
+   "location": "across_body_lower_chest",
+   "orientation": "fingers_across_palm_down"
+  },
+  "start": {
+   "location": "over_forearm_base_wrist",
+   "orientation": "palm_down"
+  },
+  "descent": [
+   [
+    "down",
+    "large"
+   ]
+  ],
+  "pass": [
+   [
+    "toward_midline",
+    "large"
+   ],
+   [
+    "backward",
+    "small"
+   ]
+  ],
+  "reverse": [
+   [
+    "toward_midline",
+    "large"
+   ],
+   [
+    "backward",
+    "small"
+   ],
+   [
+    "down",
+    "large"
+   ],
+   [
+    "forward",
+    "small"
+   ],
+   [
+    "away_from_midline",
+    "large"
+   ]
+  ],
+  "base_slide": {
+   "right_wait": [
+    [
+     "toward_midline",
+     "large"
+    ],
+    [
+     "backward",
+     "small"
+    ]
+   ],
+   "retract": [
+    [
+     "backward",
+     "large"
+    ],
+    [
+     "away_from_midline",
+     "small"
+    ]
+   ],
+   "slide": [
+    [
+     "forward",
+     "large"
+    ],
+    [
+     "toward_midline",
+     "small"
+    ]
+   ]
+  },
+  "not_across": {
+   "start_orientation": "fingers_across_palm_down",
+   "right_wait": [
+    [
+     "forward",
+     "large"
+    ],
+    [
+     "toward_midline",
+     "large"
+    ]
+   ],
+   "base": {
+    "location": "base_chest_forward",
+    "orientation": "palm_down"
+   },
+   "base_moves": [
+    [
+     "forward",
+     "large"
+    ],
+    [
+     "toward_midline",
+     "small"
+    ]
+   ],
+   "pass": [
+    [
+     "down",
+     "large"
+    ],
+    [
+     "backward",
+     "large"
+    ]
+   ]
+  }
+ },
+ "threshold_provenance": {
+  "handshape": "C on the right hand in all three examples: the C bounds of the COMPUTER variation-2 contract (version 2). The left hand is not scored (a loose fist in 313 and 314, a flat hand hanging down in 315).",
+  "base": "All three hold the left forearm level across the lower chest or upper abdomen, the hand at the signer's right and the elbow at the left: the wrist about 26 cm right of the midline in 313 and 314, at the midline in 315 (its hand hanging to the right of it). Across: the unit direction from elbow to wrist at least 0.7 toward the right, more across than forward (45 degrees). The examples hold it at about 90 degrees; on the kinematic emulator the G1 left arm reaches about 52 degrees (0.79), so a fully crossed forearm cannot be required. Level within 0.35 (20 degrees). The wrist at or beyond the midline. The middle of the forearm 0.05 to 0.30 m below the shoulder line (the G1 chest and upper abdomen). The packaged retarget of 314 does not reproduce the base (its left forearm points forward and up: elbow-to-wrist y -0.08 to -0.31 in the movement frames), so these bounds come from the readings.",
+  "over_forearm": "313 passes along or just over the top of the forearm (contact not established), 314 touches its top at both ends, 315 brings the thumb down to its top edge with a gap or shadow of 0.5 to 1.5 cm remaining. A right hand region within 0.03 m of the left forearm's collider hulls (wrist and elbow links), the right palm centre 0.03 to 0.10 m above the forearm axis, between the wrist and the elbow with 0.03 m beyond either end. The G1 forearm hulls are about 0.03 m in radius, so the palm centre is above the forearm's upper half; 314's C stands upright on the forearm at the start, its palm centre about a forearm radius plus half the C above the axis. On 314's retarget the palm centre is 0.05 to 0.07 m above its forearm axis at the start touch and about 0.09 m at the end. The upper bound also keeps a hand passing over the bulkier elbow link out of the forearm band (on the emulator a hand 0.14 m above the axis comes within 0.022 m of the elbow hull).",
+  "pass": "All three move from the wrist end toward the elbow: 313 from just beyond the wrist to a little past the middle, 314 from 20 to 30 % of the way from the wrist to next to the elbow, 315 in loops about 12 cm wide over the wrist half of a forearm of about 25 cm. The start at most 0.35 of the forearm length from the wrist and a travel of at least 0.3 of the length (the smallest, 315); on 314's retarget the palm moves from 0.00 to 0.05 to 0.95 to 1.04 of the length relative to its forearm. The right palm itself must travel that far along the forearm: the base is held in place in all three (it drifts 2 to 5 cm). Within 4 s: 314's arc takes 0.4 s and 315 loops in 0.37 s, while the robot's two moves take about 2 s (an execution bound).",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. Both hands sign; the hands skill chooses which hand moves. The independent checker reads measured rigid-body poses only (the left forearm from its elbow and wrist links; hand-forearm proximity from the collider hulls of both arms). It requires the left forearm held across the body, level, its wrist at or beyond the midline, in front of the chest; the right C hand over the top of the forearm near the wrist and then, within pass_window_s, over it at least pass_fraction_min of its length further toward the elbow by moving there itself; neither hand sinking into the body or into the other arm; and a stable end. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "09849",
+   "semantic_action": "chair",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "5b75717bea83f2fa15935a8043aa8f12bd38e48a7f225a7daafa319b09a6bb18"
+  },
+  {
+   "sample_id": "21870",
+   "semantic_action": "fine",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "1013fda029102348eea42f892b1680cd6d564f7d422ebb7e41b4abb03d4d2684"
+  },
+  {
+   "sample_id": "57935",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "ef3db1ea91397d9384a7fba839293aa19665b185b42a99f7e6f4ce25647bab0e"
+  },
+  {
+   "sample_id": "57934",
+   "semantic_action": "thin",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 1,
+   "video_sha256": "22405d1ab4e1566af4101cc7e3a2f4ca4a2d32a1190e2bc82a50aec5750d8579"
+  },
+  {
+   "sample_id": "34824",
+   "semantic_action": "many",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "e67f210d5b575bcc45653977583199c121eae745eed64a49bd9d151467b5e694"
+  },
+  {
+   "sample_id": "56556",
+   "semantic_action": "table",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "76c1e348d5b5a58d72facbc8e19fab6e30b5c77ea0bc1867f56fc1022839dd3e"
+  },
+  {
+   "sample_id": "57630",
+   "semantic_action": "thanksgiving",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "2f04fc61195d6675a9ac15dda3acfd4b6ab563e5df546c405c3f5315d227ca1c"
+  },
+  {
+   "sample_id": "05630",
+   "semantic_action": "bed",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "bc9062038dbd0e74b9fcc50e16efc69388de9711f0a379f096669b6706989dbe"
+  },
+  {
+   "sample_id": "07389",
+   "semantic_action": "bowling",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "61b4106e100a2db5cae7309077cf1721837cf8c9ea9d49a3399b9102d260cca1"
+  },
+  {
+   "sample_id": "25322",
+   "semantic_action": "graduate",
+   "signer_id": "38",
+   "split": "train",
+   "variation_id": 0,
+   "video_sha256": "fe87414601fd85fa1814fc036abb1ebe9ff4f0c6cbd1e2f9fef6f97c08e09e66"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "hand_still": "FAIL",
+  "reverse_pass": "FAIL",
+  "pass_above": "FAIL",
+  "short_pass": "FAIL",
+  "base_moves_instead": "FAIL",
+  "wrong_handshape_right_b": "FAIL",
+  "forearm_not_across": "FAIL",
+  "right_hand_only": "FAIL"
+ },
+ "design_exposure": "Coding agents read every source frame of the three released variation-0 COMPUTER clips (313, a B04 query; 314 and 315, outside B04) and wrote the readings; the reading of 313 was corrected after a frame-by-frame re-read. Thresholds come from the three readings, the retarget of 314, earlier contracts and the G1 body; no query frame was measured for a threshold. The base, start, pass and near-miss paths of the controls were chosen on the kinematic emulator.",
+ "source_persona_applicability": {
+  "status": "N/A",
+  "evaluation_track": "TASK_ONLY",
+  "retained_for_evaluation": true,
+  "retained_source_persona_criteria": [],
+  "evidence": [
+   {
+    "path": "reports/v2d_tasks/interface_snapshots/20261106/clip_315/criteria.json",
+    "sha256": "a21bf5b7e7ebe74e581a00725ce12c13cf439874d4527ff452c6509227d2595b",
+    "status": "NOT_EVALUATED",
+    "constraint_count": 0,
+    "reason": "No admissible criterion for this user and sign."
+   }
+  ],
+  "current_native_sign_persona_scorer_available": false,
+  "frozen_criterion_dropped": false,
+  "scope": "No admissible source-persona criterion for this exact source; task-only availability, persona N/A."
+ },
+ "evaluation_scope": {
+  "scope": "DEVELOPMENT_ONLY",
+  "independent_holdout": false,
+  "reason": "CALIBRATION_OR_TASK_DESIGN_EXPOSED_QUERY",
+  "query_in_declared_design_exposure": true,
+  "calibration_same_query": false,
+  "calibration_same_user": false,
+  "design_exposure_clip_ids": [
+   313,
+   314,
+   315,
+   316,
+   317
+  ],
+  "new_query_media_inspected": false,
+  "statement": "Explicit development/control source binding; existing task-design/calibration exposure is allowed and disclosed. Results must not be presented as independent held-out evaluation."
+ },
+ "source_binding_derivation": {
+  "generator": "scripts/bind_sign_development_contracts.py",
+  "kind": "development_exact_source_binding_of_unchanged_native_component_contract",
+  "template_contract": "configs/tasks/wlasl_computer_forearm_humanoid_v1.json",
+  "template_contract_sha256": "62dc963dfec0782243f0a115d67c2f605c7a3a49481c349d907a158fc3f824a6",
+  "historical_calibration_report": "reports/wlasl_sign_smoke/computer_forearm_v1_clip313_calibration.json",
+  "historical_calibration_report_sha256": "66a9e6940ac07131b368ce284623c40d5857663515b141365f768f5377c611c6",
+  "note": "No new calibration/control/model run. All task fields and raw motion remain unchanged. Development exposure is explicit; persona applicability is separate."
+ }
+}

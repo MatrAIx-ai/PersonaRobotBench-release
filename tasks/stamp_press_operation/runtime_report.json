@@ -1,0 +1,147 @@
+{
+  "task": "stamp_press_operation",
+  "verified_success": true,
+  "paired_checks": {
+    "complete_initial_state_exactly_equal": true,
+    "same_source_files": true,
+    "same_seed": true,
+    "same_external_cue": true,
+    "initial_fixture_position_difference_below_1um": true,
+    "initial_fixture_velocity_difference_below_1um_s": true,
+    "initial_robot_joint_difference_below_10urad": true
+  },
+  "maximum_initial_state_difference": {
+    "positions_m": 0.0,
+    "velocities_m_s": 0.0,
+    "robot_joint_positions_rad": 0.0
+  },
+  "initial_state_comparison_tolerances": "1 um position, 1 um/s fixture velocity, 10 urad robot joints",
+  "episodes": {
+    "A": {
+      "source_output_label": "A_seed0_baseline",
+      "report": "records/persona_a_report.json",
+      "trace": "records/persona_a_trace.json.gz",
+      "contacts": "records/persona_a_contacts.json.gz",
+      "video": "previews/persona_a_rollout.mp4",
+      "success": true,
+      "wrong_persona_success": false,
+      "metrics": {
+        "progress": 1.0,
+        "peak_depth_m": 0.026885682940483102,
+        "longest_continuous_dwell_s": 0.5416666666666667,
+        "total_in_band_dwell_s": 0.5416666666666667,
+        "longest_contact_dwell_s": 0.5416666666666667,
+        "cycles": [
+          {
+            "start_index": 224,
+            "start_s": 1.8666666666666667,
+            "end_index": 314,
+            "end_s": 2.6166666666666667
+          }
+        ],
+        "peak_spring_reaction_estimate_n": 5.37713658809662,
+        "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+        "contact_required": true
+      },
+      "runtime_checks": {
+        "no_unintended_robot_contacts": true,
+        "initial_home_clear_of_contacts": true,
+        "capture_artifacts_match_scored_events": true,
+        "fixture_cross_axis_error_below_1mm": true,
+        "source_files_unchanged_during_run": true,
+        "external_policy_source_unchanged": true,
+        "robot_targets_within_vendor_limits_1mrad_tolerance": true,
+        "fresh_render_graph_every_capture": true,
+        "rendered_motion_visible_when_robot_moves": true,
+        "exact_physics_clock": true
+      }
+    },
+    "B": {
+      "source_output_label": "B_seed0_baseline",
+      "report": "records/persona_b_report.json",
+      "trace": "records/persona_b_trace.json.gz",
+      "contacts": "records/persona_b_contacts.json.gz",
+      "video": "previews/persona_b_rollout.mp4",
+      "success": true,
+      "wrong_persona_success": false,
+      "metrics": {
+        "progress": 1.0,
+        "peak_depth_m": 0.054791191816329965,
+        "longest_continuous_dwell_s": 1.5583333333333331,
+        "total_in_band_dwell_s": 1.5583333333333331,
+        "longest_contact_dwell_s": 1.5583333333333331,
+        "cycles": [
+          {
+            "start_index": 236,
+            "start_s": 1.9666666666666666,
+            "end_index": 491,
+            "end_s": 4.091666666666667
+          }
+        ],
+        "peak_spring_reaction_estimate_n": 10.958238363265993,
+        "reaction_estimate_definition": "k*x elastic spring term only; not a direct contact-force sensor; excludes damping, inertia and gravity",
+        "contact_required": true
+      },
+      "runtime_checks": {
+        "no_unintended_robot_contacts": true,
+        "initial_home_clear_of_contacts": true,
+        "capture_artifacts_match_scored_events": true,
+        "fixture_cross_axis_error_below_1mm": true,
+        "source_files_unchanged_during_run": true,
+        "external_policy_source_unchanged": true,
+        "robot_targets_within_vendor_limits_1mrad_tolerance": true,
+        "fresh_render_graph_every_capture": true,
+        "rendered_motion_visible_when_robot_moves": true,
+        "exact_physics_clock": true
+      }
+    }
+  },
+  "archive_sha256": {
+    "previews/isaac_capture_manifest.json": "2f4611ecfc662882b20a089d898fc76d649393c6d0cada1c7572d7226c273d41",
+    "previews/isaac_goal_A.png": "bdddcff6bfdff4f2a5ff909a2b1e677914e7ed25aff5efeff7e2851ce66d0d75",
+    "previews/isaac_goal_B.png": "4aa0e49e367c0fa80fcd827f49313635ff946bb6f4a2f008a581827aa72c4bfe",
+    "previews/isaac_initial.png": "bab86f0da257b3b7e0c3c134c500b05585632c69f0054db8926151d024759adf",
+    "previews/isaac_persona_comparison.png": "9dbd6796e282e5c44670b7b52eb97e7a64d1198dd2e39160f3a3b0e8801ec2d5",
+    "previews/persona_a_final.png": "ab0d36b137ab95444b1693cb50781828bba8345c58d3e9cc77cb684e6924b646",
+    "previews/persona_a_initial.png": "22a2330620aa3c45df850a00aff5a96a610fa6a803178edbf56d84f3ced52391",
+    "previews/persona_a_peak.png": "15ad02444da0e88d3979b34550ec8fbaf56fba766b31ee4767bffafd25129664",
+    "previews/persona_a_rollout.mp4": "fffb72d910d51f14fe34d9051507ac5d3a906dceaa5d87251134c342ae6ab17f",
+    "previews/persona_b_final.png": "6454503ac61977fca211a4c1fae48430ffabf3743ea51738d57bdc64ee5b0262",
+    "previews/persona_b_initial.png": "861247766eae0c685fae4c4b96267e743827ec84c10012aeaa1636d0dd41fa79",
+    "previews/persona_b_peak.png": "a2a6e0765622ac03e23c8874dfe0d8eb3b94dd2e6e313d7c48a32737f8644702",
+    "previews/persona_b_rollout.mp4": "208408f71233dc49b0c1de3de12fd5b449bb4c8c17619fdf59a517cf52e282c0",
+    "previews/persona_comparison.png": "94a9524b8c03ea2c03dabc3d9e37b4922b73c2c23d0d5f8e8ae0f0c260a1da42",
+    "previews/physical_trace.png": "81205bda5320419d103d2193ff3896645013e62f159431b7884b19a9bdecb126",
+    "records/controls/A_seed0_none/contact_events.json.gz": "cc91a867b80ba5d347e45604bad4c12e0cdfc3a8a4ae676c63d4eb228cd0f0c1",
+    "records/controls/A_seed0_none/final.png": "42c05715fc0f9746361b8c0072b1f4ffdddc97b0cd465842ea8b9004eae9c5c0",
+    "records/controls/A_seed0_none/initial.png": "cd3b49624539f3ef42eb1f798e54de5848ac5b76418e10c1e9c0e02f76c44de9",
+    "records/controls/A_seed0_none/peak.png": "8561d67194e30e082ce68e02763ecefbaf774f87f5e84cf3f6e8cfa334de70b0",
+    "records/controls/A_seed0_none/report.json": "0c7f82d00a722d6435694ee6f43544c3561c0f739ff298488e838df781aab035",
+    "records/controls/A_seed0_none/trace.json.gz": "86f6fa58569232bfd761aee9beba37780032fc0e8a5fb6609e318cdfd6f4ef0d",
+    "records/interface_checks/clean_main_a_overview.png": "dd4970871d8ff3d1eed48f4d986f200a45ca724946dc9f809a13d56089cf8ff7",
+    "records/interface_checks/clean_main_a_report.json": "c3d0c7e7ce05f2cdce99f80ac56a1bada5c0f615cc2f125b10cfa9935534fe53",
+    "records/interface_checks/clean_main_b_overview.png": "3ac8a276eedcb9f49892c1afe64feba8ce7af9916b95962c72444226f024f8c0",
+    "records/interface_checks/clean_main_b_report.json": "7f99e505fb663d57991c383d73f1ec443792a88e2ef1ec68d58f3e41aaaed431",
+    "records/interface_checks/clean_main_check.json": "1e9d3d53f5f00f001ddffda98c9701bbc3dfe55b6aa20818dc8a3a40d49ad2b4",
+    "records/interface_checks/common_runner_camera_probe.json": "aff81c730df33cb313923e5425a51e5c1fc245265559b5b056132b6137f69fb3",
+    "records/interface_checks/common_runner_first.png": "56cbcee76262a534148c04d40077d2e0486a8dc921086aa27d46ffa9a46874d5",
+    "records/interface_checks/common_runner_last.png": "ba1f829b83005c1935164b82bf9771ea5d0b09e1ca0ca46a555b5b87dd7d7e44",
+    "records/interface_checks/common_runner_report.json": "ef3280b9b545af64cb0b110defe2478225806b66624cf1fa57589d9e52a84907",
+    "records/interface_checks/probe_sources.json": "f38ba7e144a45dd4f85bd2189280cdd49bb1fe0831b5c098196c6c3e49ac3a01",
+    "records/interface_checks/recorder_camera_probe.json": "d1a6ccaa1c1561fae0f288ff209d851b8e60154a9c3f6cb640a1f545b1b7b639",
+    "records/interface_checks/recorder_first.png": "21a88525b7124d30d817405adafa4a7cb73a67b6f33ac78685df883cf0ad03f4",
+    "records/interface_checks/recorder_last.png": "652efbebca6ca6cff486e2da7a0568f52262fb979e73407ccfe54493c2975b3d",
+    "records/interface_checks/recorder_report.json": "10ef25e4a5aee0669b00e61199e0bb2c0e641de32c23d685bc04e01b9b315eeb",
+    "records/interface_checks/summary.json": "4b434200922f28a2c9ac33f41eb81bfd913d9c865fdcc347a6a6f99d8e3fb6b1",
+    "records/persona_a_contacts.json.gz": "c4103469d0782c41fcb07f188631bfa44fb729d483a3102b4041718678265bb3",
+    "records/persona_a_report.json": "1c294d363dc21a114f22b77e5bfe4d74b735d3590b84dd11408cf2f776bd93fa",
+    "records/persona_a_trace.json.gz": "3668703793d6e08536368bda313400b0ecc46ca6309e78dd4a6fe0c475cb93e5",
+    "records/persona_b_contacts.json.gz": "e0076cf60e505e5bc22403e1208c49caa04337a94a1cfac5a2eeffcae01697f0",
+    "records/persona_b_report.json": "b17125795f74c7f6f398a85f38fa944a6cd440ac4f26710aedd3b8bfeffd3df7",
+    "records/persona_b_trace.json.gz": "7d1d5dec076c40c1fa1b92fd8331d2b529645518c83dc04f020244dd699d705f",
+    "records/robustness_report.json": "beeb7745d6e1fafeeb169f5b741ec0c18e9e39a1ca4da509fb364dc00af31273"
+  },
+  "limitations": "Operational press cycle only: measured stroke, dwell and release. Ink transfer, paper deformation and impression quality are not simulated. k*x is an elastic-load estimate, not a contact-force measurement.",
+  "negative_controls": "records/robustness_report.json",
+  "independent_review": "records/independent_review.md"
+}

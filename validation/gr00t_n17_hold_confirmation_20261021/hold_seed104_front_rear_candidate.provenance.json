@@ -1,0 +1,47 @@
+{
+  "source_episode": "/run/user/1761608726/personarobotbench_gr00t_20261019/hold_confirmation_20261021/episodes/confirm_right_seed104_front",
+  "compute_host": "CS01",
+  "source_commit": "fffd0c4e3dcb084deec695c279abe8d632c7f073",
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "video_sha256": "ffd6162cda180ded260fed3567ad5537fcd7d62ea48cfc835d9aa0b199c1036d",
+  "source_camera_sha256": {
+    "front_review_frames.npz": "0fc63baad7574032d37cf4321d91992cdefe087823c6efdfd0c4165e13fb7abc",
+    "overview_frames.npz": "1704bcac17d60643428e9be8c6f37bd6f31964739d80bc11c914a04b0b8f1afa"
+  },
+  "native_physical_result": {
+    "scope": "Native physics link observations on the same unmodified 120 Hz trajectory; direct world wrist/shoulder geometry, speed and bounded 2-second hold; no observations added to neural inputs.",
+    "samples": 7201,
+    "sample_times_match_robot_joint_recording": true,
+    "native_physical_semantic_success": true,
+    "qualifying_window": {
+      "start_s": 17.866666666666667,
+      "end_s": 19.866666666666667,
+      "max_radius_m": 0.029990727817607497,
+      "max_speed_mps": 0.14419877827117328,
+      "min_above_shoulder_m": 0.12131273746490479,
+      "min_rise_m": 0.4685601592063904
+    },
+    "longest_speed_height_hold_s": 2.8416666666666686,
+    "fk_to_physical_wrist_error_m": {
+      "median": 1.5841649508963446e-07,
+      "maximum": 5.016710873988966e-07
+    },
+    "pelvis_max_translation_from_initial_m": 1.0913936421275139e-11
+  },
+  "collision_setting": {
+    "wrapper_enabled_self_collisions": [
+      [
+        false
+      ]
+    ],
+    "articulation_prims": [
+      {
+        "path": "/World/Robot/TaskBaseAnchor",
+        "raw_self_collision_attribute": null
+      }
+    ],
+    "robot_collision_shape_count_including_instance_proxies": 51
+  },
+  "presentation": "Original front/overview RGB, simulation0..25s inclusive,751frames at30fps. Captured frames held, timestamps printed. Green border marks actual120Hz measured qualifying interval, not synthesized motion. No time scaling/new simulation.",
+  "interpretation": "Strict geometric wrist-positional candidate; baseline self-collisions disabled, repeatability review pending. Fingers and other arm can move."
+}

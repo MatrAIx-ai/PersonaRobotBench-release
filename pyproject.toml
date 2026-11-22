@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "persona-robot-bench"
+version = "0.1.0"
+description = "Unified synthetic and real-human PersonaRobotBench pilot adapters"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+checkers = ["pytest==9.1.1"]
+motion = ["numpy>=1.24"]
+acquire = ["numpy>=1.24", "requests>=2.31", "h5py>=3.10", "fsspec>=2024.2", "aiohttp>=3.9", "openpyxl>=3.1"]
+
+[tool.setuptools]
+# setup.py explicitly selects public Python modules and CPU catalog resources.
+# Do not sweep ignored source data, simulator outputs, or model files into wheels.
+include-package-data = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "success_check/tests"]
+pythonpath = ["success_check"]

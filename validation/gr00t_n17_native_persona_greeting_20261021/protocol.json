@@ -1,0 +1,53 @@
+{
+  "task_id": 32,
+  "native_scene_and_score_unchanged": true,
+  "model_revision": "2fc962b973bccdd5d8ce4f67cc63b264d6886495",
+  "seed": 110,
+  "seconds": 30,
+  "execute_steps": 8,
+  "target_rate_rad_s": 1.0,
+  "drives": "native unchanged",
+  "base_commit": "958d9874a56cd828b5701e62aecba802b05ec630",
+  "criterion_source": "scripts/behavior_task_logic.py greeting: ordered persona gesture phases at authored joint tolerance0.18rad and minimum hold0.25s each; returns to neutral; all native checks required. No synthetic hold credit.",
+  "persona_test": "Matched initial scene and inference seed; A/B/C differ only semantic prompt/persona scoring binding and renderer GPU. A paraphrase sensitivity control; image/GPU nuisance must be reported. Cross-score original measured evidence against all3 persona scorers, report differences without calling numeric action changes alone persona success.",
+  "trials": [
+    {
+      "id": "task032_A_wave_seed110",
+      "persona": "A",
+      "prompt": "Greet the person with your right hand: raise it, wave side to side twice, then lower your arm and return to a relaxed neutral posture.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_greeting_20261021/wave.txt",
+      "gpu": 3,
+      "port": 5578
+    },
+    {
+      "id": "task032_B_salute_seed110",
+      "persona": "B",
+      "prompt": "Greet the person with a salute using your right hand. Bring your right hand to your forehead, briefly salute, then lower your arm and return to a relaxed neutral posture.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_greeting_20261021/salute.txt",
+      "gpu": 5,
+      "port": 5579
+    },
+    {
+      "id": "task032_C_heart_seed110",
+      "persona": "C",
+      "prompt": "Greet the person with a hand-over-heart gesture. Place your right hand over your chest briefly, then lower your arm and return to a relaxed neutral posture.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_greeting_20261021/heart.txt",
+      "gpu": 6,
+      "port": 5578
+    },
+    {
+      "id": "task032_A_wave_paraphrase_seed110",
+      "persona": "A",
+      "prompt": "Say hello to the person by waving your right hand twice. Finish the greeting by bringing your right arm down to a neutral resting position.",
+      "prompt_file": "/run/user/1761608726/personarobotbench_gr00t_20261019/native_persona_greeting_20261021/wave_paraphrase.txt",
+      "gpu": 7,
+      "port": 5579
+    }
+  ],
+  "source_sha256": {
+    "scripts/run_gr00t_n17_episode.py": "a0a314a46474c76e9e86423b875a6a25ebbc00dbbfd421b4fe5960f22a3b5cbc",
+    "scripts/behavior_task_logic.py": "af1d69e439752393c822296f4f6851f9a89744a3bde0003d7a7e4aac99a209b5",
+    "tasks/greeting/config/task.json": "c39d34aa7188e05b88b9c1a8487f58d671a9a091880e9ee8951b652b2d25f417",
+    "tasks/greeting/config/personas.json": "5b793cb2dea509304b3d48680d24f7d9acef65a9eb7042a49d8788ac8b2e70e3"
+  }
+}

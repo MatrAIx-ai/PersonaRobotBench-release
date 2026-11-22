@@ -1,0 +1,157 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.usda text eol=lf
+*.usd binary
+*.usdc binary
+*.png binary
+*.pdf binary
+
+# Preserve USD serializer output, including its final separator line.
+backup_tasks/album_page_navigation/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/form_privacy_shield/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/rook_strategy_move/scenes/*.usda whitespace=-blank-at-eof
+tasks/domino_cascade_start/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/marble_run_routing/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/seed_sowing_pattern/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/reusable_case_fastening/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/clockwork_winding/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/tabletop_bank_shot/scenes/*.usda whitespace=-blank-at-eof
+backup_tasks/beam_balance_restoration/scenes/*.usda whitespace=-blank-at-eof
+tasks/supply_rack/scenes/*.usda whitespace=-blank-at-eof
+tasks/medication_prep/scenes/*.usda whitespace=-blank-at-eof
+tasks/whiteboard_reset/scenes/*.usda whitespace=-blank-at-eof
+scene_sets/cafe/cafe.usda whitespace=-blank-at-eof
+
+# Astra demo media and preserved USD serializer separator lines.
+*.mp4 binary
+*.tar.gz binary
+presentation/scenes/*.usda whitespace=-blank-at-eof linguist-generated=true
+# Retain the recorded controller's final separator for source-hash verification.
+scripts/case_rear_controller.py whitespace=-blank-at-eof
+docs/assets/astra_task_demos/**/*.json linguist-generated=true
+
+# Exact captured source bytes may retain CRLF; never normalize their digests.
+docs/astra_demo_captured_sources/*.txt -text whitespace=-blank-at-eof,cr-at-eol linguist-generated=true
+
+album_page_navigation/scenes/*.usda whitespace=-blank-at-eof
+form_privacy_shield/scenes/*.usda whitespace=-blank-at-eof
+rook_strategy_move/scenes/*.usda whitespace=-blank-at-eof
+domino_cascade_start/scenes/*.usda whitespace=-blank-at-eof
+marble_run_routing/scenes/*.usda whitespace=-blank-at-eof
+seed_sowing_pattern/scenes/*.usda whitespace=-blank-at-eof
+reusable_case_fastening/scenes/*.usda whitespace=-blank-at-eof
+clockwork_winding/scenes/*.usda whitespace=-blank-at-eof
+tabletop_bank_shot/scenes/*.usda whitespace=-blank-at-eof
+beam_balance_restoration/scenes/*.usda whitespace=-blank-at-eof
+# Clip 119 evidence and cached assets retain exact archived bytes for SHA256 audits.
+motion_player/interaction/119_friction_compact_avoid/** -text whitespace=cr-at-eol,-blank-at-eof
+motion_player/interaction/** -text whitespace=cr-at-eol,-blank-at-eof
+motion_player/interaction/**/tested_scripts/** whitespace=cr-at-eol,-trailing-space
+supply_rack/assets/vendor/** -text whitespace=cr-at-eol
+*.gz binary
+*.npz binary
+# Historical source snapshots are hash-bound evidence, including original CRLF.
+/scripts/b07_execution_source_snapshots/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# PR73 exact archived runtime sources also retain their original line endings.
+/reports/v2d_tasks/b07_v2dfix_20261111_m*/runtime_*/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Preserve exact measured USD evidence bytes (including the exporter EOF).
+/reports/v2d_tasks/native_gesture_controls_20261112/*/initial.usda -text whitespace=-blank-at-eof
+# Preserve exact source/evidence bytes for the explicitly delivered pilot data.
+/data/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/examples/real_human/ntu_g1_skeleton_cohort59/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/examples/real_human/b11_replay_cohort20/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Official Kinect reference Markdown uses seven '=' characters for Setext headings.
+/data/raw/ntu120/*.md conflict-marker-size=32
+.gitattributes text eol=lf
+Review-Thresholds-Isaac.ps1 text eol=lf
+motion_player/index.json -text whitespace=cr-at-eol
+motion_player/success_criteria.json -text whitespace=cr-at-eol
+motion_player/task_models/** -text whitespace=cr-at-eol,-blank-at-eof
+Review-Task-Models-Isaac.ps1 text eol=lf
+# Source-pouring evidence keeps exact recorded bytes across platforms.
+reports/source_pour_20261017/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/assets/source_pour/** -text whitespace=cr-at-eol,-blank-at-eof
+# Original-motion contact fixtures and measured evidence retain exact bytes.
+motion_player/source_locked/** -text whitespace=cr-at-eol,-blank-at-eof
+reports/source_contact_20261017/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/assets/source_contact/** -text whitespace=cr-at-eol,-blank-at-eof
+# Collision and retention measurements retain their recorded bytes.
+reports/modeled_motion/** -text whitespace=cr-at-eol,-blank-at-eof
+# Independent derived-box experiment snapshots and SHA-bound evidence are byte-exact.
+experiments/derived_box460/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+reports/v2d_tasks/derived_box460_20261106/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# B07 forensic JSON:these exact serialized bytes are referenced by SHA256.
+reports/v2d_tasks/b07_current_audit_20261106/replay_inventory.json -text whitespace=cr-at-eol
+reports/v2d_tasks/b07_native_capsule23_20261108/actual_policy10_geometry/self_geometry_robot_subset.json -text whitespace=cr-at-eol
+reports/v2d_tasks/b07_native_capsule23_20261108/decode_inventory_before_policy10.json -text whitespace=cr-at-eol
+reports/v2d_tasks/b07_replay_decode_20261108/summary.json -text whitespace=cr-at-eol
+reports/v2d_tasks/b07_policy_balance_20261108/**/*.json -text whitespace=cr-at-eol
+# Frozen B07 evidence and calibration code retain exact archived SHA-bound bytes.
+/reports/v2d_tasks/b07_current_audit_20261106/replay_inventory.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native457_20261109/individual_controls01/calibration/calibration_snapshot.py -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native457_20261109/journal_pair02/calibration/calibration_snapshot.py -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native465_20261109/milestone01/calibration/calibration_snapshot.py -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native465_20261109/milestone01/driver_snapshot.py -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native_capsule23_20261108/actual_policy10_geometry/self_geometry_robot_subset.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_native_capsule23_20261108/decode_inventory_before_policy10.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/com2_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/com2_chronology.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/cpu_checks73.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_com2_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_com2_chronology.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_full04.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_full04_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_full04_chronology.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_imu_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/inverse_imu_chronology.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/posture_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/posture_chronology.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/requirements_audit.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_existing_configuration.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_floor07/idle_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_floor07/launch_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_floor07/runtime_scene_pair.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_floor07/summary.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/240_launch_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/480_launch_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/960_idle_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/960_launch_actuators.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/960_runtime_scene_pair.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release05/summary.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/sports_release_video_decode.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/stale_gap_cleanup.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_policy_balance_20261108/summary.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_replay_decode_20261108/summary.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/b07_sports607_20261108/native960_calibration01/calibration_snapshot.py -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_ablation_local_checker_v1326.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_ablation_video_v1327_verified.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_carry_video_v1327_verified.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_full_positive_local_checker_v1324.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_full_video_v1325_verified.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_held_local_checker_v1326.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_held_video_v1327_verified.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/460_opening_video_v1327_verified.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/acceptance.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/astra_460_complete_derived_final_acceptance_review.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/astra_460_full_derived1311_first_positive_review.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/astra_460_local_package_full_video_addendum.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/derived_cli_validation_v1328.json -text whitespace=cr-at-eol,-blank-at-eof
+/reports/v2d_tasks/derived_box460_20261106/private_delivery460_v1323_local_verification.json -text whitespace=cr-at-eol,-blank-at-eof
+/scripts/calibrate_native_drive_limits.py -text whitespace=cr-at-eol,-blank-at-eof
+# Model/action archives are hash-bound evidence; preserve exact original bytes.
+/results/v2d/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Small source-persona pilots retain hash-bound measurements and model evidence.
+/results/v2d_persona_pilot/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/reports/v2d_persona_small_pilot_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Expanded prospective persona pilots retain original model/measurement bytes.
+/results/v2d_persona20/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/reports/v2d_persona20_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Fixed release reports and replay-free rescoring retain audited bytes.
+/reports/v2d_official_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/reports/v2d_task_precision16_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+/reports/v2d_persona_release_calibration_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space
+# Preserve exact offline revision evidence and archived source hashes.
+/reports/v2d_distance_half_20261114/** -text whitespace=cr-at-eol,-blank-at-eof,-trailing-space

@@ -1,0 +1,31 @@
+{
+  "host": "RealHand01",
+  "os": "Ubuntu 26.04 LTS",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "vram_mib": 32607,
+  "driver": "580.178.04",
+  "isaac_sim": "5.1.0 (5.1.0-rc.19+release.26219.9c81211b.gl)",
+  "runtime_directory": "/home/realhand01/robodojo/.venv",
+  "persona_directory": "/home/realhand01/PersonaRobotBench-mengzhao",
+  "startup_attempt": {
+    "status": "FOUR_INITIAL_SCENE_SMOKE_RUNS_COMPLETED",
+    "reason": "Isolated official libglu1-mesa enabled RTX. Fixed table clearance and photography camera occlusion; all four completed 240 physics steps, RGB and scoring.",
+    "command": "python scripts/run_persona_isaac51.py --task beverage --persona A --steps 240 --policy smoke_policy:create_policy --report validation/isaac51/beverage-initial.json --capture validation/isaac51/beverage-initial.png"
+  },
+  "physics": "240_STEPS_COMPLETED_FOR_EACH_OF_FOUR_TASKS",
+  "camera": "640x480_RGBA_CAPTURED_AND_VISUALLY_INSPECTED_FOR_FOUR_TASKS",
+  "policy_success": "ELBOW_SMOKE_TARGET_TRACKED_FOR_FOUR_TASKS; NO_TASK_SOLVING_POLICY",
+  "persistent_eula_marker_created": false,
+  "additional_runtime_errors": [
+    "Missing libxml2.so.2 for asset converter/importers",
+    "inotify watch creation ENOSPC; disk and inode capacity available"
+  ],
+  "isolated_library": {
+    "package": "libglu1-mesa",
+    "version": "9.0.2-1.1build2",
+    "source": "http://archive.ubuntu.com/ubuntu/pool/universe/libg/libglu/libglu1-mesa_9.0.2-1.1build2_amd64.deb",
+    "sha256": "0559dbb28c2e34e01243fdaf19797165fbf577e613c420d207e31246152f24f0",
+    "directory": "/home/realhand01/PersonaRobotBench-mengzhao/.runtime/glu/extracted",
+    "system_install": false
+  }
+}

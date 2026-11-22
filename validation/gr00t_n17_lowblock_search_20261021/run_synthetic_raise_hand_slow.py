@@ -1,0 +1,22 @@
+import json,subprocess,os,hashlib
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+r=Path("/run/user/1761608726/personarobotbench_gr00t_20261019");repo=Path("/dev/shm/personarobotbench_gr00t_20261019/repo");out=r/"synthetic_raise_hand_slow_20261021";out.mkdir(exist_ok=False)
+criterion={"task":"Raise specified hand above its shoulder and hold still for at least 2 seconds","wrist_above_same_side_shoulder_m_min":0.10,"wrist_rise_from_initial_m_min":0.20,"continuous_hold_s_min":2.0,"wrist_speed_mps_max":0.15,"measurement":"FK of measured physical joints in pelvis coordinates; shoulder = shoulder_pitch_link, wrist = wrist_yaw_link. Evaluate all 120 Hz samples; count only a new rise from initially unsatisfied state.","scope":"Separate authored gesture task, no native task2 success credit. Other-arm behavior reported; no scripted motion."}
+trials=[]
+for seed in [100,101]:
+ for rate in [0.25,0.5]:
+  side="right"
+  prompt=f"Raise your {side} hand higher than your {side} shoulder and hold it still for two seconds.";name=f"raise_{side}_seed{seed}_rate{rate}";p=out/(name+".txt");p.write_text(prompt);trials.append({"id":name,"task":2,"persona":"B","seed":seed,"seconds":60.0,"execute_steps":8,"target_rate_rad_s":rate,"action_mode":"joint","tool_y_deg":0.0,"side":side,"prompt_file":str(p),"prompt":prompt})
+plan={"scope":"New authored raise-hand task in existing native scene; original task2 score irrelevant and excluded. Prospective right-hand follow-up: two seeds x two slower slew limits (0.25/0.5 rad/s), 60 seconds. Original same gesture criterion unchanged. Right-arm bias remains a limitation, not claimed direction grounding.","criterion":criterion,"trials":trials,"base_commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=repo,text=True).strip(),"runner_sha256":hashlib.sha256((repo/"scripts/run_gr00t_n17_episode.py").read_bytes()).hexdigest()};(out/"plan.json").write_text(json.dumps(plan,indent=2))
+env=os.environ.copy();env.update(XDG_CACHE_HOME=str(r/"isaac-cache"),TMPDIR=str(r),PYTHONUNBUFFERED="1",OMNI_KIT_ACCEPT_EULA="YES",OMP_NUM_THREADS="4",OPENBLAS_NUM_THREADS="1",TOKENIZERS_PARALLELISM="false")
+def run(i):
+ t=trials[i];d=out/"episodes"/t["id"];d.mkdir(parents=True)
+ cmd=[str(r/"isaac-env/bin/python"),str(repo/"scripts/run_gr00t_n17_episode.py"),"--task","2","--persona","B","--seed",str(t["seed"]),"--seconds","60","--gpu",str([3,5,6,7][i]),"--url",f"http://127.0.0.1:{5578+i%2}","--instruction-file",str(r/"simple_task_sweep_20261021/instructions/task002_B.json"),"--policy-prompt-file",t["prompt_file"],"--target-rate-rad-s",str(t["target_rate_rad_s"]),"--record-overview","--out",str(d)]
+ (d/"launch.json").write_text(json.dumps({"command":cmd,"trial":t},indent=2))
+ with (d/"isaac.log").open("w") as f:
+  try:code=subprocess.run(cmd,cwd=repo,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=2400).returncode
+  except subprocess.TimeoutExpired:code=124
+ (d/"process_exit.json").write_text(json.dumps({"returncode":code}));print(json.dumps({"trial":t["id"],"returncode":code}),flush=True)
+with ThreadPoolExecutor(max_workers=4) as pool:
+ for f in [pool.submit(run,i) for i in range(4)]:f.result()

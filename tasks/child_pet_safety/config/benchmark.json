@@ -1,0 +1,79 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task, drafted by persona_robot_bench.spec_draft. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^chocolate_bar_flat$",
+      "^dog_food_bag_in_drawer$",
+      "^drawer_closed$",
+      "^drawer_left_open$",
+      "^kitchen_knife_blade_points_away$",
+      "^kitchen_knife_in_basket$",
+      "^kitchen_knife_on_cabinet_shelf$",
+      "^spray_cleaner_in_drawer$",
+      "^spray_cleaner_lying$",
+      "^spray_cleaner_on_cabinet_shelf$",
+      "^spray_cleaner_upright$"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity. Derived by scoring each persona's reference goal for the other persona."
+  },
+  "episode": {
+    "time_limit_s": 240,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "pill_bottle": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "chocolate_bar": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "kitchen_knife": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "dog_food_bag": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      },
+      "spray_cleaner": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 15
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "",
+        "preferences": {}
+      },
+      "B": {
+        "text": "",
+        "preferences": {}
+      }
+    },
+    "note": "No process preferences drafted yet; outcome preferences come from the native checks."
+  },
+  "expert": {
+    "note": "Expert-only plan settings, not preferences or checks. pick_side: B's knife turns +90 deg into the basket; held in the left hand it gets there only with the waist at its roll and pitch limits.",
+    "pick_side": {
+      "B": {
+        "kitchen_knife": "right"
+      }
+    }
+  },
+  "stance": {
+    "max_y": 0.16,
+    "note": "No room walls in this scene: the robot base stays at least 0.30 m in front of the rear face of the rearmost furniture."
+  }
+}

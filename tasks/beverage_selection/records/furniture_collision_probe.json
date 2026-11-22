@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "scope": "Independent PhysX ray queries on static furniture; not an action-success episode",
+  "physics_steps": 1,
+  "scene_sha256": "62e9b99b9ac18245356821a270d60857dae30dd26e137439e4d826489afe2652",
+  "setup_sha256": "6b668002c2f368d1d840152d37f129ec342a8b850eaaca94d757ae42addee60b",
+  "script_sha256": "6b89dcdb33818db43c359561c5bfc0f8111c340a9aa4eefaf260bf2e2442a57e",
+  "queries": [
+    {
+      "surface": "/World/HomeSet/KitchenBaseBody",
+      "origin": [
+        -1.0799999997764826,
+        0.46000000491738313,
+        0.51
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_m": 0.35,
+      "hit": true,
+      "collision": "/World/HomeSet/KitchenBaseDrawer1",
+      "distance_m": 0.08949996531009674,
+      "passed": true
+    },
+    {
+      "surface": "/World/HomeSet/DiningSideboardBody",
+      "origin": [
+        1.0599999997764826,
+        0.46000000491738313,
+        0.495
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_m": 0.35,
+      "hit": true,
+      "collision": "/World/HomeSet/DiningSideboardDrawer1",
+      "distance_m": 0.08949996531009674,
+      "passed": true
+    },
+    {
+      "surface": "/World/HomeSet/KitchenUpperBody",
+      "origin": [
+        -1.0799999997764826,
+        0.6499999935925006,
+        1.9100000000000001
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_m": 0.35,
+      "hit": true,
+      "collision": "/World/HomeSet/KitchenUpperBody",
+      "distance_m": 0.12000003457069397,
+      "passed": true
+    },
+    {
+      "surface": "/World/HomeSet/RearWallLeft",
+      "origin": [
+        -0.9849999845027924,
+        1.0900000381469725,
+        4.0
+      ],
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "range_m": 0.35,
+      "hit": true,
+      "collision": "/World/HomeSet/RearWallLeft",
+      "distance_m": 0.12000000476837158,
+      "passed": true
+    }
+  ],
+  "script_source": "\"\"\"Read-only scene queries proving that furnished surfaces enter PhysX.\"\"\"\nfrom isaacsim import SimulationApp\napp=SimulationApp({'headless':True,'enable_crashreporter':False})\nimport sys,json,hashlib\nfrom pathlib import Path\nP=Path(__file__).resolve().parents[1];sys.path.insert(0,str(P))\ntry:\n import omni.usd\n from pxr import Usd,UsdGeom\n from omni.physx import get_physx_scene_query_interface\n from isaacsim.core.api import SimulationContext\n from beverage_selection._support.scene_setup import configure_stage\n scene=P/'home_backgrounds/beverage_selection_home_initial.usda'\n omni.usd.get_context().open_stage(str(scene));stage=omni.usd.get_context().get_stage();stage.SetEditTarget(stage.GetSessionLayer());configure_stage(stage)\n sim=SimulationContext(physics_dt=1/120,rendering_dt=1/120,stage_units_in_meters=1.,physics_prim_path='/World/PhysicsScene',backend='numpy',device='cpu')\n sim.initialize_physics();sim.play();sim.step(render=True)\n cache=UsdGeom.BBoxCache(Usd.TimeCode.Default(),['default','render','proxy']);results=[]\n for name,prefix in [('KitchenBaseBody','KitchenBase'),('DiningSideboardBody','DiningSideboard'),('KitchenUpperBody','KitchenUpper'),('RearWallLeft','RearWallLeft')]:\n  path='/World/HomeSet/'+name;box=cache.ComputeWorldBound(stage.GetPrimAtPath(path)).ComputeAlignedBox();lo,hi=box.GetMin(),box.GetMax()\n  origin=[float((lo[0]+hi[0])/2),float(lo[1]-.12),float((lo[2]+hi[2])/2)]\n  hit=get_physx_scene_query_interface().raycast_closest(origin,[0.,1.,0.],.35)\n  collision=str(hit.get('collision',''));passed=bool(hit.get('hit')) and collision.startswith('/World/HomeSet/'+prefix)\n  results.append({'surface':path,'origin':origin,'direction':[0.,1.,0.],'range_m':.35,'hit':bool(hit.get('hit')),'collision':collision,'distance_m':float(hit.get('distance',0.)),'passed':passed})\n out=P/'tmp/beverage-home/furniture_collision_probe.json'\n out.write_text(json.dumps({'passed':all(r['passed'] for r in results),'scope':'Independent PhysX ray queries on static furniture; not an action-success episode','physics_steps':1,'scene_sha256':hashlib.sha256(scene.read_bytes()).hexdigest(),'setup_sha256':hashlib.sha256((P/'beverage_selection/_support/scene_setup.py').read_bytes()).hexdigest(),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'queries':results},indent=2)+'\\n')\n print(out.read_text(),flush=True)\n sim.stop()\nfinally:app.close()\n",
+  "original_script_relative_path": "tmp/furniture_collision_probe.py"
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "note": "Benchmark layer for this task. Native task_logic.py checks are unchanged; this file tags them and adds process (trajectory) preferences.",
+  "check_tags": {
+    "preference": [
+      "^mug_machine_preference$",
+      "^sugar_side$",
+      "^spoon_beside_"
+    ],
+    "rule": "Checks matching a preference pattern encode the current user's preference; all other checks are persona-independent validity."
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {
+      "mug": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 45
+      },
+      "sugar": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 20
+      },
+      "spoon": {
+        "xy_jitter_m": 0.03,
+        "yaw_jitter_deg": 10
+      }
+    }
+  },
+  "process": {
+    "validity": {
+      "no_drops": true,
+      "side_effect_tolerance_m": 0.03,
+      "max_carry_tilt_deg": {}
+    },
+    "personas": {
+      "A": {
+        "text": "Place the mug first, then the sugar, then the spoon, and move gently.",
+        "preferences": {
+          "pace": "careful",
+          "object_order": [
+            [
+              "mug"
+            ],
+            [
+              "sugar"
+            ],
+            [
+              "spoon"
+            ]
+          ]
+        }
+      },
+      "B": {
+        "text": "Spoon first, then sugar, then the mug. No need to be slow.",
+        "preferences": {
+          "pace": "brisk",
+          "object_order": [
+            [
+              "spoon"
+            ],
+            [
+              "sugar"
+            ],
+            [
+              "mug"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "stance": {
+    "max_y": -0.08,
+    "note": "Derived from unchanged current-scene collider bounds; no geometry or evaluator change."
+  }
+}

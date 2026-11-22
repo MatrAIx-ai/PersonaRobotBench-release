@@ -1,0 +1,81 @@
+{
+  "task_id": 15,
+  "title": "Personalized Container Stacking",
+  "task_type": "container_stacking",
+  "scene_name": "container_stacking",
+  "instruction": "Store these containers.",
+  "coordinate_convention": "meters; Z up; the user and robot are at negative Y; labels face the user when their local -Y face points toward world -Y",
+  "robot_mount": {
+    "position": [0, -0.82, 0.79],
+    "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]
+  },
+  "preview_camera": {
+    "position": [1.65, -2.59, 1.75],
+    "target": [0, -0.20, 0.92],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, persona preference, container semantics including mass/weight rank, and exact object poses",
+  "stacking": {
+    "surface_z": 0.74,
+    "storage_region": {"min_xy": [-0.41, -0.30], "max_xy": [0.41, 0.04]},
+    "contact_tolerance_m": 0.018,
+    "center_alignment_tolerance_m": 0.045,
+    "minimum_stack_separation_m": 0.38,
+    "label_facing_min_cosine": 0.95
+  },
+  "objects": {
+    "container_heavy": {
+      "prim_path": "/World/Objects/ContainerHeavy",
+      "initial_position": [-0.92, -0.15, 0.83],
+      "size": [0.24, 0.20, 0.18],
+      "mass": 4.0,
+      "weight_rank": 4,
+      "movable": true,
+      "kind": "lidded_storage_container",
+      "label": "4 kg · HEAVY",
+      "label_local_normal": "-Y",
+      "shape": "storage_container",
+      "color": "red"
+    },
+    "container_medium_heavy": {
+      "prim_path": "/World/Objects/ContainerMediumHeavy",
+      "initial_position": [-0.56, -0.15, 0.82],
+      "size": [0.24, 0.20, 0.16],
+      "mass": 3.0,
+      "weight_rank": 3,
+      "movable": true,
+      "kind": "lidded_storage_container",
+      "label": "3 kg · MEDIUM HEAVY",
+      "label_local_normal": "-Y",
+      "shape": "storage_container",
+      "color": "purple"
+    },
+    "container_medium_light": {
+      "prim_path": "/World/Objects/ContainerMediumLight",
+      "initial_position": [0.56, -0.15, 0.81],
+      "size": [0.24, 0.20, 0.14],
+      "mass": 2.0,
+      "weight_rank": 2,
+      "movable": true,
+      "kind": "lidded_storage_container",
+      "label": "2 kg · MEDIUM LIGHT",
+      "label_local_normal": "-Y",
+      "shape": "storage_container",
+      "color": "green"
+    },
+    "container_light": {
+      "prim_path": "/World/Objects/ContainerLight",
+      "initial_position": [0.92, -0.15, 0.80],
+      "size": [0.24, 0.20, 0.12],
+      "mass": 1.0,
+      "weight_rank": 1,
+      "movable": true,
+      "kind": "lidded_storage_container",
+      "label": "1 kg · LIGHT",
+      "label_local_normal": "-Y",
+      "shape": "storage_container",
+      "color": "yellow"
+    }
+  }
+}

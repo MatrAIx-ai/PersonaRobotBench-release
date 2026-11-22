@@ -1,0 +1,85 @@
+{
+  "task_id": 52,
+  "title": "Personalized Drawer Selection",
+  "task_type": "drawer_selection",
+  "scene_name": "drawer_selection",
+  "instruction": "Open my drawer.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; drawers slide toward -Y (negative joint travel = open)",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.8,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.5,
+      -2.0,
+      1.5
+    ],
+    "target": [
+      0.0,
+      -0.1,
+      0.45
+    ],
+    "focal_length_mm": 28
+  },
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {},
+  "fixtures": {
+    "top_drawer": {
+      "prim_path": "/World/DrawerUnit",
+      "link_path": "/World/DrawerUnit/TopDrawer",
+      "joint_path": "/World/DrawerUnit/TopDrawerSlide",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.32,
+        0.0
+      ],
+      "initial": 0.0,
+      "unit": "m",
+      "kind": "drawer",
+      "link_initial_position": [
+        0.0,
+        0.1,
+        0.47
+      ],
+      "mass": 1.5,
+      "friction": 0.4,
+      "damping": 1.0
+    },
+    "bottom_drawer": {
+      "prim_path": "/World/DrawerUnit",
+      "link_path": "/World/DrawerUnit/BottomDrawer",
+      "joint_path": "/World/DrawerUnit/BottomDrawerSlide",
+      "type": "prismatic",
+      "axis": "Y",
+      "limits": [
+        -0.32,
+        0.0
+      ],
+      "initial": 0.0,
+      "unit": "m",
+      "kind": "drawer",
+      "link_initial_position": [
+        0.0,
+        0.1,
+        0.13
+      ],
+      "mass": 1.5,
+      "friction": 0.4,
+      "damping": 1.0
+    }
+  },
+  "regions": {}
+}

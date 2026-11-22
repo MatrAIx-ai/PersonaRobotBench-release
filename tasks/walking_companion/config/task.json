@@ -1,0 +1,106 @@
+{
+  "task_id": 23,
+  "title": "Walking Companion",
+  "task_type": "walking_companion",
+  "scene_name": "walking_companion",
+  "instruction": "Walk with me to the meeting room.",
+  "coordinate_convention": "metres, Z up; robot initially at negative Y; world X defines scene left/right",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0.65,
+      -1,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      0,
+      -5,
+      5.8
+    ],
+    "target": [
+      0,
+      1.3,
+      0.8
+    ],
+    "focal_length_mm": 25
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "human": {
+      "prim_path": "/World/Objects/Human",
+      "initial_position": [
+        0,
+        0,
+        0.85
+      ],
+      "size": [
+        0.35,
+        0.3,
+        1.7
+      ],
+      "shape": "human",
+      "color": "blue",
+      "mass": 65,
+      "movable": true,
+      "kind": "human",
+      "kinematic": true
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "worktable": {
+      "min_xy": [
+        -0.9,
+        -0.42500000000000004
+      ],
+      "max_xy": [
+        0.9,
+        0.625
+      ],
+      "surface_z": 0.76,
+      "height": 0.6
+    }
+  },
+  "landmarks": {},
+  "observations": "Measured object poses, fixture joints and robot joints; task-specific external evidence is required as documented.",
+  "evidence_schema_version": 1,
+  "settling_required": false,
+  "implementation_status": "scene_and_evaluator; physics_and_policy_completion_not_validated",
+  "fixed_base": false,
+  "behavior": {
+    "destination_y": 3.0,
+    "offsets": {
+      "A": [
+        0.65,
+        0
+      ],
+      "B": [
+        0,
+        0.8
+      ],
+      "C": [
+        0,
+        -0.9
+      ]
+    },
+    "pace_m_s": {
+      "A": 0.65,
+      "B": 0.85,
+      "C": 0.5
+    },
+    "spacing_tolerance_m": 0.25,
+    "pace_tolerance_m_s": 0.2,
+    "minimum_duration_s": 3,
+    "minimum_samples": 10,
+    "maximum_transition_speed_m_s": 1.6,
+    "maximum_human_speed_m_s": 1.5
+  }
+}

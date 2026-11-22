@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "scope": "Actual historical B positive evidence remains accepted; completed B wrong-persona trajectory rejected without positive audit. New A budget2/3 separately audited.",
+  "rows": [
+    {
+      "case": "firstB",
+      "expected_success_evidence": true,
+      "returncode": 0,
+      "audit_output_exists": true,
+      "stderr": ""
+    },
+    {
+      "case": "repeatB",
+      "expected_success_evidence": true,
+      "returncode": 0,
+      "audit_output_exists": true,
+      "stderr": ""
+    },
+    {
+      "case": "rate017B",
+      "expected_success_evidence": true,
+      "returncode": 0,
+      "audit_output_exists": true,
+      "stderr": ""
+    },
+    {
+      "case": "wrongBbudget",
+      "expected_success_evidence": false,
+      "returncode": 1,
+      "audit_output_exists": false,
+      "stderr": "Traceback (most recent call last):\n  File \"/dev/shm/personarobotbench_gr00t_20261019/repo/scripts/verify_gr00t_n17_native_speaker_evidence.py\", line 7, in <module>\n    assert rep[\"status\"]==\"completed\" and rep[\"task_id\"]==87 and rep[\"persona\"]==persona and rep[\"native_task_success\"] and rep[\"model_actions_applied\"] and not rep[\"sensor_smoke\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ]
+}

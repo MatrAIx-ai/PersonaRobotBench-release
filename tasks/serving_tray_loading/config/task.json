@@ -1,0 +1,150 @@
+{
+  "task_id": 26,
+  "title": "Personalized Serving Tray Loading",
+  "task_type": "serving_tray_loading",
+  "scene_name": "serving_tray_loading",
+  "instruction": "Load my serving tray.",
+  "coordinate_convention": "meters; Z up; the user and robot are at negative Y; the tray front is at negative Y",
+  "robot_mount": {
+    "position": [
+      0,
+      -0.91,
+      0.75
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.62,
+      -2.18,
+      1.72
+    ],
+    "target": [
+      0,
+      0.18,
+      0.79
+    ],
+    "focal_length_mm": 29
+  },
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, persona preference, object masses/access frequency, and exact object poses",
+  "tray": {
+    "table_surface_z": 0.7,
+    "surface_z": 0.74,
+    "center_xy": [
+      0.0,
+      0.02
+    ],
+    "inner_bounds_xy": {
+      "min": [
+        -0.47,
+        -0.31
+      ],
+      "max": [
+        0.47,
+        0.35
+      ]
+    },
+    "placement_tolerance_m": 0.02,
+    "heavy_objects": [
+      "plate",
+      "bowl"
+    ],
+    "heavy_center_radius_m": 0.16,
+    "balanced_com_tolerance_m": 0.05,
+    "minimum_balanced_span_xy": [
+      0.24,
+      0.18
+    ],
+    "front_zone_max_y": 0.12,
+    "front_access_margin_m": 0.18,
+    "easy_retrieval_spacing_m": 0.08
+  },
+  "objects": {
+    "cup": {
+      "prim_path": "/World/Objects/Cup",
+      "initial_position": [
+        -0.65,
+        -0.32,
+        0.76
+      ],
+      "size": [
+        0.11,
+        0.09,
+        0.12
+      ],
+      "mass": 0.45,
+      "movable": true,
+      "kind": "filled_cup",
+      "role": "tray_item",
+      "frequently_used": true,
+      "shape": "serving_cup",
+      "color": "teal"
+    },
+    "bowl": {
+      "prim_path": "/World/Objects/Bowl",
+      "initial_position": [
+        -0.65,
+        -0.12,
+        0.74
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.08
+      ],
+      "mass": 0.8,
+      "movable": true,
+      "kind": "serving_bowl",
+      "role": "tray_item",
+      "frequently_used": false,
+      "shape": "serving_bowl",
+      "color": "orange"
+    },
+    "plate": {
+      "prim_path": "/World/Objects/Plate",
+      "initial_position": [
+        0.65,
+        -0.32,
+        0.7125
+      ],
+      "size": [
+        0.2,
+        0.2,
+        0.025
+      ],
+      "mass": 1.0,
+      "movable": true,
+      "kind": "ceramic_plate",
+      "role": "tray_item",
+      "frequently_used": false,
+      "shape": "serving_plate",
+      "color": "blue"
+    },
+    "snack_container": {
+      "prim_path": "/World/Objects/SnackContainer",
+      "initial_position": [
+        0.65,
+        -0.1,
+        0.74
+      ],
+      "size": [
+        0.15,
+        0.11,
+        0.08
+      ],
+      "mass": 0.35,
+      "movable": true,
+      "kind": "lidded_snack_container",
+      "role": "tray_item",
+      "frequently_used": true,
+      "shape": "snack_container",
+      "color": "red"
+    }
+  }
+}

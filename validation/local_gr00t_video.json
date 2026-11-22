@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "task": 1,
+  "persona": "A",
+  "scope": "Real GR00T inference with live Isaac Sim sensor feedback and physical fixed-base G1 joint-drive execution",
+  "video": {
+    "path": "docs/assets/gr00t/task1_gr00t_30s.mp4",
+    "sha256": "d272e683d093b6c83b51ca5556c8f6e307250cd86d7e01e19fbd11465f662077",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "frames": 900,
+    "duration_s": 30,
+    "bytes": 3859446,
+    "time_basis": "Simulation time; inference waits omitted"
+  },
+  "real_inference_calls": 50,
+  "decoded_action_steps_executed": 1500,
+  "physics_steps": 9000,
+  "action_hz": 50,
+  "physics_hz": 300,
+  "executed_joint_count": 31,
+  "actions_applied_to_robot": true,
+  "task_success_evaluated": false,
+  "full_whole_body_control": false,
+  "inference_latency_s": {
+    "minimum": 5.184570700999757,
+    "median": 5.381485632999102,
+    "maximum": 8.654695138000534,
+    "total": 276.28147341800286
+  },
+  "wall_elapsed_s": 665.9944571519991,
+  "measured_motion": {
+    "samples": 900,
+    "joint_count": 43,
+    "all_finite": true,
+    "largest_joint_excursions_rad": {
+      "right_shoulder_pitch_joint": 3.114860773086548,
+      "right_wrist_pitch_joint": 2.9654369354248047,
+      "right_shoulder_yaw_joint": 2.6431915760040283,
+      "left_shoulder_pitch_joint": 2.034160614013672,
+      "right_elbow_joint": 1.8027071952819824,
+      "left_wrist_pitch_joint": 1.778996229171753,
+      "left_elbow_joint": 1.7767915725708008,
+      "right_wrist_yaw_joint": 1.6590567827224731
+    }
+  },
+  "integrity_checks": {
+    "video_matches_recorded_sha256": true,
+    "unique_live_sensor_requests": 50,
+    "raw_commands_match_all_decoded_model_joint_outputs": true,
+    "commanded_targets_within_joint_limits": true,
+    "commanded_target_slew_within_2_rad_per_s": true,
+    "simulation_timestamps_match_30_fps": true,
+    "model_output_timestamps_match_50_hz": true
+  },
+  "source_sha256": {
+    "scripts/record_gr00t_task_video.py": "7f96f790539b84b637adfa7425a8c7fc191d738ce8619964d480c529a7bb2917",
+    "scripts/gr00t_video_policy_worker.py": "9044ac0c5c543ed431d079e57a8daee9019cb61d588553f0e1ece7e1c6900183",
+    "scripts/gr00t_memory_probe.py": "8fd51c9c4a38007794adf6d3fee7c3571b302f2f21738ba6244a2a53b3ed87e9"
+  },
+  "artifacts": {
+    "recording_report": "outputs/gr00t_task1_video_30s/recording_report.json",
+    "robot_motion": "outputs/gr00t_task1_video_30s/robot_motion.npz",
+    "action_execution": "outputs/gr00t_task1_video_30s/action_execution.jsonl",
+    "video_decode_validation": "outputs/gr00t_task1_video_30s/video_validation.json",
+    "contact_sheet": "outputs/gr00t_task1_video_30s/contact_sheet.jpg"
+  },
+  "limitations": [
+    "Fixed-base arms, hands and waist demonstration; legs held; base-height and navigation outputs not applied.",
+    "Apple-to-plate checkpoint used on a desk scene with approximate head-camera calibration.",
+    "Experimental phased BF16 loading and Torch2.5 compatibility environment.",
+    "No task-success, collision-free operation, or real-time throughput claim."
+  ],
+  "published_artifacts": {
+    "preview": "docs/assets/gr00t/task1_preview.jpg",
+    "contact_sheet": "docs/assets/gr00t/task1_contact_sheet.jpg"
+  },
+  "video_decode_validation": {
+    "status": "ok",
+    "decoded_frame_count": 900,
+    "decoded_duration_s": 30.0,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 30,
+    "ffmpeg_full_decode_returncode": 0,
+    "ffmpeg_decode_errors": "",
+    "encoded_stream_metadata": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 1280x720, 1026 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+    "encoded_resolution_and_fps_verified": true
+  }
+}

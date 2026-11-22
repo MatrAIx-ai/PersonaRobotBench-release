@@ -1,0 +1,53 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "A"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @toy_cleanup_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Objects"
+    {
+        over "Ball"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.615, -0.195, 0.652)
+        }
+
+        over "ToyCar"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (-0.5, -0.19, 0.654)
+        }
+
+        over "Block"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0.58, -0.19, 0.595)
+        }
+    }
+
+    over "ToyBin"
+    {
+        over "Lid"
+        {
+            quatf xformOp:orient = (0.99939084, -0.034899496, -0, -0)
+        }
+
+        over "LidHinge"
+        {
+            float state:angular:physics:position = -4
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+

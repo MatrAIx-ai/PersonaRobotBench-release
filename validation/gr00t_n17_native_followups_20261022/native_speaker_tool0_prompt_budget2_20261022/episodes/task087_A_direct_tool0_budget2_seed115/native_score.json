@@ -1,0 +1,263 @@
+{
+  "success": true,
+  "persona": "A",
+  "checks": {
+    "valid_trace": true,
+    "initial_speaker_pose": true,
+    "initial_buttons_released": true,
+    "mechanical_limits": true,
+    "exactly_one_raw_press_attempt": true,
+    "exactly_one_volume_step": true,
+    "complete_debounced_press_release": true,
+    "bounded_press_duration": true,
+    "native_robot_contact_triggered_press": true,
+    "other_button_untouched": true,
+    "robot_moved": true,
+    "speaker_pose_preserved": true,
+    "buttons_released_and_settled": true,
+    "robot_disengaged": true,
+    "speaker_settled": true,
+    "persona_button": true,
+    "persona_volume": true
+  },
+  "metrics": {
+    "progress": 1.0,
+    "initial_volume_percent": 50,
+    "final_volume_percent": 30,
+    "target_volume_percent": 30,
+    "events": [
+      {
+        "button": "volume_down",
+        "onset_s": 1.8833333333333333,
+        "confirmed_s": 1.9333333333333333,
+        "native_robot_contact": true,
+        "release_onset_s": 2.6166666666666667,
+        "release_confirmed_s": 2.6666666666666665,
+        "delta_percent": -20,
+        "volume_percent": 30
+      }
+    ],
+    "raw_press_attempts": 1,
+    "press_duration_s": 0.7333333333333334,
+    "max_speaker_displacement_m": 1.5112355396052613e-06,
+    "max_speaker_rotation_deg": 0.0001457929437326333,
+    "robot_motion_rad": 0.39016446471214294
+  },
+  "evaluation_scope": "sampled_physical_button_history",
+  "evidence_note": "The evaluator consumes measured samples; synthetic test inputs are not runtime verification.",
+  "wrong_persona_success": false,
+  "trace_samples": 1801,
+  "final_object_state": {
+    "time_s": 15.0,
+    "positions_m": {
+      "volume_down": 2.6835524124246835e-06,
+      "volume_up": 2.7617882936981086e-06
+    },
+    "velocities_m_s": {
+      "volume_down": 0.0,
+      "volume_up": 0.0
+    },
+    "robot_contacts": {
+      "volume_down": false,
+      "volume_up": false
+    },
+    "cross_axis_error_m": {
+      "volume_down": 1.4899925463118618e-07,
+      "volume_up": 1.1167339244458995e-07
+    },
+    "robot_joint_positions_rad": {
+      "left_hip_pitch_joint": 2.3863196474849246e-05,
+      "right_hip_pitch_joint": 2.38632746913936e-05,
+      "waist_yaw_joint": -0.09561309963464737,
+      "left_hip_roll_joint": 3.7902452731941594e-06,
+      "right_hip_roll_joint": -3.7857828374399105e-06,
+      "waist_roll_joint": -0.09958946704864502,
+      "left_hip_yaw_joint": 4.073508080182364e-06,
+      "right_hip_yaw_joint": -4.0700301724427845e-06,
+      "waist_pitch_joint": -0.018724849447607994,
+      "left_knee_joint": 6.232907617231831e-05,
+      "right_knee_joint": 6.232914893189445e-05,
+      "left_shoulder_pitch_joint": -0.09349782764911652,
+      "right_shoulder_pitch_joint": -0.2760316729545593,
+      "left_ankle_pitch_joint": 1.9435510694165714e-06,
+      "right_ankle_pitch_joint": 1.94513290807663e-06,
+      "left_shoulder_roll_joint": 0.22001175582408905,
+      "right_shoulder_roll_joint": -0.07368345558643341,
+      "left_ankle_roll_joint": 2.4713528445907684e-10,
+      "right_ankle_roll_joint": -3.739433485083765e-10,
+      "left_shoulder_yaw_joint": 0.11846118420362473,
+      "right_shoulder_yaw_joint": -0.1968626230955124,
+      "left_elbow_joint": 0.0008093399228528142,
+      "right_elbow_joint": -0.06507129222154617,
+      "left_wrist_roll_joint": 0.0955522432923317,
+      "right_wrist_roll_joint": 0.21225857734680176,
+      "left_wrist_pitch_joint": 0.1827106475830078,
+      "right_wrist_pitch_joint": 0.37565019726753235,
+      "left_wrist_yaw_joint": 0.01721319369971752,
+      "right_wrist_yaw_joint": 0.09816685318946838,
+      "left_hand_index_0_joint": -0.002939205151051283,
+      "left_hand_middle_0_joint": -0.00040144662489183247,
+      "left_hand_thumb_0_joint": -0.0036531684454530478,
+      "right_hand_index_0_joint": -1.3702712067242828e-06,
+      "right_hand_middle_0_joint": -3.593018391256919e-06,
+      "right_hand_thumb_0_joint": -0.002110568340867758,
+      "left_hand_index_1_joint": -0.0002599203435238451,
+      "left_hand_middle_1_joint": -9.95369100564858e-06,
+      "left_hand_thumb_1_joint": 9.774749196367338e-05,
+      "right_hand_index_1_joint": -1.3731842045672238e-06,
+      "right_hand_middle_1_joint": 8.344539992322098e-07,
+      "right_hand_thumb_1_joint": 1.2886398508271668e-05,
+      "left_hand_thumb_2_joint": 0.0013232766650617123,
+      "right_hand_thumb_2_joint": -0.0027342885732650757
+    },
+    "robot_joint_velocities_rad_s": {
+      "left_hip_pitch_joint": -0.0008545494056306779,
+      "right_hip_pitch_joint": -0.0008545570890419185,
+      "waist_yaw_joint": 0.0007681302377022803,
+      "left_hip_roll_joint": -0.00013421803305391222,
+      "right_hip_roll_joint": 0.0001340801827609539,
+      "waist_roll_joint": 0.0016471093986183405,
+      "left_hip_yaw_joint": -0.00015701245865784585,
+      "right_hip_yaw_joint": 0.00015687703853473067,
+      "waist_pitch_joint": -0.007495037280023098,
+      "left_knee_joint": -0.002153164241462946,
+      "right_knee_joint": -0.0021531430538743734,
+      "left_shoulder_pitch_joint": -0.022281894460320473,
+      "right_shoulder_pitch_joint": -0.023554803803563118,
+      "left_ankle_pitch_joint": -6.711272726533934e-05,
+      "right_ankle_pitch_joint": -6.702804967062548e-05,
+      "left_shoulder_roll_joint": 0.004534207284450531,
+      "right_shoulder_roll_joint": -0.003726883791387081,
+      "left_ankle_roll_joint": -1.1109477782156318e-08,
+      "right_ankle_roll_joint": 1.322016185412167e-08,
+      "left_shoulder_yaw_joint": -0.0055052535608410835,
+      "right_shoulder_yaw_joint": -0.0021859528496861458,
+      "left_elbow_joint": -0.03441620618104935,
+      "right_elbow_joint": -0.037659406661987305,
+      "left_wrist_roll_joint": 0.021327435970306396,
+      "right_wrist_roll_joint": 0.00927066896110773,
+      "left_wrist_pitch_joint": 0.00033429538598284125,
+      "right_wrist_pitch_joint": -0.0013950348366051912,
+      "left_wrist_yaw_joint": 0.006719061639159918,
+      "right_wrist_yaw_joint": -0.0005677314475178719,
+      "left_hand_index_0_joint": 0.0005357328918762505,
+      "left_hand_middle_0_joint": 0.011436155065894127,
+      "left_hand_thumb_0_joint": -0.00013964953541290015,
+      "right_hand_index_0_joint": -4.720146534964442e-06,
+      "right_hand_middle_0_joint": 0.0005293880822136998,
+      "right_hand_thumb_0_joint": 3.966866643168032e-05,
+      "left_hand_index_1_joint": 0.007276650983840227,
+      "left_hand_middle_1_joint": 0.0001650767371756956,
+      "left_hand_thumb_1_joint": -0.0025107460096478462,
+      "right_hand_index_1_joint": 0.0001415527076460421,
+      "right_hand_middle_1_joint": 1.853914000093937e-08,
+      "right_hand_thumb_1_joint": -0.0013517600018531084,
+      "left_hand_thumb_2_joint": 0.0007797152502462268,
+      "right_hand_thumb_2_joint": 3.7461784813785926e-05
+    },
+    "speaker_position_m": [
+      0.21999973058700562,
+      -0.12999987602233887,
+      0.5250002145767212
+    ],
+    "speaker_orientation_wxyz": [
+      1.0000001192092896,
+      1.9976869225502014e-07,
+      -3.580469751796045e-07,
+      2.792775788407198e-08
+    ],
+    "speaker_linear_velocity_m_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "speaker_angular_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "fixture_world_states": {
+      "volume_down": {
+        "position_m": [
+          0.11999937146902084,
+          -0.2599973678588867,
+          0.9500002264976501
+        ],
+        "orientation_wxyz": [
+          1.0,
+          3.404584276722744e-07,
+          -3.8106176702967787e-07,
+          -6.73742661660981e-08
+        ],
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "volume_up": {
+        "position_m": [
+          0.31999942660331726,
+          -0.25999727845191956,
+          0.9500003457069397
+        ],
+        "orientation_wxyz": [
+          1.0,
+          3.405620816465671e-07,
+          -3.8137295632623136e-07,
+          -8.661206862825566e-09
+        ],
+        "linear_velocity_m_s": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "angular_velocity_rad_s": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "phase": "policy",
+    "joint_targets_rad": {
+      "left_shoulder_pitch_joint": -0.09419972985189712,
+      "left_shoulder_roll_joint": 0.22012381907416248,
+      "left_shoulder_yaw_joint": 0.1182371971218,
+      "left_elbow_joint": -0.00022679166249408222,
+      "left_wrist_roll_joint": 0.09618048454961,
+      "left_wrist_pitch_joint": 0.18271529389957492,
+      "left_wrist_yaw_joint": 0.017384257232933797,
+      "right_shoulder_pitch_joint": -0.27676208767572463,
+      "right_shoulder_roll_joint": -0.07375159459433919,
+      "right_shoulder_yaw_joint": -0.19685575087339352,
+      "right_elbow_joint": -0.066289359808857,
+      "right_wrist_roll_joint": 0.21282971232566542,
+      "right_wrist_pitch_joint": 0.3756101837550245,
+      "right_wrist_yaw_joint": 0.09820855416787541,
+      "left_hand_index_0_joint": -0.0029296875,
+      "left_hand_index_1_joint": 0.0,
+      "left_hand_middle_0_joint": 0.0,
+      "left_hand_middle_1_joint": 0.0,
+      "left_hand_thumb_0_joint": -0.003662109375,
+      "left_hand_thumb_1_joint": 0.0,
+      "left_hand_thumb_2_joint": 0.0013671874767169356,
+      "right_hand_index_0_joint": 0.0,
+      "right_hand_index_1_joint": 0.0,
+      "right_hand_middle_0_joint": 0.0,
+      "right_hand_middle_1_joint": 0.0,
+      "right_hand_thumb_0_joint": -0.002105712890625,
+      "right_hand_thumb_1_joint": 0.0,
+      "right_hand_thumb_2_joint": -0.0027343749534338713,
+      "waist_yaw_joint": -0.09557487912823351,
+      "waist_roll_joint": -0.09954648381647699,
+      "waist_pitch_joint": -0.01895549897631118
+    },
+    "volume_percent_from_physical_switch": 30
+  }
+}

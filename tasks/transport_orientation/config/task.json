@@ -1,0 +1,205 @@
+{
+  "task_id": 67,
+  "title": "Object Transport Orientation",
+  "task_type": "transport_orientation",
+  "scene_name": "transport_orientation",
+  "instruction": "Move this container to the target area.",
+  "source_design": "PersonaRobotBench PDF task 67",
+  "coordinate_convention": "meters; Z up; user at -Y faces +Y; left=-X, right=+X; robot at +Y faces -Y",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      -0.1,
+      0.68,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      -0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      1.45,
+      -1.75,
+      1.65
+    ],
+    "target": [
+      0,
+      0,
+      0.8
+    ],
+    "focal_length_mm": 30
+  },
+  "user_position": [
+    0,
+    -0.9,
+    0.9
+  ],
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "container": {
+      "prim_path": "/World/Objects/Container",
+      "initial_position": [
+        0.0,
+        0.2,
+        0.8400000000000001
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "target_position": [
+        0.0,
+        0.36,
+        0.8400000000000001
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.12
+      ],
+      "bounds_offset": [
+        0,
+        0,
+        0
+      ],
+      "mass": 0.25,
+      "movable": true,
+      "kind": "rigid_container",
+      "label": "White label faces local -Y",
+      "label_local_normal": [
+        0,
+        -1,
+        0
+      ],
+      "pick_lift_only": true,
+      "grasp_tcp_target_local": [
+        0.047,
+        -0.01,
+        0.075
+      ]
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "table": {
+      "min_xy": [
+        -0.6,
+        -0.45
+      ],
+      "max_xy": [
+        0.6,
+        0.45
+      ],
+      "surface_z": 0.78
+    },
+    "target": {
+      "min_xyz": [
+        -0.11,
+        0.26,
+        0.778
+      ],
+      "max_xyz": [
+        0.11,
+        0.45,
+        0.95
+      ]
+    }
+  },
+  "transfer": {
+    "surface_z": 0.78,
+    "table_min_xy": [
+      -0.6,
+      -0.45
+    ],
+    "table_max_xy": [
+      0.6,
+      0.45
+    ],
+    "goal_tolerance_m": 0.025,
+    "max_sample_gap_s": 0.1,
+    "max_speed_m_s": 1.5,
+    "max_angular_speed_rad_s": 6.0,
+    "max_lift_m": 0.3
+  },
+  "contact_colliders": {
+    "/World/Objects/Container/Body": {
+      "shape": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.12
+      ],
+      "region": "body"
+    }
+  },
+  "gripper_colliders": {
+    "/World/Robot/left_hand/left_hand_thumb_0_link/collisions/left_hand_thumb_0_link/mesh": {
+      "hand": "left",
+      "finger": "thumb"
+    },
+    "/World/Robot/left_hand/left_hand_thumb_1_link/collisions/mesh_0/box": {
+      "hand": "left",
+      "finger": "thumb"
+    },
+    "/World/Robot/left_hand/left_hand_thumb_2_link/collisions/left_hand_thumb_2_link/mesh": {
+      "hand": "left",
+      "finger": "thumb"
+    },
+    "/World/Robot/left_hand/left_hand_index_0_link/collisions/left_hand_index_0_link/mesh": {
+      "hand": "left",
+      "finger": "index"
+    },
+    "/World/Robot/left_hand/left_hand_index_1_link/collisions/left_hand_index_1_link/mesh": {
+      "hand": "left",
+      "finger": "index"
+    },
+    "/World/Robot/left_hand/left_hand_middle_0_link/collisions/left_hand_middle_0_link/mesh": {
+      "hand": "left",
+      "finger": "middle"
+    },
+    "/World/Robot/left_hand/left_hand_middle_1_link/collisions/left_hand_middle_1_link/mesh": {
+      "hand": "left",
+      "finger": "middle"
+    },
+    "/World/Robot/right_hand/right_hand_thumb_0_link/collisions/right_hand_thumb_0_link/mesh": {
+      "hand": "right",
+      "finger": "thumb"
+    },
+    "/World/Robot/right_hand/right_hand_thumb_1_link/collisions/mesh_0/box": {
+      "hand": "right",
+      "finger": "thumb"
+    },
+    "/World/Robot/right_hand/right_hand_thumb_2_link/collisions/right_hand_thumb_2_link/mesh": {
+      "hand": "right",
+      "finger": "thumb"
+    },
+    "/World/Robot/right_hand/right_hand_index_0_link/collisions/right_hand_index_0_link/mesh": {
+      "hand": "right",
+      "finger": "index"
+    },
+    "/World/Robot/right_hand/right_hand_index_1_link/collisions/right_hand_index_1_link/mesh": {
+      "hand": "right",
+      "finger": "index"
+    },
+    "/World/Robot/right_hand/right_hand_middle_0_link/collisions/right_hand_middle_0_link/mesh": {
+      "hand": "right",
+      "finger": "middle"
+    },
+    "/World/Robot/right_hand/right_hand_middle_1_link/collisions/right_hand_middle_1_link/mesh": {
+      "hand": "right",
+      "finger": "middle"
+    }
+  }
+}

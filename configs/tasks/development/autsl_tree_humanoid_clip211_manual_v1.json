@@ -1,0 +1,117 @@
+{
+  "version": "AUTSL-TREE211-SOURCE-MANUAL-DEVELOPMENT-1",
+  "family": "tree211_upright_over_cross_forearm",
+  "hands": "two",
+  "hand_contact": true,
+  "source_condition": {
+    "dataset": "autsl",
+    "sample_id": "signer0_sample16",
+    "user_id": "signer0",
+    "semantic_action": "tree",
+    "variation_id": null
+  },
+  "scope": "Source-derived TREE211 upright open-hand over cross-body forearm manual-form development task. No broad TID recognition, source trajectory/style, persona, balance or real hardware claim.",
+  "semantic_definition": {
+    "protocol": "description-assisted",
+    "text": "Establish and hold the observed TREE211 manual form: left open/fanned hand and forearm upright on its own side, with a roughly vertical palm facing forward or toward the midline; right open flat hand points across the body with its palm down and horizontal forearm below/near the raised left elbow. Keep the hands at different heights. This is one scoped visible form, not a complete TID TREE recognizer.",
+    "sources": [
+      {
+        "id": "exact_autsl_tree211_development_video",
+        "path": "reports/v2d_sign_development_20261113/tree211_source_review/review.json",
+        "sha256": "663af919a8f75d575fd72357d0212d546ccab6c7282a3149fa7333d0d9dc6d65",
+        "calibration_exposure": true
+      }
+    ]
+  },
+  "source_video": {
+    "path": "/home/haichao/code/PersonaRobotBench/data/pilot/autsl/signer0_sample16_color.mp4",
+    "sha256": "5d2c970ebb22dd6df274bd518c1bd14909ada9f7332681f05436c2065f605bef",
+    "frames": 75,
+    "fps": 30,
+    "width": 512,
+    "height": 512
+  },
+  "criteria": {
+    "finger_curvature_max_deg": 45.0,
+    "finger_reach_min": 0.8,
+    "thumb_curvature_max_deg": 60.0,
+    "thumb_reach_min": 0.75,
+    "upper_fan_min_rad": 0.3490658503988659,
+    "upper_fingers_up_min": 0.7,
+    "upper_palm_vertical_max": 0.6,
+    "upper_palm_forward_or_inward_min": 0.3,
+    "upper_forearm_up_min": 0.65,
+    "upper_side_min_m": 0.07,
+    "lower_palm_down_min": 0.5,
+    "lower_fingers_across_min": 0.8,
+    "lower_forearm_vertical_max": 0.25,
+    "lower_forearm_across_min": 0.6,
+    "height_difference_min_m": 0.2,
+    "height_difference_max_m": 0.4,
+    "support_horizontal_gap_max_m": 0.18,
+    "support_below_max_m": 0.1,
+    "support_above_max_m": 0.02,
+    "front_min_m": 0.12,
+    "front_max_m": 0.4,
+    "form_hold_s": 0.5,
+    "final_hold_s": 0.5,
+    "final_hold_speed_max_m_s": 0.03,
+    "final_hold_angular_speed_max_rad_s": 0.3,
+    "base_anchor_max_error_m": 0.005,
+    "joint_limit_tolerance_rad": 0.03,
+    "max_sample_gap_s": 0.1,
+    "penetration_max_m": 0.01,
+    "hands_gap_min_m": 0.02,
+    "hands_penetration_max_m": 0.01,
+    "hands_guard_margin_m": 0.003
+  },
+  "threshold_provenance": {
+    "spatial": "Measured existing packaged source retarget frames20-55: upper palm z0.089..0.167m and lower -0.181..-0.108m; height difference0.252..0.340m; lower palm relative upper elbow x0.021..0.086,y-0.154..-0.079,z-0.076..-0.020m. Boxes/margins are explicit robot manual-task allowances, not calibrated human semantic boundaries.",
+    "shape": "Video visibly shows open/fanned upper fingers and flat lower fingers. Curvature/reach and20deg fan are explicit engineering representations using measured rigid chains, not human recognition thresholds. Thumb loose extension allows60deg/.75; lower thumb is unscored.",
+    "orientation": "Video and retarget show upright upper fingers/forearm, upper palm rotating between forward and inward, lower fingers across and palm down. Cones are explicit robot allowances; no source wrist trajectory or repetition count is copied.",
+    "timing": "0.5s stable final hold is an authored robot demonstration of the visible form, not copied source timing. Every final-window measured frame counts.",
+    "physical": "Same native robot-engineering anchor,joint,sampling,body and inter-limb separation bounds as existing sign interfaces; no original benchmark criterion is replaced."
+  },
+  "evaluation_scope": {
+    "status": "DEVELOPMENT_ONLY",
+    "automatic_evaluation_registration": false,
+    "source_calibration_exposure": true,
+    "broad_task_validity": "NOT_EVALUATED",
+    "alternative_variants": "The unchanged MEB bilateral TREE form remains a verified alternative. A future disjunction or independent semantic adjudication is required for broad TREE success."
+  },
+  "persona": {
+    "id": null,
+    "explicit_persona": {},
+    "status": "NOT_VALIDATED"
+  },
+  "source_persona_status": "N/A: clip211 has no admissible source-persona criterion. No identity or persona is inferred from variant choice or image handedness.",
+  "source_persona_applicability": {
+    "status": "N/A"
+  },
+  "user_history": [],
+  "history_usage": "No source history used for persona; exact query is exposed for development source-form annotation.",
+  "controls_required": {
+    "positive": "PASS",
+    "no_action": "FAIL",
+    "wrong_handshape_s": "FAIL"
+  },
+  "controls_scope": "Authored controls only, zero model calls. FAIL means scoped manual-form failure, never general TID invalidity.",
+  "evidence_bindings": [
+    {
+      "path": "reports/v2d_sign_development_20261113/tree211_source_review/review.json",
+      "sha256": "663af919a8f75d575fd72357d0212d546ccab6c7282a3149fa7333d0d9dc6d65"
+    },
+    {
+      "path": "examples/real_human/signing_humanoid_cohort35/samples/autsl_signer0_sample16/robot_motion.npz",
+      "sha256": "b2291ecb7a9fba814d3667b08fcdc8b258a8ded7e9dbf6bd123306b836b57821"
+    },
+    {
+      "path": "configs/signing_semantics/tid_agac_v10.json",
+      "sha256": "f40db21cd48e556e9eec09bd4b0c9099eb3d788fccc9c75de8410136b469fac3"
+    }
+  ],
+  "additional_diagnostic_controls": {
+    "palms_down": "CPU placement unreachable: not admitted as a matched semantic qualification control",
+    "right_hand_only": "CPU lower placement refused by inter-limb clearance with the upper hand at rest: not admitted as a matched semantic qualification control"
+  }
+}

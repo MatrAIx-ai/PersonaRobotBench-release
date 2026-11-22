@@ -1,0 +1,383 @@
+{
+  "task_id": 40,
+  "scene_name": "fridge_organization",
+  "title": "Personalized Fridge Organization",
+  "instruction": "Put away my groceries.",
+  "robot_asset": "../../shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd",
+  "robot_mount": {
+    "position": [
+      0,
+      -1.15,
+      0.79
+    ],
+    "orientation_wxyz": [
+      0.7071067811865476,
+      0,
+      0,
+      0.7071067811865476
+    ]
+  },
+  "preview_camera": {
+    "position": [
+      2.8,
+      -3.5,
+      2.7
+    ],
+    "target": [
+      0,
+      0.2,
+      0.95
+    ],
+    "focal_length_mm": 28
+  },
+  "physics_dt": 0.008333333333333333,
+  "objects": {
+    "apple": {
+      "prim_path": "/World/Objects/Apple",
+      "initial_position": [
+        0.85,
+        -1.85,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "red",
+      "label": "APPLE",
+      "usage": "frequent"
+    },
+    "orange": {
+      "prim_path": "/World/Objects/Orange",
+      "initial_position": [
+        0.85,
+        -1.59,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "orange",
+      "label": "ORANGE",
+      "usage": "occasional"
+    },
+    "water": {
+      "prim_path": "/World/Objects/Water",
+      "initial_position": [
+        0.85,
+        -1.33,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "blue",
+      "label": "WATER",
+      "usage": "frequent"
+    },
+    "juice": {
+      "prim_path": "/World/Objects/Juice",
+      "initial_position": [
+        0.85,
+        -1.07,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "orange",
+      "label": "JUICE",
+      "usage": "occasional"
+    },
+    "snack_a": {
+      "prim_path": "/World/Objects/SnackA",
+      "initial_position": [
+        0.85,
+        -0.81,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "green",
+      "label": "A"
+    },
+    "snack_b": {
+      "prim_path": "/World/Objects/SnackB",
+      "initial_position": [
+        0.85,
+        -0.55,
+        0.435
+      ],
+      "initial_orientation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.1,
+        0.1,
+        0.03
+      ],
+      "mass": 0.2,
+      "movable": true,
+      "shape": "box",
+      "kind": "box",
+      "color": "purple",
+      "label": "B"
+    }
+  },
+  "fixtures": {},
+  "regions": {
+    "lower": {
+      "min_xy": [
+        -0.040000000000000036,
+        0.18000000000000002
+      ],
+      "max_xy": [
+        1.03,
+        0.5
+      ],
+      "surface_z": 0.74,
+      "height": 0.65,
+      "marker": false
+    },
+    "lower_front": {
+      "min_xy": [
+        -0.040000000000000036,
+        0.18000000000000002
+      ],
+      "max_xy": [
+        1.03,
+        0.36
+      ],
+      "surface_z": 0.74,
+      "height": 0.65,
+      "marker": false
+    },
+    "upper": {
+      "min_xy": [
+        -1.04,
+        0.18000000000000002
+      ],
+      "max_xy": [
+        -0.30000000000000004,
+        0.5
+      ],
+      "surface_z": 0.84,
+      "height": 0.65,
+      "marker": false
+    },
+    "upper_front": {
+      "min_xy": [
+        -1.04,
+        0.18000000000000002
+      ],
+      "max_xy": [
+        -0.30000000000000004,
+        0.36
+      ],
+      "surface_z": 0.84,
+      "height": 0.65,
+      "marker": false
+    }
+  },
+  "furniture": [
+    {
+      "kind": "table",
+      "name": "GroceryTable",
+      "position": [
+        1.0,
+        -1.2,
+        0
+      ],
+      "width": 0.5,
+      "depth": 1.7,
+      "surface": 0.42,
+      "color": "wood"
+    },
+    {
+      "name": "CartBase",
+      "kind": "cube",
+      "position": [
+        1.0,
+        -1.2,
+        0.06
+      ],
+      "size": [
+        0.78,
+        1.98,
+        0.12
+      ],
+      "color": "metal"
+    },
+    {
+      "name": "lowerShelf",
+      "kind": "cube",
+      "position": [
+        0.495,
+        0.34,
+        0.72
+      ],
+      "size": [
+        1.09,
+        0.32,
+        0.04
+      ],
+      "color": "white"
+    },
+    {
+      "name": "upperShelf",
+      "kind": "cube",
+      "position": [
+        -0.67,
+        0.34,
+        0.82
+      ],
+      "size": [
+        0.76,
+        0.32,
+        0.04
+      ],
+      "color": "white"
+    },
+    {
+      "name": "FridgeBack",
+      "kind": "cube",
+      "position": [
+        0,
+        0.52,
+        1.26
+      ],
+      "size": [
+        2.86,
+        0.04,
+        1.27
+      ],
+      "color": "white"
+    },
+    {
+      "name": "FridgeLeft",
+      "kind": "cube",
+      "position": [
+        -1.4,
+        0.36,
+        1.26
+      ],
+      "size": [
+        0.06,
+        0.36,
+        1.27
+      ],
+      "color": "silver"
+    },
+    {
+      "name": "FridgeRight",
+      "kind": "cube",
+      "position": [
+        1.4,
+        0.36,
+        1.26
+      ],
+      "size": [
+        0.06,
+        0.36,
+        1.27
+      ],
+      "color": "silver"
+    }
+  ],
+  "progress_regions": {
+    "apple": [
+      "upper_front",
+      "lower"
+    ],
+    "orange": [
+      "upper",
+      "lower"
+    ],
+    "water": [
+      "lower_front",
+      "upper"
+    ],
+    "juice": [
+      "lower",
+      "upper"
+    ],
+    "snack_a": [
+      "lower",
+      "lower_front"
+    ],
+    "snack_b": [
+      "lower",
+      "lower_front"
+    ]
+  },
+  "source": {
+    "status": "To be built",
+    "task_table_date": "2026-10-03",
+    "document": "PersonaRobotBench task designs",
+    "task_number": 40
+  },
+  "coordinates": "Metres, Z up. User faces +Y: left=-X, right=+X, front=-Y, back=+Y."
+}

@@ -1,0 +1,41 @@
+{
+  "simulator": "Isaac Sim 6.0.0.1; PhysX 120 Hz; NVIDIA L40S (Beacon ihccs426, headless)",
+  "initial_action_smoke": {
+    "steps": 120,
+    "G1_joint_count": 43,
+    "named_joint_target_executed": true,
+    "initial_task_success": false,
+    "initial_progress": 0.0,
+    "objects_stationary": true
+  },
+  "direct_goal_fixtures": {
+    "A": {
+      "steps": 600,
+      "success_after_settling": true,
+      "progress": 1.0,
+      "objects_stationary": true
+    },
+    "B": {
+      "steps": 600,
+      "success_after_settling": true,
+      "progress": 1.0,
+      "objects_stationary": true
+    }
+  },
+  "drop_test": {
+    "A": {
+      "steps": 720,
+      "success_after_drop": true,
+      "progress": 1.0,
+      "objects_stationary": true
+    },
+    "B": {
+      "steps": 720,
+      "success_after_drop": true,
+      "progress": 1.0,
+      "objects_stationary": true
+    },
+    "method": "Each goal object was raised by 5 mm times its rank counted from the lowest object and released; the unchanged success criteria were then evaluated."
+  },
+  "scope": "A named-joint action smoke test and directly authored goal placements settled under physics (plus a drop test of both goals). No task-solving robot manipulation was demonstrated."
+}

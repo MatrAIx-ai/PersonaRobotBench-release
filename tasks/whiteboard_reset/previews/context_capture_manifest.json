@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "capture_source": "Isaac Sim viewport RGB; native task context; static paused physics",
+  "status": "captured_reviewed",
+  "visual_review_status": "passed",
+  "scope": "Static context reference captures; nonblank checks are not visual review or robot completion",
+  "task_id": 14,
+  "folder": "whiteboard_reset",
+  "settings": {
+    "width": 960,
+    "height": 600,
+    "viewport_width": 960,
+    "viewport_height": 600,
+    "renderer": "RealTimePathTracing",
+    "anti_aliasing": 3,
+    "dlss_mode": 2,
+    "samples": 16,
+    "native_resolution": false,
+    "warmup_frames": 60,
+    "subframes": 1,
+    "gpu": 0,
+    "texture_budget": 0.25,
+    "load_timeout": 90,
+    "watchdog_timeout": 240,
+    "wall_seconds": 600
+  },
+  "run_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/manifest.json",
+  "worker_receipts": [
+    {
+      "directory": "outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00",
+      "exit_code": 0,
+      "resources": {
+        "status": "finished",
+        "command": [
+          "/home/haodi-hu/Desktop/isaacsim-setup/isaac-python.sh",
+          "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/scripts/render_context_previews.py",
+          "--worker-plan",
+          "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/worker-plan.json"
+        ],
+        "cwd": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020",
+        "log": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/capture.log",
+        "max_rss_bytes": 6979321856,
+        "min_host_available_bytes_limit": 3221225472,
+        "wall_time_limit_s": 600,
+        "peak_rss_bytes": 6001782784,
+        "min_host_available_bytes": 6413742080,
+        "stop_reason": null,
+        "pid": 27756,
+        "wall_time_s": 12.88,
+        "returncode": 0
+      },
+      "capture_status": "captured_pending_visual_review",
+      "capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "launcher_config": {
+        "headless": true,
+        "renderer": "RealTimePathTracing",
+        "width": 960,
+        "height": 600,
+        "anti_aliasing": 3,
+        "samples_per_pixel_per_frame": 16,
+        "display_options": 1024,
+        "disable_viewport_updates": false,
+        "fast_shutdown": true,
+        "active_gpu": 0,
+        "physics_gpu": 0,
+        "multi_gpu": false,
+        "max_gpu_count": 1,
+        "limit_cpu_threads": 4,
+        "sync_loads": true,
+        "extra_args": [
+          "--/rtx-transient/resourcemanager/enableTextureStreaming=true",
+          "--/rtx-transient/resourcemanager/texturestreaming/memoryBudget=0.25",
+          "--/rtx-transient/resourcemanager/texturestreaming/streamingBudgetMB=64"
+        ]
+      },
+      "texture_streaming_observed": {
+        "/rtx-transient/resourcemanager/enableTextureStreaming": true,
+        "/rtx-transient/resourcemanager/texturestreaming/memoryBudget": 0.25,
+        "/rtx-transient/resourcemanager/texturestreaming/streamingBudgetMB": 64
+      },
+      "denoiser_observed": true
+    }
+  ],
+  "captures": {
+    "initial": {
+      "id": "whiteboard_reset.initial.overview",
+      "task_id": 14,
+      "alias": "whiteboard_reset",
+      "folder": "whiteboard_reset",
+      "title": "Personalized Whiteboard Reset",
+      "layout": "initial",
+      "camera": "/World/Cameras/Overview",
+      "camera_name": "overview",
+      "scene": "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda",
+      "scene_sha256": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+      "image": "tasks/whiteboard_reset/previews/context_initial.png",
+      "published_image": "tasks/whiteboard_reset/previews/context_initial.png",
+      "status": "captured",
+      "visual_review_status": "passed",
+      "source_texture_hashes": {
+        "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+        "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+        "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      "observed_render_settings": {
+        "renderer": "RealTimePathTracing",
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "image_sha256": "4b2d2248bb5b2ad5771065c8c544bf463a82bddf9dae965b95e52d32b7065e4f",
+      "source_layer_hashes": {
+        "tasks/whiteboard_reset/scenes/whiteboard_reset.usda": "9474c0fcdf1e6808c1dca72771258207fbbb23ee989cdf5f015316e15382b91b",
+        "tasks/whiteboard_reset/scenes/context_room.usda": "854fe2abbc087e9beed3bfb85f7fd71715b45d5da0ae3e0536f8e2e8a2eb07e2",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e"
+      },
+      "resolution": [
+        960,
+        600
+      ],
+      "renderer": "RealTimePathTracing",
+      "anti_aliasing_settings": {
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "native_resolution_requested": false,
+      "capture_backend": "viewport_rgb_buffer",
+      "capture_buffer_format": "TextureFormat.RGBA8_UNORM",
+      "viewport_display_settings": {
+        "guide/axis/visible": false,
+        "guide/grid/visible": false,
+        "guide/selection/visible": false,
+        "guide/boundingBox/visible": false,
+        "hud/visible": false,
+        "scene/meshes/visible": true,
+        "display_options": 1024
+      },
+      "capture_result": [
+        "LdrColor"
+      ],
+      "viewport_warmup_frames": 60,
+      "viewport_capture_frames": 48,
+      "viewport_resolution": [
+        960,
+        600
+      ],
+      "physics_steps": 0,
+      "physics_warmup_steps": 0,
+      "timeline_before": 0.0,
+      "timeline_after": 0.0,
+      "spatial_std_rgb": [
+        48.88815382968274,
+        51.169922471439115,
+        53.43058276295632
+      ],
+      "automated_nonblank_check": "passed",
+      "camera_settings": {
+        "focal_length_mm": 24.0,
+        "horizontal_aperture": 20.954999923706055,
+        "vertical_aperture": 15.290800094604492,
+        "world_transform": [
+          [
+            0.773957299203321,
+            0.6332377902572627,
+            0.0,
+            0.0
+          ],
+          [
+            -0.24628025612322121,
+            0.30100920192838154,
+            0.9212705877201981,
+            0.0
+          ],
+          [
+            0.583383351196948,
+            -0.7130240959073809,
+            0.38892223413129856,
+            0.0
+          ],
+          [
+            1.8,
+            -2.0,
+            2.0,
+            1.0000000000000002
+          ]
+        ],
+        "framing": "authored camera unchanged",
+        "authored_framing": null,
+        "framing_excluded_geometry": null,
+        "framing_roof_clearance_m": null
+      },
+      "elapsed_seconds": 1.177,
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "source_capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "source_capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+      "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712"
+    },
+    "A": {
+      "id": "whiteboard_reset.A.overview",
+      "task_id": 14,
+      "alias": "whiteboard_reset",
+      "folder": "whiteboard_reset",
+      "title": "Personalized Whiteboard Reset",
+      "layout": "A",
+      "camera": "/World/Cameras/Overview",
+      "camera_name": "overview",
+      "scene": "tasks/whiteboard_reset/scenes/goal_A.usda",
+      "scene_sha256": "516bfccdb47aec224db716cb7b70fb9b81ffe4f6720ab535a98d06812751c290",
+      "image": "tasks/whiteboard_reset/previews/context_goal_A.png",
+      "published_image": "tasks/whiteboard_reset/previews/context_goal_A.png",
+      "status": "captured",
+      "visual_review_status": "passed",
+      "source_texture_hashes": {
+        "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+        "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+        "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      "observed_render_settings": {
+        "renderer": "RealTimePathTracing",
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "image_sha256": "eabf3f749155307e28a76ec785f5d2794dbb22c37d069bb93c43a41588502d71",
+      "source_layer_hashes": {
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset.usda": "9474c0fcdf1e6808c1dca72771258207fbbb23ee989cdf5f015316e15382b91b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+        "tasks/whiteboard_reset/scenes/goal_A.usda": "516bfccdb47aec224db716cb7b70fb9b81ffe4f6720ab535a98d06812751c290",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+        "tasks/whiteboard_reset/scenes/context_room.usda": "854fe2abbc087e9beed3bfb85f7fd71715b45d5da0ae3e0536f8e2e8a2eb07e2",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e"
+      },
+      "resolution": [
+        960,
+        600
+      ],
+      "renderer": "RealTimePathTracing",
+      "anti_aliasing_settings": {
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "native_resolution_requested": false,
+      "capture_backend": "viewport_rgb_buffer",
+      "capture_buffer_format": "TextureFormat.RGBA8_UNORM",
+      "viewport_display_settings": {
+        "guide/axis/visible": false,
+        "guide/grid/visible": false,
+        "guide/selection/visible": false,
+        "guide/boundingBox/visible": false,
+        "hud/visible": false,
+        "scene/meshes/visible": true,
+        "display_options": 1024
+      },
+      "capture_result": [
+        "LdrColor"
+      ],
+      "viewport_warmup_frames": 60,
+      "viewport_capture_frames": 4,
+      "viewport_resolution": [
+        960,
+        600
+      ],
+      "physics_steps": 0,
+      "physics_warmup_steps": 0,
+      "timeline_before": 0.0,
+      "timeline_after": 0.0,
+      "spatial_std_rgb": [
+        49.998766961383716,
+        52.335870123556234,
+        54.57097228397058
+      ],
+      "automated_nonblank_check": "passed",
+      "camera_settings": {
+        "focal_length_mm": 24.0,
+        "horizontal_aperture": 20.954999923706055,
+        "vertical_aperture": 15.290800094604492,
+        "world_transform": [
+          [
+            0.773957299203321,
+            0.6332377902572627,
+            0.0,
+            0.0
+          ],
+          [
+            -0.24628025612322121,
+            0.30100920192838154,
+            0.9212705877201981,
+            0.0
+          ],
+          [
+            0.583383351196948,
+            -0.7130240959073809,
+            0.38892223413129856,
+            0.0
+          ],
+          [
+            1.8,
+            -2.0,
+            2.0,
+            1.0000000000000002
+          ]
+        ],
+        "framing": "authored camera unchanged",
+        "authored_framing": null,
+        "framing_excluded_geometry": null,
+        "framing_roof_clearance_m": null
+      },
+      "elapsed_seconds": 0.856,
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "source_capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "source_capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+      "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712"
+    },
+    "B": {
+      "id": "whiteboard_reset.B.overview",
+      "task_id": 14,
+      "alias": "whiteboard_reset",
+      "folder": "whiteboard_reset",
+      "title": "Personalized Whiteboard Reset",
+      "layout": "B",
+      "camera": "/World/Cameras/Overview",
+      "camera_name": "overview",
+      "scene": "tasks/whiteboard_reset/scenes/goal_B.usda",
+      "scene_sha256": "05a4d213579a16088d7a1a16ed7d542a018d8574287162ec8318bd197de2bc27",
+      "image": "tasks/whiteboard_reset/previews/context_goal_B.png",
+      "published_image": "tasks/whiteboard_reset/previews/context_goal_B.png",
+      "status": "captured",
+      "visual_review_status": "passed",
+      "source_texture_hashes": {
+        "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+        "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+        "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      "observed_render_settings": {
+        "renderer": "RealTimePathTracing",
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "image_sha256": "197d31a6bc1fe69e6dcafe6516aa9582676a95a06651241a9d3e933713f6c425",
+      "source_layer_hashes": {
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+        "tasks/whiteboard_reset/scenes/context_room.usda": "854fe2abbc087e9beed3bfb85f7fd71715b45d5da0ae3e0536f8e2e8a2eb07e2",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset.usda": "9474c0fcdf1e6808c1dca72771258207fbbb23ee989cdf5f015316e15382b91b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+        "tasks/whiteboard_reset/scenes/goal_B.usda": "05a4d213579a16088d7a1a16ed7d542a018d8574287162ec8318bd197de2bc27",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff"
+      },
+      "resolution": [
+        960,
+        600
+      ],
+      "renderer": "RealTimePathTracing",
+      "anti_aliasing_settings": {
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "native_resolution_requested": false,
+      "capture_backend": "viewport_rgb_buffer",
+      "capture_buffer_format": "TextureFormat.RGBA8_UNORM",
+      "viewport_display_settings": {
+        "guide/axis/visible": false,
+        "guide/grid/visible": false,
+        "guide/selection/visible": false,
+        "guide/boundingBox/visible": false,
+        "hud/visible": false,
+        "scene/meshes/visible": true,
+        "display_options": 1024
+      },
+      "capture_result": [
+        "LdrColor"
+      ],
+      "viewport_warmup_frames": 60,
+      "viewport_capture_frames": 4,
+      "viewport_resolution": [
+        960,
+        600
+      ],
+      "physics_steps": 0,
+      "physics_warmup_steps": 0,
+      "timeline_before": 0.0,
+      "timeline_after": 0.0,
+      "spatial_std_rgb": [
+        49.764027092688046,
+        52.267503871106456,
+        54.64179645575408
+      ],
+      "automated_nonblank_check": "passed",
+      "camera_settings": {
+        "focal_length_mm": 24.0,
+        "horizontal_aperture": 20.954999923706055,
+        "vertical_aperture": 15.290800094604492,
+        "world_transform": [
+          [
+            0.773957299203321,
+            0.6332377902572627,
+            0.0,
+            0.0
+          ],
+          [
+            -0.24628025612322121,
+            0.30100920192838154,
+            0.9212705877201981,
+            0.0
+          ],
+          [
+            0.583383351196948,
+            -0.7130240959073809,
+            0.38892223413129856,
+            0.0
+          ],
+          [
+            1.8,
+            -2.0,
+            2.0,
+            1.0000000000000002
+          ]
+        ],
+        "framing": "authored camera unchanged",
+        "authored_framing": null,
+        "framing_excluded_geometry": null,
+        "framing_roof_clearance_m": null
+      },
+      "elapsed_seconds": 0.838,
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "source_capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "source_capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+      "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712"
+    },
+    "C": {
+      "id": "whiteboard_reset.C.overview",
+      "task_id": 14,
+      "alias": "whiteboard_reset",
+      "folder": "whiteboard_reset",
+      "title": "Personalized Whiteboard Reset",
+      "layout": "C",
+      "camera": "/World/Cameras/Overview",
+      "camera_name": "overview",
+      "scene": "tasks/whiteboard_reset/scenes/goal_C.usda",
+      "scene_sha256": "f1daa2426b7201fb2c70bc9430cdd293115406abdc2b8a2ea2d0b2bdca27b485",
+      "image": "tasks/whiteboard_reset/previews/context_goal_C.png",
+      "published_image": "tasks/whiteboard_reset/previews/context_goal_C.png",
+      "status": "captured",
+      "visual_review_status": "passed",
+      "source_texture_hashes": {
+        "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+        "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+        "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      "observed_render_settings": {
+        "renderer": "RealTimePathTracing",
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "image_sha256": "cd87cd00a288b67caa5ff98004f6d75f3c31f3c2a08e6e87074bb951cede1571",
+      "source_layer_hashes": {
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+        "tasks/whiteboard_reset/scenes/context_room.usda": "854fe2abbc087e9beed3bfb85f7fd71715b45d5da0ae3e0536f8e2e8a2eb07e2",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset.usda": "9474c0fcdf1e6808c1dca72771258207fbbb23ee989cdf5f015316e15382b91b",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+        "tasks/whiteboard_reset/scenes/goal_C.usda": "f1daa2426b7201fb2c70bc9430cdd293115406abdc2b8a2ea2d0b2bdca27b485",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b"
+      },
+      "resolution": [
+        960,
+        600
+      ],
+      "renderer": "RealTimePathTracing",
+      "anti_aliasing_settings": {
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "native_resolution_requested": false,
+      "capture_backend": "viewport_rgb_buffer",
+      "capture_buffer_format": "TextureFormat.RGBA8_UNORM",
+      "viewport_display_settings": {
+        "guide/axis/visible": false,
+        "guide/grid/visible": false,
+        "guide/selection/visible": false,
+        "guide/boundingBox/visible": false,
+        "hud/visible": false,
+        "scene/meshes/visible": true,
+        "display_options": 1024
+      },
+      "capture_result": [
+        "LdrColor"
+      ],
+      "viewport_warmup_frames": 60,
+      "viewport_capture_frames": 4,
+      "viewport_resolution": [
+        960,
+        600
+      ],
+      "physics_steps": 0,
+      "physics_warmup_steps": 0,
+      "timeline_before": 0.0,
+      "timeline_after": 0.0,
+      "spatial_std_rgb": [
+        49.863969615147504,
+        52.40991727701163,
+        54.806864685321884
+      ],
+      "automated_nonblank_check": "passed",
+      "camera_settings": {
+        "focal_length_mm": 24.0,
+        "horizontal_aperture": 20.954999923706055,
+        "vertical_aperture": 15.290800094604492,
+        "world_transform": [
+          [
+            0.773957299203321,
+            0.6332377902572627,
+            0.0,
+            0.0
+          ],
+          [
+            -0.24628025612322121,
+            0.30100920192838154,
+            0.9212705877201981,
+            0.0
+          ],
+          [
+            0.583383351196948,
+            -0.7130240959073809,
+            0.38892223413129856,
+            0.0
+          ],
+          [
+            1.8,
+            -2.0,
+            2.0,
+            1.0000000000000002
+          ]
+        ],
+        "framing": "authored camera unchanged",
+        "authored_framing": null,
+        "framing_excluded_geometry": null,
+        "framing_roof_clearance_m": null
+      },
+      "elapsed_seconds": 0.783,
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "source_capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "source_capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+      "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712"
+    },
+    "D": {
+      "id": "whiteboard_reset.D.overview",
+      "task_id": 14,
+      "alias": "whiteboard_reset",
+      "folder": "whiteboard_reset",
+      "title": "Personalized Whiteboard Reset",
+      "layout": "D",
+      "camera": "/World/Cameras/Overview",
+      "camera_name": "overview",
+      "scene": "tasks/whiteboard_reset/scenes/goal_D.usda",
+      "scene_sha256": "4284c9e713344a5ac1076a048d058f9d1142caeb86a95bcd26633ff2a0c8b0d2",
+      "image": "tasks/whiteboard_reset/previews/context_goal_D.png",
+      "published_image": "tasks/whiteboard_reset/previews/context_goal_D.png",
+      "status": "captured",
+      "visual_review_status": "passed",
+      "source_texture_hashes": {
+        "home_backgrounds/textures/kitchen_wood.jpg": "6d0170f1ab1b9353aab6f0382a7753026e32a5b58f779651cd05a91618dfcdab",
+        "home_backgrounds/textures/wood_floor.jpg": "2a1c07687b6dbb214c4b9213739c6d92d425f1f0fc8ab3ac157f105d78240789",
+        "home_backgrounds/textures/marble_01.jpg": "b10dabea976d68baa976a0d4e8dac58789df8d26a1b50697f320106f1b00a229"
+      },
+      "observed_render_settings": {
+        "renderer": "RealTimePathTracing",
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "image_sha256": "9320c7fb1a3d6fcec868a23d4b11ed284b6699cbf90036960cffd88ef7787767",
+      "source_layer_hashes": {
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_right.usd": "cac840e4351a1243aabed94970ec0c0e4ef688c8d4f13f6035da29a5fa2397a3",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_right.usd": "d0625204ac01a876d7e89388f87181b341b2af75dc1cccd21d87ba629c57e535",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand_robot.usd": "75988c25bf31159262f108d3b613e010b582f82edcfd98e570c60b9eb489a42e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_left_hand_three_finger_hand_physics_left.usd": "ad7d74e9f9c799905403facd0854a6ede226f214d180347589ef22ed554ff558",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset_g1.usda": "97309231c6345714b484e8b3435fe087f873844bee04da86125589a6f38bfa5d",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_physics.usd": "a5dd8e61a634043a65e90251eec4a3c7f25d84a999fa02a3bf3ec6fd67d4df67",
+        "tasks/whiteboard_reset/scenes/goal_D.usda": "4284c9e713344a5ac1076a048d058f9d1142caeb86a95bcd26633ff2a0c8b0d2",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_right_hand_three_finger_hand_physics_right.usd": "60ef3566eda5e4498ee32db3118d8604d53d719777e7c775e61eccceccbf0080",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/g1_29dof_with_hand_rev_1_0_base.usd": "6fcaca1f97069e4ead1f63569233bf5b77047224dfc6f2987972a3a271a213d1",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/g1.usd": "bff994f15502116ff404ac35a5d4305c783f044a29daff4d36f2bb5af12cadff",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_right_hand.usd": "8d98822225508f0a78ff7335a71c8346411e813339018b878b8e7247213af0dc",
+        "tasks/whiteboard_reset/scenes/whiteboard_reset.usda": "9474c0fcdf1e6808c1dca72771258207fbbb23ee989cdf5f015316e15382b91b",
+        "tasks/whiteboard_reset/scenes/context_room.usda": "854fe2abbc087e9beed3bfb85f7fd71715b45d5da0ae3e0536f8e2e8a2eb07e2",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand_robot.usd": "eeb7e1ddbd839aa34c724f3ec69c377e69018d872837e0235ac2d5f093078d4e",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_base_left.usd": "ccb6aca64eacdc7385b8cbb18ce55ce8f4d056d6d8c132f349026a87d0e0d776",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_finger_hand_physics_left.usd": "ee231ebe0300341fa87b83a3e685654a0832eeb4041d0a70ce66b34a2e78893b",
+        "tasks/shared_desk/assets/vendor/Isaac/Robots/Unitree/G1/configuration/three_finger_hand/three_fingers_left_hand.usd": "39ffa37b47a0f7ee24457a58a7a8408b4ca28192a602a8d1f1414bfae985d3c9"
+      },
+      "resolution": [
+        960,
+        600
+      ],
+      "renderer": "RealTimePathTracing",
+      "anti_aliasing_settings": {
+        "/rtx/post/aa/op": 3,
+        "/rtx/post/dlss/execMode": 2,
+        "/rtx-transient/dlssg/enabled": false,
+        "/rtx-transient/post/aa/limitedOps": true,
+        "/rtx/pathtracing/spp": 16,
+        "/rtx/pathtracing/totalSpp": 16,
+        "/rtx/pathtracing/optixDenoiser/enabled": true
+      },
+      "native_resolution_requested": false,
+      "capture_backend": "viewport_rgb_buffer",
+      "capture_buffer_format": "TextureFormat.RGBA8_UNORM",
+      "viewport_display_settings": {
+        "guide/axis/visible": false,
+        "guide/grid/visible": false,
+        "guide/selection/visible": false,
+        "guide/boundingBox/visible": false,
+        "hud/visible": false,
+        "scene/meshes/visible": true,
+        "display_options": 1024
+      },
+      "capture_result": [
+        "LdrColor"
+      ],
+      "viewport_warmup_frames": 60,
+      "viewport_capture_frames": 4,
+      "viewport_resolution": [
+        960,
+        600
+      ],
+      "physics_steps": 0,
+      "physics_warmup_steps": 0,
+      "timeline_before": 0.0,
+      "timeline_after": 0.0,
+      "spatial_std_rgb": [
+        49.92613770184674,
+        52.488006759304255,
+        54.87794949798579
+      ],
+      "automated_nonblank_check": "passed",
+      "camera_settings": {
+        "focal_length_mm": 24.0,
+        "horizontal_aperture": 20.954999923706055,
+        "vertical_aperture": 15.290800094604492,
+        "world_transform": [
+          [
+            0.773957299203321,
+            0.6332377902572627,
+            0.0,
+            0.0
+          ],
+          [
+            -0.24628025612322121,
+            0.30100920192838154,
+            0.9212705877201981,
+            0.0
+          ],
+          [
+            0.583383351196948,
+            -0.7130240959073809,
+            0.38892223413129856,
+            0.0
+          ],
+          [
+            1.8,
+            -2.0,
+            2.0,
+            1.0000000000000002
+          ]
+        ],
+        "framing": "authored camera unchanged",
+        "authored_framing": null,
+        "framing_excluded_geometry": null,
+        "framing_roof_clearance_m": null
+      },
+      "elapsed_seconds": 0.724,
+      "runtime": {
+        "version": "6.0.0-rc.59+release.41464.5f2772bc.gl",
+        "version_fields": {
+          "core": "6.0.0",
+          "prerelease": "rc.59",
+          "major": "6",
+          "minor": "0",
+          "patch": "0",
+          "pretag": "rc",
+          "prebuild": "59",
+          "buildtag": "release.41464.5f2772bc.gl"
+        },
+        "physics_steps": 0,
+        "capture_backend": "viewport_rgb_buffer",
+        "gpu_query": {
+          "exit_code": 0,
+          "stdout": "NVIDIA GeForce RTX 4070 Laptop GPU, 595.99.02",
+          "stderr": ""
+        },
+        "anti_aliasing_settings": {
+          "/rtx/post/aa/op": 3,
+          "/rtx/post/dlss/execMode": 2,
+          "/rtx-transient/dlssg/enabled": false,
+          "/rtx-transient/post/aa/limitedOps": true,
+          "/rtx/pathtracing/spp": 16,
+          "/rtx/pathtracing/totalSpp": 16,
+          "/rtx/pathtracing/optixDenoiser/enabled": true
+        }
+      },
+      "source_capture_manifest": "/home/haodi-hu/Desktop/PersonaRobotBench/.runtime/task-backgrounds-20261020/outputs/context_preview_refresh_20261020_verified/run-84409ceebded/task-014/worker-00/manifest.json",
+      "source_capture_manifest_sha256": "a483f82280855cf5845453874d4ca98dc260eb5e7175d6f83518c14e2cde9417",
+      "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+      "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712"
+    }
+  },
+  "visual_review_receipt": "../../../validation/task_contexts_20261020/visual_review.json",
+  "visual_review_receipt_sha256": "debf8b60cc97a141e0349a3523bbe59ddeb9f9126cbff2868843607f08360712",
+  "artifact_checks_receipt": "../../../validation/task_contexts_20261020/capture_cpu_qa.json",
+  "artifact_checks_receipt_sha256": "98bb39a62a1345166302dada79239ac2fe808296c09b2e39888b2bf771f345f6"
+}

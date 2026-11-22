@@ -1,0 +1,29 @@
+{
+  "task_id": 79,
+  "title": "Personalized Tea Service",
+  "task_type": "tea_service",
+  "scene_name": "tea_service",
+  "instruction": "Set up the tea tray.",
+  "coordinate_convention": "meters; Z up; user faces +Y; left=-X and right=+X; the robot stands at -Y facing +Y; front of the counter = its -Y edge",
+  "robot_mount": {"position": [0, -0.72, 0.79], "orientation_wxyz": [0.7071067811865476, 0, 0, 0.7071067811865476]},
+  "preview_camera": {"position": [1.6, -2.0, 1.95], "target": [0, 0.05, 0.95], "focal_length_mm": 26},
+  "seed": 0,
+  "physics_dt": 0.008333333333333333,
+  "observations": "robot joint states, exact object poses and fixture joint values; sensor streams not configured",
+  "objects": {
+    "teapot":      {"prim_path": "/World/Objects/Teapot",    "initial_position": [-0.10, 0.20, 0.88],  "size": [0.14, 0.14, 0.12], "mass": 0.6,  "movable": true, "kind": "teapot",     "shape": "teapot",     "color": "white", "label": "teapot"},
+    "small_cup_1": {"prim_path": "/World/Objects/SmallCup1", "initial_position": [-0.48, 0.20, 0.84],  "size": [0.06, 0.06, 0.04], "mass": 0.05, "movable": true, "kind": "tea_cup",    "shape": "tea_cup",    "color": "white", "label": "small handleless tea cup"},
+    "small_cup_2": {"prim_path": "/World/Objects/SmallCup2", "initial_position": [0.47, 0.20, 0.84],   "size": [0.06, 0.06, 0.04], "mass": 0.05, "movable": true, "kind": "tea_cup",    "shape": "tea_cup",    "color": "white", "label": "small handleless tea cup"},
+    "mug":         {"prim_path": "/World/Objects/Mug",       "initial_position": [0.11, 0.21, 0.87],   "size": [0.09, 0.09, 0.10], "mass": 0.3,  "movable": true, "kind": "mug",        "shape": "mug",        "color": "cream", "label": "mug with handle"},
+    "milk_jug":    {"prim_path": "/World/Objects/MilkJug",   "initial_position": [0.30, 0.21, 0.86],   "size": [0.07, 0.07, 0.08], "mass": 0.25, "movable": true, "kind": "milk_jug",   "shape": "milk_jug",   "color": "white", "label": "milk jug"},
+    "sugar_bowl":  {"prim_path": "/World/Objects/SugarBowl", "initial_position": [-0.31, 0.21, 0.845], "size": [0.09, 0.09, 0.05], "mass": 0.25, "movable": true, "kind": "sugar_bowl", "shape": "sugar_bowl", "color": "white", "label": "sugar bowl"}
+  },
+  "fixtures": {},
+  "regions": {
+    "tray_zone":  {"min_xy": [-0.23, -0.22], "max_xy": [0.23, 0.11], "surface_z": 0.77, "height": 0.3},
+    "tray_back":  {"min_xyz": [-0.23, -0.02, 0.77], "max_xyz": [0.23, 0.11, 1.07]},
+    "tray_front": {"min_xyz": [-0.23, -0.22, 0.77], "max_xyz": [0.23, -0.07, 1.07]},
+    "back_shelf": {"min_xy": [-0.57, 0.11], "max_xy": [0.57, 0.32], "surface_z": 0.82, "height": 0.3},
+    "counter":    {"min_xy": [-0.60, -0.23], "max_xy": [0.60, 0.32], "surface_z": 0.76, "height": 0.3}
+  }
+}

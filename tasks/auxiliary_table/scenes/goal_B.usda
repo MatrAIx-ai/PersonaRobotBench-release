@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    customLayerData = {
+        string note = "Directly authored example arrangement; not an executed robot policy."
+        string persona = "B"
+        bool preview_only = 1
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @auxiliary_table_g1.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    over "Fixtures"
+    {
+        over "Height"
+        {
+            over "HeightLink"
+            {
+                double3 xformOp:translate = (0, 0, 1.04)
+            }
+
+            over "Joints"
+            {
+                over "height"
+                {
+                    float state:linear:physics:position = 0.36
+                    float state:linear:physics:velocity = 0
+                }
+            }
+        }
+    }
+
+    over "Objects"
+    {
+        over "WoodBlock"
+        {
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0, 1.09)
+        }
+    }
+}
+

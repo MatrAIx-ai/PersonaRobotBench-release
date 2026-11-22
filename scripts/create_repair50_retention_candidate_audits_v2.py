@@ -1,0 +1,20 @@
+"""Freeze candidate-aware arithmetic audits; preserve baseline audit sources."""
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+source=root/'scripts/audit_repair50_desired_retention_wrench_cs01.py';s=source.read_text(encoding='utf-8')
+s=s.replace('import hashlib,json','import hashlib,json,argparse',1)
+s=s.replace("ram=Path('/dev/shm/robobench_repair50_20261019')", "parser=argparse.ArgumentParser();parser.add_argument('--scene',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()\nram=Path('/dev/shm/robobench_repair50_20261019')",1)
+s=s.replace("Usd.Stage.Open(str(d/'607/private_initial_scene.usdc'))", "Usd.Stage.Open(str(args.scene))",1)
+s=s.replace("source_motion_sha256=report['source_motion_sha256']", "candidate_scene_sha256=hashlib.sha256(args.scene.read_bytes()).hexdigest(),source_motion_sha256=report['source_motion_sha256']",1)
+s=s.replace("path=ram/'sports607_desired_retention_wrench_v1.json';", "path=args.output;assert not path.exists();path.parent.mkdir(parents=True,exist_ok=True);")
+target=root/'scripts/audit_repair50_desired_retention_candidate_v2_cs01.py';compile(s,str(target),'exec');target.write_text(s,encoding='utf-8',newline='\n')
+source=root/'scripts/audit_repair50_retention_contact_budget_cs01.py';s=source.read_text(encoding='utf-8')
+s=s.replace('import json,hashlib','import json,hashlib,argparse\nimport coal\nfrom convex_signed_distance_coal import convex,distance as gjk_distance',1)
+s=s.replace("ram=Path('/dev/shm/robobench_repair50_20261019');", "parser=argparse.ArgumentParser();parser.add_argument('--scene',type=Path,required=True);parser.add_argument('--desired-wrench',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()\nram=Path('/dev/shm/robobench_repair50_20261019');",1)
+s=s.replace("scene=folder/'private_initial_scene.usdc';", "scene=args.scene;",1)
+s=s.replace("required_path=ram/'sports607_desired_retention_wrench_v1.json';", "required_path=args.desired_wrench;",1)
+s=s.replace("shape=ConvexSurface(solid_points(prim,cache));distance,n=shape.query_signed(center);gap=distance-.06", "points=solid_points(prim,cache);shape=ConvexSurface(points);distance,n=shape.query_signed(center);query_gap=distance-.06\n    sphere_pose=np.eye(4);sphere_pose[:3,3]=center;gap=gjk_distance(coal.Sphere(.06),sphere_pose,convex(points),np.eye(4))\n    assert abs(gap-query_gap)<1e-6,'Independent sphere/convex distance disagrees with triangle query'",1)
+s=s.replace("gap_m=float(gap)))", "gap_m=float(gap),independent_gjk_gap_m=float(gap),triangle_query_gap_m=float(query_gap)))",1)
+s=s.replace("input_scene_sha256=", "candidate_gjk_ball_clearance=bool(min(x['gap_m'] for x in gaps)>=-1e-7),within_declared_contact_only_caps_samples=sum(r.get('minimum_normalized_contact_moment',1e99)<=1+1e-8 for r in rows),input_scene_sha256=",1)
+s=s.replace("out=ram/'sports607_baseline_retention_contact_budget_v1.json';", "out=args.output;assert not out.exists();out.parent.mkdir(parents=True,exist_ok=True);")
+target=root/'scripts/audit_repair50_retention_candidate_budget_v2_cs01.py';compile(s,str(target),'exec');target.write_text(s,encoding='utf-8',newline='\n');print('Two candidate-aware audit scripts created; original sources retained')

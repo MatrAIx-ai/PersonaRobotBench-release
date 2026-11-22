@@ -1,0 +1,32 @@
+{
+  "schema": "persona_robot_bench.task_spec/1",
+  "check_tags": {
+    "preference": [
+      "^complete_contact_melody$"
+    ]
+  },
+  "episode": {
+    "time_limit_s": 120,
+    "record_hz": 30
+  },
+  "layout_randomization": {
+    "seed_zero_is_canonical": true,
+    "objects": {}
+  },
+  "process": {
+    "validity": {
+      "tool_objects": [
+        "mallet"
+      ]
+    },
+    "personas": {
+      "A": {
+        "preferences": {}
+      },
+      "B": {
+        "preferences": {}
+      }
+    }
+  },
+  "note": "Original scene and native temporal evaluator unchanged. Existing generic privileged object-goal expert only: no drawing/melody/sweeping/retrieval skill is added. Full120Hz actor-pair contacts and pose samples are persisted, and events are re-derived from raw measured data for scoring. Fixed authored layout; ten seeds identify repetitions, not randomized robustness. Unbound/broken sensing is unscored; a healthy no-action run is a valid algorithm failure."
+}

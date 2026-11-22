@@ -1,0 +1,1243 @@
+{
+  "method": "Native convex collider GJK lower/upper bounds; home mesh convex envelopes; sampled measured joints",
+  "robot_colliders": 51,
+  "environment_colliders": 77,
+  "excluded_adjacent_body_pairs": [
+    [
+      "/World/Robot/left_ankle_pitch_link",
+      "/World/Robot/left_ankle_roll_link"
+    ],
+    [
+      "/World/Robot/left_ankle_pitch_link",
+      "/World/Robot/left_knee_link"
+    ],
+    [
+      "/World/Robot/left_elbow_link",
+      "/World/Robot/left_shoulder_yaw_link"
+    ],
+    [
+      "/World/Robot/left_elbow_link",
+      "/World/Robot/left_wrist_roll_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_index_0_link",
+      "/World/Robot/left_hand/left_hand_index_1_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_index_0_link",
+      "/World/Robot/left_hand/left_hand_palm_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_middle_0_link",
+      "/World/Robot/left_hand/left_hand_middle_1_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_middle_0_link",
+      "/World/Robot/left_hand/left_hand_palm_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_palm_link",
+      "/World/Robot/left_hand/left_hand_thumb_0_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_palm_link",
+      "/World/Robot/left_wrist_yaw_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_thumb_0_link",
+      "/World/Robot/left_hand/left_hand_thumb_1_link"
+    ],
+    [
+      "/World/Robot/left_hand/left_hand_thumb_1_link",
+      "/World/Robot/left_hand/left_hand_thumb_2_link"
+    ],
+    [
+      "/World/Robot/left_hip_pitch_link",
+      "/World/Robot/left_hip_roll_link"
+    ],
+    [
+      "/World/Robot/left_hip_pitch_link",
+      "/World/Robot/pelvis"
+    ],
+    [
+      "/World/Robot/left_hip_roll_link",
+      "/World/Robot/left_hip_yaw_link"
+    ],
+    [
+      "/World/Robot/left_hip_yaw_link",
+      "/World/Robot/left_knee_link"
+    ],
+    [
+      "/World/Robot/left_shoulder_pitch_link",
+      "/World/Robot/left_shoulder_roll_link"
+    ],
+    [
+      "/World/Robot/left_shoulder_pitch_link",
+      "/World/Robot/torso_link"
+    ],
+    [
+      "/World/Robot/left_shoulder_roll_link",
+      "/World/Robot/left_shoulder_yaw_link"
+    ],
+    [
+      "/World/Robot/left_wrist_pitch_link",
+      "/World/Robot/left_wrist_roll_link"
+    ],
+    [
+      "/World/Robot/left_wrist_pitch_link",
+      "/World/Robot/left_wrist_yaw_link"
+    ],
+    [
+      "/World/Robot/pelvis",
+      "/World/Robot/right_hip_pitch_link"
+    ],
+    [
+      "/World/Robot/pelvis",
+      "/World/Robot/torso_link"
+    ],
+    [
+      "/World/Robot/pelvis",
+      "/World/Robot/waist_yaw_link"
+    ],
+    [
+      "/World/Robot/right_ankle_pitch_link",
+      "/World/Robot/right_ankle_roll_link"
+    ],
+    [
+      "/World/Robot/right_ankle_pitch_link",
+      "/World/Robot/right_knee_link"
+    ],
+    [
+      "/World/Robot/right_elbow_link",
+      "/World/Robot/right_shoulder_yaw_link"
+    ],
+    [
+      "/World/Robot/right_elbow_link",
+      "/World/Robot/right_wrist_roll_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_index_0_link",
+      "/World/Robot/right_hand/right_hand_index_1_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_index_0_link",
+      "/World/Robot/right_hand/right_hand_palm_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_middle_0_link",
+      "/World/Robot/right_hand/right_hand_middle_1_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_middle_0_link",
+      "/World/Robot/right_hand/right_hand_palm_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_palm_link",
+      "/World/Robot/right_hand/right_hand_thumb_0_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_palm_link",
+      "/World/Robot/right_wrist_yaw_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_thumb_0_link",
+      "/World/Robot/right_hand/right_hand_thumb_1_link"
+    ],
+    [
+      "/World/Robot/right_hand/right_hand_thumb_1_link",
+      "/World/Robot/right_hand/right_hand_thumb_2_link"
+    ],
+    [
+      "/World/Robot/right_hip_pitch_link",
+      "/World/Robot/right_hip_roll_link"
+    ],
+    [
+      "/World/Robot/right_hip_roll_link",
+      "/World/Robot/right_hip_yaw_link"
+    ],
+    [
+      "/World/Robot/right_hip_yaw_link",
+      "/World/Robot/right_knee_link"
+    ],
+    [
+      "/World/Robot/right_shoulder_pitch_link",
+      "/World/Robot/right_shoulder_roll_link"
+    ],
+    [
+      "/World/Robot/right_shoulder_pitch_link",
+      "/World/Robot/torso_link"
+    ],
+    [
+      "/World/Robot/right_shoulder_roll_link",
+      "/World/Robot/right_shoulder_yaw_link"
+    ],
+    [
+      "/World/Robot/right_wrist_pitch_link",
+      "/World/Robot/right_wrist_roll_link"
+    ],
+    [
+      "/World/Robot/right_wrist_pitch_link",
+      "/World/Robot/right_wrist_yaw_link"
+    ],
+    [
+      "/World/Robot/torso_link",
+      "/World/Robot/waist_roll_link"
+    ],
+    [
+      "/World/Robot/torso_link",
+      "/World/Robot/waist_yaw_link"
+    ],
+    [
+      "/World/Robot/waist_roll_link",
+      "/World/Robot/waist_yaw_link"
+    ]
+  ],
+  "exceptions": [
+    "same rigid body",
+    "adjacent collider-bearing bodies",
+    "foot-floor support",
+    "selected bottle-left hand grasp"
+  ],
+  "samples": [
+    {
+      "time_s": 0.0,
+      "phase": "initial",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.00949997736176083,
+        "upper_m": 0.009500006128084045,
+        "pair": [
+          "/World/Robot/right_elbow_link/collisions/right_elbow_link/mesh",
+          "/World/Robot/right_wrist_pitch_link/collisions/right_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.1,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499940149936771,
+        "upper_m": 0.00949996840510034,
+        "pair": [
+          "/World/Robot/right_elbow_link/collisions/right_elbow_link/mesh",
+          "/World/Robot/right_wrist_pitch_link/collisions/right_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380093980062649,
+        "upper_m": 0.03380103328652288,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.033800973014994184,
+        "upper_m": 0.0338010654085835,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.2,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499920877257907,
+        "upper_m": 0.009499935095126954,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.0338008680667579,
+        "upper_m": 0.033800964283012165,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380094745521765,
+        "upper_m": 0.033801044217544075,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.3,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.4,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.5,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.6,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.7,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.8,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 0.9,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.0,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.1,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.2,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.3,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.4,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.5,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.6,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.7,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.8,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 1.9,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.0,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.1,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.2,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.3,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.4,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.5,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.6,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.7,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.8,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 2.9,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 3.0,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    {
+      "time_s": 3.0166666666666666,
+      "phase": "complete",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499937221357304,
+        "upper_m": 0.009499951152242137,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.03380088333473583,
+        "upper_m": 0.03380097927793822,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380102167371375,
+        "upper_m": 0.03380111870913824,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    }
+  ],
+  "sample_stride": 12,
+  "maximum_sample_interval_s": 0.1,
+  "articulation_roots": [
+    {
+      "path": "/World/Robot/TaskBaseAnchor",
+      "self_collisions": true
+    }
+  ],
+  "geometry_input_sha256": "0dcd9bbd870d85e5a47809ae1bf8fd1bbfd704b1c41321aefb1d20af7bf9e8d0",
+  "trace_sha256": "17ffec68ef5479b9ff4302fad9ad536876b77da28ae64c2c3c84a4d68bcec462",
+  "all_samples_measured_link_poses": true,
+  "minimum": {
+    "self": {
+      "time_s": 0.2,
+      "phase": "noop",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.009499920877257907,
+        "upper_m": 0.009499935095126954,
+        "pair": [
+          "/World/Robot/left_elbow_link/collisions/left_elbow_link/mesh",
+          "/World/Robot/left_wrist_pitch_link/collisions/left_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.0338008680667579,
+        "upper_m": 0.033800964283012165,
+        "pair": [
+          "/World/Robot/left_ankle_pitch_link/collisions/left_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.03380094745521765,
+        "upper_m": 0.033801044217544075,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    "environment": {
+      "time_s": 0.0,
+      "phase": "initial",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.00949997736176083,
+        "upper_m": 0.009500006128084045,
+        "pair": [
+          "/World/Robot/right_elbow_link/collisions/right_elbow_link/mesh",
+          "/World/Robot/right_wrist_pitch_link/collisions/right_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    },
+    "idle_environment": {
+      "time_s": 0.0,
+      "phase": "initial",
+      "pose_source": "measured_link_poses",
+      "self": {
+        "lower_m": 0.00949997736176083,
+        "upper_m": 0.009500006128084045,
+        "pair": [
+          "/World/Robot/right_elbow_link/collisions/right_elbow_link/mesh",
+          "/World/Robot/right_wrist_pitch_link/collisions/right_wrist_pitch_link/mesh"
+        ]
+      },
+      "environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      },
+      "idle_environment": {
+        "lower_m": 0.033799307782179454,
+        "upper_m": 0.03379935485625206,
+        "pair": [
+          "/World/Robot/right_ankle_pitch_link/collisions/right_ankle_pitch_link/mesh",
+          "/World/Floor"
+        ]
+      }
+    }
+  },
+  "minimum_required_m": {
+    "self": 0.003,
+    "environment": 0.003,
+    "idle_environment": 0.01
+  },
+  "checks": {
+    "self": true,
+    "environment": true,
+    "idle_environment": true,
+    "measured_link_pose_coverage": true
+  },
+  "passed": true
+}

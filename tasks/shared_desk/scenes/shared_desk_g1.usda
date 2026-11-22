@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    subLayers = [
+        @shared_desk.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "World"
+{
+    def Xform "Robot" (
+        prepend references = @../assets/vendor/Isaac/Robots/Unitree/G1/g1.usd@
+        variants = {
+            string Physics = "PhysX"
+            string Sensor = "None"
+            string Thor = "None"
+            string left_hand = "ThreeFinger"
+            string right_hand = "ThreeFinger"
+        }
+        prepend variantSets = ["left_hand", "right_hand", "Physics", "Sensor", "Thor"]
+    )
+    {
+        matrix4d xformOp:transform = ( (3.3560630940954184e-9, 0.9999999966439369, 0, 0), (-0.9999999966439369, 3.3560630940954184e-9, 0, 0), (0, 0, 1, 0), (0, -0.68, 0.79, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform"]
+
+        def PhysicsFixedJoint "TaskBaseAnchor" (
+            prepend apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+            rel physics:body1 = </World/Robot/pelvis>
+            point3f physics:localPos0 = (0, -0.68, 0.79)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        over "pelvis" (
+            delete apiSchemas = ["PhysicsArticulationRootAPI"]
+        )
+        {
+        }
+    }
+}
+

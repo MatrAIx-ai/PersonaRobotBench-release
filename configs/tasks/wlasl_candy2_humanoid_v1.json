@@ -1,0 +1,175 @@
+{
+ "version": "wlasl_candy2_humanoid_v1",
+ "family": "contact_motion",
+ "form": "candy_2",
+ "scope": "Scoped CANDY (candy_2) components on the welded G1 torso and right arm with the mounted Sharpa hand: handshape H with the fingertips on the chin, the index and middle fingers bending at the knuckles as the tips leave the chin, twice, with a stable end. Not complete ASL recognition, nonmanual production or source-motion fidelity.",
+ "source_condition": {
+  "dataset": "wlasl",
+  "sample_id": "08917",
+  "user_id": "39",
+  "semantic_action": "candy",
+  "variation_id": 0
+ },
+ "semantic_definition": {
+  "protocol": "description-assisted",
+  "paraphrase": true,
+  "same_text_for_every_persona_condition": true,
+  "text": "CANDY (H-hand form) is one-handed, made with the dominant right hand. Handshape H: the index and middle fingers extended side by side, the ring and little fingers closed, the thumb open. The index and middle fingertips touch the chin and the two fingers bend at the knuckles so the tips brush down off the chin; this is done at least twice. In the independent same-gloss example the two fingertips touch the chin from below and in front and bend so they brush down off it while the hand drops away, twice.",
+  "sources": [
+   {
+    "id": "asl_lex_2_0",
+    "citation": "Sehyr, Caselli, Cohen-Goldberg and Emmorey (2021). The ASL-LEX 2.0 Project. Journal of Deaf Studies and Deaf Education 26(2), 263-277.",
+    "data_url": "https://osf.io/download/9nygd/",
+    "data_file": "signdata.csv",
+    "data_sha256": "080ecc3de4b307a04dd9b2c2583c22bc623a5c731ab869d6e3905d4a3540fbd3",
+    "entry": {
+     "EntryID": "candy_2",
+     "Code": "D_02_079",
+     "Handshape.2.0": "open_h",
+     "SelectedFingers.2.0": "im",
+     "Flexion.2.0": "FullyOpen",
+     "FlexionChange.2.0": "1",
+     "Spread.2.0": "0",
+     "ThumbPosition.2.0": "Open",
+     "SignType.2.0": "OneHanded",
+     "MajorLocation.2.0": "Head",
+     "MinorLocation.2.0": "Chin",
+     "SecondMinorLocation.2.0": "HeadAway",
+     "Contact.2.0": "1",
+     "Movement.2.0": "None",
+     "RepeatedMovement.2.0": "1",
+     "UlnarRotation.2.0": "0"
+    },
+    "use": "Handshape open H (index and middle, not spread), one-handedness, chin location with contact, flexion change and repetition. The second location HeadAway is not required: one example keeps the hand at the chin."
+   },
+   {
+    "id": "calibration_333_source_frames",
+    "sample_id": "08920",
+    "clip_id": 333,
+    "signer_id": "4",
+    "variation_id": 0,
+    "video_sha256": "fb04b7b0e718e9ba436b5957e4cf2c2f2b10e84a7874c9bc793b1c330bd3746a",
+    "use": "Independent same-gloss, same-variation example. Not the held-out query."
+   }
+  ]
+ },
+ "calibration": {
+  "clip_id": 333,
+  "sample_id": "08920",
+  "signer_id": "4",
+  "variation_id": 0,
+  "report": "reports/wlasl_sign_smoke/candy2_v1_clip331_calibration.json",
+  "interpretation": "Site, contact point, handshape and the repeated local movement from the source frames of the calibration example; robot-geometry thresholds as in the earlier contact contracts."
+ },
+ "criteria": {
+  "handshape": "H",
+  "finger_extension_max_rad": 0.35,
+  "finger_mcp_flexion_min_rad": 1.05,
+  "finger_pip_flexion_min_rad": 1.05,
+  "finger_together_max_rad": 0.15,
+  "contact_site": "chin",
+  "contact_point": "index_tip",
+  "release_min_m": 0.02,
+  "local_movement": "finger_flexion",
+  "flexion_fingers": [
+   "index",
+   "middle"
+  ],
+  "flexion_min_rad": 0.7,
+  "bend_onset_rad": 0.1,
+  "brushes_min": 2,
+  "brush_window_s": 2.5,
+  "contact_normal_band_m": [
+   -0.006,
+   0.012
+  ],
+  "contact_lateral_max_m": 0.025,
+  "contact_min_s": 0.05,
+  "penetration_max_m": 0.01,
+  "final_hold_s": 0.5,
+  "final_hold_speed_max_m_s": 0.03,
+  "final_hold_angular_speed_max_rad_s": 0.3,
+  "base_anchor_max_error_m": 0.005,
+  "joint_limit_tolerance_rad": 0.03,
+  "max_sample_gap_s": 0.1
+ },
+ "wrong_location_site": "forehead",
+ "threshold_provenance": {
+  "handshape": "ASL-LEX open_h: selected index and middle FullyOpen, Spread 0. Extension and closure bounds as for the 5 and 1 hands. finger_together_max_rad (0.15 rad) is half the robot's spread step at the index (0.30 rad), so a V hand fails. The thumb (Open) is not scored: one example hides it.",
+  "contact": "ASL-LEX Head/Chin with contact; chin site and bands as in the earlier contact contracts.",
+  "flexion": "ASL-LEX FlexionChange 1 with RepeatedMovement 1; both examples bend the two fingers at the knuckles while the tips are on the chin, twice. flexion_min_rad (0.7 rad) is twice the extension bound, a bend that cannot pass as an extended finger. The bend must start (bend_onset_rad, 0.1 rad) before the tip is release_min_m off the chin. brush_window_s (2.5 s) lets the robot fold the two fingers one after the other at skill speed.",
+  "engineering": "Release distance, penetration, final hold, anchor, joint-limit and sampling tolerances are robot-engineering values."
+ },
+ "execution_contract": "Choose actions yourself; there is no trajectory playback. The independent checker reads measured rigid-body poses only. It requires handshape H while the index tip touches the chin; the two fingers must then start to bend before the tip has left the chin by release_min_m, and both must bend by flexion_min_rad, at least brushes_min times. The hand must not sink into the body and the episode must end with a stable hand. The pelvis is welded. Nonmanual markers and source persona are not evaluated.",
+ "persona": {
+  "id": null,
+  "explicit_persona": {},
+  "status": "NOT_VALIDATED"
+ },
+ "source_persona_status": "No independently validated source-style constraints: in the B14 WLASL support data, signer identity is predictable mainly from capture and reconstruction conditions, not from motion style.",
+ "user_history": [
+  {
+   "sample_id": "57939",
+   "semantic_action": "thin",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "6fa852f59f1940c20a60808c8e6b530030755315c802f6648591f63cae250ef8"
+  },
+  {
+   "sample_id": "62163",
+   "semantic_action": "walk",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "319248d0ada119573852165f98657b1fcad98243ff49c713999c1f838a8cc2a1"
+  },
+  {
+   "sample_id": "28111",
+   "semantic_action": "hot",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "ded770aa30588afd1165e1c24c372937eed01c2d9e43438e609fdca5bb2eb7f6"
+  },
+  {
+   "sample_id": "40117",
+   "semantic_action": "orange",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "4a1684bec0cfcac32c7bba95150bb35b23acf491e68a6e7f297ee9d8558bd61d"
+  },
+  {
+   "sample_id": "63668",
+   "semantic_action": "woman",
+   "signer_id": "39",
+   "variation_id": 0,
+   "split": "train",
+   "video_sha256": "b97f393c131ee3a18012111bccd9ff8da4c983204e662bd13c989cae3b796e44"
+  }
+ ],
+ "history_usage": "Provenance-only independent cross-sign support inventory, not chronological history or validated style features; no media or trajectories passed to this task-only smoke.",
+ "excluded_policy_inputs": [
+  "Query video",
+  "Query target trajectory",
+  "Calibration trajectory",
+  "Unreleased demographics",
+  "Source website as persona",
+  "Inferred/completed fingers as ground truth",
+  "Calibration source video or frames"
+ ],
+ "source_persona_evaluation": "N/A",
+ "controls_required": {
+  "positive": "PASS",
+  "no_action": "FAIL",
+  "static_touch": "FAIL",
+  "single_brush": "FAIL",
+  "flex_without_contact": "FAIL",
+  "flex_after_release": "FAIL",
+  "wrong_handshape_1": "FAIL",
+  "wrong_handshape_v": "FAIL",
+  "wrong_location": "FAIL"
+ },
+ "design_exposure": "The coding agent viewed source frames of clip 335 (variation 1, outside B14) and of the B14 queries 331 and 333 (variation 0) to identify the two citation forms; 331 and 333 calibrate each other's contracts because no variation-0 example exists outside B14. Clips 332 and 334 were not viewed. Thresholds come from ASL-LEX, earlier contracts and robot geometry; no query frame was measured for a threshold."
+}
