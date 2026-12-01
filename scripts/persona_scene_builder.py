@@ -566,6 +566,9 @@ def build_environment(scene_builder=None):
     cfg = CONFIG["preview_camera"]
     camera(stage,"/World/Cameras/Overview",cfg["position"],cfg["target"])
     camera(stage,"/World/Cameras/TopDown",(0,0,3.2),(0,0,.6),(0,1,0))
+    # The flat block above becomes real surfaces (metal, glass, textured wood and floor).
+    from scripts.upgrade_legacy_looks import upgrade
+    upgrade(stage)
     stage.GetRootLayer().Save()
 
 def compose_robot():

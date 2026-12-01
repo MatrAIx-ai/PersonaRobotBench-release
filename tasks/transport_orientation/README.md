@@ -81,3 +81,9 @@ python3 -m unittest discover -s tests -p test_transfer_tasks.py
 Task 67's checked repair and benchmark execution dependencies are integrated under `tasks/`. See the [integration record, source commits, reproduction and remaining limitations](../../validation/task_repairs_20261017.md). The upstream physical results below are historical ten-seed checks, separate from the local integration smoke runs: A: 10/10, B: 10/10.
 
 Imported task-local previews and runtime reports retain their original capture provenance. Furnished backgrounds and 4K images may predate this layout; use the ordinary task scene for reproducing these checks.
+
+## Recorded Astra demonstration: batch 3
+
+[Persona A (56.4s)](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_batch3_demos/videos/task67_A_full.mp4)
+
+See the [batch 3 guide](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_batch3_demos.md) for controller assumptions, scene adjustments, native scoring and reproducible evidence. These recordings use Astra decisions with calibrated motor skills and a fixed-base G1. Recording coverage is limited to the listed personas and pinned presentation layers; see the guide for the exact source snapshot.

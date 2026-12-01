@@ -108,3 +108,8 @@ native evaluator requires the shared authored start. Repeated seeded physics
 runs therefore test repeatability on that layout, not spatial generalization.
 See [the repair validation report](../../validation/task68_69_repair.md) for
 measured results, limitations and the `infra_core` reproduction procedure.
+
+
+## Additional Astra demo suite
+
+The [eight-task demo suite](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_task_demos.md) adds AB recordings for this package. [Videos, reports and saved evidence](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_task_demos/lifted_transfer/README.md) document the selected executions and their controller assumptions. These use an explicitly selected presentation/repair layer and a fixed-base G1; the generic task scene and evaluator are unchanged.

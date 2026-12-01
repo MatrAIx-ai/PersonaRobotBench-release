@@ -1,0 +1,48 @@
+name: Release checks
+
+on:
+  push:
+    branches: [PersonaRobotBench_main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /docs/
+            /examples/
+            /persona_bridge/
+            /persona_robot_bench/
+            /scripts/
+            /tasks/
+            !/tasks/*/assets/
+            !/tasks/*/previews/
+            !/tasks/*/records/
+            /tests/
+            /results/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release layout and persona bindings
+        run: python scripts/validate_task_layout.py --partial-checkout
+      - name: Install CPU test dependencies
+        run: python -m pip install pytest numpy scipy trimesh requests mujoco
+      - name: Run Task 100 CPU and persona comparison checks
+        run: >-
+          python -m pytest -q tests/test_persona_bridge_fleet.py
+          tests/test_persona_bridge_fleet_task100.py
+          tests/test_task100_cpu_physics.py
+          tests/test_task100_motion_profile.py
+          tests/test_task100_persona_bands.py
+          tests/test_task100_waist_coupling.py

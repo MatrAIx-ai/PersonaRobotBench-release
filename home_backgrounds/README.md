@@ -4,6 +4,8 @@ The **85 packages in this shared background scope** have furnished initial and c
 
 Packages with independently maintained previews use their task-local scene images. Open these tasks without `--home`; [task_scope.py](task_scope.py) records the scope, and the [task index](../docs/tasks.md) links their previews.
 
+The [historical furnished overview](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/backup_tasks/home_backgrounds/previews/4k/overview.jpg) includes backup designs. The [backup background archive](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/backup_tasks/home_backgrounds/README.md) retains their scenes, original images and capture records.
+
 The [4K gallery and task index](previews/4k/README.md) links all **269 3840 × 2160 images**. Open the [HTML gallery](previews/4k/index.html) locally for search and side-by-side persona views. Each covered package README also embeds its initial background preview.
 
 ## Open a furnished task

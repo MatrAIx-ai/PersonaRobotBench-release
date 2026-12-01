@@ -11,3 +11,6 @@ if __name__ == "__main__":
     from scripts.task_context_rooms import ensure_task_context
     build(Path(__file__).resolve().parent)
     ensure_task_context(Path(__file__).resolve().parent)
+
+    from scripts.bind_display_colors import bind_paths
+    bind_paths(sorted((Path(__file__).resolve().parent / "scenes").glob("*whiteboard_reset*.usda")))

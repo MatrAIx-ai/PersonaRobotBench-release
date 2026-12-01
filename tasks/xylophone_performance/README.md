@@ -36,12 +36,12 @@ The opening phrase versions and timing parameters are in config/personas.json. c
 
 The runtime adapter retains the existing joint-target policy interface and reads poses and joints. It does not synthesize missing evidence, so the current three draft adapters cannot report full task success. Reference goal scenes are direct placement fixtures.
 
-Use the four-task handoff for assumptions, provisional thresholds, scoring semantics, validation boundaries and delivery instructions. The G1 assets are shared from beverage_selection; keep the repository together.
+Its assumptions, provisional thresholds, scoring semantics and validation boundaries were recorded with the original four-task draft and are not reproduced here; the evaluator implementation in this package is authoritative. The G1 assets are shared from beverage_selection; keep the repository together.
 
 ## Runtime evidence and limits
 
 [Runtime report](runtime_report.json) records the existing Isaac Sim 5.1 run on RealHand01: 43 G1 joints, 240 physics steps, a 640x480 RTX frame and elbow target error approximately 0.00013 rad (tolerance 0.02 rad). The frame above was visually inspected. [Capture manifest](previews/isaac_capture_manifest.json) records image/source hashes. The report's task success is false; the joint smoke policy does not solve the task.
 
-The 5.1 runner supplies actual RGB, proprioception and persona through the existing policy protocol. The tested setup and commands require no new core interface. The normal task runner targets 6.0. This package is an initial implementation, with manipulation policies and full reachability validation still pending.
+The 5.1 runner supplies actual RGB, proprioception and persona through the existing policy protocol. The 5.1 smoke validation was recorded with the original four-task draft and is not reproduced here; no new core interface is required. The normal task runner targets 6.0. This package is an initial implementation, with manipulation policies and full reachability validation still pending.
 
 [Offline USD and scoring checks](../../validation/mengzhao_drafts_report.json) are separate from the runtime report.

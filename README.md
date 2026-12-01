@@ -10,14 +10,14 @@ Same initial scene. Same request. Different user preferences. Different correct 
 
 PersonaRobotBench evaluates whether a robot completes a task **according to the current user's preferences**. A shared request such as *“Get me something to drink”* leaves choices unresolved: the right object, placement, setting, or manner of execution depends on the user. Each task fixes the initial scene and the request, varies the user's persona, and scores both the outcome and the execution process with a task-specific evaluator.
 
-This branch is the **release snapshot** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. Top-level development reports, experiment outputs, backups, retired designs, and result archives are excluded; task-local validation records remain where a task's documentation references them.
+This branch is the **release snapshot** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. It includes selected [evaluation summaries](results/README.md) and [scene and execution evidence](docs/release_validation.md). The release packages are the 100 registered tasks in [the task index](docs/tasks.md).
 
 ## Requirements
 
 - Linux x86_64 with a compatible NVIDIA RTX GPU and driver
 - Python 3.10+ for the CPU interfaces
 - NVIDIA Isaac Sim 6.0 for physical rollouts
-- About 6 GB for the checkout, plus additional space for Isaac Sim and its cache
+- Several GB for the checkout, plus additional space for Isaac Sim and its cache
 
 ## Install
 
@@ -120,7 +120,7 @@ Persona labels A/B/C/D are **local to each task**. They do not identify a persis
 - **Rule A** requires strict native success under the task's evaluator.
 - **Rule B** additionally rejects an explicit violation of the task's process preferences.
 
-The evaluation protocol, verification signals, and metric definitions are documented in [`docs/evaluation.md`](docs/evaluation.md). Each task's `README.md` lists its own checks and thresholds. Static previews and reference goal states are not evidence of a successful policy execution.
+See [historical evaluation results](results/README.md) for the model cohorts and their different settings. The evaluation protocol, verification signals, and metric definitions are documented in [`docs/evaluation.md`](docs/evaluation.md). Each task's `README.md` lists its own checks and thresholds. Static previews and reference goal states are not evidence of a successful policy execution.
 
 ## Repository layout
 
@@ -132,6 +132,7 @@ The evaluation protocol, verification signals, and metric definitions are docume
 | `home_backgrounds/`, `scene_sets/` | Shared scene assets |
 | `scripts/` | Task registry, shared builders, validators, and launchers |
 | `docs/` | Task index, running guide, evaluation protocol, policy interface |
+| `results/` | Summary tables for recorded policy cohorts |
 | `previews/task_overview_100/` | Static overview of all 100 tasks |
 | `examples/persona_bridge/` | Example profiles for the policy interface |
 
@@ -141,6 +142,10 @@ The task registry is `scripts/task_registry.py`. It is the single source of trut
 
 This is a simulation benchmark. Reported scores describe the disclosed controller and planner interfaces; they are not a claim of deployed robot performance. A completed simulator episode, a static reference image, a scripted physics check, and a model rollout establish different levels of evidence. Report the exact task, persona, seed, controller configuration, and source revision with any new result.
 
-## License and third-party assets
+## Citation and license
 
-Third-party robot and scene assets retain their original licenses; see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/). A project-wide license for the benchmark code has not been declared in this snapshot; add one before redistributing the code as a whole.
+Cite *PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution* and the exact commit or release tag used in your experiment. See the [project website](https://hhd000exe.github.io/PersonaRobotBench-website/) for the paper and benchmark overview.
+
+- Python source is licensed under [Apache 2.0](LICENSE).
+- Task data, documentation and project media are licensed under [CC BY 4.0](LICENSE-DATA). The data license credits the PersonaRobotBench contributors.
+- Bundled third-party assets retain their own terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).

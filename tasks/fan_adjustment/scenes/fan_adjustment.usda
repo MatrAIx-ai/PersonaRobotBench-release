@@ -7,6 +7,9 @@
     }
     defaultPrim = "World"
     metersPerUnit = 1
+    subLayers = [
+        @context_room.usda@
+    ]
     timeCodesPerSecond = 120
     upAxis = "Z"
 )
@@ -31,8 +34,54 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.62, 0.43, 0.27)
-                float inputs:roughness = 0.4
+                color3f inputs:diffuseColor.connect = </World/Looks/wood/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/wood/Normal.outputs:rgb>
+                float inputs:roughness = 0.52
+                float inputs:roughness.connect = </World/Looks/wood/Roughness.outputs:r>
                 token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_diff_4k.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/wood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/wood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/wood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
             }
         }
 
@@ -44,7 +93,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.9, 0.9, 0.86)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.42
                 token outputs:surface
             }
         }
@@ -57,7 +107,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.18, 0.22, 0.25)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 1
+                float inputs:roughness = 0.38
                 token outputs:surface
             }
         }
@@ -70,7 +121,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.055, 0.065, 0.075)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.26
                 token outputs:surface
             }
         }
@@ -83,7 +135,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.1, 0.58, 0.56)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -96,7 +149,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.14, 0.34, 0.72)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -109,7 +163,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.85, 0.38, 0.12)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -122,7 +177,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.25, 0.11, 0.045)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -135,7 +191,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.65, 0.7, 0.73)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 1
+                float inputs:roughness = 0.22
                 token outputs:surface
             }
         }
@@ -148,8 +205,54 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.72, 0.76, 0.79)
-                float inputs:roughness = 0.4
+                color3f inputs:diffuseColor.connect = </World/Looks/floor/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/floor/Normal.outputs:rgb>
+                float inputs:roughness = 0.72
+                float inputs:roughness.connect = </World/Looks/floor/Roughness.outputs:r>
                 token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wood_floor_diff_4k.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/floor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wood_floor_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/floor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wood_floor_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/floor/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
             }
         }
 
@@ -161,7 +264,10 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.68, 0.81, 0.86)
-                float inputs:roughness = 0.4
+                float inputs:ior = 1.5
+                float inputs:metallic = 0
+                float inputs:opacity = 0.32
+                float inputs:roughness = 0.04
                 token outputs:surface
             }
         }
@@ -174,7 +280,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.22, 0.55, 0.25)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -187,7 +294,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.1, 0.32, 0.14)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -200,7 +308,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.72, 0.12, 0.1)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -213,7 +322,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.92, 0.78, 0.18)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -226,7 +336,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.93, 0.88, 0.76)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
                 token outputs:surface
             }
         }
@@ -239,7 +350,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.72, 0.36, 0.22)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.62
                 token outputs:surface
             }
         }
@@ -252,8 +364,54 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.45, 0.47, 0.5)
-                float inputs:roughness = 0.4
+                color3f inputs:diffuseColor.connect = </World/Looks/grey/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/grey/Normal.outputs:rgb>
+                float inputs:roughness = 0.62
+                float inputs:roughness.connect = </World/Looks/grey/Roughness.outputs:r>
                 token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/concrete_floor_painted_diff_4k.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/grey/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/concrete_floor_painted_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/grey/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/concrete_floor_painted_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/grey/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
             }
         }
 
@@ -265,8 +423,55 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.36, 0.22, 0.12)
-                float inputs:roughness = 0.4
+                color3f inputs:diffuseColor.connect = </World/Looks/darkwood/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/darkwood/Normal.outputs:rgb>
+                float inputs:roughness = 0.48
+                float inputs:roughness.connect = </World/Looks/darkwood/Roughness.outputs:r>
                 token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_diff_4k.jpg@
+                float4 inputs:scale = (0.55, 0.36, 0.24, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/darkwood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_rough_4k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/darkwood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/kitchen_wood_nor_gl_4k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/darkwood/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
             }
         }
 
@@ -278,7 +483,8 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.42, 0.22, 0.55)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
                 token outputs:surface
             }
         }
@@ -291,7 +497,99 @@ def Xform "World"
             {
                 uniform token info:id = "UsdPreviewSurface"
                 color3f inputs:diffuseColor = (0.9, 0.55, 0.65)
-                float inputs:roughness = 0.4
+                float inputs:metallic = 0
+                float inputs:roughness = 0.28
+                token outputs:surface
+            }
+        }
+
+        def Material "screen"
+        {
+            token outputs:surface.connect = </World/Looks/screen/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05, 0.065, 0.11)
+                color3f inputs:emissiveColor = (0.85, 0.88, 0.95)
+                color3f inputs:emissiveColor.connect = </World/Looks/screen/Emissive.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.08
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Emissive"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/screen_desktop.jpg@
+                float4 inputs:scale = (1.7, 1.7, 1.7, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/screen/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "cable"
+        {
+            token outputs:surface.connect = </World/Looks/cable/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.028, 0.03, 0.034)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.58
+                token outputs:surface
+            }
+        }
+
+        def Material "bezel"
+        {
+            token outputs:surface.connect = </World/Looks/bezel/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.045, 0.048, 0.052)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "keycap"
+        {
+            token outputs:surface.connect = </World/Looks/keycap/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.105, 0.11, 0.12)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.62
+                token outputs:surface
+            }
+        }
+
+        def Material "mat"
+        {
+            token outputs:surface.connect = </World/Looks/mat/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.075, 0.078, 0.082)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.72
                 token outputs:surface
             }
         }
@@ -303,6 +601,64 @@ def Xform "World"
             float physics:dynamicFriction = 0.65
             float physics:restitution = 0
             float physics:staticFriction = 0.8
+        }
+
+        def Material "cream_plaster"
+        {
+            token outputs:surface.connect = </World/Looks/cream_plaster/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/cream_plaster/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/cream_plaster/Normal.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/cream_plaster/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_diff_2k.jpg@
+                float4 inputs:scale = (1, 1, 0.8636364, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/cream_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_rough_2k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/cream_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_nor_gl_2k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/cream_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
         }
     }
 
@@ -325,6 +681,9 @@ def Xform "World"
         custom float physxCollision:contactOffset = 0.002
         custom float physxCollision:restOffset = 0
         color3f[] primvars:displayColor = [(0.72, 0.76, 0.79)]
+        texCoord2f[] primvars:st = [(0, 0), (4, 0), (4, 0.05), (0, 0.05), (0, 0), (4, 0), (4, 0.05), (0, 0.05), (0, 0), (4, 0), (4, 0.05), (0, 0.05), (0, 0), (4, 0), (4, 0.05), (0, 0.05), (0, 0), (4, 0), (4, 4), (0, 4), (0, 0), (4, 0), (4, 4), (0, 4)] (
+            interpolation = "faceVarying"
+        )
         double size = 1
         float3 xformOp:scale = (4, 4, 0.05)
         double3 xformOp:translate = (0, 0, -0.025)
@@ -344,11 +703,14 @@ def Xform "World"
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
         )
         {
-            rel material:binding = </World/Looks/cream>
+            rel material:binding = </World/Looks/cream_plaster>
             rel material:binding:physics = </World/Looks/Contact>
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+            texCoord2f[] primvars:st = [(0, 0), (1.9, 0), (1.9, 1.35), (0, 1.35), (0, 0), (1.9, 0), (1.9, 1.35), (0, 1.35), (0, 0), (0.04, 0), (0.04, 1.35), (0, 1.35), (0, 0), (0.04, 0), (0.04, 1.35), (0, 1.35), (0, 0), (1.9, 0), (1.9, 0.04), (0, 0.04), (0, 0), (1.9, 0), (1.9, 0.04), (0, 0.04)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (3.8, 0.08, 2.7)
             double3 xformOp:translate = (0, 1.6, 1.35)
@@ -366,6 +728,12 @@ def Xform "World"
 
             def Cube "Top" (
                 prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/wood>
@@ -373,7 +741,12 @@ def Xform "World"
                 custom float physxCollision:contactOffset = 0.002
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.62, 0.43, 0.27)]
+                texCoord2f[] primvars:st = [(0, 0), (1.92, 0), (1.92, 0.08), (0, 0.08), (0, 0), (1.92, 0), (1.92, 0.08), (0, 0.08), (0, 0), (1.2, 0), (1.2, 0.08), (0, 0.08), (0, 0), (1.2, 0), (1.2, 0.08), (0, 0.08), (0, 0), (1.92, 0), (1.92, 1.2), (0, 1.2), (0, 0), (1.92, 0), (1.92, 1.2), (0, 1.2)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (1.2, 0.75, 0.05)
                 double3 xformOp:translate = (0, 0, 0.735)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -381,6 +754,12 @@ def Xform "World"
 
             def Cube "Leg0" (
                 prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/metal>
@@ -388,7 +767,12 @@ def Xform "World"
                 custom float physxCollision:contactOffset = 0.002
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                texCoord2f[] primvars:st = [(0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.055, 0.055, 0.71)
                 double3 xformOp:translate = (-0.53, -0.305, 0.355)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -396,6 +780,12 @@ def Xform "World"
 
             def Cube "Leg1" (
                 prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/metal>
@@ -403,7 +793,12 @@ def Xform "World"
                 custom float physxCollision:contactOffset = 0.002
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                texCoord2f[] primvars:st = [(0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.055, 0.055, 0.71)
                 double3 xformOp:translate = (0.53, -0.305, 0.355)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -411,6 +806,12 @@ def Xform "World"
 
             def Cube "Leg2" (
                 prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/metal>
@@ -418,7 +819,12 @@ def Xform "World"
                 custom float physxCollision:contactOffset = 0.002
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                texCoord2f[] primvars:st = [(0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.055, 0.055, 0.71)
                 double3 xformOp:translate = (-0.53, 0.305, 0.355)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -426,6 +832,12 @@ def Xform "World"
 
             def Cube "Leg3" (
                 prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/metal>
@@ -433,9 +845,23 @@ def Xform "World"
                 custom float physxCollision:contactOffset = 0.002
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                texCoord2f[] primvars:st = [(0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.71), (0, 0.71), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055)] (
+                    interpolation = "faceVarying"
+                )
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.055, 0.055, 0.71)
                 double3 xformOp:translate = (0.53, 0.305, 0.355)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Xform "VisualModel" (
+                prepend references = @../../../home_backgrounds/models/wooden_table_02/wooden_table_02.usdc@
+            )
+            {
+                float3 xformOp:scale = (1.0578125, 1.0622855, 0.9505431)
+                double3 xformOp:translate = (-9.457580318894543e-8, 0, 0.00011897395952264632)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
@@ -449,6 +875,9 @@ def Xform "World"
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+            texCoord2f[] primvars:st = [(0, 0), (0.32, 0), (0.32, 0.06), (0, 0.06), (0, 0), (0.32, 0), (0.32, 0.06), (0, 0.06), (0, 0), (0.28, 0), (0.28, 0.06), (0, 0.06), (0, 0), (0.28, 0), (0.28, 0.06), (0, 0.06), (0, 0), (0.32, 0), (0.32, 0.28), (0, 0.28), (0, 0), (0.32, 0), (0.32, 0.28), (0, 0.28)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (0.32, 0.28, 0.06)
             double3 xformOp:translate = (0, 0, 0.79)
@@ -464,6 +893,9 @@ def Xform "World"
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.65, 0.7, 0.73)]
+            texCoord2f[] primvars:st = [(0, 0), (0.055, 0), (0.055, 0.18), (0, 0.18), (0, 0), (0.055, 0), (0.055, 0.18), (0, 0.18), (0, 0), (0.055, 0), (0.055, 0.18), (0, 0.18), (0, 0), (0.055, 0), (0.055, 0.18), (0, 0.18), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055), (0, 0), (0.055, 0), (0.055, 0.055), (0, 0.055)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (0.055, 0.055, 0.18)
             double3 xformOp:translate = (0, 0, 0.895)
@@ -479,6 +911,9 @@ def Xform "World"
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+            texCoord2f[] primvars:st = [(0, 0), (0.5, 0), (0.5, 0.08), (0, 0.08), (0, 0), (0.5, 0), (0.5, 0.08), (0, 0.08), (0, 0), (0.45, 0), (0.45, 0.08), (0, 0.08), (0, 0), (0.45, 0), (0.45, 0.08), (0, 0.08), (0, 0), (0.5, 0), (0.5, 0.45), (0, 0.45), (0, 0), (0.5, 0), (0.5, 0.45), (0, 0.45)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (0.5, 0.45, 0.08)
             double3 xformOp:translate = (0, -1.65, 0.35)
@@ -521,6 +956,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.3, 0), (0.3, 0.035), (0, 0.035), (0, 0), (0.3, 0), (0.3, 0.035), (0, 0.035), (0, 0), (0.045, 0), (0.045, 0.035), (0, 0.035), (0, 0), (0.045, 0), (0.045, 0.035), (0, 0.035), (0, 0), (0.3, 0), (0.3, 0.045), (0, 0.045), (0, 0), (0.3, 0), (0.3, 0.045), (0, 0.045)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float3 xformOp:scale = (0.3, 0.045, 0.035)
                     double3 xformOp:translate = (0, 0, -0.07)
@@ -536,6 +974,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.025, 0), (0.025, 0.17), (0, 0.17), (0, 0), (0.025, 0), (0.025, 0.17), (0, 0.17), (0, 0), (0.06, 0), (0.06, 0.17), (0, 0.17), (0, 0), (0.06, 0), (0.06, 0.17), (0, 0.17), (0, 0), (0.025, 0), (0.025, 0.06), (0, 0.06), (0, 0), (0.025, 0), (0.025, 0.06), (0, 0.06)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float3 xformOp:scale = (0.025, 0.06, 0.17)
                     double3 xformOp:translate = (-0.14, 0, 0)
@@ -551,6 +992,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.18, 0.22, 0.25)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.025, 0), (0.025, 0.17), (0, 0.17), (0, 0), (0.025, 0), (0.025, 0.17), (0, 0.17), (0, 0), (0.06, 0), (0.06, 0.17), (0, 0.17), (0, 0), (0.06, 0), (0.06, 0.17), (0, 0.17), (0, 0), (0.025, 0), (0.025, 0.06), (0, 0.06), (0, 0), (0.025, 0), (0.025, 0.06), (0, 0.06)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float3 xformOp:scale = (0.025, 0.06, 0.17)
                     double3 xformOp:translate = (0.14, 0, 0)
@@ -660,6 +1104,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float3 xformOp:scale = (0.23, 0.007, 0.026)
                     double3 xformOp:translate = (0, -0.025, 0)
@@ -675,6 +1122,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float xformOp:rotateY = 60
                     float3 xformOp:scale = (0.23, 0.007, 0.026)
@@ -691,6 +1141,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.007, 0), (0.007, 0.026), (0, 0.026), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007), (0, 0), (0.23, 0), (0.23, 0.007), (0, 0.007)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float xformOp:rotateY = 120
                     float3 xformOp:scale = (0.23, 0.007, 0.026)
@@ -749,6 +1202,9 @@ def Xform "World"
                     custom float physxCollision:contactOffset = 0.002
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.055, 0.065, 0.075)]
+                    texCoord2f[] primvars:st = [(0, 0), (0.006, 0), (0.006, 0.005), (0, 0.005), (0, 0), (0.006, 0), (0.006, 0.005), (0, 0.005), (0, 0), (0.02, 0), (0.02, 0.005), (0, 0.005), (0, 0), (0.02, 0), (0.02, 0.005), (0, 0.005), (0, 0), (0.006, 0), (0.006, 0.02), (0, 0.02), (0, 0), (0.006, 0), (0.006, 0.02), (0, 0.02)] (
+                        interpolation = "faceVarying"
+                    )
                     double size = 1
                     float3 xformOp:scale = (0.006, 0.02, 0.005)
                     double3 xformOp:translate = (0, -0.024, 0.023)
@@ -809,13 +1265,13 @@ def Xform "World"
         {
             float2 clippingRange = (0.01, 100)
             float focalLength = 28
-            float focusDistance = 2.8098352
+            float focusDistance = 2.7641587
             float horizontalAperture = 36
             float horizontalApertureOffset = 0
             token projection = "perspective"
             float verticalAperture = 22.5
             float verticalApertureOffset = 0
-            matrix4d xformOp:transform = ( (0.7974063856023164, 0.6034426701855365, 2.775557561562892e-17, 0), (-0.21294758789472024, 0.2813950268608803, 0.9356656259945564, 0), (0.5646205637509766, -0.7461057449566477, 0.35288785234436043, 0), (1.5864907433117326, -2.846434193538843, 1.6713863292869533, 1) )
+            matrix4d xformOp:transform = ( (0.7974063856023162, 0.6034426701855367, -2.7755575615628914e-17, 0), (-0.2129475878947202, 0.2813950268608803, 0.9356656259945563, -0), (0.5646205637509766, -0.7461057449566476, 0.35288785234436043, 0), (1.560700834931068, -2.812354671750108, 1.6345878892771482, 1) )
             uniform token[] xformOpOrder = ["xformOp:transform"]
         }
 
@@ -827,7 +1283,7 @@ def Xform "World"
         {
             float2 clippingRange = (0.01, 100)
             float focalLength = 35
-            float focusDistance = 3.9301703
+            float focusDistance = 3.95085
             float horizontalAperture = 36
             float horizontalApertureOffset = 0
             token projection = "perspective"

@@ -95,7 +95,7 @@ class _ExplicitHandle:
         return (matrix @ self.local_position)[:3], matrix[:3, :3] @ self.local_outward
 
 
-def operate_handle(env, fixture, value, handle_position, outward, speed=None, profile="smoothstep", strokes=4):
+def operate_handle(env, fixture, value, handle_position, outward, speed=None, profile=None, strokes=4):
     """Operate at a specified *current world-space surface* and outward normal.
 
     Inputs must match a collision-cube face within 5 mm. Parent fixture motion is

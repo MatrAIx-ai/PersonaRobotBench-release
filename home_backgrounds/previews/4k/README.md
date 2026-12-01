@@ -4,7 +4,9 @@
 
 Packages with independently maintained previews are outside this shared gallery; use the task index for their scene images. Open these packages without --home. [All task previews](../../../docs/tasks.md).
 
-[Group 1](contact_sheet_01.jpg) · [Group 2](contact_sheet_02.jpg) · [Group 3](contact_sheet_03.jpg) · [Group 4](contact_sheet_04.jpg) · [Group 5](contact_sheet_05.jpg)
+The [historical overview](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/backup_tasks/home_backgrounds/previews/4k/overview.jpg) includes backup designs; it is retained with the [backup backgrounds](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/backup_tasks/home_backgrounds/previews/4k/README.md).
+
+[Group 1](contact_sheet_01.jpg) · [Group 2](contact_sheet_02.jpg) · [Group 3](contact_sheet_03.jpg) · [Group 4](contact_sheet_04.jpg) · [Group 5](contact_sheet_05.jpg) · [Historical group 6](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/backup_tasks/home_backgrounds/previews/4k/contact_sheet_06.jpg)
 
 [Interactive local gallery](index.html) · [Capture provenance](manifest.json) · [Publication checks](../../../validation/background_4k_publication_report.json)
 

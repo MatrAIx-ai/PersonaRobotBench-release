@@ -8,3 +8,6 @@ from painter_speaker_volume.scene import build, apply_reference
 
 if __name__ == "__main__":
     build(ROOT)
+
+    from scripts.bind_display_colors import bind_paths
+    bind_paths(sorted((ROOT / "scenes").glob("*painter_speaker_volume*.usda")))

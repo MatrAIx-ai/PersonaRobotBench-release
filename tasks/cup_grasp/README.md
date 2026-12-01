@@ -108,3 +108,9 @@ native evaluator requires the shared authored start. Repeated seeded physics
 runs therefore test repeatability on that layout, not spatial generalization.
 See [the repair validation report](../../validation/task68_69_repair.md) for
 measured results, limitations and the `infra_core` reproduction procedure.
+
+## Recorded Astra demonstration: batch 2
+
+[Persona A (82.0s)](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_batch2_demos/videos/task69_A_full.mp4)
+
+See the [batch 2 guide](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_batch2_demos.md) for controller assumptions, scene adjustments, native scoring and reproducible evidence. These recordings use Astra decisions with calibrated motor skills and a fixed-base G1. Recording coverage is limited to the listed personas and pinned presentation layers; see the guide for the exact source snapshot.

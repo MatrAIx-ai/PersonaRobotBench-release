@@ -56,8 +56,8 @@ def fixture_motion(current, value, speed, joint_type, profile="smoothstep"):
     The default exactly preserves ``operate``'s existing smoothstep schedule.
     Linear speed is an upper bound after rounding duration to whole control ticks.
     """
-    if profile not in ("smoothstep", "linear"):
-        raise skills.SkillFailed("fixture profile must be 'smoothstep' or 'linear'")
+    if profile not in ("smoothstep", "linear", "minimum_jerk"):
+        raise skills.SkillFailed("fixture profile must be 'smoothstep', 'linear' or 'minimum_jerk'")
     speed = speed or skills.FIXTURE_SPEED[joint_type]
     if not math.isfinite(speed) or speed <= 0:
         raise skills.SkillFailed("fixture speed must be positive and finite")
@@ -65,6 +65,12 @@ def fixture_motion(current, value, speed, joint_type, profile="smoothstep"):
     if profile == "smoothstep":
         steps = int(max(1.0, duration) * 30)
         return (current + (value - current) * motion.smoothstep(k / steps)
+                for k in range(1, steps + 1))
+    if profile == "minimum_jerk":
+        # Quintic: zero velocity AND acceleration at both ends, so the hand settles on the
+        # handle without the acceleration step a smoothstep leaves at first and last tick.
+        steps = int(max(1.0, duration) * 30)
+        return (current + (value - current) * motion.minimum_jerk(k / steps)
                 for k in range(1, steps + 1))
     steps = max(1, math.ceil(duration * 30))
     return (current + (value - current) * k / steps for k in range(1, steps + 1))

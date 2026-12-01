@@ -98,9 +98,9 @@ The recorder writes `report.json`, `trace.json`, `contact_events.json.gz`, `init
 python3 -B tasks/stamp_press_operation/verify_delivery.py
 ```
 
-Create the separate authoring environment described in the development delivery record before running the offline checks. `validate.py` checks this package; it does not rebuild collaborator scenes or run physics. Tests, static previews, physical episodes and source/artifact verification are different evidence types. `package_evidence.py --help` documents how to package newly verified runs; packaging does not itself rerun the robot.
+Create the separate authoring environment as described in the [delivery record](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/tasks/guided_tile_assistance/DELIVERY_RECORDS.md#offline-validation-environment) before running the offline checks. `validate.py` checks this package; it does not rebuild collaborator scenes or run physics. Tests, static previews, physical episodes and source/artifact verification are different evidence types. `package_evidence.py --help` documents how to package newly verified runs; packaging does not itself rerun the robot.
 
-Follow the development three-folder delivery record for exact manual handoff scope. The [Google Doc entry](GOOGLE_DOC_ENTRY.md) uses the current task-table and detailed-entry format. Separate AI review agents inspect this work; their reports are not a team-member or maintainer sign-off.
+Follow the [three-folder delivery record](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/tasks/guided_tile_assistance/DELIVERY_RECORDS.md) for exact manual handoff scope. The [Google Doc entry](GOOGLE_DOC_ENTRY.md) uses the current task-table and detailed-entry format. Separate AI review agents inspect this work; their reports are not a team-member or maintainer sign-off.
 
 ## Rebuild the evidence archive
 
@@ -122,3 +122,7 @@ The A/B baselines must succeed for their own persona and fail the opposite perso
 Design 91 (Cabinet Closing) already personalizes continuous fixture-operation speed with the same final state; design 108 (Painter Speaker Volume) selects discrete button presses. Designs 22 and 66–69 also score temporal or contact behavior. This task specifically varies compression depth and continuous dwell within one passive press cycle. Task 33 (Drill Press Setup) sets support height and stock placement with its spindle off; it does not perform a press/drilling cycle.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the retained robot asset provenance and license. No learned VLA/WAM training result or broad generalization claim is implied.
+
+## Additional Astra recordings
+
+The [eight-task demo suite](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_task_demos.md) retains AB recordings captured under source label 110. This package is now registered as Task 51. [Videos, reports and saved evidence](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_task_demos/stamp_press_operation/README.md) document the selected executions and their controller assumptions. These use an explicitly selected presentation layer and a fixed-base G1; the generic task scene and evaluator are unchanged.

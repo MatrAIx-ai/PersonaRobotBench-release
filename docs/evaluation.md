@@ -106,7 +106,5 @@ python3 scripts/model_rollouts.py report --plan runs/models-release/plan.json
   manipulation attempt achieved 0/5 lifts; Task 21 does not implement the source
   design's disease/context inference requirements. Neither import establishes
   learned-policy completion.
-- Full-cohort success rates for the current model comparison are not bundled.
-  Automatic scoring does not include visual review. Task-specific recordings,
-  historical checks and simulator versions remain documented in their
-  [individual guides](tasks.md), with source and controller limitations preserved.
+- The [evaluation summaries](../results/README.md) bundle recorded scores and persona-level tables for each cohort. These rollouts predate the November scene revision and use the listed seeds, controller interfaces and transports.
+- The [release validation notes](release_validation.md) describe the November scenes and the scripted Task 100 check. Consult the [task guides](tasks.md) for task-local score definitions and validation scope.

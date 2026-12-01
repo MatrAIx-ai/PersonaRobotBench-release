@@ -32,7 +32,7 @@ def generate_labels():
         font=ImageFont.truetype(fontpath,54) if fontpath else ImageFont.load_default(size=48)
         small=ImageFont.truetype(fontpath,26) if fontpath else ImageFont.load_default(size=24)
         d.rectangle((0,0,768,25),fill='#12666d');d.text((384,112),text,font=font,fill='#18383d',anchor='mm')
-        d.text((384,202),'HOSPITAL SUPPLIES  |  BENCHMARK PROP',font=small,fill='#45636a',anchor='mm');im.save(folder/(name+'.png'))
+        d.text((384,202),'HOSPITAL SUPPLIES',font=small,fill='#45636a',anchor='mm');im.save(folder/(name+'.png'))
 
 def environment():
     stage=Usd.Stage.CreateNew(str(ROOT/'scenes/supply_rack.usda'));world=u.xform(stage,'/World');stage.SetDefaultPrim(world.GetPrim())

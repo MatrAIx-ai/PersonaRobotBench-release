@@ -16,3 +16,6 @@ if __name__ == "__main__":
     from scripts.task_context_rooms import ensure_task_context
     build_task(HERE)
     ensure_task_context(HERE)
+
+    from scripts.bind_display_colors import bind_paths
+    bind_paths(sorted((Path(__file__).resolve().parent / "scenes").glob("*stamp_press_operation*.usda")))

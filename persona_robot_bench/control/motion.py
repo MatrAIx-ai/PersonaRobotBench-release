@@ -69,6 +69,17 @@ def smoothstep(s):
     return s * s * (3 - 2 * s)
 
 
+def minimum_jerk(s):
+    """Quintic time scaling: zero velocity AND acceleration at both ends.
+
+    Used once per whole move (not per waypoint), so the arm accelerates smoothly, keeps
+    speed through intermediate goals, and settles without the stop-start a per-segment
+    smoothstep produces.
+    """
+    s = min(max(s, 0.0), 1.0)
+    return s * s * s * (10 - 15 * s + 6 * s * s)
+
+
 def segment_durations(points, speed):
     """Per-segment durations for a polyline at an average `speed` (smoothstep peaks at 1.5x)."""
     speeds = speed if isinstance(speed, (list, tuple)) else [speed] * (len(points) - 1)

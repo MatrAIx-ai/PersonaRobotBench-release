@@ -178,14 +178,39 @@ READY = {side: g1.FOLDS[side][0] for side in ("left", "right")}
 
 
 def _joint_path(env, waypoints, joint_speed):
-    for goal in waypoints:
-        start = {j: env.arm.q.get(j, 0.0) for j in goal}
-        jump = max(abs(goal[j] - start[j]) for j in goal)
-        steps = max(3, int(30 * jump / joint_speed))
-        for k in range(1, steps + 1):
-            s = motion.smoothstep(k / steps)
-            _tick(env, {j: start[j] + (goal[j] - start[j]) * s for j in goal})
-        env.arm.q.update(goal)
+    """Follow the waypoint polyline under one continuous minimum-jerk profile.
+
+    Timing is global instead of per waypoint, so the arm accelerates once, keeps speed
+    through intermediate goals rather than stopping at each of them, and settles once.
+    The path is the same polyline: only the speed along it changes.
+    """
+    goals = [dict(goal) for goal in waypoints]
+    if not goals:
+        return
+
+    def value(pose, joint):
+        return pose[joint] if joint in pose else env.arm.q.get(joint, 0.0)
+
+    points = [{j: env.arm.q.get(j, 0.0) for j in goals[0]}] + goals
+    jumps = [max(abs(value(b, j) - value(a, j)) for j in b) for a, b in zip(points, points[1:])]
+    steps = sum(max(3, int(30 * jump / joint_speed)) for jump in jumps)
+    total = sum(jumps) or 1e-9
+    cum = [0.0]
+    for jump in jumps:
+        cum.append(cum[-1] + jump)
+    for k in range(1, steps + 1):
+        s = motion.minimum_jerk(k / steps) * total
+        target = goals[-1]
+        for index in range(len(jumps)):
+            if s > cum[index + 1] and index < len(jumps) - 1:
+                continue
+            span = cum[index + 1] - cum[index]
+            frac = 0.0 if span <= 1e-9 else min(1.0, max(0.0, (s - cum[index]) / span))
+            a, b = points[index], points[index + 1]
+            target = {j: value(a, j) + (value(b, j) - value(a, j)) * frac for j in b}
+            break
+        _tick(env, target)
+    env.arm.q.update(goals[-1])
 
 
 def ready(env, side, joint_speed=1.2, walk_to=None):
@@ -394,7 +419,7 @@ def _hand(env, side, closure, tuck_thumb=False, duration_s=HAND_TIME_S):
     steps = max(1, int(duration_s * 30))
     tuck = {j: v for j, v in g1.THUMB_TUCK.items() if j.startswith(side)} if tuck_thumb else {}
     for k in range(1, steps + 1):
-        env.grip[side] = start + (closure - start) * k / steps
+        env.grip[side] = start + (closure - start) * motion.smoothstep(k / steps)
         _tick(env, {**motion.hand_targets(side, env.grip[side]), **tuck})
 
 
@@ -2153,7 +2178,7 @@ def _follow_rotation(rotation, moved, wrist):
     return moved[:3, :3] @ rotation
 
 
-def operate(env, fixture, value, speed=None, tolerance=None, strokes=None, profile="smoothstep"):
+def operate(env, fixture, value, speed=None, tolerance=None, strokes=None, profile=None):
     """Grasp a fixture's handle and drive its joint to `value` while the hand follows.
 
     The joint is driven directly (assisted), and only while the hand holds the handle: where the
@@ -2163,6 +2188,10 @@ def operate(env, fixture, value, speed=None, tolerance=None, strokes=None, profi
     from .process_skills import fixture_motion
 
     choices = _operate_options(env)
+    if profile is None:
+        # The task's config/benchmark.json "operate.profile" opts the fixture push into a
+        # specific time scaling; without it the historical smoothstep schedule is unchanged.
+        profile = choices.get("profile", "smoothstep")
     if strokes is None:
         strokes = int(choices.get("strokes", OPERATE_STROKES))
     restation = choices.get("restation") or {}

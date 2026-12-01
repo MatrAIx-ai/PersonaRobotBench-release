@@ -41,5 +41,26 @@
   "stance": {
     "max_y": 1.34,
     "note": "CPU extraction from the frozen current main scene: base remains at least 0.30 m in front of rearmost static furniture; authored scene and native scorer unchanged."
+  },
+  "operate": {
+    "profile": "minimum_jerk",
+    "approach": "tracked",
+    "note": "Monitor yaw/tilt are pushed through a contact handle; a quintic profile keeps the hand's speed and acceleration continuous at both ends of the push. The approach waits for a lagging hand (the physics arm runs behind the kinematic plan at full extension)."
+  },
+  "fixture_handles": {
+    "tilt": {
+      "position": [
+        -0.0766,
+        -0.0643,
+        1.1779
+      ],
+      "outward": [
+        -0.4162,
+        -0.8925,
+        -0.1736
+      ],
+      "half_thickness_m": 0.0,
+      "note": "Screen front face, 0.12 m below the tilt axis (a lever arm, and within arm reach)."
+    }
   }
 }

@@ -8,6 +8,10 @@ from scripts.setup_task_logic import SetupTaskLogic, coupled_fixture_targets
 
 
 class SetupPersonalizedTask(PersonalizedTask):
+    # The passive-fixture hold runs every physics step, which the backend only does for
+    # adapters that declare pre-step work (see IsaacBackend.step).
+    needs_before_step = True
+
     def __init__(self, root, persona="A"):
         super().__init__(root, persona)
         self.logic = SetupTaskLogic(root)
@@ -33,6 +37,31 @@ class SetupPersonalizedTask(PersonalizedTask):
             relative = dict(f, link_initial_position=f.get("parent_offset", [0, 0, 0]))
             state[name]["joint_position"] = joint_value(relative, relative_position, relative_orientation)
         return state
+
+    def hold_fixture_here(self, name):
+        """Re-anchor a held fixture at its measured angle: the robot let go here.
+
+        A fixed drive target gives the hinge its stiction, but it would also drag the joint
+        back to the authored pose after every push. Re-anchoring on release is what a person
+        feels when they let go of a friction hinge.
+        """
+        import omni.usd
+        from pxr import UsdPhysics
+
+        f = self.config["fixtures"][name]
+        stage = omni.usd.get_context().get_stage()
+        for path, articulation in self.fixture_articulations.items():
+            if f["prim_path"] != path:
+                continue
+            names = list(articulation.dof_names)
+            joint_name = f["joint_path"].rsplit("/", 1)[-1]
+            if joint_name not in names:
+                continue
+            value = float(as_numpy(articulation.get_dof_positions())[0][names.index(joint_name)])
+            kind = "angular" if f["type"] == "revolute" else "linear"
+            attribute = UsdPhysics.DriveAPI(stage.GetPrimAtPath(f["joint_path"]), kind).GetTargetPositionAttr()
+            if attribute:
+                attribute.Set(math.degrees(value) if f["type"] == "revolute" else value)
 
     def reset(self, persona=None, reset_objects=True):
         super().reset(persona=persona, reset_objects=reset_objects)
@@ -63,7 +92,37 @@ class SetupPersonalizedTask(PersonalizedTask):
             articulation.set_dof_position_targets([list(targets.values())], dof_indices=indices)
 
     def before_step(self, dt):
+        self._hold_fixtures_where_they_are()
         self._sync_fixture_followers()
+
+    def _hold_fixtures_where_they_are(self):
+        """A friction hinge holds a passive fixture wherever the robot leaves it.
+
+        PhysX's joint friction does not resist this panel's gravity moment in this build
+        (measured: the tilt joint falls to its limit at friction 5, 8, 12, 20 and 100 alike),
+        so the hold is a soft drive whose target follows the measured angle. The joint keeps
+        its pose under gravity and stays where it is pushed, instead of springing back to the
+        authored pose the way a fixed drive target would.
+        """
+        import omni.usd
+        from pxr import UsdPhysics
+
+        stage = omni.usd.get_context().get_stage()
+        for path, articulation in self.fixture_articulations.items():
+            names = list(articulation.dof_names)
+            angles = as_numpy(articulation.get_dof_positions())[0]
+            for name, f in self.config.get("fixtures", {}).items():
+                if f["prim_path"] != path or not f.get("hold_drive") or not f.get("hold_follows", True):
+                    continue
+                joint_name = f["joint_path"].rsplit("/", 1)[-1]
+                if joint_name not in names:
+                    continue
+                value = float(angles[names.index(joint_name)])
+                kind = "angular" if f["type"] == "revolute" else "linear"
+                drive = UsdPhysics.DriveAPI(stage.GetPrimAtPath(f["joint_path"]), kind)
+                attribute = drive.GetTargetPositionAttr()
+                if attribute:
+                    attribute.Set(math.degrees(value) if f["type"] == "revolute" else value)
 
     def record_step(self, dt):
         self.elapsed += float(dt)

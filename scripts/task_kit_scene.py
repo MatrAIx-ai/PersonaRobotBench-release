@@ -13,7 +13,55 @@ PALETTE = {"wood": (0.62, 0.43, 0.27), "white": (0.9, 0.9, 0.86), "metal": (0.18
            "floor": (0.72, 0.76, 0.79), "glass": (0.68, 0.81, 0.86), "green": (0.22, 0.55, 0.25),
            "darkgreen": (0.10, 0.32, 0.14), "red": (0.72, 0.12, 0.10), "yellow": (0.92, 0.78, 0.18),
            "cream": (0.93, 0.88, 0.76), "terracotta": (0.72, 0.36, 0.22), "grey": (0.45, 0.47, 0.5),
-           "darkwood": (0.36, 0.22, 0.12), "purple": (0.42, 0.22, 0.55), "pink": (0.9, 0.55, 0.65)}
+           "darkwood": (0.36, 0.22, 0.12), "purple": (0.42, 0.22, 0.55), "pink": (0.9, 0.55, 0.65),
+           "screen": (0.05, 0.065, 0.11), "cable": (0.028, 0.03, 0.034),
+           "bezel": (0.045, 0.048, 0.052),
+           "keycap": (0.105, 0.11, 0.12), "mat": (0.075, 0.078, 0.082)}
+
+# Physically based surface parameters per palette name. ``tex`` is a (diffuse, roughness,
+# normal) triple from the shared CC0 Poly Haven set, resolved relative to the authored
+# scene file; ``texel`` is texture repeats per metre so density is right on any size.
+# Names without ``tex`` are shaded from ``PALETTE`` plus their own metallic/roughness.
+TEXTURE_DIR = "../../../home_backgrounds/textures/hd/"
+_OAK_DESK = ("kitchen_wood_diff_4k.jpg", "kitchen_wood_rough_4k.jpg", "kitchen_wood_nor_gl_4k.jpg")
+_OAK_FLOOR = ("wood_floor_diff_4k.jpg", "wood_floor_rough_4k.jpg", "wood_floor_nor_gl_4k.jpg")
+_STONE = ("concrete_floor_painted_diff_4k.jpg", "concrete_floor_painted_rough_4k.jpg",
+          "concrete_floor_painted_nor_gl_4k.jpg")
+MATERIALS = {
+    "wood": {"metallic": 0.0, "roughness": 0.52, "tex": _OAK_DESK, "texel": 1.6},
+    "darkwood": {"metallic": 0.0, "roughness": 0.48, "tex": _OAK_DESK, "texel": 1.6,
+                 "tint": (0.55, 0.36, 0.24)},
+    "floor": {"metallic": 0.0, "roughness": 0.72, "tex": _OAK_FLOOR, "texel": 1.0},
+    "grey": {"metallic": 0.0, "roughness": 0.62, "tex": _STONE, "texel": 1.2},
+    "metal": {"metallic": 1.0, "roughness": 0.38},
+    "silver": {"metallic": 1.0, "roughness": 0.22},
+    "black": {"metallic": 0.0, "roughness": 0.26},
+    "white": {"metallic": 0.0, "roughness": 0.42},
+    "cream": {"metallic": 0.0, "roughness": 0.55},
+    "terracotta": {"metallic": 0.0, "roughness": 0.62},
+    "glass": {"metallic": 0.0, "roughness": 0.04, "opacity": 0.32, "ior": 1.5},
+    # Screen: a lit display. The panel keeps its own 0..1 UVs and an emissive desktop
+    # texture, so the panel reads as a screen rather than a blue box.
+    "screen": {"metallic": 0.0, "roughness": 0.08, "emissive": 1.0,
+               "emissive_color": (0.85, 0.88, 0.95), "emissive_tex": "screen_desktop.jpg",
+               "emissive_scale": 1.7, "uv_unit": True},
+    "cable": {"metallic": 0.0, "roughness": 0.58},
+    # Matte dark plastic: a glossy black bezel mirrors the room and reads grey.
+    "bezel": {"metallic": 0.0, "roughness": 0.55},
+    "keycap": {"metallic": 0.0, "roughness": 0.62},
+    "mat": {"metallic": 0.0, "roughness": 0.72},
+    "blue": {"metallic": 0.0, "roughness": 0.28},
+}
+_GLOSSY = {"teal", "orange", "red", "yellow", "green", "darkgreen", "purple", "pink", "brown"}
+
+
+def _material_params(name):
+    if name in MATERIALS:
+        return MATERIALS[name]
+    if name in _GLOSSY:
+        return {"metallic": 0.0, "roughness": 0.28}
+    return {"metallic": 0.0, "roughness": 0.45}
+
 
 class Builder:
     """Holds the stage and the task configuration while a scene is authored."""
@@ -54,6 +102,7 @@ class Builder:
         if pitch:
             obj.AddRotateXOp().Set(pitch)
         obj.AddScaleOp().Set(Gf.Vec3f(*size))
+        self.cube_uvs(obj.GetPrim(), size, color)
         return self.finish(obj, color, collision)
 
     def cylinder(self, path, pos, radius, height, color, collision=False, axis="Z"):
@@ -130,6 +179,25 @@ class Builder:
             p0 = [p0[i]+AXES[fixture["axis"]][i]*fixture["initial"] for i in range(3)]
         link = self.rigid(fixture["link_path"], p0, fixture.get("mass", 1.0), q)
         root = self.stage.GetPrimAtPath(fixture["prim_path"])
+        if fixture.get("anchor_base"):
+            # A dynamic base body is not an anchor: with an internal joint to it, PhysX keeps
+            # the articulation floating and the whole tree falls (measured: YawLink lost 0.29 m
+            # in 1 s while both DOFs kept their angles). A world fixed joint on the base, which
+            # carries the articulation root, makes it a fixed-base articulation.
+            base_path = fixture["prim_path"]+"/Base"
+            self.rigid(base_path, fixture["link_initial_position"], fixture.get("base_mass", 1.0))
+            anchor = UsdPhysics.FixedJoint.Define(self.stage, fixture["prim_path"]+"/Anchor")
+            anchor.CreateBody0Rel().SetTargets([])
+            anchor.CreateBody1Rel().SetTargets([base_path])
+            anchor.CreateLocalPos0Attr(Gf.Vec3f(*fixture["link_initial_position"]))
+            anchor.CreateLocalPos1Attr(Gf.Vec3f(0))
+            anchor.CreateLocalRot0Attr(Gf.Quatf(1))
+            anchor.CreateLocalRot1Attr(Gf.Quatf(1))
+            anchor.CreateCollisionEnabledAttr(False)
+        # One articulation root per prim_path: the world fixed joint when there is one,
+        # else the parent xform. Applying both is a nested-root error in PhysX.
+        anchor = self.stage.GetPrimAtPath(fixture["prim_path"]+"/Anchor")
+        root = anchor if anchor else self.stage.GetPrimAtPath(fixture["prim_path"])
         if not root.HasAPI(UsdPhysics.ArticulationRootAPI):
             UsdPhysics.ArticulationRootAPI.Apply(root)
             root.AddAppliedSchema("PhysxArticulationAPI")
@@ -144,7 +212,11 @@ class Builder:
             drive = UsdPhysics.DriveAPI.Apply(joint.GetPrim(), "linear")
         joint.CreateBody1Rel().SetTargets([fixture["link_path"]])
         joint.CreateAxisAttr(fixture["axis"])
-        joint.CreateLocalPos0Attr(Gf.Vec3f(*fixture["link_initial_position"]))
+        if fixture.get("anchor_base"):
+            joint.CreateBody0Rel().SetTargets([fixture["prim_path"]+"/Base"])
+            joint.CreateLocalPos0Attr(Gf.Vec3f(0, 0, 0))
+        else:
+            joint.CreateLocalPos0Attr(Gf.Vec3f(*fixture["link_initial_position"]))
         joint.CreateLocalRot0Attr(Gf.Quatf(1))
         joint.CreateLocalPos1Attr(Gf.Vec3f(0, 0, 0))
         joint.CreateLocalRot1Attr(Gf.Quatf(1))
@@ -203,6 +275,96 @@ class Builder:
         cam.CreateFocalLengthAttr(focal)
         cam.CreateClippingRangeAttr(Gf.Vec2f(.01, 100))
 
+    def surface_material(self, stage, name, color, params=None):
+        """One look: UsdPreviewSurface with real metallic/roughness and, where the
+        material table names a texture set, the CC0 diffuse/roughness/normal maps."""
+        params = params or _material_params(name)
+        mat = UsdShade.Material.Define(stage, "/World/Looks/" + name)
+        path = str(mat.GetPath())
+        surface = UsdShade.Shader.Define(stage, path + "/Surface")
+        surface.CreateIdAttr("UsdPreviewSurface")
+        diffuse = surface.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f)
+        diffuse.Set(Gf.Vec3f(*color))
+        surface.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(params["roughness"])
+        surface.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(params["metallic"])
+        if params.get("opacity") is not None:
+            surface.CreateInput("opacity", Sdf.ValueTypeNames.Float).Set(params["opacity"])
+            surface.CreateInput("ior", Sdf.ValueTypeNames.Float).Set(params.get("ior", 1.5))
+        if params.get("emissive"):
+            surface.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set(
+                Gf.Vec3f(*params["emissive_color"]))
+        if params.get("tex") or params.get("emissive_tex"):
+            reader = UsdShade.Shader.Define(stage, path + "/UV")
+            reader.CreateIdAttr("UsdPrimvarReader_float2")
+            reader.CreateInput("varname", Sdf.ValueTypeNames.Token).Set("st")
+            reader.CreateOutput("result", Sdf.ValueTypeNames.Float2)
+            source = reader.ConnectableAPI()
+
+            def texture(suffix, filename, color_space, output, output_type, bias=None):
+                tex = UsdShade.Shader.Define(stage, path + "/" + suffix)
+                tex.CreateIdAttr("UsdUVTexture")
+                tex.CreateInput("file", Sdf.ValueTypeNames.Asset).Set(TEXTURE_DIR + filename)
+                tex.CreateInput("sourceColorSpace", Sdf.ValueTypeNames.Token).Set(color_space)
+                tex.CreateInput("wrapS", Sdf.ValueTypeNames.Token).Set("repeat")
+                tex.CreateInput("wrapT", Sdf.ValueTypeNames.Token).Set("repeat")
+                tex.CreateInput("st", Sdf.ValueTypeNames.Float2).ConnectToSource(source, "result")
+                if bias is not None:
+                    tex.CreateInput("bias", Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(*bias))
+                tex.CreateOutput(output, output_type)
+                return tex
+
+            if params.get("tex"):
+                diff_name, rough_name, normal_name = params["tex"]
+                albedo = texture("Diffuse", diff_name, "sRGB", "rgb", Sdf.ValueTypeNames.Float3)
+                if params.get("tint"):
+                    albedo.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(
+                        Gf.Vec4f(*params["tint"], 1.0))
+                diffuse.ConnectToSource(albedo.ConnectableAPI(), "rgb")
+                roughness = texture("Roughness", rough_name, "raw", "r", Sdf.ValueTypeNames.Float)
+                surface.CreateInput("roughness", Sdf.ValueTypeNames.Float).ConnectToSource(
+                    roughness.ConnectableAPI(), "r")
+                normal = texture("Normal", normal_name, "raw", "rgb", Sdf.ValueTypeNames.Float3,
+                                 bias=(-1, -1, -1, 0))
+                normal.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(Gf.Vec4f(2, 2, 2, 1))
+                surface.CreateInput("normal", Sdf.ValueTypeNames.Normal3f).ConnectToSource(
+                    normal.ConnectableAPI(), "rgb")
+            if params.get("emissive_tex"):
+                glow = texture("Emissive", params["emissive_tex"], "sRGB", "rgb",
+                               Sdf.ValueTypeNames.Float3)
+                level = params.get("emissive_scale", 1.0)
+                glow.CreateInput("scale", Sdf.ValueTypeNames.Float4).Set(
+                    Gf.Vec4f(level, level, level, 1.0))
+                surface.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).ConnectToSource(
+                    glow.ConnectableAPI(), "rgb")
+        mat.CreateSurfaceOutput().ConnectToSource(surface.ConnectableAPI(), "surface")
+        return mat
+
+    def cube_uvs(self, prim, size, color, params=None):
+        """World-scaled st so a tiled texture keeps the same texel density on every face,
+        or 0..1 across each face for a material that must show one whole image."""
+        sx, sy, sz = (abs(v) for v in size)
+        params = params or _material_params(color)
+
+        if params.get("uv_unit"):
+            unit = [Gf.Vec2f(0, 0), Gf.Vec2f(1, 0), Gf.Vec2f(1, 1), Gf.Vec2f(0, 1)]
+            uvs = unit * 6
+        else:
+            repeat = params.get("texel", 1.0)
+
+            def face(u, v):
+                return [Gf.Vec2f(0, 0), Gf.Vec2f(u * repeat, 0),
+                        Gf.Vec2f(u * repeat, v * repeat), Gf.Vec2f(0, v * repeat)]
+
+            uvs = []
+            for u, v in ((sx, sz), (sx, sz), (sy, sz), (sy, sz), (sx, sy), (sx, sy)):
+                uvs.extend(face(u, v))
+        primvar = UsdGeom.PrimvarsAPI(prim).CreatePrimvar(
+            "st", Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.faceVarying)
+        primvar.Set(uvs)
+
+    def _color_of(self, prim):
+        return prim.GetAttribute("userProperties:palette").Get() or ""
+
     def build_environment(self, scene):
         cfg = self.config
         self.out.mkdir(exist_ok=True)
@@ -216,12 +378,7 @@ class Builder:
             "initial_state": "Identical for both personas; preferences supplied by the task adapter."}
         self.xform("/World/Looks")
         for name, color in PALETTE.items():
-            mat = UsdShade.Material.Define(stage, "/World/Looks/"+name)
-            shader = UsdShade.Shader.Define(stage, str(mat.GetPath())+"/Surface")
-            shader.CreateIdAttr("UsdPreviewSurface")
-            shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*color))
-            shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(.4)
-            mat.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
+            self.surface_material(stage, name, color)
         mat = UsdShade.Material.Define(stage, "/World/Looks/Contact")
         physics = UsdPhysics.MaterialAPI.Apply(mat.GetPrim())
         physics.CreateStaticFrictionAttr(.8)

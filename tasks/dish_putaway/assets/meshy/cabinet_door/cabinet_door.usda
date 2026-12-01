@@ -72,10 +72,10 @@ def Xform "CabinetDoor"
             bindMaterialAs = "weakerThanDescendants"
         )
         uniform token purpose = "guide"
-        token visibility = "invisible"
         double size = 1
+        token visibility = "invisible"
         float3 xformOp:scale = (0.6, 0.02, 0.5)
-        double3 xformOp:translate = (0.0, 0.0075, 0.25)
+        double3 xformOp:translate = (0, 0.0075, 0.25)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
 
@@ -87,9 +87,12 @@ def Xform "CabinetDoor"
             bindMaterialAs = "weakerThanDescendants"
         )
         color3f[] primvars:displayColor = [(0.72, 0.75, 0.78)]
+        uniform token purpose = "guide"
         double size = 1
+        token visibility = "invisible"
         float3 xformOp:scale = (0.025, 0.025, 0.14)
         double3 xformOp:translate = (0.14, -0.0225, 0.19)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
     }
 }
+

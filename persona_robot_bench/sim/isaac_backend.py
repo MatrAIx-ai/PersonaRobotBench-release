@@ -244,7 +244,7 @@ class IsaacBackend:
         config = getattr(self.task, "config", None) or {}
         coupled = any(fixture.get("coupled_to_fixture")
                       for fixture in config.get("fixtures", {}).values())
-        if native_recording or coupled:
+        if native_recording or coupled or getattr(self.adapter, "needs_before_step", False):
             # Missing callbacks are a no-op, while errors in a supplied callback
             # must still stop the episode before advancing physics.
             before_step = getattr(self.adapter, "before_step", None)

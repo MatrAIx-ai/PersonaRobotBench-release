@@ -7,6 +7,9 @@
     }
     defaultPrim = "World"
     metersPerUnit = 1
+    subLayers = [
+        @context_room.usda@
+    ]
     timeCodesPerSecond = 120
     upAxis = "Z"
 )
@@ -431,6 +434,164 @@ def Xform "World"
                 token outputs:surface
             }
         }
+
+        def Material "displayColor_056_064_074"
+        {
+            token outputs:surface.connect = </World/Looks/displayColor_056_064_074/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.22, 0.25, 0.29)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "displayColor_038_110_173"
+        {
+            token outputs:surface.connect = </World/Looks/displayColor_038_110_173/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.15, 0.43, 0.68)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "displayColor_224_112_031"
+        {
+            token outputs:surface.connect = </World/Looks/displayColor_224_112_031/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.88, 0.44, 0.12)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+        }
+
+        def Material "BarePlaster_plaster"
+        {
+            token outputs:surface.connect = </World/Looks/BarePlaster_plaster/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/BarePlaster_plaster/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/BarePlaster_plaster/Normal.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/BarePlaster_plaster/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_diff_2k.jpg@
+                float4 inputs:scale = (0.7613636, 0.7386363, 0.6704545, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/BarePlaster_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_rough_2k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/BarePlaster_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_nor_gl_2k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/BarePlaster_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "FreshSagePaint_plaster"
+        {
+            token outputs:surface.connect = </World/Looks/FreshSagePaint_plaster/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/FreshSagePaint_plaster/Diffuse.outputs:rgb>
+                float inputs:metallic = 0
+                normal3f inputs:normal.connect = </World/Looks/FreshSagePaint_plaster/Normal.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/FreshSagePaint_plaster/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "UV"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Diffuse"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_diff_2k.jpg@
+                float4 inputs:scale = (0.54545456, 0.6818182, 0.6136364, 1)
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/FreshSagePaint_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_rough_2k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/FreshSagePaint_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../../../home_backgrounds/textures/hd/wall_plaster_nor_gl_2k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </World/Looks/FreshSagePaint_plaster/UV.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
     }
 
     def PhysicsScene "PhysicsScene" (
@@ -471,11 +632,14 @@ def Xform "World"
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
         )
         {
-            rel material:binding = </World/Looks/BarePlaster>
+            rel material:binding = </World/Looks/BarePlaster_plaster>
             rel material:binding:physics = </World/Looks/Contact>
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+            texCoord2f[] primvars:st = [(0, 0), (2, 0), (2, 1.35), (0, 1.35), (0, 0), (2, 0), (2, 1.35), (0, 1.35), (0, 0), (0.06, 0), (0.06, 1.35), (0, 1.35), (0, 0), (0.06, 0), (0.06, 1.35), (0, 1.35), (0, 0), (2, 0), (2, 0.06), (0, 0.06), (0, 0), (2, 0), (2, 0.06), (0, 0.06)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (4, 0.12, 2.7)
             double3 xformOp:translate = (0, 1.6, 1.35)
@@ -486,11 +650,14 @@ def Xform "World"
             prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI"]
         )
         {
-            rel material:binding = </World/Looks/BarePlaster>
+            rel material:binding = </World/Looks/BarePlaster_plaster>
             rel material:binding:physics = </World/Looks/Contact>
             custom float physxCollision:contactOffset = 0.002
             custom float physxCollision:restOffset = 0
             color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+            texCoord2f[] primvars:st = [(0, 0), (0.06, 0), (0.06, 1.35), (0, 1.35), (0, 0), (0.06, 0), (0.06, 1.35), (0, 1.35), (0, 0), (0.92, 0), (0.92, 1.35), (0, 1.35), (0, 0), (0.92, 0), (0.92, 1.35), (0, 1.35), (0, 0), (0.06, 0), (0.06, 0.92), (0, 0.92), (0, 0), (0.06, 0), (0.06, 0.92), (0, 0.92)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (0.12, 1.84, 2.7)
             double3 xformOp:translate = (-2, 0.74, 1.35)
@@ -707,8 +874,11 @@ def Xform "World"
             prepend apiSchemas = ["MaterialBindingAPI"]
         )
         {
-            rel material:binding = </World/Looks/FreshSagePaint>
+            rel material:binding = </World/Looks/FreshSagePaint_plaster>
             color3f[] primvars:displayColor = [(0.22, 0.55, 0.25)]
+            texCoord2f[] primvars:st = [(0, 0), (0.9, 0), (0.9, 1.16), (0, 1.16), (0, 0), (0.9, 0), (0.9, 1.16), (0, 1.16), (0, 0), (0.009, 0), (0.009, 1.16), (0, 1.16), (0, 0), (0.009, 0), (0.009, 1.16), (0, 1.16), (0, 0), (0.9, 0), (0.9, 0.009), (0, 0.009), (0, 0), (0.9, 0), (0.9, 0.009), (0, 0.009)] (
+                interpolation = "faceVarying"
+            )
             double size = 1
             float3 xformOp:scale = (1.8, 0.018, 2.32)
             double3 xformOp:translate = (-1.04, 1.531, 1.22)
@@ -910,11 +1080,19 @@ def Xform "World"
 
             def Cube "LeftBoot" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/brown>
                 color3f[] primvars:displayColor = [(0.25, 0.11, 0.045)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.15, 0.26, 0.13)
                 double3 xformOp:translate = (-0.13, -0.01, 0.065)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -922,13 +1100,21 @@ def Xform "World"
 
             def Capsule "LeftShin" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.23054014627297809
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.07
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9996355, -0.02699747, 0, 0)
                 double3 xformOp:translate = (-0.13, 0, 0.34500000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -936,13 +1122,21 @@ def Xform "World"
 
             def Capsule "LeftThigh" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.220968826718487
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.09
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9993958, -0.012477336, 0.032441076, 0)
                 double3 xformOp:translate = (-0.117, 0.015, 0.73)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -950,11 +1144,19 @@ def Xform "World"
 
             def Cube "RightBoot" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/brown>
                 color3f[] primvars:displayColor = [(0.25, 0.11, 0.045)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.15, 0.26, 0.13)
                 double3 xformOp:translate = (0.13, -0.12, 0.065)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -962,13 +1164,21 @@ def Xform "World"
 
             def Capsule "RightShin" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.23054014627297809
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.07
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9996355, -0.02699747, 0, 0)
                 double3 xformOp:translate = (0.13, -0.10999999999999999, 0.34500000000000003)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -976,13 +1186,21 @@ def Xform "World"
 
             def Capsule "RightThigh" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.23842084078114467
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.09
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9889326, -0.14500108, -0.0314169, 0)
                 double3 xformOp:translate = (0.117, -0.039999999999999994, 0.73)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -990,11 +1208,19 @@ def Xform "World"
 
             def Sphere "Hips" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.175, 0.115, 0.115)
                 double3 xformOp:translate = (0, 0.02, 0.94)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1002,11 +1228,19 @@ def Xform "World"
 
             def Sphere "Shirt" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/blue>
                 color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.215, 0.14, 0.245)
                 double3 xformOp:translate = (0, 0.04, 1.22)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1014,11 +1248,19 @@ def Xform "World"
 
             def Cube "OverallBack" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.31, 0.018, 0.37)
                 double3 xformOp:translate = (0, -0.104, 1.23)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1026,11 +1268,19 @@ def Xform "World"
 
             def Cube "OverallStrap0" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.043, 0.02, 0.18)
                 double3 xformOp:translate = (-0.12, -0.11, 1.4)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1038,11 +1288,19 @@ def Xform "World"
 
             def Cube "OverallStrap1" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.043, 0.02, 0.18)
                 double3 xformOp:translate = (0.12, -0.11, 1.4)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1050,24 +1308,40 @@ def Xform "World"
 
             def Cylinder "Neck" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.08
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.055
+                token visibility = "invisible"
                 double3 xformOp:translate = (0, 0.05, 1.49)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
             }
 
             def Sphere "Head" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.095, 0.105, 0.12)
                 double3 xformOp:translate = (0, 0.075, 1.61)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1075,11 +1349,19 @@ def Xform "World"
 
             def Sphere "WhiteCap" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/white>
                 color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.105, 0.115, 0.05)
                 double3 xformOp:translate = (0, 0.075, 1.7)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1087,11 +1369,19 @@ def Xform "World"
 
             def Cube "CapBrim" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/white>
                 color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+                uniform token purpose = "guide"
                 double size = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.19, 0.13, 0.012)
                 double3 xformOp:translate = (0, 0.18, 1.68)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1099,13 +1389,21 @@ def Xform "World"
 
             def Capsule "LeftSleeve" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.1315339366124404
                 rel material:binding = </World/Looks/blue>
                 color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                uniform token purpose = "guide"
                 double radius = 0.065
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.39481184, -0.87161416, -0.29053804, 0)
                 double3 xformOp:translate = (-0.25, 0.13, 1.31)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1113,13 +1411,21 @@ def Xform "World"
 
             def Capsule "LeftForearm" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.1613961017995307
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.045
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.6169817, -0.45130196, 0.6447171, 0)
                 double3 xformOp:translate = (-0.18000000000000002, 0.29, 1.19)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1127,11 +1433,19 @@ def Xform "World"
 
             def Sphere "LeftGlove" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/white>
                 color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.045, 0.0475, 0.055)
                 double3 xformOp:translate = (-0.08, 0.36, 1.16)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1139,13 +1453,21 @@ def Xform "World"
 
             def Capsule "RightSleeve" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.17149626863362682
                 rel material:binding = </World/Looks/blue>
                 color3f[] primvars:displayColor = [(0.14, 0.34, 0.72)]
+                uniform token purpose = "guide"
                 double radius = 0.065
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9119644, -0.40006712, 0.090924345, 0)
                 double3 xformOp:translate = (0.245, 0.15, 1.5)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1153,13 +1475,21 @@ def Xform "World"
 
             def Capsule "RightForearm" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.19178005607210738
                 rel material:binding = </World/Looks/cream>
                 color3f[] primvars:displayColor = [(0.93, 0.88, 0.76)]
+                uniform token purpose = "guide"
                 double radius = 0.045
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.95295316, -0.29792586, 0.055861097, 0)
                 double3 xformOp:translate = (0.28500000000000003, 0.33999999999999997, 1.715)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1167,11 +1497,19 @@ def Xform "World"
 
             def Sphere "RightGlove" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 rel material:binding = </World/Looks/white>
                 color3f[] primvars:displayColor = [(0.9, 0.9, 0.86)]
+                uniform token purpose = "guide"
                 double radius = 1
+                token visibility = "invisible"
                 float3 xformOp:scale = (0.045, 0.0475, 0.055)
                 double3 xformOp:translate = (0.3, 0.42, 1.83)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
@@ -1179,13 +1517,21 @@ def Xform "World"
 
             def Capsule "RollerGrip" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.17842645786248
                 rel material:binding = </World/Looks/orange>
                 color3f[] primvars:displayColor = [(0.85, 0.38, 0.12)]
+                uniform token purpose = "guide"
                 double radius = 0.017
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9971403, -0.059012655, 0.047210123, 0)
                 double3 xformOp:translate = (0.31, 0.4325, 1.875)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1193,13 +1539,21 @@ def Xform "World"
 
             def Capsule "RollerStem" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.09441898326896388
                 rel material:binding = </World/Looks/silver>
                 color3f[] primvars:displayColor = [(0.65, 0.7, 0.73)]
+                uniform token purpose = "guide"
                 double radius = 0.006
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.9358808, -0.02510154, 0.35142156, 0)
                 double3 xformOp:translate = (0.355, 0.4475, 2.02)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1207,13 +1561,21 @@ def Xform "World"
 
             def Capsule "RollerAxle" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "Z"
                 double height = 0.178
                 rel material:binding = </World/Looks/silver>
                 color3f[] primvars:displayColor = [(0.65, 0.7, 0.73)]
+                uniform token purpose = "guide"
                 double radius = 0.006
+                token visibility = "invisible"
                 quatf xformOp:orient = (0.70710677, 0, -0.70710677, 0)
                 double3 xformOp:translate = (0.29500000000000004, 0.45, 2.06)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
@@ -1221,15 +1583,32 @@ def Xform "World"
 
             def Cylinder "WetRoller" (
                 prepend apiSchemas = ["MaterialBindingAPI"]
+                customData = {
+                    dictionary visualSwap = {
+                        string purpose = ""
+                        string visibility = ""
+                    }
+                }
             )
             {
                 uniform token axis = "X"
                 double height = 0.23
                 rel material:binding = </World/Looks/green>
                 color3f[] primvars:displayColor = [(0.22, 0.55, 0.25)]
+                uniform token purpose = "guide"
                 double radius = 0.037
+                token visibility = "invisible"
                 double3 xformOp:translate = (0.2, 0.454, 2.06)
                 uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Xform "VisualModel" (
+                prepend references = @../../../home_backgrounds/models/worker_safety/worker_safety.usdc@
+            )
+            {
+                float3 xformOp:scale = (0.9321261, 0.9321261, 0.9321261)
+                double3 xformOp:translate = (0.014445402937553658, 0.11881791081319441, 2.384185793236071e-9)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
         }
 
@@ -2690,9 +3069,10 @@ def Xform "World"
             }
 
             def Cube "volume_down_Sleeve_0_M" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2703,9 +3083,10 @@ def Xform "World"
             }
 
             def Cube "volume_down_Sleeve_0_P" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2716,9 +3097,10 @@ def Xform "World"
             }
 
             def Cube "volume_down_Sleeve_2_M" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2729,9 +3111,10 @@ def Xform "World"
             }
 
             def Cube "volume_down_Sleeve_2_P" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2742,9 +3125,10 @@ def Xform "World"
             }
 
             def Cube "volume_down_BackGuard" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2755,9 +3139,10 @@ def Xform "World"
             }
 
             def Cube "volume_up_Sleeve_0_M" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2768,9 +3153,10 @@ def Xform "World"
             }
 
             def Cube "volume_up_Sleeve_0_P" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2781,9 +3167,10 @@ def Xform "World"
             }
 
             def Cube "volume_up_Sleeve_2_M" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2794,9 +3181,10 @@ def Xform "World"
             }
 
             def Cube "volume_up_Sleeve_2_P" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2807,9 +3195,10 @@ def Xform "World"
             }
 
             def Cube "volume_up_BackGuard" (
-                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
             )
             {
+                rel material:binding = </World/Looks/displayColor_056_064_074>
                 custom float physxCollision:contactOffset = 0.001
                 custom float physxCollision:restOffset = 0
                 color3f[] primvars:displayColor = [(0.22, 0.25, 0.29)]
@@ -2842,9 +3231,10 @@ def Xform "World"
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
                 def Cube "ContactSurface" (
-                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
                 )
                 {
+                    rel material:binding = </World/Looks/displayColor_038_110_173>
                     custom float physxCollision:contactOffset = 0.001
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.15, 0.43, 0.68)]
@@ -2911,9 +3301,10 @@ def Xform "World"
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
                 def Cube "ContactSurface" (
-                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+                    prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
                 )
                 {
+                    rel material:binding = </World/Looks/displayColor_224_112_031>
                     custom float physxCollision:contactOffset = 0.001
                     custom float physxCollision:restOffset = 0
                     color3f[] primvars:displayColor = [(0.88, 0.44, 0.12)]
