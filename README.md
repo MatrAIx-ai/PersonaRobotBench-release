@@ -6,6 +6,8 @@
 
 Same initial scene. Same request. Different user preferences. Different correct behavior.
 
+[Project website](https://matraix-ai.github.io/PersonaRobotBench-website/) · [arXiv paper](https://arxiv.org/abs/2612.01475)
+
 </div>
 
 PersonaRobotBench evaluates whether a robot completes a task **according to the current user's preferences**. A shared request such as *“Get me something to drink”* leaves choices unresolved: the right object, placement, setting, or manner of execution depends on the user. Each task fixes the initial scene and the request, varies the user's persona, and scores both the outcome and the execution process with a task-specific evaluator.
@@ -143,7 +145,24 @@ This is a simulation benchmark. Reported scores describe the disclosed controlle
 
 ## Citation and license
 
-Cite *PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution* and the exact commit or release tag used in your experiment. See the [project website](https://hhd000exe.github.io/PersonaRobotBench-website/) for the paper and benchmark overview.
+Cite the [arXiv paper](https://arxiv.org/abs/2612.01475) and record the exact commit or release tag used in your experiment.
+
+```bibtex
+@misc{hu2026personarobotbenchbenchmarkuserpreferenceinference,
+  title={PersonaRobotBench: A Benchmark for User-Preference Inference and Personalized Robot Execution},
+  author={Haodi Hu and Haichao Zhang and Cong Wang and Zongtan Li and Qisen Cheng and Zhiwen Qiu
+          and Yi Ge and Lixin Tu and Xihang Yu and Mengzhao Jia and Pengsong Zhang and Yixuan
+          Wang and Xiang Shi and Zheyuan Deng and Jingwen Zhang and Taoran Li and Chang Shi and
+          Pengyi Liao and Yu Wang and Haixin Wang and Yuan Zhuang and Dihong Huang and Zhibin Li
+          and Robert Joseph George and Yueying Li and Yun Fu and Yijun Wang and Xiaomin Li and
+          Yuexing Hao},
+  year={2026},
+  eprint={2612.01475},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.01475},
+}
+```
 
 - Python source is licensed under [Apache 2.0](LICENSE).
 - Task data, documentation and project media are licensed under [CC BY 4.0](LICENSE-DATA). The data license credits the PersonaRobotBench contributors.
