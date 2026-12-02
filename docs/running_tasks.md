@@ -7,7 +7,7 @@ The release launchers select **100 tasks (IDs 1–100) and 217 persona cases** f
 The [installer](../install_isaacsim.sh) supports Linux x86_64. It requires Python with pip, internet access, sufficient disk space, and an NVIDIA driver for which `nvidia-smi` succeeds. Check NVIDIA's [hardware and OS requirements](https://docs.isaacsim.omniverse.nvidia.com/6.0.0/installation/requirements.html) before installing.
 
 ```bash
-git clone https://github.com/HHD000EXE/PersonaRobotBench.git
+git clone https://github.com/MatrAIx-ai/PersonaRobotBench-release.git PersonaRobotBench
 cd PersonaRobotBench
 bash install_isaacsim.sh
 ```

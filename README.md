@@ -10,7 +10,7 @@ Same initial scene. Same request. Different user preferences. Different correct 
 
 PersonaRobotBench evaluates whether a robot completes a task **according to the current user's preferences**. A shared request such as *“Get me something to drink”* leaves choices unresolved: the right object, placement, setting, or manner of execution depends on the user. Each task fixes the initial scene and the request, varies the user's persona, and scores both the outcome and the execution process with a task-specific evaluator.
 
-This branch is the **release snapshot** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. It includes selected [evaluation summaries](results/README.md) and [scene and execution evidence](docs/release_validation.md). The release packages are the 100 registered tasks in [the task index](docs/tasks.md).
+This repository contains the **Task100 release** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. It includes selected [evaluation summaries](results/README.md) and [scene and execution evidence](docs/release_validation.md). The release packages are the 100 registered tasks in [the task index](docs/tasks.md).
 
 ## Requirements
 
@@ -22,8 +22,7 @@ This branch is the **release snapshot** of the benchmark. It contains the 100 ta
 ## Install
 
 ```bash
-git clone --branch PersonaRobotBench_main --single-branch \
-  https://github.com/HHD000EXE/PersonaRobotBench.git
+git clone https://github.com/MatrAIx-ai/PersonaRobotBench-release.git PersonaRobotBench
 cd PersonaRobotBench
 
 # CPU interfaces
