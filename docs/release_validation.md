@@ -1,10 +1,14 @@
 # Release scene version and validation
 
-This release imports the November 26, 2026 room and asset revision from source commit `e267a05dc680a9b1a89c8f504cf3477d53be2a74`. The [100-task source scorecard](../artifacts/audit/SCORECARD.md) records 100/100 static checks and 100/100 Isaac rest probes. Rest probes load and settle the scene without a policy. The public galleries use October 25 initial-scene captures, and their recorded trials precede the room update. The revision dates are shown on the [personal site](https://hhd000exe.github.io/PersonaRobotBench-website/) and the [MatrAIx site](https://matraix-ai.github.io/PersonaRobotBench-website/). See [historical evaluation results](../results/README.md).
+Task100 v1 is the room and asset revision recorded on November 26, 2026. The [v1 public snapshot](https://github.com/MatrAIx-ai/PersonaRobotBench-release/tree/a38c2925e04f179dd936de0d317f107e76753493) imports original task sources at `e267a05dc680a9b1a89c8f504cf3477d53be2a74`. The [source scorecard](../artifacts/audit/SCORECARD.md) reports 100/100 static checks and 100/100 Isaac scene-rest probes. A rest probe loads the scene and lets it settle without running a policy.
+
+Task100 v2 restores four original source textures and ships the [same 100 initial-scene renders](../previews/task_overview_100/README.md) as the public website. The v2 changes affect assets, previews and documentation. v2 inherits v1 scene geometry, task definitions, controllers and scoring.
+
+The [homepage Task 1 examples](https://matraix-ai.github.io/PersonaRobotBench-website/#overview) replay two recorded Astra executions on the v1 task with v2 visual assets. The [rollout gallery](https://matraix-ai.github.io/PersonaRobotBench-website/#rollouts) and [historical Stage 2 results](../results/README.md) cover pre-v1 task snapshots.
 
 Task 100 includes an anchored yaw joint, a hold drive for tilt and a minimum-jerk operating profile. The [source Isaac Sim receipt](../artifacts/verify/task100-execution-20261126-rebuild.json) records a completed assisted run for Persona A, seed 0, with the monitor reaching yaw 0° and tilt −5°. It measures the fixture angles in a scripted episode using the benchmark's supported base and contact-handle skill.
 
-## Release checkout checks (November 30, 2026)
+## v1 release checkout checks
 
 - The [full layout report](../artifacts/verify/release-layout-20261130.json) verifies IDs 1–100, 217 persona bindings, local documentation links, and 317 composed USD layers. The Task 100 and fleet CPU tests passed.
 - The [Isaac Sim desk probe](../artifacts/verify/release-desk-rest-20261130.json) recorded stationary objects through 240 physics steps.

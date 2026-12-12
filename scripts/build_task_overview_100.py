@@ -123,9 +123,9 @@ def main() -> None:
     draw.text((canvas_width - left, 53), count_text, font=font(36, bold=True), fill=INK, anchor="rt")
     draw.text((canvas_width - left, 118), "01—100  ·  Unitree G1  ·  Static reference previews", font=font(24), fill=MUTED, anchor="rt")
     base_y = header + grid_height + 31
-    draw.text((left, base_y), "85 furnished backgrounds  +  15 task-native scenes", font=font(23, bold=True), fill=INK, anchor="lt")
+    draw.text((left, base_y), selection["edition_label"], font=font(23, bold=True), fill=INK, anchor="lt")
     renderers = " / ".join(dict.fromkeys(item["renderer"] for item in records))
-    draw.text((canvas_width - left, base_y), f"{renderers}  ·  Historical captures included  ·  Not rollout results", font=font(21), fill=MUTED, anchor="rt")
+    draw.text((canvas_width - left, base_y), f"{renderers}  ·  Static initial-scene views", font=font(21), fill=MUTED, anchor="rt")
 
     png, jpg = OUT / "overview.png", OUT / "overview.jpg"
     canvas.save(png, compress_level=6, dpi=(300, 300))

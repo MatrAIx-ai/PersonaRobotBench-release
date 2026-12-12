@@ -153,7 +153,7 @@ Each category and the fixed header have nine explicit mark cells. Marks have dis
 
 ## Physics check
 
-The historical physics check used the [`infra_core`](https://github.com/HHD000EXE/PersonaRobotBench/tree/infra_core)
+The historical physics check used the `infra_core`
 pipeline. The benchmark adapter and contact-driven `wipe_region` skill are now integrated on `main`.
 The package keeps the checked mechanics and random stream; the G1 asset reference follows the `tasks/` directory layout.
 

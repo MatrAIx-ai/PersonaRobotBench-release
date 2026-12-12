@@ -12,7 +12,7 @@ Same initial scene. Same request. Different user preferences. Different correct 
 
 PersonaRobotBench evaluates whether a robot completes a task **according to the current user's preferences**. A shared request such as *“Get me something to drink”* leaves choices unresolved: the right object, placement, setting, or manner of execution depends on the user. Each task fixes the initial scene and the request, varies the user's persona, and scores both the outcome and the execution process with a task-specific evaluator.
 
-This repository contains the **Task100 release** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. It includes selected [evaluation summaries](results/README.md) and [scene and execution evidence](docs/release_validation.md). The release packages are the 100 registered tasks in [the task index](docs/tasks.md).
+This repository contains the **Task100 v2 release** of the benchmark. It contains the 100 task packages, shared scene assets, the core evaluation code, and the public policy interface. It includes selected [evaluation summaries](results/README.md) and [scene and execution evidence](docs/release_validation.md). The 100 registered tasks and 217 persona cases are listed in [the task index](docs/tasks.md). v2 restores four source textures and aligns the [task previews](previews/task_overview_100/README.md) with the public website. The simulation and scoring protocol comes from the v1 task package.
 
 ## Requirements
 
@@ -72,7 +72,7 @@ python3 -m persona_robot_bench rollout \
 
 ## Connect your policy
 
-PersonaRobotBench separates *understanding the user* from *executing the preference*. A policy can consume a compiled personalized instruction and return assisted macro-actions or joint targets.
+PersonaRobotBench separates *understanding the user* from *executing the preference*. The reported Task100 language-model execution policies choose parameterized skills from structured simulator inputs. The shared controller translates those choices into motion for Isaac Sim. The public integration interface also accepts joint targets from a custom policy. See the [recorded policy protocols](results/README.md) and the [policy interface](docs/persona_policy_interface.md).
 
 Compile a supplied profile into a personalized instruction:
 
@@ -134,7 +134,7 @@ See [historical evaluation results](results/README.md) for the model cohorts and
 | `scripts/` | Task registry, shared builders, validators, and launchers |
 | `docs/` | Task index, running guide, evaluation protocol, policy interface |
 | `results/` | Summary tables for recorded policy cohorts |
-| `previews/task_overview_100/` | Static overview of all 100 tasks |
+| [Task100 v2 overview](previews/task_overview_100/README.md) | Static previews of all 100 release scenes |
 | `examples/persona_bridge/` | Example profiles for the policy interface |
 
 The task registry is `scripts/task_registry.py`. It is the single source of truth for release membership.

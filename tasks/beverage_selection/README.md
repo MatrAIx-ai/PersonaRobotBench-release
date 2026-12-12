@@ -8,7 +8,7 @@ Both personas use the same initial scene, four sealed bottles, fixed-base Unitre
 
 Each recorded episode uses **three real `gpt-6-astra` calls** to select a bottle and receiving pad from robot-camera images, then check completion. A local RGB-D and inverse-kinematics skill executes the native finger grasp, lift, carry, release and return to rest. **Both personas pass the unchanged native evaluator and fail under the opposite preference; the independent evidence audit passes all 57 checks.** These are two demonstrations on the same fixed layout.
 
-[45-second accelerated overview](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_beverage/task18_astra_beverage_ab_45s.mp4) · [Full A/B video: 3:09.73, 1080p at 15 fps](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_beverage/task18_astra_beverage_ab_full.mp4) · [Workflow and reproduction](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_beverage_demo.md) · [57/57 validation report](../../validation/astra_beverage_demo.json)
+[Validation report (57 checks)](../../validation/astra_beverage_demo.json)
 
 ## Recorded furnished execution
 
@@ -114,4 +114,4 @@ The furnished images above were published in `a44ec1d` from static Isaac 6.0 cap
 
 ## Additional Astra demo suite
 
-The [eight-task demo suite](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_task_demos.md) adds AB recordings for this package. [Videos, reports and saved evidence](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_task_demos/beverage_selection/README.md) document the selected executions and their controller assumptions. These use an explicitly selected presentation/repair layer and a fixed-base G1; the generic task scene and evaluator are unchanged.
+The [rollout gallery](https://matraix-ai.github.io/PersonaRobotBench-website/#rollout-astra-18) shows the separate archived Astra suite's Persona A and B recordings for this package. These use an explicitly selected presentation/repair layer and a fixed-base G1; the generic task scene and evaluator are unchanged.

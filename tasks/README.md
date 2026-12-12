@@ -17,7 +17,7 @@ bash scripts/usd_python.sh tasks/beverage_selection/validate.py
 
 ## Imported branch tasks
 
-Task packages from [`Zongtan/task_20_21fork`](https://github.com/HHD000EXE/PersonaRobotBench/tree/Zongtan/task_20_21fork) were imported from commit [`8d52f977`](https://github.com/HHD000EXE/PersonaRobotBench/commit/8d52f977f2f2e4409ff908bef0d200ab1073c460). Their provisional configuration IDs 17 and 14 are now 20 and 21. Existing task definitions and persona cases were retained; importing them does not certify alignment with the original designs.
+Task packages from `Zongtan/task_20_21fork` were imported from commit `8d52f977`. Their provisional configuration IDs 17 and 14 are now 20 and 21. Existing task definitions and persona cases were retained; importing them does not certify alignment with the original designs.
 
 | ID / alias | Package | Implementation and remaining scope |
 | --- | --- | --- |

@@ -3,7 +3,9 @@
 This interface lets another researcher supply their own API credentials and run
 Gemini 4 Argon, Claude Opus 5.5, and Claude Fable 5.1 on the current release task
 packages. Planning and reporting work without API keys. **Only `run` makes paid
-API calls.** No results or success rates for these models are bundled or claimed.
+API calls.** The [archived results](../results/README.md) document earlier cohorts
+and their own settings. The `fable5.1` CLI profile specifies Fable 5.1, while the
+archived Fable cohort used Fable 5.2.
 
 | CLI profile | Official API model | Credential environment |
 |---|---|---|
@@ -31,7 +33,7 @@ and recording. Some native tasks use parameterized motion profiles, so controlle
 capability remains part of the measured system. Original scenes and success
 thresholds are preserved. No model writes scene state or changes an evaluator.
 
-The default comparison freezes all 100 current task packages and all authored
+A new run of this CLI freezes all 100 current task packages and all authored
 personas, with **10 seeds per persona per model**. Each model gets the same seeds,
 `high` effort label, 10 model decisions, 64 executed actions and 32,768 output
 tokens per decision. Effort labels and tokenizers differ between providers;

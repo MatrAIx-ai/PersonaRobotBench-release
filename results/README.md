@@ -1,6 +1,6 @@
 # Recorded evaluation cohorts
 
-These results were produced before the November 26 scene update. The task registry and persona IDs let readers associate them with the catalog. The scene version, controller, inference transport, effort and budgets are properties of the recorded cohort. See [Evaluation](../docs/evaluation.md) and the [project website and paper overview](https://hhd000exe.github.io/PersonaRobotBench-website/).
+These Stage 2 cohorts ran on pre-v1 task snapshots. The task registry and persona IDs identify the corresponding Task100 cases. Each cohort uses structured simulator state and high-level skill requests executed by the benchmark controller. Trial budget, controller revision, provider, reasoning effort and harness settings vary across cohorts. See the [evaluation guide](../docs/evaluation.md), [public leaderboard](https://matraix-ai.github.io/PersonaRobotBench-website/#leaderboard) and [paper](https://arxiv.org/abs/2612.01475).
 
 | Policy and configuration | Trials | Seeds | Rule A / strict | Rule B | Persona table |
 |---|---:|---|---:|---:|---|
@@ -13,4 +13,4 @@ These results were produced before the November 26 scene update. The task regist
 
 Rates are task-macro aggregates from the original reports. The DeepSeek archive reports 14.65% per-trial micro-average. The Fable row covers three seeds per persona. The Astra row covers the seven continuation seeds, including two losslessly reencoded drawing inputs. It has its own [aggregate report](astra-high-cpu-seeds103-109-20261113/summary.json) and [task table](astra-high-cpu-seeds103-109-20261113/task-rates.csv). The paper's pooled Astra cohort also includes the earlier 651 trials from seeds 100–102. The CSVs contain aggregate persona records. For Opus, the Rule B rates come from the original reports at the source revision below.
 
-The [evaluation guide](../docs/evaluation.md) describes the scoring protocol. The source revision for these summaries is `e267a05dc680a9b1a89c8f504cf3477d53be2a74`.
+The historical Opus CLI cohort allowed up to 10 model decisions. DeepSeek used a 150-second simulated-time limit, up to 5 model requests and 64 skills. The [current model-rollout command](../docs/model_rollouts.md) defines its own budgets for new experiments. The source revision for these summaries is `e267a05dc680a9b1a89c8f504cf3477d53be2a74`.

@@ -46,6 +46,6 @@ Task 32's checked repair and benchmark execution dependencies are integrated und
 
 ## Recorded Astra demonstration: batch 3
 
-[Persona A (20.1s)](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_batch3_demos/videos/task32_A_full.mp4)
+Persona A (20.1s)
 
-See the [batch 3 guide](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_batch3_demos.md) for controller assumptions, scene adjustments, native scoring and reproducible evidence. These recordings use Astra decisions with calibrated motor skills and a fixed-base G1. Recording coverage is limited to the listed personas and pinned presentation layers; see the guide for the exact source snapshot.
+The archived batch 3 demo used Astra decisions with calibrated motor skills and a fixed-base G1. The recording covered the listed persona on a dedicated presentation scene.

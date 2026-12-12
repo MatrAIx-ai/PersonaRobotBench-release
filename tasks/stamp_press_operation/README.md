@@ -98,9 +98,9 @@ The recorder writes `report.json`, `trace.json`, `contact_events.json.gz`, `init
 python3 -B tasks/stamp_press_operation/verify_delivery.py
 ```
 
-Create the separate authoring environment as described in the [delivery record](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/tasks/guided_tile_assistance/DELIVERY_RECORDS.md#offline-validation-environment) before running the offline checks. `validate.py` checks this package; it does not rebuild collaborator scenes or run physics. Tests, static previews, physical episodes and source/artifact verification are different evidence types. `package_evidence.py --help` documents how to package newly verified runs; packaging does not itself rerun the robot.
+Run the offline checks in an authoring environment with `usd-core`, Pillow, Matplotlib and pytest installed. `validate.py` checks this package; it does not rebuild collaborator scenes or run physics. Tests, static previews, physical episodes and source/artifact verification are different evidence types. `package_evidence.py --help` documents how to package newly verified runs; packaging does not itself rerun the robot.
 
-Follow the [three-folder delivery record](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/tasks/guided_tile_assistance/DELIVERY_RECORDS.md) for exact manual handoff scope. The [Google Doc entry](GOOGLE_DOC_ENTRY.md) uses the current task-table and detailed-entry format. Separate AI review agents inspect this work; their reports are not a team-member or maintainer sign-off.
+The [Google Doc entry](GOOGLE_DOC_ENTRY.md) uses the current task-table and detailed-entry format. Separate AI review agents inspect this work; their reports are not a team-member or maintainer sign-off.
 
 ## Rebuild the evidence archive
 
@@ -125,4 +125,4 @@ See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the retained robot asse
 
 ## Additional Astra recordings
 
-The [eight-task demo suite](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/astra_task_demos.md) retains AB recordings captured under source label 110. This package is now registered as Task 51. [Videos, reports and saved evidence](https://github.com/HHD000EXE/PersonaRobotBench/blob/e267a05dc680a9b1a89c8f504cf3477d53be2a74/docs/assets/astra_task_demos/stamp_press_operation/README.md) document the selected executions and their controller assumptions. These use an explicitly selected presentation layer and a fixed-base G1; the generic task scene and evaluator are unchanged.
+Two [archived Astra recordings](https://matraix-ai.github.io/PersonaRobotBench-website/#rollout-astra-51) cover Personas A and B. They were originally recorded as Task 110 and are now cataloged under Task 51. These use an explicitly selected presentation layer and a fixed-base G1; the generic task scene and evaluator are unchanged.
